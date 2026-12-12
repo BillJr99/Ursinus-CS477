@@ -93,9 +93,9 @@ textbooks:
   freelyavailable: "https://github.com/markhliu/ml_animated"
 - title: "Machine Learning for Engineers"
   authors: "Joaquin Vanschoren"
-  link: "https://ml-course.github.io/master/intro.html"
+  link: "https://web.archive.org/web/20250324110017/https://ml-course.github.io/master/intro.html"
   isrequired: true 
-  freelyavailable: "https://ml-course.github.io/master/intro.html"
+  freelyavailable: "https://web.archive.org/web/20250324110017/https://ml-course.github.io/master/intro.html"
 - title: "AI by Hand"
   author: "Tom Yeh"
   link: "https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1"
@@ -105,7 +105,7 @@ textbooks:
   authors: "Vijay Janapa Reddi"
   link: "https://mlsysbook.ai/"
   isrequired: false
-  freelyavailable: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+  freelyavailable: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
 - title: "Ursinus CS 477 Course Materials, Fall 2025 (Additional Resource)"
   authors: "Christopher J. Tralie"
   link: "https://ursinusai.github.io/F2025/"
@@ -177,7 +177,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning Systems: Introduction"
-      rlink: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Ursinus CS 477 Course Materials by Christopher Tralie (Additional Resource)"
       rlink: "https://ursinusai.github.io/F2025/"
     - rtitle: "CS 477 Lecture Video Playlist by Christopher Tralie (Additional Resource)"
@@ -247,9 +247,9 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning Systems: AI Workflow"
-      rlink: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Machine Learning Systems: Data Engineering"
-      rlink: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
   - week: "6"
     date: "1"
     title: "Decision Trees: Entropy, Information Gain, Pruning, and Random Forests"
@@ -257,7 +257,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 4 (Ensemble Learning)"
-      rlink: "https://ml-course.github.io/master/notebooks/04%20-%20Ensemble%20Learning.html"
+      rlink: "https://web.archive.org/web/20250324110300/https://ml-course.github.io/master/notebooks/04%20-%20Ensemble%20Learning.html"
   - week: "7"
     date: "1"
     title: "Introduction to Machine Learning and Linear Regression with Polynomial Regression and Regularization"
@@ -270,7 +270,7 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-regression.md"
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 1"
-      rlink: "https://ml-course.github.io/master/notebooks/01%20-%20Introduction.html"
+      rlink: "https://web.archive.org/web/20250324110207/https://ml-course.github.io/master/notebooks/01%20-%20Introduction.html"
     - rtitle: "ml_animated Chapter 1"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh01CreateAnimation.ipynb"
     - rtitle: "ml_animated Chapter 2"
@@ -280,7 +280,7 @@ schedule:
     title: "Logistic Regression and Gradient Descent Optimization with Cross-Validation"
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 2"
-      rlink: "https://ml-course.github.io/master/notebooks/02%20-%20Linear%20Models.html"
+      rlink: "https://web.archive.org/web/20250324110123/https://ml-course.github.io/master/notebooks/02%20-%20Linear%20Models.html"
     - rtitle: "ml_animated Chapter 5"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh05BinaryClassification.ipynb"    
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 1 (first half): Derivatives and Gradient Descent by Hand (Video, Additional Resource)"
@@ -299,7 +299,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 3"
-      rlink: "https://ml-course.github.io/master/notebooks/03%20-%20Model%20Evaluation.html"
+      rlink: "https://web.archive.org/web/20250324110115/https://ml-course.github.io/master/notebooks/03%20-%20Model%20Evaluation.html"
     deliverables:
     - dtitle: "Programming Assignment: Regression Due"
       dlink: "Assignments/Regression"
@@ -312,13 +312,13 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 6 (Neural Networks)"
-      rlink: "https://ml-course.github.io/master/notebooks/06%20-%20Neural%20Networks.html"
+      rlink: "https://web.archive.org/web/20250324110101/https://ml-course.github.io/master/notebooks/06%20-%20Neural%20Networks.html"
     - rtitle: "ml_animated Chapter 3"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh03IntroNN.ipynb"
     - rtitle: "ml_animated Chapter 4"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh04ActivationFunctions.ipynb"
     - rtitle: "Machine Learning Systems: DL Primer"
-      rlink: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 1: The Spelled-Out Intro to Backpropagation, Building micrograd (Video, Additional Resource)"
       rlink: "https://www.youtube.com/watch?v=VMj-3S1tku0"
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 1 Notebook (second half): Building a Neural Net on micrograd (Additional Resource)"
@@ -408,7 +408,7 @@ schedule:
     - rtitle: "CS 477 Lecture Video Playlist by Christopher Tralie: HMM Lectures"
       rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
     - rtitle: "Machine Learning for Engineers Chapter 7 (Convolutional Neural Networks; background for the CNN/RNN assignment)"
-      rlink: "https://ml-course.github.io/master/notebooks/07%20-%20Convolutional%20Neural%20Networks.html"
+      rlink: "https://web.archive.org/web/20250324110059/https://ml-course.github.io/master/notebooks/07%20-%20Convolutional%20Neural%20Networks.html"
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 2: Building makemore, a Bigram Character-Level Model (Video, Additional Resource)"
       rlink: "https://www.youtube.com/watch?v=PaCmpygFfXo"
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 2 Notebook: Bigram Counts, Maximum Likelihood, and Sampling (Additional Resource)"
@@ -474,7 +474,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning Systems: Responsible AI"
-      rlink: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     deliverables:
     - dtitle: "Programming Assignment: Convolutional and Recurrent Neural Networks Due"
       dlink: "Assignments/CNN_RNN"
@@ -503,9 +503,9 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 8 (Transformers)"
-      rlink: "https://ml-course.github.io/master/notebooks/08%20-%20Transformers.html"
+      rlink: "https://web.archive.org/web/20250324110049/https://ml-course.github.io/master/notebooks/08%20-%20Transformers.html"
     - rtitle: "Machine Learning Systems: ML Operations"
-      rlink: "https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 7: Let's Build GPT From Scratch, in Code, Spelled Out (Video, Additional Resource)"
       rlink: "https://www.youtube.com/watch?v=kCc8FmEb1nY"
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 8: Let's Build the GPT Tokenizer (Video, Additional Resource)"

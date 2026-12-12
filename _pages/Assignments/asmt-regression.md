@@ -88,7 +88,7 @@ For this assignment, you will work with **two datasets** — one for regression 
 
 Representative examples include:  
 - **Regression:** [California Housing](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html), [Auto MPG](https://archive.ics.uci.edu/ml/datasets/auto+mpg), [Wine Quality (Regression)](https://archive.ics.uci.edu/ml/datasets/wine+quality), or a small **synthetic dataset** you generate yourself (e.g., “study hours vs exam score”).  
-- **Classification:** [Breast Cancer Wisconsin](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html), [Pima Indians Diabetes](https://www.kaggle.com/uciml/pima-indians-diabetes-database), [Titanic Survival](https://www.kaggle.com/c/titanic/data), or [Iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) (restricted to two classes), or, again, a small **synthetic dataset** you generate yourself (e.g., “study hours vs receiving a passing grade”).
+- **Classification:** [Breast Cancer Wisconsin](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html), [Pima Indians Diabetes](https://archive.ics.uci.edu/dataset/53/pima+indians+diabetes+database), [Titanic Survival](https://www.kaggle.com/c/titanic/data), or [Iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) (restricted to two classes), or, again, a small **synthetic dataset** you generate yourself (e.g., “study hours vs receiving a passing grade”).
 
 Do **not** select a dataset that we covered during class as a case-study; be creative!
 
