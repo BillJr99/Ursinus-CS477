@@ -54,43 +54,43 @@ info:
         two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
         three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
-    - weight: 7
+    - weight: 6
       description: "Stage 1: Beta-Binomial update, posterior mean, MAP and predictive from scratch"
       preemerging: "The Beta-Binomial update, posterior mean, MAP and posterior predictive is started but incomplete, or it does not run."
       beginning: "The Beta-Binomial update, posterior mean, MAP and posterior predictive runs but gives wrong results when checked against hand-computed values for a small k and n, or the answer is hardcoded."
       progressing: "The Beta-Binomial update, posterior mean, MAP and posterior predictive runs and is correct when checked against hand-computed values for a small k and n, with one small defect or missing check."
       proficient: "The Beta-Binomial update, posterior mean, MAP and posterior predictive runs, is correct when checked against hand-computed values for a small k and n, and the submission shows how you verified it."
-    - weight: 5
+    - weight: 4
       description: "Stage 1: prior sensitivity at small n"
       preemerging: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is missing, or has no axis labels or legend."
       beginning: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is labeled but does not show how the prior shifts the posterior."
       progressing: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is labeled and shows how the prior shifts the posterior, with one unclear part."
       proficient: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is labeled, shows how the prior shifts the posterior, and your written discussion refers to it."
-    - weight: 7
+    - weight: 6
       description: "Stage 2: Gaussian-Gaussian posterior and predictive, and the mean moving from mu0 to the sample mean"
       preemerging: "The Gaussian-Gaussian posterior and predictive is started but incomplete, or it does not run."
       beginning: "The Gaussian-Gaussian posterior and predictive runs but gives wrong results when checked against the precision-weighted mean, shown moving from mu0 toward the sample mean as n grows, or the answer is hardcoded."
       progressing: "The Gaussian-Gaussian posterior and predictive runs and is correct when checked against the precision-weighted mean, shown moving from mu0 toward the sample mean as n grows, with one small defect or missing check."
       proficient: "The Gaussian-Gaussian posterior and predictive runs, is correct when checked against the precision-weighted mean, shown moving from mu0 toward the sample mean as n grows, and the submission shows how you verified it."
-    - weight: 6
+    - weight: 5
       description: "Stage 3: posterior predictive checks"
       preemerging: "The replicated datasets, the summary statistic and its p-value is started but incomplete, or it does not run."
       beginning: "The replicated datasets, the summary statistic and its p-value runs but gives wrong results when checked against an interpretation of what an extreme p-value means, or the answer is hardcoded."
       progressing: "The replicated datasets, the summary statistic and its p-value runs and is correct when checked against an interpretation of what an extreme p-value means, with one small defect or missing check."
       proficient: "The replicated datasets, the summary statistic and its p-value runs, is correct when checked against an interpretation of what an extreme p-value means, and the submission shows how you verified it."
-    - weight: 8
+    - weight: 7
       description: "Stage 4.1: Naive Bayes from scratch with add-alpha smoothing and the spam versus ham corpus"
       preemerging: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora is started but incomplete, or it does not run."
       beginning: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora runs but gives wrong results when checked against alpha values 0.1, 1.0 and 2.0 with the precision and recall effect discussed, or the answer is hardcoded."
       progressing: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora runs and is correct when checked against alpha values 0.1, 1.0 and 2.0 with the precision and recall effect discussed, with one small defect or missing check."
       proficient: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora runs, is correct when checked against alpha values 0.1, 1.0 and 2.0 with the precision and recall effect discussed, and the submission shows how you verified it."
-    - weight: 6
+    - weight: 5
       description: "Stage 4.2: scikit-learn Naive Bayes compared with your version"
       preemerging: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) is a sentence or two with no evidence from your own results."
       beginning: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) is described, but it is not tied to a plot, table or number from your run."
       progressing: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) cites specific numbers or plots from your run and explains the cause."
       proficient: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 5
+    - weight: 4
       description: "Stage 4.2b: breast cancer base rate and calibration"
       preemerging: "The reliability curve or decile calibration is missing, or has no axis labels or legend."
       beginning: "The reliability curve or decile calibration is labeled but does not show how the base rate changes the posterior."
@@ -102,24 +102,30 @@ info:
       beginning: "The calibration and threshold discussion is described, but it is not tied to a plot, table or number from your run."
       progressing: "The calibration and threshold discussion cites specific numbers or plots from your run and explains the cause."
       proficient: "The calibration and threshold discussion cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 6
+    - weight: 5
       description: "Stage 6: sensitivity and robustness"
       preemerging: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) is a sentence or two with no evidence from your own results."
       beginning: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) is described, but it is not tied to a plot, table or number from your run."
       progressing: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) cites specific numbers or plots from your run and explains the cause."
       proficient: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 8
+    - weight: 7
       description: "Stage 7: creative mini-project model, posterior and predictive check"
       preemerging: "Your option's stated model, posterior computation and posterior predictive diagnostic is started but incomplete, or it does not run."
       beginning: "Your option's stated model, posterior computation and posterior predictive diagnostic runs but gives wrong results when checked against a library check (scipy or similar), or the answer is hardcoded."
       progressing: "Your option's stated model, posterior computation and posterior predictive diagnostic runs and is correct when checked against a library check (scipy or similar), with one small defect or missing check."
       proficient: "Your option's stated model, posterior computation and posterior predictive diagnostic runs, is correct when checked against a library check (scipy or similar), and the submission shows how you verified it."
-    - weight: 6
+    - weight: 5
       description: "Stage 7: model choice, prior sensitivity, decision and limitations"
       preemerging: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) is a sentence or two with no evidence from your own results."
       beginning: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) is described, but it is not tied to a plot, table or number from your run."
       progressing: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) cites specific numbers or plots from your run and explains the cause."
       proficient: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 10
+      description: "Rubric add-on: technical completeness and insight"
+      preemerging: "The model statement, posterior computation and posterior predictive check are mostly missing or wrong, and the discussion does not explain your modeling choices or limitations."
+      beginning: "The model statement, posterior computation and posterior predictive check are present but have errors or gaps, and the discussion lists choices without defending them or naming limitations."
+      progressing: "The model statement, posterior computation and posterior predictive check are correct with one small gap, and the discussion defends most modeling choices and interprets the results with one limitation named."
+      proficient: "The model statement, posterior computation and posterior predictive check are correct and complete, and the discussion defends each modeling choice, interprets the results clearly, and honestly states the limitations."
     - weight: 3
       description: "Submitted on time"
       preemerging: "Submitted 6 to 10 days after the due date."

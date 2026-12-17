@@ -57,60 +57,66 @@ info:
         two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
         three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
-    - weight: 8
+    - weight: 7
       description: "Stage 1: transition, emission and initial probabilities, 100 simulated days and hidden versus observed plot"
       preemerging: "The hidden versus observed sequence plot for 100 simulated days is missing, or has no axis labels or legend."
       beginning: "The hidden versus observed sequence plot for 100 simulated days is labeled but does not show the Sunny and Rainy states and the umbrella observations."
       progressing: "The hidden versus observed sequence plot for 100 simulated days is labeled and shows the Sunny and Rainy states and the umbrella observations, with one unclear part."
       proficient: "The hidden versus observed sequence plot for 100 simulated days is labeled, shows the Sunny and Rainy states and the umbrella observations, and your written discussion refers to it."
-    - weight: 9
+    - weight: 8
       description: "Stage 2: forward algorithm implementation"
       preemerging: "The forward algorithm is started but incomplete, or it does not run."
       beginning: "The forward algorithm runs but gives wrong results when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, or the answer is hardcoded."
       progressing: "The forward algorithm runs and is correct when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, with one small defect or missing check."
       proficient: "The forward algorithm runs, is correct when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, and the submission shows how you verified it."
-    - weight: 9
+    - weight: 8
       description: "Stage 3: Viterbi decoding compared with the true state path"
       preemerging: "The Viterbi decoder is started but incomplete, or it does not run."
       beginning: "The Viterbi decoder runs but gives wrong results when checked against the true simulated state path, with the agreement reported, or the answer is hardcoded."
       progressing: "The Viterbi decoder runs and is correct when checked against the true simulated state path, with the agreement reported, with one small defect or missing check."
       proficient: "The Viterbi decoder runs, is correct when checked against the true simulated state path, with the agreement reported, and the submission shows how you verified it."
-    - weight: 8
+    - weight: 7
       description: "Stage 4: hmmlearn on a real dataset with a state overlay plot"
       preemerging: "The real sequence with the hmmlearn state overlay is missing, or has no axis labels or legend."
       beginning: "The real sequence with the hmmlearn state overlay is labeled but does not show a stated dataset source and number of states."
       progressing: "The real sequence with the hmmlearn state overlay is labeled and shows a stated dataset source and number of states, with one unclear part."
       proficient: "The real sequence with the hmmlearn state overlay is labeled, shows a stated dataset source and number of states, and your written discussion refers to it."
-    - weight: 5
+    - weight: 4
       description: "Stage 4: interpretation of learned transition and emission matrices"
       preemerging: "The interpretation of the transition matrix and the emission probabilities is a sentence or two with no evidence from your own results."
       beginning: "The interpretation of the transition matrix and the emission probabilities is described, but it is not tied to a plot, table or number from your run."
       progressing: "The interpretation of the transition matrix and the emission probabilities cites specific numbers or plots from your run and explains the cause."
       proficient: "The interpretation of the transition matrix and the emission probabilities cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 8
+    - weight: 7
       description: "Stage 5: the five discussion questions"
       preemerging: "Your answers to the five Stage 5 questions: no answer, or an answer that does not address the question."
       beginning: "Your answers to the five Stage 5 questions: an answer in a sentence with no reason."
       progressing: "Your answers to the five Stage 5 questions: a correct answer with a reason from the course material or your results."
       proficient: "Your answers to the five Stage 5 questions: a correct answer with a reason and an example or number from your own work."
-    - weight: 8
+    - weight: 7
       description: "Stage 6: creative option data, HMM design and state semantics"
       preemerging: "The chosen option's data and HMM design (states, emissions) is partly given, and the meaning you give to each state is missing."
       beginning: "The chosen option's data and HMM design (states, emissions) is given, but the meaning you give to each state is unclear or incorrect."
       progressing: "The chosen option's data and HMM design (states, emissions) is given with the meaning you give to each state, with one small gap."
       proficient: "The chosen option's data and HMM design (states, emissions) is given with the meaning you give to each state, and you say why you chose it."
-    - weight: 6
+    - weight: 5
       description: "Stage 6: model selection across at least two values of K"
       preemerging: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability is a sentence or two with no evidence from your own results."
       beginning: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability is described, but it is not tied to a plot, table or number from your run."
       progressing: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability cites specific numbers or plots from your run and explains the cause."
       proficient: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 7
+    - weight: 6
       description: "Stage 6: Viterbi on three examples, noise robustness, and library versus scratch"
       preemerging: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn is a sentence or two with no evidence from your own results."
       beginning: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn is described, but it is not tied to a plot, table or number from your run."
       progressing: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn cites specific numbers or plots from your run and explains the cause."
       proficient: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 10
+      description: "Rubric add-on: technical completeness and insight"
+      preemerging: "Data handling, training, decoding and metrics are mostly missing or wrong, and the discussion does not explain what the states mean or how well the model fits the data."
+      beginning: "Data handling, training, decoding and metrics are present but have errors or gaps, and the discussion names states and K without justifying them or judging the fit."
+      progressing: "Data handling, training, decoding and metrics are correct with one small gap, and the discussion gives clear state meanings and a reasoned choice of K, with the model-data fit judged briefly."
+      proficient: "Data handling, training, decoding and metrics are correct and complete, and the discussion gives clear state meanings, a thoughtful choice of K, and an honest account of how well the model fits the data."
     - weight: 3
       description: "Submitted on time"
       preemerging: "Submitted 6 to 10 days after the due date."
@@ -123,7 +129,7 @@ info:
       beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
       progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
       proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
-    - weight: 4
+    - weight: 3
       description: "Documentation"
       preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
       beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
