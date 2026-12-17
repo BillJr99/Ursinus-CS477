@@ -67,10 +67,10 @@ info:
       proficient: "Your code for the from-scratch linear SVM runs and gives correct results when checked against a separable toy dataset, with the learned boundary and accuracy shown, and your submission shows how you verified it."
     - weight: 5
       description: "Stage 2 checkpoint: effect of C on margin width and misclassifications"
-      preemerging: "Your discussion of your discussion of the C experiment (several C values, margin width and misclassifications) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the C experiment (several C values, margin width and misclassifications) describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the C experiment (several C values, margin width and misclassifications) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the C experiment (several C values, margin width and misclassifications) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your discussion of the C experiment (several C values, margin width and misclassifications) is a sentence or two with no evidence from your own results."
+      beginning: "Your discussion of the C experiment (several C values, margin width and misclassifications) describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your discussion of the C experiment (several C values, margin width and misclassifications) cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your discussion of the C experiment (several C values, margin width and misclassifications) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 9
       description: "Stage 3: scikit-learn SVC with linear, polynomial and RBF kernels"
       preemerging: "Your figure for the decision boundary for each kernel is missing, or has no axis labels or legend."
@@ -85,10 +85,10 @@ info:
       proficient: "Your code for the scaling, split, optional PCA, and linear and RBF SVM comparison on load_digits runs and gives correct results when checked against reported test accuracy for each kernel, and your submission shows how you verified it."
     - weight: 8
       description: "Stage 4: confusion matrix, per-class precision and recall, grid search and support vector count"
-      preemerging: "Your discussion of your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) is a sentence or two with no evidence from your own results."
+      beginning: "Your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your discussion of the digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 8
       description: "Stage 5: sensor dataset, scratch linear SVM and RBF SVM comparison"
       preemerging: "Your code for the simulated temperature and humidity dataset, your Stage 2 SVM class on it, and the scikit-learn RBF SVM is incomplete or does not run."
@@ -103,10 +103,10 @@ info:
       proficient: "Your figure for the decision boundary and support vector plot is labeled, shows margin width, support vector count and a generalization discussion, and your written discussion refers to it."
     - weight: 6
       description: "Stage 5: proposed additional feature, and robustness test if attempted"
-      preemerging: "Your discussion of your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) is a sentence or two with no evidence from your own results."
+      beginning: "Your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your discussion of the proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 3
       description: "Submitted on time"
       preemerging: "Submitted 6 to 10 days after the due date."

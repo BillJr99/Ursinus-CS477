@@ -90,10 +90,10 @@ info:
       proficient: "Your code for the architecture, objective and hyperparameters for your option runs and gives correct results when checked against a trained model with real versus generated samples shown, and your submission shows how you verified it."
     - weight: 6
       description: "Stage 3: diversity or multimodal evaluation of the generator"
-      preemerging: "Your discussion of your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) is a sentence or two with no evidence from your own results."
+      beginning: "Your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your discussion of the diversity analysis (mode count, variety, or whether multiple modes are captured) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 6
       description: "Discussion: adversarial loss curves, convergence behavior and artifacts"
       preemerging: "Your figure for the generator and discriminator loss curves is missing, or has no axis labels or legend."
@@ -102,10 +102,10 @@ info:
       proficient: "Your figure for the generator and discriminator loss curves is labeled, shows convergence behavior, with artifacts you observed in the samples, and your written discussion refers to it."
     - weight: 5
       description: "Reflection: stability and mode collapse, and how you mitigated them"
-      preemerging: "Your discussion of your discussion of the reflection on instability or mode collapse and the changes you tried is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the reflection on instability or mode collapse and the changes you tried describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the reflection on instability or mode collapse and the changes you tried cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the reflection on instability or mode collapse and the changes you tried cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your reflection on instability or mode collapse and the changes you tried is a sentence or two with no evidence from your own results."
+      beginning: "Your reflection on instability or mode collapse and the changes you tried describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your reflection on instability or mode collapse and the changes you tried cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your reflection on instability or mode collapse and the changes you tried cites specific results, explains the cause, and says what you would change or test next."
     - weight: 3
       description: "Submitted on time"
       preemerging: "Submitted 6 to 10 days after the due date."

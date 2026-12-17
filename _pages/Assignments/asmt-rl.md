@@ -86,10 +86,10 @@ info:
       proficient: "Your code for the warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs and gives correct results when checked against a trained agent that completes a delivery, and your submission shows how you verified it."
     - weight: 6
       description: "Stage 4.3: reward shaping and hazards without reward hacking"
-      preemerging: "Your discussion of your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) is a sentence or two with no evidence from your own results."
+      beginning: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 7
       description: "Stage 4.3: epsilon-greedy versus softmax exploration with visitation heatmaps"
       preemerging: "Your figure for the state visitation heatmaps for both exploration methods is missing, or has no axis labels or legend."
@@ -98,10 +98,10 @@ info:
       proficient: "Your figure for the state visitation heatmaps for both exploration methods is labeled, shows a comparison of how each explores, and your written discussion refers to it."
     - weight: 7
       description: "Stage 4.3: ablation over alpha, gamma and hazard dynamics"
-      preemerging: "Your discussion of your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) is a sentence or two with no evidence from your own results."
+      beginning: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 4
       description: "Stage 4.3: greedy policy visualization for carrying and not carrying"
       preemerging: "Your figure for the rendered greedy policy over the grid for the carrying and not-carrying cases is missing, or has no axis labels or legend."
@@ -110,10 +110,10 @@ info:
       proficient: "Your figure for the rendered greedy policy over the grid for the carrying and not-carrying cases is labeled, shows an arrow in every cell, and your written discussion refers to it."
     - weight: 4
       description: "Short analysis (2 to 3 pages) of the creative project with ablations"
-      preemerging: "Your discussion of your discussion of the written analysis of the creative project is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the written analysis of the creative project describes it but does not tie it to a plot, table or number from your run."
-      progressing: "Your discussion of your discussion of the written analysis of the creative project cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of your discussion of the written analysis of the creative project cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your written analysis of the creative project is a sentence or two with no evidence from your own results."
+      beginning: "Your written analysis of the creative project describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your written analysis of the creative project cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your written analysis of the creative project cites specific results, explains the cause, and says what you would change or test next."
     - weight: 3
       description: "Submitted on time"
       preemerging: "Submitted 6 to 10 days after the due date."

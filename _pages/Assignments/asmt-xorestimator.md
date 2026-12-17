@@ -89,10 +89,10 @@ info:
       proficient: "Your code for the two layer ReLU revision runs and gives correct results when checked against the result you observe and a sentence on what happened, and your submission shows how you verified it."
     - weight: 8
       description: "Stage 3.3: generalization accuracy and self-consistency accuracy"
-      preemerging: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) is incomplete or does not run."
-      beginning: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) runs but gives wrong results when checked against the reported numbers, or you hardcoded the answer."
-      progressing: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, with one small defect or missing check."
-      proficient: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, and your submission shows how you verified it."
+      preemerging: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) is incomplete or does not run."
+      beginning: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) runs but gives wrong results when checked against the reported numbers, or you hardcoded the answer."
+      progressing: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, with one small defect or missing check."
+      proficient: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, and your submission shows how you verified it."
     - weight: 5
       description: "Stage 3.3: why compute both accuracies, and which model to trust"
       preemerging: "The discussion of both accuracies and which model you trust: no answer, or an answer that does not address the question."
@@ -134,7 +134,7 @@ info:
       preemerging: "More than half of the items in What to Turn In are missing."
       beginning: "One or two required items are missing, empty, or will not open."
       progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: your notes with the Playground weights, the explicit formula and truth-table table, the code for Stages 3 and 4, and the short 1 to 2 page report."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: your notes with the Playground weights, the explicit formula and truth table, the code for Stages 3 and 4, and the short 1 to 2 page report."
     - weight: 3
       description: "Nothing extraneous"
       preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
