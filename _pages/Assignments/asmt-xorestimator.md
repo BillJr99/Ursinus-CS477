@@ -53,10 +53,10 @@ info:
   rubric:
     - weight: 8
       description: "Stage 1: Playground weights and biases recorded"
-      preemerging: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is partly given, and a trained state (accuracy above 0.95 or a stable loss) is missing."
-      beginning: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is given, but a trained state (accuracy above 0.95 or a stable loss) is unclear or incorrect."
-      progressing: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is given with a trained state (accuracy above 0.95 or a stable loss), with one small gap."
-      proficient: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is given with a trained state (accuracy above 0.95 or a stable loss), and you say why you chose it."
+      preemerging: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network only in part, and it is missing a trained state (accuracy above 0.95 or a stable loss)."
+      beginning: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network, but it is unclear or incorrect on a trained state (accuracy above 0.95 or a stable loss)."
+      progressing: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network with a trained state (accuracy above 0.95 or a stable loss), with one small gap."
+      proficient: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network with a trained state (accuracy above 0.95 or a stable loss), and you say why you chose it."
     - weight: 8
       description: "Stage 1: numeric formula, decision regions and the two-hyperplane explanation"
       preemerging: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: no answer, or an answer that does not address the question."
@@ -77,22 +77,22 @@ info:
       proficient: "The four output evaluations with the filled-in formula and the table of results: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
     - weight: 8
       description: "Stage 3: linear estimator fit to the XOR truth table and checkpoint answer"
-      preemerging: "The linear model fit (w1, w2, b) on the truth table is started but incomplete, or it does not run."
-      beginning: "The linear model fit (w1, w2, b) on the truth table runs but gives wrong results when checked against the reported error and the reason a linear model cannot reach zero error, or the answer is hardcoded."
-      progressing: "The linear model fit (w1, w2, b) on the truth table runs and is correct when checked against the reported error and the reason a linear model cannot reach zero error, with one small defect or missing check."
-      proficient: "The linear model fit (w1, w2, b) on the truth table runs, is correct when checked against the reported error and the reason a linear model cannot reach zero error, and the submission shows how you verified it."
+      preemerging: "Your code for the linear model fit (w1, w2, b) on the truth table is incomplete or does not run."
+      beginning: "Your code for the linear model fit (w1, w2, b) on the truth table runs but gives wrong results when checked against the reported error and the reason a linear model cannot reach zero error, or you hardcoded the answer."
+      progressing: "Your code for the linear model fit (w1, w2, b) on the truth table runs and gives correct results when checked against the reported error and the reason a linear model cannot reach zero error, with one small defect or missing check."
+      proficient: "Your code for the linear model fit (w1, w2, b) on the truth table runs and gives correct results when checked against the reported error and the reason a linear model cannot reach zero error, and your submission shows how you verified it."
     - weight: 6
       description: "Stage 3: revised model with two layers and a ReLU activation"
-      preemerging: "The two layer ReLU revision is started but incomplete, or it does not run."
-      beginning: "The two layer ReLU revision runs but gives wrong results when checked against the result you observe and a sentence on what happened, or the answer is hardcoded."
-      progressing: "The two layer ReLU revision runs and is correct when checked against the result you observe and a sentence on what happened, with one small defect or missing check."
-      proficient: "The two layer ReLU revision runs, is correct when checked against the result you observe and a sentence on what happened, and the submission shows how you verified it."
+      preemerging: "Your code for the two layer ReLU revision is incomplete or does not run."
+      beginning: "Your code for the two layer ReLU revision runs but gives wrong results when checked against the result you observe and a sentence on what happened, or you hardcoded the answer."
+      progressing: "Your code for the two layer ReLU revision runs and gives correct results when checked against the result you observe and a sentence on what happened, with one small defect or missing check."
+      proficient: "Your code for the two layer ReLU revision runs and gives correct results when checked against the result you observe and a sentence on what happened, and your submission shows how you verified it."
     - weight: 8
       description: "Stage 3.3: generalization accuracy and self-consistency accuracy"
-      preemerging: "Both accuracies (random test points, and the Playground network on the truth table without labels) is started but incomplete, or it does not run."
-      beginning: "Both accuracies (random test points, and the Playground network on the truth table without labels) runs but gives wrong results when checked against the reported numbers, or the answer is hardcoded."
-      progressing: "Both accuracies (random test points, and the Playground network on the truth table without labels) runs and is correct when checked against the reported numbers, with one small defect or missing check."
-      proficient: "Both accuracies (random test points, and the Playground network on the truth table without labels) runs, is correct when checked against the reported numbers, and the submission shows how you verified it."
+      preemerging: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) is incomplete or does not run."
+      beginning: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) runs but gives wrong results when checked against the reported numbers, or you hardcoded the answer."
+      progressing: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, with one small defect or missing check."
+      proficient: "Your code for Both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, and your submission shows how you verified it."
     - weight: 5
       description: "Stage 3.3: why compute both accuracies, and which model to trust"
       preemerging: "The discussion of both accuracies and which model you trust: no answer, or an answer that does not address the question."
@@ -101,10 +101,10 @@ info:
       proficient: "The discussion of both accuracies and which model you trust: a correct answer with a reason and an example or number from your own work."
     - weight: 6
       description: "Stage 4: interaction feature A1*A2 makes the linear model solve XOR"
-      preemerging: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 is started but incomplete, or it does not run."
-      beginning: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs but gives wrong results when checked against all four truth-table rows classified correctly, or the answer is hardcoded."
-      progressing: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs and is correct when checked against all four truth-table rows classified correctly, with one small defect or missing check."
-      proficient: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs, is correct when checked against all four truth-table rows classified correctly, and the submission shows how you verified it."
+      preemerging: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 is incomplete or does not run."
+      beginning: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs but gives wrong results when checked against all four truth-table rows classified correctly, or you hardcoded the answer."
+      progressing: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs and gives correct results when checked against all four truth-table rows classified correctly, with one small defect or missing check."
+      proficient: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs and gives correct results when checked against all four truth-table rows classified correctly, and your submission shows how you verified it."
     - weight: 4
       description: "Stage 4: representation versus learning reflection"
       preemerging: "The reflection on engineered features versus learned features: no answer, or an answer that does not address the question."
@@ -131,10 +131,10 @@ info:
       proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
     - weight: 3
       description: "All required files included"
-      preemerging: "More than half of the items in What to Submit are missing."
+      preemerging: "More than half of the items in What to Turn In are missing."
       beginning: "One or two required items are missing, empty, or will not open."
       progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Submit is present, opens, and is complete: your notes with the Playground weights, the explicit formula and truth-table table, the code for Stages 3 and 4, and the short 1 to 2 page report."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: your notes with the Playground weights, the explicit formula and truth-table table, the code for Stages 3 and 4, and the short 1 to 2 page report."
     - weight: 3
       description: "Nothing extraneous"
       preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
