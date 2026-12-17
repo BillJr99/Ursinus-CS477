@@ -50,9 +50,9 @@ info:
         two: "The draft files are there but loose, out of order, or with a few stray files."
         three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
       - description: "Naming"
-        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
-        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
-        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
+        one: "Draft files have default names (Untitled.ipynb, IMG_0042.jpg), and the file or function names the assignment specifies are not used."
+        two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
+        three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
     - weight: 7
       description: "Stage 1: Beta-Binomial update, posterior mean, MAP and predictive from scratch"
@@ -158,10 +158,10 @@ info:
       proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
     - weight: 3
       description: "Naming"
-      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
-      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
-      progressing: "Files say what they hold, and the code uses clear, consistent names for the model pieces (prior, likelihood, posterior, alpha, beta, mu0, tau0) and the assignment's stage names, with one exception."
-      proficient: "Files say what they hold, and the code uses clear, consistent names for the model pieces (prior, likelihood, posterior, alpha, beta, mu0, tau0) and the assignment's stage names."
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
+      progressing: "The names the assignment specifies are followed (for example prior, likelihood, posterior, alpha, beta, mu0, tau0), and any other names are clear and use one convention throughout, with one exception."
+      proficient: "The names the assignment specifies are followed (for example prior, likelihood, posterior, alpha, beta, mu0, tau0), and any other names are clear and use one convention throughout. No particular convention is required."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -680,8 +680,8 @@ print("Threshold tau*", round(tau,3), "Confusion:\n", cm)
 2. Plots/tables summarizing posterior parameters and predictive checks.  
 3. A concise report (2–3 pages) with derivations, sensitivity analyses, calibration discussion, and conclusions.  
 4. Reproducibility: fix random seeds and describe data preprocessing steps.
-5. Submit everything as one ZIP file named `bayesian-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
-6. Name your notebook and report after the assignment and your last name (for example `bayesian-<lastname>.ipynb` and `bayesian-<lastname>-report.pdf`). This page sets no other naming style.
+5. Submit everything as one ZIP file on the course Learning Management System (Canvas). Submit one ZIP per student.
+6. Name files clearly and use the same naming convention throughout. This page requires no particular names.
 7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

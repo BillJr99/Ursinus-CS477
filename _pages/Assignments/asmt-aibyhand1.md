@@ -38,9 +38,9 @@ info:
         two: "The draft files are there but loose, out of order, or with a few stray files."
         three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
       - description: "Naming"
-        one: "Draft files have camera or default names."
-        two: "Some draft files name their problem, others do not."
-        three: "Every draft file names its problem and kind in one consistent style."
+        one: "Draft files have default names (Untitled.ipynb, IMG_0042.jpg), and the file or function names the assignment specifies are not used."
+        two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
+        three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
     - weight: 7
       description: "Problem I: worked by hand"
@@ -152,10 +152,10 @@ info:
       proficient: "The ZIP has clear folders or prefixes for the hand work, the code and the report, with Problems I to IV in order, and every scan is upright and readable."
     - weight: 3
       description: "Naming"
-      preemerging: "Files have camera or default names (IMG_0042.jpg, Untitled.py)."
-      beginning: "Some files name their problem, but others are generic or inconsistent."
-      progressing: "Every file names its problem and kind (for example problem1_hand.jpg, problem1.py, report.pdf), in one consistent style, with one exception."
-      proficient: "Every file names its problem and kind (for example problem1_hand.jpg, problem1.py, report.pdf), in one consistent style."
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
+      progressing: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout, with one exception."
+      proficient: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout. No particular convention is required."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -208,7 +208,7 @@ In this assignment, you will complete **Problems I through Part IV** of the *AI 
 ## Submission Instructions
 
 - Submit your report (PDF or Markdown) and all supporting files (images, code) as a ZIP file.
-- Name the ZIP file `aibyhand1-<lastname>.zip` and submit it on the course Learning Management System (Canvas). This page sets no other naming style, so name the files inside it after what they hold (for example `aibyhand1-<lastname>-report.pdf`, `aibyhand1-<lastname>.py`, and numbered scans such as `problem1.jpg`).
+- Submit the ZIP file on the course Learning Management System (Canvas). This page requires no particular names, so name the files inside it clearly (for example by problem and kind) and use the same naming convention throughout.
 - Leave out virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

@@ -64,9 +64,9 @@ info:
         two: "The draft files are there but loose, out of order, or with a few stray files."
         three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
       - description: "Naming"
-        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
-        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
-        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
+        one: "Draft files have default names (Untitled.ipynb, IMG_0042.jpg), and the file or function names the assignment specifies are not used."
+        two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
+        three: "The names the assignment specifies are followed (for example X, y, theta, alpha and lambda), and any other names are clear and use one convention throughout."
   rubric:
     - weight: 8
       description: "Dataset selection and description"
@@ -172,10 +172,10 @@ info:
       proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
     - weight: 3
       description: "Naming"
-      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
-      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
-      progressing: "Notebooks are clearly labeled for the regression and the classification task (for example lastname_regression.ipynb and lastname_classification.ipynb), and X, y, theta, alpha and lambda keep the names the assignment uses, with one exception."
-      proficient: "Notebooks are clearly labeled for the regression and the classification task (for example lastname_regression.ipynb and lastname_classification.ipynb), and X, y, theta, alpha and lambda keep the names the assignment uses."
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
+      progressing: "The names the assignment specifies are followed (for example X, y, theta, alpha and lambda), and any other names are clear and use one convention throughout, with one exception."
+      proficient: "The names the assignment specifies are followed (for example X, y, theta, alpha and lambda), and any other names are clear and use one convention throughout. No particular convention is required."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -265,5 +265,5 @@ Evaluate your logistic models using a comprehensive set of metrics: **RMSE**, **
 
 Submit one or two Jupyter notebooks (`.ipynb`), clearly labeled for the regression and classification tasks. Each notebook should include clean, well-commented code with narrative explanations in Markdown cells, describing your data choices, implementation steps, and evaluation results. Include plots of metrics versus hyperparameters (<span>\\(\lambda\\)</span>, <span>\\(\alpha\\)</span>) and figures showing loss curves, ROC curves, and residual analyses. Accompany your notebooks with a short, well-structured report (approximately two pages) summarizing your dataset rationale, modeling decisions, your findings on generalization, and the observed effects of regularization and normalization. Ensure reproducibility by fixing random seeds and listing software version information.
 
-1. Submit one ZIP file named `regression-<lastname>.zip` on the course Learning Management System (Canvas). It holds your one or two notebooks (`regression-<lastname>.ipynb`, or `regression-<lastname>-linear.ipynb` and `regression-<lastname>-logistic.ipynb`) and your report as a PDF (`regression-<lastname>-report.pdf`). This page sets no other naming style.
+1. Submit one ZIP file on the course Learning Management System (Canvas). It holds your one or two notebooks (clearly labeled for the regression and the classification task) and your report as a PDF. Name files clearly and use the same naming convention throughout; this page requires no particular names.
 2. Include a small data file only if the notebook cannot download your dataset. Do not include large datasets, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.

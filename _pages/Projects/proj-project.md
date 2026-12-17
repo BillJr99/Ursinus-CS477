@@ -52,9 +52,9 @@ info:
         two: "The draft files are there but loose, out of order, or with a few stray files."
         three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
       - description: "Naming"
-        one: "Draft files have default names."
-        two: "Some draft files are named clearly, others are generic."
-        three: "Draft files say what they hold, in one consistent style."
+        one: "Draft files have default names (Untitled.ipynb, IMG_0042.jpg), and the file or function names the assignment specifies are not used."
+        two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
+        three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
     - weight: 3
       description: "Proposal: dataset, its source and ethical or bias considerations"
@@ -184,10 +184,10 @@ info:
       proficient: "A clear layout (code, data or data instructions, figures, report, slides), a README at the top, and a report that follows the stages in order."
     - weight: 3
       description: "Naming"
-      preemerging: "Files have default or unclear names (Untitled.ipynb, final_v3.py, slides.pptx)."
-      beginning: "Some files are named for what they hold, but others are generic or inconsistent."
-      progressing: "Files say what they hold (for example lastname_project_report.pdf, lastname_project_slides.pdf), and code and variables use clear, consistent names, with one exception."
-      proficient: "Files say what they hold (for example lastname_project_report.pdf, lastname_project_slides.pdf), and code and variables use clear, consistent names."
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
+      progressing: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout, with one exception."
+      proficient: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout. No particular convention is required."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -261,14 +261,15 @@ You will assess the effectiveness of your approach using appropriate metrics (e.
 
 ## What to Turn In
 
-1. Submit one ZIP file named `project-<lastname>.zip` on the course Learning Management System (Canvas), or a link to your Git repository there if the project is a repository. Include the items below inside it.
+1. Submit one ZIP file on the course Learning Management System (Canvas), or a link to your Git repository there if the project is a repository. Include the items below inside it.
 2. Code and a `README.md` with reproducible setup instructions.
-3. Your report as a PDF named `project-<lastname>-report.pdf` (3 to 5 pages).
-4. Your 10-minute presentation slides as a PDF or PPTX named `project-<lastname>-slides.pdf` (or `.pptx`). Submit them with the ZIP and bring them to the presentation.
+3. Your report as a PDF (3 to 5 pages).
+4. Your 10-minute presentation slides as a PDF or PPTX. Submit them with the ZIP and bring them to the presentation.
 5. Your figures and tables, in a `figures/` folder or embedded in the report.
-6. The Stage 1 proposal is an earlier, separate submission (`project-<lastname>-proposal.pdf`) and is not repeated in the final ZIP.
+6. The Stage 1 proposal is an earlier, separate submission and is not repeated in the final ZIP.
 7. Do not include large datasets (give a download script or link in the README), virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
-8. If you work in a group, one member submits and every member's name appears in the README and the report.
+8. Name files clearly and use the same naming convention throughout. This page requires no particular names.
+9. If you work in a group, one member submits and every member's name appears in the README and the report.
 
 ---
 
