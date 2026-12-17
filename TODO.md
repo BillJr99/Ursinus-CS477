@@ -12,8 +12,6 @@
 - [ ] Expire assignments automatically when the late penalty would bring the score to zero or on the last class day, whichever comes first: update the code/ scripts (Canvas deploy, syllabus tooling) and the course skills that set due and lock dates, and install the updated skills wherever they are used.
 - [ ] Consider making the number of on-time submissions and attendance graded Gradebook elements (for example, Canvas assignment groups or columns that count toward the final grade), and update the syllabus grading section and the code/ scripts that build the Gradebook to match.
 
-- [ ] Use ungrading, and have assignments expire early, with a limited-use alternative: an oral defense in place of an expired assignment. (added 2026-11-29)
-- [ ] Use ungrading. (added 2026-11-29)
 - [ ] Have teams establish themselves up front, and write a script that forms those groups. (added 2026-11-29)
 - [ ] Canvas availability windows (Ursinus Boilerplate Code's Canvas deploy and any other assignment-creating scripts): unlock each assignment on its syllabus hand-out date instead of the term start, and lock it N days after its due date, where N = ceil(100 / late penalty percent per day) from the syllabus (10% per day gives 10 days). Inline updates and syncs move unlock_at and lock_at whenever the hand-out or due date changes.
 - [ ] Use my LiaScript renderer (http://www.billmongan.com/LiaScript/, the BillJr99/LiaScript fork) instead of the stock https://liascript.github.io/course/ renderer for every deck link. (added 2026-12-07)
