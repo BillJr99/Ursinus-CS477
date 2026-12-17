@@ -134,11 +134,11 @@ goals:
 
 grade_breakdown:  
 - category: "Final project"
-  weight: "18%"
+  weight: "15%"
 - category: "Assignments"
-  weight: "54%"
+  weight: "55%"
 - category: "Reading and Discussion Presentation"
-  weight: "18%"
+  weight: "20%"
 - category: "On-Time Submissions"
   weight: "10%"
 
