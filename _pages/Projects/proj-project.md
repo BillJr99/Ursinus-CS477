@@ -136,10 +136,10 @@ info:
       proficient: "Your reflection on trade-offs and limitations cites specific results, explains the cause, and says what you would change or test next."
     - weight: 7
       description: "10 minute presentation for a mixed technical and non-technical audience"
-      preemerging: "Your presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) is a sentence or two with no evidence from your own results."
-      beginning: "Your presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "You give no presentation, or it covers at most one of the problem, your method, your results and how you explain them."
+      beginning: "Your presentation covers some of the problem, your method, your results and how you explain them, but a non-technical listener could not follow it, or it runs well past 10 minutes."
+      progressing: "Your presentation covers the problem, your method, your results and how you explain them within about 10 minutes, but one part is unclear to a non-technical listener or shows no plot, table or number from your run."
+      proficient: "In 10 minutes or less, your presentation explains the problem, your method, your results (with plots, tables or numbers from your run) and how you explain them, in terms a non-technical listener can follow, and your slides are submitted as a PDF or PPTX."
     - weight: 5
       description: "Report covers data, modeling choices, evaluation and explainability in 3 to 5 pages"
       preemerging: "Your submission gives the report only in part, and it is missing its four sections (data, modeling choices, evaluation, explainability analysis) within 3 to 5 pages."
