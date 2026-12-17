@@ -3,7 +3,7 @@
 author:   William M. Mongan
 language: en
 narrator: US English Male
-comment:  Render via https://liascript.github.io/course/?https://github.com/BillJr99/Ursinus-CS477/blob/gh-pages/_pages/Activities/liascript-introai.md
+comment:  Render via https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-introai.md
 import:   https://raw.githubusercontent.com/liascript/CodeRunner/master/README.md
 link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css/liascript-custom.css?v=2025-08-23-5
            https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
