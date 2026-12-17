@@ -22,49 +22,137 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Playground weights recorded"
+        one: "No weights recorded."
+        two: "Some hidden weights recorded, but not the output weights or biases."
+        three: "All hidden and output weights and biases recorded from a trained network."
+      - description: "Stage 2 formula and truth-table check"
+        one: "No formula yet."
+        two: "A formula is written, but fewer than four inputs are evaluated."
+        three: "The formula and all four truth-table evaluations are shown."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Provides a working implementation aligned to the assignment specification with simple tests.
-      beginning: Implements the core functionality accurately and demonstrates usage on representative inputs.
-      progressing: Implements the full specification with clear structure, tests, and discussion of edge cases.
-      proficient: Delivers a robust, well‑structured implementation with comprehensive tests and justified design choices.
-    - weight: 27
-      description: Algorithmic Correctness and Reasoning
-      preemerging: Explains the algorithmic approach and verifies outputs on basic cases.
-      beginning: Explains design decisions and validates outputs on typical cases with reasoning.
-      progressing: Provides correctness arguments and empirical checks across varied cases.
-      proficient: Presents clear correctness reasoning and evidence of generalization with insightful error analysis.
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Organizes code into readable units with brief inline comments.
-      beginning: Uses functions/modules and docstrings to clarify behavior and interfaces.
-      progressing: Maintains consistent style, meaningful names, and explanatory docs where non‑trivial.
-      proficient: Exhibits clean architecture, thoughtful abstractions, and thorough documentation throughout.
-    - weight: 9
-      description: Design Report
-      preemerging: Summarizes goals, approach, and evaluation setup.
-      beginning: Explains design decisions and trade‑offs with small‑scale results.
-      progressing: Details design rationale, experiments, and limitations with supporting figures/tables.
-      proficient: Delivers a concise, well‑structured report with justified choices and actionable future work.
-    - weight: 9
-      description: Submission Completeness
-      preemerging: Provides required artifacts and basic run instructions.
-      beginning: Includes all artifacts with clear run instructions and parameters.
-      progressing: Includes scripts, configs, and reproducible steps with sample data.
-      proficient: Provides a fully reproducible package with results, seeds, and validation notes.
+    - weight: 8
+      description: "Stage 1: Playground weights and biases recorded"
+      preemerging: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is partly given, and a trained state (accuracy above 0.95 or a stable loss) is missing."
+      beginning: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is given, but a trained state (accuracy above 0.95 or a stable loss) is unclear or incorrect."
+      progressing: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is given with a trained state (accuracy above 0.95 or a stable loss), with one small gap."
+      proficient: "The recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network is given with a trained state (accuracy above 0.95 or a stable loss), and you say why you chose it."
+    - weight: 8
+      description: "Stage 1: numeric formula, decision regions and the two-hyperplane explanation"
+      preemerging: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: no answer, or an answer that does not address the question."
+      beginning: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: an answer in a sentence with no reason."
+      progressing: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: a correct answer with a reason from the course material or your results."
+      proficient: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: a correct answer with a reason and an example or number from your own work."
+    - weight: 8
+      description: "Stage 2: hidden activations for the four truth-table inputs"
+      preemerging: "The four hidden-neuron evaluations: the setup and a first step are shown, but fewer than half of the steps."
+      beginning: "The four hidden-neuron evaluations: most steps are shown, with one or two errors that carry through to the answer."
+      progressing: "The four hidden-neuron evaluations: every step is shown and the final answer is correct, with one small slip in an intermediate value."
+      proficient: "The four hidden-neuron evaluations: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+    - weight: 7
+      description: "Stage 2: output for all four inputs, threshold at 0.5, and the formula and table"
+      preemerging: "The four output evaluations with the filled-in formula and the table of results: the setup and a first step are shown, but fewer than half of the steps."
+      beginning: "The four output evaluations with the filled-in formula and the table of results: most steps are shown, with one or two errors that carry through to the answer."
+      progressing: "The four output evaluations with the filled-in formula and the table of results: every step is shown and the final answer is correct, with one small slip in an intermediate value."
+      proficient: "The four output evaluations with the filled-in formula and the table of results: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+    - weight: 8
+      description: "Stage 3: linear estimator fit to the XOR truth table and checkpoint answer"
+      preemerging: "The linear model fit (w1, w2, b) on the truth table is started but incomplete, or it does not run."
+      beginning: "The linear model fit (w1, w2, b) on the truth table runs but gives wrong results when checked against the reported error and the reason a linear model cannot reach zero error, or the answer is hardcoded."
+      progressing: "The linear model fit (w1, w2, b) on the truth table runs and is correct when checked against the reported error and the reason a linear model cannot reach zero error, with one small defect or missing check."
+      proficient: "The linear model fit (w1, w2, b) on the truth table runs, is correct when checked against the reported error and the reason a linear model cannot reach zero error, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 3: revised model with two layers and a ReLU activation"
+      preemerging: "The two layer ReLU revision is started but incomplete, or it does not run."
+      beginning: "The two layer ReLU revision runs but gives wrong results when checked against the result you observe and a sentence on what happened, or the answer is hardcoded."
+      progressing: "The two layer ReLU revision runs and is correct when checked against the result you observe and a sentence on what happened, with one small defect or missing check."
+      proficient: "The two layer ReLU revision runs, is correct when checked against the result you observe and a sentence on what happened, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 3.3: generalization accuracy and self-consistency accuracy"
+      preemerging: "Both accuracies (random test points, and the Playground network on the truth table without labels) is started but incomplete, or it does not run."
+      beginning: "Both accuracies (random test points, and the Playground network on the truth table without labels) runs but gives wrong results when checked against the reported numbers, or the answer is hardcoded."
+      progressing: "Both accuracies (random test points, and the Playground network on the truth table without labels) runs and is correct when checked against the reported numbers, with one small defect or missing check."
+      proficient: "Both accuracies (random test points, and the Playground network on the truth table without labels) runs, is correct when checked against the reported numbers, and the submission shows how you verified it."
+    - weight: 5
+      description: "Stage 3.3: why compute both accuracies, and which model to trust"
+      preemerging: "The discussion of both accuracies and which model you trust: no answer, or an answer that does not address the question."
+      beginning: "The discussion of both accuracies and which model you trust: an answer in a sentence with no reason."
+      progressing: "The discussion of both accuracies and which model you trust: a correct answer with a reason from the course material or your results."
+      proficient: "The discussion of both accuracies and which model you trust: a correct answer with a reason and an example or number from your own work."
+    - weight: 6
+      description: "Stage 4: interaction feature A1*A2 makes the linear model solve XOR"
+      preemerging: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 is started but incomplete, or it does not run."
+      beginning: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs but gives wrong results when checked against all four truth-table rows classified correctly, or the answer is hardcoded."
+      progressing: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs and is correct when checked against all four truth-table rows classified correctly, with one small defect or missing check."
+      proficient: "The augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs, is correct when checked against all four truth-table rows classified correctly, and the submission shows how you verified it."
+    - weight: 4
+      description: "Stage 4: representation versus learning reflection"
+      preemerging: "The reflection on engineered features versus learned features: no answer, or an answer that does not address the question."
+      beginning: "The reflection on engineered features versus learned features: an answer in a sentence with no reason."
+      progressing: "The reflection on engineered features versus learned features: a correct answer with a reason from the course material or your results."
+      proficient: "The reflection on engineered features versus learned features: a correct answer with a reason and an example or number from your own work."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: your notes with the Playground weights, the explicit formula and truth-table table, the code for Stages 3 and 4, and the short 1 to 2 page report."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Notes, code and report are named for their stage (for example xor_notes, xor_stage3.py, xor_report), and the code uses A1, A2, Z, w, b and v as the assignment does, with one exception."
+      proficient: "Notes, code and report are named for their stage (for example xor_notes, xor_stage3.py, xor_report), and the code uses A1, A2, Z, w, b and v as the assignment does."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

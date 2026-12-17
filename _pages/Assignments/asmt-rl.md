@@ -25,49 +25,137 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Stage 1 value iteration"
+        one: "The gridworld or value iteration does not run yet."
+        two: "The gridworld is defined, but value iteration does not converge."
+        three: "The gridworld and value iteration run and the values or policy are shown."
+      - description: "Q-learning started"
+        one: "No Q-learning code yet."
+        two: "The Q-learning update is written, but it does not run on the grid."
+        three: "Q-learning runs on the gridworld and a first return curve is shown."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Partial algorithms or unstable code.
-      beginning: Working Value Iteration and Q-Learning with basic tests.
-      progressing: Modular, well-documented implementations and plots.
-      proficient: Solid engineering, reproducibility, and insightful instrumentation.
-    - weight: 27
-      description: Algorithmic Understanding
-      preemerging: Minimal derivations.
-      beginning: Correct Bellman equations and update rules.
-      progressing: Clear proofs/sketches for convergence and hyperparameter effects.
-      proficient: Deep reasoning with ablations and edge-case discussion.
-    - weight: 18
-      description: Analysis & Evaluation
-      preemerging: Limited metrics or discussion.
-      beginning: Episodic return curves and simple comparisons.
-      progressing: State visitation, policy heatmaps, and sample-efficiency analysis.
-      proficient: Thorough analyses with well-argued conclusions.
-    - weight: 9
-      description: Code Quality & Documentation
-      preemerging: Sparse comments.
-      beginning: Basic docstrings and structure.
-      progressing: Clean modular code with plotting utilities.
-      proficient: Excellent organization, type hints, and reproducibility.
-    - weight: 9
-      description: Submission Completeness
-      preemerging: Missing artifacts.
-      beginning: Includes code and results.
-      progressing: Includes plots and discussion.
-      proficient: Fully reproducible with seeds and instructions.
+    - weight: 5
+      description: "Stage 1.1: 4x4 gridworld definition"
+      preemerging: "The gridworld (states, actions, terminals, step cost and transitions) is partly given, and a plot or printout of the grid is missing."
+      beginning: "The gridworld (states, actions, terminals, step cost and transitions) is given, but a plot or printout of the grid is unclear or incorrect."
+      progressing: "The gridworld (states, actions, terminals, step cost and transitions) is given with a plot or printout of the grid, with one small gap."
+      proficient: "The gridworld (states, actions, terminals, step cost and transitions) is given with a plot or printout of the grid, and you say why you chose it."
+    - weight: 10
+      description: "Stage 1.2: value iteration, convergence check and policy arrows"
+      preemerging: "The value iteration convergence (max change per sweep) and the policy arrows is missing, or has no axis labels or legend."
+      beginning: "The value iteration convergence (max change per sweep) and the policy arrows is labeled but does not show a falling delta and arrows that point toward the terminal rewards."
+      progressing: "The value iteration convergence (max change per sweep) and the policy arrows is labeled and shows a falling delta and arrows that point toward the terminal rewards, with one unclear part."
+      proficient: "The value iteration convergence (max change per sweep) and the policy arrows is labeled, shows a falling delta and arrows that point toward the terminal rewards, and your written discussion refers to it."
+    - weight: 10
+      description: "Stage 2: tabular Q-learning with epsilon-greedy exploration and comparison with value iteration"
+      preemerging: "The Q-learning loop is started but incomplete, or it does not run."
+      beginning: "The Q-learning loop runs but gives wrong results when checked against the optimal policy from value iteration, with the number of episodes needed for near-optimal returns reported, or the answer is hardcoded."
+      progressing: "The Q-learning loop runs and is correct when checked against the optimal policy from value iteration, with the number of episodes needed for near-optimal returns reported, with one small defect or missing check."
+      proficient: "The Q-learning loop runs, is correct when checked against the optimal policy from value iteration, with the number of episodes needed for near-optimal returns reported, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 3: FrozenLake-v1 (or a stated local substitute) with moving-average return and tuning"
+      preemerging: "The moving-average return curve is missing, or has no axis labels or legend."
+      beginning: "The moving-average return curve is labeled but does not show the effect of the exploration and learning rates you adjusted."
+      progressing: "The moving-average return curve is labeled and shows the effect of the exploration and learning rates you adjusted, with one unclear part."
+      proficient: "The moving-average return curve is labeled, shows the effect of the exploration and learning rates you adjusted, and your written discussion refers to it."
+    - weight: 7
+      description: "Stage 4.1 and 4.2: warehouse environment and Q-learning scaffold completed"
+      preemerging: "The warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent is started but incomplete, or it does not run."
+      beginning: "The warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs but gives wrong results when checked against a trained agent that completes a delivery, or the answer is hardcoded."
+      progressing: "The warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs and is correct when checked against a trained agent that completes a delivery, with one small defect or missing check."
+      proficient: "The warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs, is correct when checked against a trained agent that completes a delivery, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 4.3: reward shaping and hazards without reward hacking"
+      preemerging: "The reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) is a sentence or two with no evidence from your own results."
+      beginning: "The reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 7
+      description: "Stage 4.3: epsilon-greedy versus softmax exploration with visitation heatmaps"
+      preemerging: "The state visitation heatmaps for both exploration methods is missing, or has no axis labels or legend."
+      beginning: "The state visitation heatmaps for both exploration methods is labeled but does not show a comparison of how each explores."
+      progressing: "The state visitation heatmaps for both exploration methods is labeled and shows a comparison of how each explores, with one unclear part."
+      proficient: "The state visitation heatmaps for both exploration methods is labeled, shows a comparison of how each explores, and your written discussion refers to it."
+    - weight: 7
+      description: "Stage 4.3: ablation over alpha, gamma and hazard dynamics"
+      preemerging: "The ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) is a sentence or two with no evidence from your own results."
+      beginning: "The ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 4
+      description: "Stage 4.3: greedy policy visualization for carrying and not carrying"
+      preemerging: "The rendered greedy policy over the grid for the carrying and not-carrying cases is missing, or has no axis labels or legend."
+      beginning: "The rendered greedy policy over the grid for the carrying and not-carrying cases is labeled but does not show an arrow in every cell."
+      progressing: "The rendered greedy policy over the grid for the carrying and not-carrying cases is labeled and shows an arrow in every cell, with one unclear part."
+      proficient: "The rendered greedy policy over the grid for the carrying and not-carrying cases is labeled, shows an arrow in every cell, and your written discussion refers to it."
+    - weight: 4
+      description: "Short analysis (2 to 3 pages) of the creative project with ablations"
+      preemerging: "The written analysis of the creative project is a sentence or two with no evidence from your own results."
+      beginning: "The written analysis of the creative project is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The written analysis of the creative project cites specific numbers or plots from your run and explains the cause."
+      proficient: "The written analysis of the creative project cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the notebook or scripts (Value Iteration and Q-Learning, Gymnasium results or a local substitute, and the warehouse project), the plots, and the 2 to 3 page analysis."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Files say what they hold, and the code uses standard RL names (V, Q, policy, gamma, alpha, epsilon, episode) and the assignment's stage names in one consistent style, with one exception."
+      proficient: "Files say what they hold, and the code uses standard RL names (V, Q, policy, gamma, alpha, epsilon, episode) and the assignment's stage names in one consistent style."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

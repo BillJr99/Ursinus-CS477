@@ -13,43 +13,149 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Problems I and II worked by hand"
+        one: "Neither problem is started by hand."
+        two: "One problem is worked by hand, or both are started with steps missing."
+        three: "Both problems are worked by hand with every step shown."
+      - description: "Code started for the first problems"
+        one: "No code yet."
+        two: "Code for one problem runs but is not compared with the hand result."
+        three: "Code for the first problems runs and is compared with the hand results."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have camera or default names."
+        two: "Some draft files name their problem, others do not."
+        three: "Every draft file names its problem and kind in one consistent style."
   rubric:
-    - weight: 22.5
-      description: Analysis
-      preemerging: Outlines key ideas with concise summaries.
-      beginning: Explains core ideas with some relevant detail and examples.
-      progressing: Develops a clear, accurate analysis supported by well-chosen examples.
-      proficient: Provides a comprehensive, insightful analysis that connects ideas to broader implications.
-    - weight: 22.5
-      description: Integration of External Sources
-      preemerging: References a small set of relevant sources to ground claims.
-      beginning: Uses multiple credible sources and connects them to the argument in most places.
-      progressing: Integrates a range of authoritative sources to strengthen claims throughout.
-      proficient: Synthesizes diverse, authoritative sources seamlessly to build a compelling argument.
-    - weight: 22.5
-      description: Synthesis and Original Insight
-      preemerging: Combines ideas at a basic level with some personal perspective.
-      beginning: Connects ideas with emerging original perspective and interpretation.
-      progressing: Synthesizes perspectives with clear original contributions and implications.
-      proficient: Offers sophisticated synthesis and original, thought-provoking insights with practical implications.
-    - weight: 22.5
-      description: Organization and Writing Quality
-      preemerging: Presents a basic structure that communicates central ideas.
-      beginning: Organizes content logically with generally clear prose and citation.
-      progressing: Provides a well-structured, coherent narrative with appropriate citation and style.
-      proficient: Delivers a polished, professional manuscript with excellent flow, style, and precise citation.
+    - weight: 7
+      description: "Problem I: worked by hand"
+      preemerging: "Problem I by hand: the setup and a first step are shown, but fewer than half of the steps."
+      beginning: "Problem I by hand: most steps are shown, with one or two errors that carry through to the answer."
+      progressing: "Problem I by hand: every step is shown and the final answer is correct, with one small slip in an intermediate value."
+      proficient: "Problem I by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+    - weight: 6
+      description: "Problem I: Python code that verifies the hand result"
+      preemerging: "The Problem I code is started but incomplete, or it does not run."
+      beginning: "The Problem I code runs but gives wrong results when checked against your hand-computed values for Problem I, or the answer is hardcoded."
+      progressing: "The Problem I code runs and is correct when checked against your hand-computed values for Problem I, with one small defect or missing check."
+      proficient: "The Problem I code runs, is correct when checked against your hand-computed values for Problem I, and the submission shows how you verified it."
+    - weight: 7
+      description: "Problem II: worked by hand"
+      preemerging: "Problem II by hand: the setup and a first step are shown, but fewer than half of the steps."
+      beginning: "Problem II by hand: most steps are shown, with one or two errors that carry through to the answer."
+      progressing: "Problem II by hand: every step is shown and the final answer is correct, with one small slip in an intermediate value."
+      proficient: "Problem II by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+    - weight: 6
+      description: "Problem II: Python code that verifies the hand result"
+      preemerging: "The Problem II code is started but incomplete, or it does not run."
+      beginning: "The Problem II code runs but gives wrong results when checked against your hand-computed values for Problem II, or the answer is hardcoded."
+      progressing: "The Problem II code runs and is correct when checked against your hand-computed values for Problem II, with one small defect or missing check."
+      proficient: "The Problem II code runs, is correct when checked against your hand-computed values for Problem II, and the submission shows how you verified it."
+    - weight: 7
+      description: "Problem III: worked by hand"
+      preemerging: "Problem III by hand: the setup and a first step are shown, but fewer than half of the steps."
+      beginning: "Problem III by hand: most steps are shown, with one or two errors that carry through to the answer."
+      progressing: "Problem III by hand: every step is shown and the final answer is correct, with one small slip in an intermediate value."
+      proficient: "Problem III by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+    - weight: 6
+      description: "Problem III: Python code that verifies the hand result"
+      preemerging: "The Problem III code is started but incomplete, or it does not run."
+      beginning: "The Problem III code runs but gives wrong results when checked against your hand-computed values for Problem III, or the answer is hardcoded."
+      progressing: "The Problem III code runs and is correct when checked against your hand-computed values for Problem III, with one small defect or missing check."
+      proficient: "The Problem III code runs, is correct when checked against your hand-computed values for Problem III, and the submission shows how you verified it."
+    - weight: 7
+      description: "Problem IV: worked by hand"
+      preemerging: "Problem IV by hand: the setup and a first step are shown, but fewer than half of the steps."
+      beginning: "Problem IV by hand: most steps are shown, with one or two errors that carry through to the answer."
+      progressing: "Problem IV by hand: every step is shown and the final answer is correct, with one small slip in an intermediate value."
+      proficient: "Problem IV by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+    - weight: 6
+      description: "Problem IV: Python code that verifies the hand result"
+      preemerging: "The Problem IV code is started but incomplete, or it does not run."
+      beginning: "The Problem IV code runs but gives wrong results when checked against your hand-computed values for Problem IV, or the answer is hardcoded."
+      progressing: "The Problem IV code runs and is correct when checked against your hand-computed values for Problem IV, with one small defect or missing check."
+      proficient: "The Problem IV code runs, is correct when checked against your hand-computed values for Problem IV, and the submission shows how you verified it."
+    - weight: 4
+      description: "Report: introduction and overview of the exercises"
+      preemerging: "The report's introduction is partly given, and what each of Problems I to IV covers is missing."
+      beginning: "The report's introduction is given, but what each of Problems I to IV covers is unclear or incorrect."
+      progressing: "The report's introduction is given with what each of Problems I to IV covers, with one small gap."
+      proficient: "The report's introduction is given with what each of Problems I to IV covers, and you say why you chose it."
+    - weight: 4
+      description: "Report: walkthrough of each problem (I to IV)"
+      preemerging: "The report's walkthrough is partly given, and an explanation of what you did and why it works for every problem is missing."
+      beginning: "The report's walkthrough is given, but an explanation of what you did and why it works for every problem is unclear or incorrect."
+      progressing: "The report's walkthrough is given with an explanation of what you did and why it works for every problem, with one small gap."
+      proficient: "The report's walkthrough is given with an explanation of what you did and why it works for every problem, and you say why you chose it."
+    - weight: 4
+      description: "Report: verification comparing hand and code outputs"
+      preemerging: "The verification section (hand values next to code values, with any difference explained) is a sentence or two with no evidence from your own results."
+      beginning: "The verification section (hand values next to code values, with any difference explained) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The verification section (hand values next to code values, with any difference explained) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The verification section (hand values next to code values, with any difference explained) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 4
+      description: "Report: reflection on what the exercises show about AI algorithms at a low level"
+      preemerging: "The reflection, drawing on the Reflection Prompts is a sentence or two with no evidence from your own results."
+      beginning: "The reflection, drawing on the Reflection Prompts is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The reflection, drawing on the Reflection Prompts cites specific numbers or plots from your run and explains the cause."
+      proficient: "The reflection, drawing on the Reflection Prompts cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, as one ZIP file on the course LMS, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell which code file and which scan belongs to which problem."
+      progressing: "Each code file has comments naming the problem it checks, and the report explains each problem and how to run the code, with one gap."
+      proficient: "Each code file has comments naming the problem it checks, and the report explains each problem and how to run the code, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the handwritten solutions for Problems I to IV (scans or photos), the Python code, and the written report (PDF or Markdown)."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "Scans, code and report are mixed in one folder, or the scans are out of order or unreadable."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The ZIP has clear folders or prefixes for the hand work, the code and the report, with Problems I to IV in order, and every scan is upright and readable."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files have camera or default names (IMG_0042.jpg, Untitled.py)."
+      beginning: "Some files name their problem, but others are generic or inconsistent."
+      progressing: "Every file names its problem and kind (for example problem1_hand.jpg, problem1.py, report.pdf), in one consistent style, with one exception."
+      proficient: "Every file names its problem and kind (for example problem1_hand.jpg, problem1.py, report.pdf), in one consistent style."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

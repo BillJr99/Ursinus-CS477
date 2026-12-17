@@ -25,49 +25,143 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Stages 1 and 2 from scratch"
+        one: "The Beta-Binomial and Gaussian code do not run yet."
+        two: "One conjugate update runs, but the other is missing or wrong."
+        three: "Both conjugate updates run with posterior means, predictives and a first plot."
+      - description: "Naive Bayes started"
+        one: "No Naive Bayes code yet."
+        two: "A counting step or class priors exist, but no prediction runs."
+        three: "A from-scratch Naive Bayes runs on the toy corpus with smoothing."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Partial functions for updates or prediction; fragile I/O.
-      beginning: Correct posterior updates for at least one conjugate pair.
-      progressing: Complete Beta–Binomial and Gaussian–Gaussian with tests and plots/tables.
-      proficient: Clean, reusable code with checks, docstrings, and insightful visual summaries.
-    - weight: 27
-      description: Mathematical Correctness and Reasoning
-      preemerging: Basic formulas without derivations.
-      beginning: Correct derivations for one model; limited commentary.
-      progressing: Clear derivations for both models; interprets parameters and credible intervals.
-      proficient: Thorough reasoning, edge cases, prior sensitivity, and predictive interpretation.
-    - weight: 18
-      description: Naïve Bayes Modeling & Analysis
-      preemerging: Minimal working NB; default settings.
-      beginning: Implements smoothing and compares to scikit-learn.
-      progressing: Performs calibration or threshold analysis; explains independence assumption.
-      proficient: Deep dive on features/priors, error analysis, and robustness to shift.
-    - weight: 9
-      description: Code Quality & Documentation
-      preemerging: Sparse comments.
-      beginning: Basic docstrings and structure.
-      progressing: Modular functions, type hints, and neat reporting.
-      proficient: Excellent organization, reproducibility, and clarity.
-    - weight: 9
-      description: Submission Completeness
-      preemerging: Missing artifacts or instructions.
-      beginning: Includes code and brief report.
-      progressing: Includes code, results, and discussion.
-      proficient: Fully reproducible with seeds, configs, and instructions.
+    - weight: 7
+      description: "Stage 1: Beta-Binomial update, posterior mean, MAP and predictive from scratch"
+      preemerging: "The Beta-Binomial update, posterior mean, MAP and posterior predictive is started but incomplete, or it does not run."
+      beginning: "The Beta-Binomial update, posterior mean, MAP and posterior predictive runs but gives wrong results when checked against hand-computed values for a small k and n, or the answer is hardcoded."
+      progressing: "The Beta-Binomial update, posterior mean, MAP and posterior predictive runs and is correct when checked against hand-computed values for a small k and n, with one small defect or missing check."
+      proficient: "The Beta-Binomial update, posterior mean, MAP and posterior predictive runs, is correct when checked against hand-computed values for a small k and n, and the submission shows how you verified it."
+    - weight: 5
+      description: "Stage 1: prior sensitivity at small n"
+      preemerging: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is missing, or has no axis labels or legend."
+      beginning: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is labeled but does not show how the prior shifts the posterior."
+      progressing: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is labeled and shows how the prior shifts the posterior, with one unclear part."
+      proficient: "The posterior comparison for (1,1), (2,2) and (5,5) with n=10 is labeled, shows how the prior shifts the posterior, and your written discussion refers to it."
+    - weight: 7
+      description: "Stage 2: Gaussian-Gaussian posterior and predictive, and the mean moving from mu0 to the sample mean"
+      preemerging: "The Gaussian-Gaussian posterior and predictive is started but incomplete, or it does not run."
+      beginning: "The Gaussian-Gaussian posterior and predictive runs but gives wrong results when checked against the precision-weighted mean, shown moving from mu0 toward the sample mean as n grows, or the answer is hardcoded."
+      progressing: "The Gaussian-Gaussian posterior and predictive runs and is correct when checked against the precision-weighted mean, shown moving from mu0 toward the sample mean as n grows, with one small defect or missing check."
+      proficient: "The Gaussian-Gaussian posterior and predictive runs, is correct when checked against the precision-weighted mean, shown moving from mu0 toward the sample mean as n grows, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 3: posterior predictive checks"
+      preemerging: "The replicated datasets, the summary statistic and its p-value is started but incomplete, or it does not run."
+      beginning: "The replicated datasets, the summary statistic and its p-value runs but gives wrong results when checked against an interpretation of what an extreme p-value means, or the answer is hardcoded."
+      progressing: "The replicated datasets, the summary statistic and its p-value runs and is correct when checked against an interpretation of what an extreme p-value means, with one small defect or missing check."
+      proficient: "The replicated datasets, the summary statistic and its p-value runs, is correct when checked against an interpretation of what an extreme p-value means, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 4.1: Naive Bayes from scratch with add-alpha smoothing and the spam versus ham corpus"
+      preemerging: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora is started but incomplete, or it does not run."
+      beginning: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora runs but gives wrong results when checked against alpha values 0.1, 1.0 and 2.0 with the precision and recall effect discussed, or the answer is hardcoded."
+      progressing: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora runs and is correct when checked against alpha values 0.1, 1.0 and 2.0 with the precision and recall effect discussed, with one small defect or missing check."
+      proficient: "The from-scratch classifier (class priors, add-alpha word probabilities, log-space prediction) on the toy and spam corpora runs, is correct when checked against alpha values 0.1, 1.0 and 2.0 with the precision and recall effect discussed, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 4.2: scikit-learn Naive Bayes compared with your version"
+      preemerging: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) is a sentence or two with no evidence from your own results."
+      beginning: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The scikit-learn comparison (matching or differing predictions, the confusion matrix, and the bias-variance effect of alpha) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 5
+      description: "Stage 4.2b: breast cancer base rate and calibration"
+      preemerging: "The reliability curve or decile calibration is missing, or has no axis labels or legend."
+      beginning: "The reliability curve or decile calibration is labeled but does not show how the base rate changes the posterior."
+      progressing: "The reliability curve or decile calibration is labeled and shows how the base rate changes the posterior, with one unclear part."
+      proficient: "The reliability curve or decile calibration is labeled, shows how the base rate changes the posterior, and your written discussion refers to it."
+    - weight: 4
+      description: "Stage 5: calibration and decision thresholds"
+      preemerging: "The calibration and threshold discussion is a sentence or two with no evidence from your own results."
+      beginning: "The calibration and threshold discussion is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The calibration and threshold discussion cites specific numbers or plots from your run and explains the cause."
+      proficient: "The calibration and threshold discussion cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 6
+      description: "Stage 6: sensitivity and robustness"
+      preemerging: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) is a sentence or two with no evidence from your own results."
+      beginning: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The three analyses (Beta prior sensitivity, heavy-tailed re-simulation with PPC, and a Naive Bayes smoothing grid with the best alpha) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 8
+      description: "Stage 7: creative mini-project model, posterior and predictive check"
+      preemerging: "Your option's stated model, posterior computation and posterior predictive diagnostic is started but incomplete, or it does not run."
+      beginning: "Your option's stated model, posterior computation and posterior predictive diagnostic runs but gives wrong results when checked against a library check (scipy or similar), or the answer is hardcoded."
+      progressing: "Your option's stated model, posterior computation and posterior predictive diagnostic runs and is correct when checked against a library check (scipy or similar), with one small defect or missing check."
+      proficient: "Your option's stated model, posterior computation and posterior predictive diagnostic runs, is correct when checked against a library check (scipy or similar), and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 7: model choice, prior sensitivity, decision and limitations"
+      preemerging: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) is a sentence or two with no evidence from your own results."
+      beginning: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The required evaluation (justified likelihood and priors, a prior sensitivity analysis, a decision under a stated loss or threshold, and honest limitations) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the notebook or scripts (Beta-Binomial, Gaussian-Gaussian and Naive Bayes from scratch and with scikit-learn), the plots and tables, the 2 to 3 page report, and your seed and preprocessing notes."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Files say what they hold, and the code uses clear, consistent names for the model pieces (prior, likelihood, posterior, alpha, beta, mu0, tau0) and the assignment's stage names, with one exception."
+      proficient: "Files say what they hold, and the code uses clear, consistent names for the model pieces (prior, likelihood, posterior, alpha, beta, mu0, tau0) and the assignment's stage names."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

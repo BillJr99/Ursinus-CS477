@@ -24,49 +24,131 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Linear SVM from scratch"
+        one: "No SVM code runs yet."
+        two: "The hinge loss or gradient is written, but the training does not converge."
+        three: "The from-scratch linear SVM trains on a toy set and a boundary plot is shown."
+      - description: "Library kernels started"
+        one: "No scikit-learn SVM runs yet."
+        two: "One kernel runs, with no plot or accuracy."
+        three: "Linear, polynomial and RBF kernels run with accuracy reported."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Partial hinge-loss or missing gradient steps.
-      beginning: Working linear SVM with gradient updates.
-      progressing: Clean modular code with visualizations.
-      proficient: Optimized implementation, clear diagnostics, reproducibility.
-    - weight: 27
-      description: Mathematical Understanding and Derivation
-      preemerging: Minimal formulas or unclear reasoning.
-      beginning: Correct hinge loss and gradient formulas.
-      progressing: Shows derivations of primal and dual, interprets margin.
-      proficient: Deep understanding, edge-case discussion, and generalization theory links.
-    - weight: 18
-      description: Application and Analysis
-      preemerging: Limited evaluation or explanation.
-      beginning: Basic accuracy evaluation.
-      progressing: Visual comparisons across kernels and hyperparameters.
-      proficient: Insightful analysis of trade-offs, kernel choice, and regularization effects.
+    - weight: 8
+      description: "Stage 1: hard-margin, slack and hinge-loss derivation"
+      preemerging: "Your derivation or explanation of the hard-margin problem, the slack-variable form and the primal hinge-loss form: no answer, or an answer that does not address the question."
+      beginning: "Your derivation or explanation of the hard-margin problem, the slack-variable form and the primal hinge-loss form: an answer in a sentence with no reason."
+      progressing: "Your derivation or explanation of the hard-margin problem, the slack-variable form and the primal hinge-loss form: a correct answer with a reason from the course material or your results."
+      proficient: "Your derivation or explanation of the hard-margin problem, the slack-variable form and the primal hinge-loss form: a correct answer with a reason and an example or number from your own work."
+    - weight: 10
+      description: "Stage 2: linear SVM from scratch by gradient descent on the hinge loss"
+      preemerging: "The from-scratch linear SVM is started but incomplete, or it does not run."
+      beginning: "The from-scratch linear SVM runs but gives wrong results when checked against a separable toy dataset, with the learned boundary and accuracy shown, or the answer is hardcoded."
+      progressing: "The from-scratch linear SVM runs and is correct when checked against a separable toy dataset, with the learned boundary and accuracy shown, with one small defect or missing check."
+      proficient: "The from-scratch linear SVM runs, is correct when checked against a separable toy dataset, with the learned boundary and accuracy shown, and the submission shows how you verified it."
+    - weight: 5
+      description: "Stage 2 checkpoint: effect of C on margin width and misclassifications"
+      preemerging: "The C experiment (several C values, margin width and misclassifications) is a sentence or two with no evidence from your own results."
+      beginning: "The C experiment (several C values, margin width and misclassifications) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The C experiment (several C values, margin width and misclassifications) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The C experiment (several C values, margin width and misclassifications) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 9
-      description: Code Quality & Documentation
-      preemerging: Sparse comments.
-      beginning: Basic docstrings.
-      progressing: Modular, readable code with visual plots.
-      proficient: Well-structured, documented, and reproducible experiments.
-    - weight: 9
-      description: Submission Completeness
-      preemerging: Incomplete files or results.
-      beginning: Includes code and plots.
-      progressing: Includes explanations and comparisons.
-      proficient: Fully reproducible report and results.
+      description: "Stage 3: scikit-learn SVC with linear, polynomial and RBF kernels"
+      preemerging: "The decision boundary for each kernel is missing, or has no axis labels or legend."
+      beginning: "The decision boundary for each kernel is labeled but does not show which kernel overfits or underfits."
+      progressing: "The decision boundary for each kernel is labeled and shows which kernel overfits or underfits, with one unclear part."
+      proficient: "The decision boundary for each kernel is labeled, shows which kernel overfits or underfits, and your written discussion refers to it."
+    - weight: 8
+      description: "Stage 4: digits preprocessing and linear versus RBF comparison"
+      preemerging: "The scaling, split, optional PCA, and linear and RBF SVM comparison on load_digits is started but incomplete, or it does not run."
+      beginning: "The scaling, split, optional PCA, and linear and RBF SVM comparison on load_digits runs but gives wrong results when checked against reported test accuracy for each kernel, or the answer is hardcoded."
+      progressing: "The scaling, split, optional PCA, and linear and RBF SVM comparison on load_digits runs and is correct when checked against reported test accuracy for each kernel, with one small defect or missing check."
+      proficient: "The scaling, split, optional PCA, and linear and RBF SVM comparison on load_digits runs, is correct when checked against reported test accuracy for each kernel, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 4: confusion matrix, per-class precision and recall, grid search and support vector count"
+      preemerging: "The digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) is a sentence or two with no evidence from your own results."
+      beginning: "The digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The digits evaluation (confusion matrix, per-class precision and recall, the C and gamma grid search, and the best model's support vector count with class imbalance) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 8
+      description: "Stage 5: sensor dataset, scratch linear SVM and RBF SVM comparison"
+      preemerging: "The simulated temperature and humidity dataset, your Stage 2 SVM class on it, and the scikit-learn RBF SVM is started but incomplete, or it does not run."
+      beginning: "The simulated temperature and humidity dataset, your Stage 2 SVM class on it, and the scikit-learn RBF SVM runs but gives wrong results when checked against reported accuracy for both models, or the answer is hardcoded."
+      progressing: "The simulated temperature and humidity dataset, your Stage 2 SVM class on it, and the scikit-learn RBF SVM runs and is correct when checked against reported accuracy for both models, with one small defect or missing check."
+      proficient: "The simulated temperature and humidity dataset, your Stage 2 SVM class on it, and the scikit-learn RBF SVM runs, is correct when checked against reported accuracy for both models, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 5: decision boundaries, support vectors, margin width and generalization"
+      preemerging: "The decision boundary and support vector plot is missing, or has no axis labels or legend."
+      beginning: "The decision boundary and support vector plot is labeled but does not show margin width, support vector count and a generalization discussion."
+      progressing: "The decision boundary and support vector plot is labeled and shows margin width, support vector count and a generalization discussion, with one unclear part."
+      proficient: "The decision boundary and support vector plot is labeled, shows margin width, support vector count and a generalization discussion, and your written discussion refers to it."
+    - weight: 6
+      description: "Stage 5: proposed additional feature, and robustness test if attempted"
+      preemerging: "The proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) is a sentence or two with no evidence from your own results."
+      beginning: "The proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The proposed derived or nonlinear feature (why it should improve separability, and any noise or shift test) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the notebook or scripts (linear SVM from scratch and kernel SVMs), the decision-boundary plots and confusion matrices, and the 2 to 3 page report."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Files say what they hold, and the code uses clear names (LinearSVM, fit, predict, C, gamma, X_train, y_train) in one consistent style, with one exception."
+      proficient: "Files say what they hold, and the code uses clear names (LinearSVM, fit, predict, C, gamma, X_train, y_train) in one consistent style."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

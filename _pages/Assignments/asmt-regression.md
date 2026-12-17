@@ -39,55 +39,143 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Datasets chosen and described"
+        one: "No dataset chosen, or one that was a class case study."
+        two: "One dataset is chosen and described, or both are chosen but the features and target are not described."
+        three: "Both datasets are chosen, sourced and described, with X and y built and split."
+      - description: "Linear regression working"
+        one: "No regression code runs yet."
+        two: "The closed-form fit runs, but there are no train and test metrics or loss curve."
+        three: "The from-scratch fit runs with train and test RMSE and a gradient descent loss curve."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 9
-      description: Data Selection and Description
-      preemerging: Selects a dataset with minimal consideration for relevance or scale; provides limited description.
-      beginning: Chooses an appropriate dataset with brief discussion of size and complexity.
-      progressing: Selects a well-justified dataset with clear explanation of its properties, scope, and relevance to the task.
-      proficient: Provides a thorough justification of data choice, discussing representativeness, complexity, and preprocessing considerations with precise documentation.
-    - weight: 22.5
-      description: From-Scratch Implementations
-      preemerging: Provides partial or minimally functional code with limited explanation.
-      beginning: Implements key algorithmic components correctly with basic verification of results.
-      progressing: Produces complete, correct, and clear implementations that converge appropriately, with evidence of testing and debugging.
-      proficient: Demonstrates robust, efficient, and well-documented implementations with convergence analysis, error checks, and design justification.
-    - weight: 13.5
-      description: Library Implementations
-      preemerging: Uses libraries without clear rationale or explanation of parameters.
-      beginning: Appropriately applies standard APIs for modeling and evaluation.
-      progressing: Demonstrates proper use of libraries with suitable preprocessing and parameterization, validating expected behavior.
-      proficient: Employs library APIs effectively and thoughtfully, explaining preprocessing, hyperparameter tuning, and implementation decisions with clarity.
-    - weight: 18
-      description: Evaluation and Plots
-      preemerging: Provides limited or incorrect evaluation; few or unclear plots.
-      beginning: Reports standard metrics and generates basic plots.
-      progressing: Includes well-structured metrics, clear visualizations (e.g., residuals, ROC), and relevant parameter sweeps.
-      proficient: Delivers comprehensive evaluations with insightful plots, interprets metrics rigorously, and discusses the implications of model behavior across hyperparameter variations.
-    - weight: 13.5
-      description: Regularization Analysis
-      preemerging: Mentions regularization without concrete analysis or results.
-      beginning: Demonstrates basic understanding of ridge and lasso effects on coefficients.
-      progressing: Analyzes the impact of regularization strength (<span>\\(\lambda\\)</span>) with empirical comparisons between ridge and lasso.
-      proficient: Provides a detailed quantitative and qualitative analysis of ridge and lasso behavior, discussing bias-variance trade-offs and theoretical implications.
-    - weight: 13.5
-      description: Reflection on Generalization
-      preemerging: Offers minimal commentary on generalization or overfitting.
-      beginning: Compares training and testing results with basic observations.
-      progressing: Discusses overfitting and underfitting trends supported by data-driven reasoning.
-      proficient: Provides a deep reflection on generalization, integrating quantitative evidence and theoretical rationale to explain observed performance differences.
+    - weight: 8
+      description: "Dataset selection and description"
+      preemerging: "Each of the two datasets (one regression, one classification, each at least 100 samples and 2 features, not a class case study) is partly given, and its source, the meaning of each feature, and the target is missing."
+      beginning: "Each of the two datasets (one regression, one classification, each at least 100 samples and 2 features, not a class case study) is given, but its source, the meaning of each feature, and the target is unclear or incorrect."
+      progressing: "Each of the two datasets (one regression, one classification, each at least 100 samples and 2 features, not a class case study) is given with its source, the meaning of each feature, and the target, with one small gap."
+      proficient: "Each of the two datasets (one regression, one classification, each at least 100 samples and 2 features, not a class case study) is given with its source, the meaning of each feature, and the target, and you say why you chose it."
+    - weight: 4
+      description: "Design matrix X, target y and a distinct train/test split"
+      preemerging: "Clean NumPy arrays X and y and a train/test split is started but incomplete, or it does not run."
+      beginning: "Clean NumPy arrays X and y and a train/test split runs but gives wrong results when checked against a check that no test rows are used in training, or the answer is hardcoded."
+      progressing: "Clean NumPy arrays X and y and a train/test split runs and is correct when checked against a check that no test rows are used in training, with one small defect or missing check."
+      proficient: "Clean NumPy arrays X and y and a train/test split runs, is correct when checked against a check that no test rows are used in training, and the submission shows how you verified it."
+    - weight: 7
+      description: "Part 1: linear regression from scratch"
+      preemerging: "The closed-form (or lstsq, QR or SVD) fit using a column of ones, with no polynomial or scaled features is started but incomplete, or it does not run."
+      beginning: "The closed-form (or lstsq, QR or SVD) fit using a column of ones, with no polynomial or scaled features runs but gives wrong results when checked against the library's coefficients, or the answer is hardcoded."
+      progressing: "The closed-form (or lstsq, QR or SVD) fit using a column of ones, with no polynomial or scaled features runs and is correct when checked against the library's coefficients, with one small defect or missing check."
+      proficient: "The closed-form (or lstsq, QR or SVD) fit using a column of ones, with no polynomial or scaled features runs, is correct when checked against the library's coefficients, and the submission shows how you verified it."
+    - weight: 6
+      description: "Part 1: gradient descent loss curve and best learning rate"
+      preemerging: "The MSE versus iteration loss curve is missing, or has no axis labels or legend."
+      beginning: "The MSE versus iteration loss curve is labeled but does not show convergence, annotated with iteration count, and the learning rate that gave the best curve."
+      progressing: "The MSE versus iteration loss curve is labeled and shows convergence, annotated with iteration count, and the learning rate that gave the best curve, with one unclear part."
+      proficient: "The MSE versus iteration loss curve is labeled, shows convergence, annotated with iteration count, and the learning rate that gave the best curve, and your written discussion refers to it."
+    - weight: 5
+      description: "Part 1: library linear regression with Ridge and Lasso (and polynomial terms if the data is nonlinear)"
+      preemerging: "LinearRegression, Ridge and Lasso fits with fitted parameters and predictions is started but incomplete, or it does not run."
+      beginning: "LinearRegression, Ridge and Lasso fits with fitted parameters and predictions runs but gives wrong results when checked against the library output and a stated reason for any polynomial terms, or the answer is hardcoded."
+      progressing: "LinearRegression, Ridge and Lasso fits with fitted parameters and predictions runs and is correct when checked against the library output and a stated reason for any polynomial terms, with one small defect or missing check."
+      proficient: "LinearRegression, Ridge and Lasso fits with fitted parameters and predictions runs, is correct when checked against the library output and a stated reason for any polynomial terms, and the submission shows how you verified it."
+    - weight: 6
+      description: "Part 1: train and test RMSE and R-squared, and the residual plot"
+      preemerging: "The residuals versus fitted values plot (with train and test RMSE and R-squared reported) is missing, or has no axis labels or legend."
+      beginning: "The residuals versus fitted values plot (with train and test RMSE and R-squared reported) is labeled but does not show residual structure that you comment on."
+      progressing: "The residuals versus fitted values plot (with train and test RMSE and R-squared reported) is labeled and shows residual structure that you comment on, with one unclear part."
+      proficient: "The residuals versus fitted values plot (with train and test RMSE and R-squared reported) is labeled, shows residual structure that you comment on, and your written discussion refers to it."
+    - weight: 7
+      description: "Part 2: logistic regression from scratch"
+      preemerging: "The sigmoid, binary cross-entropy and gradient descent updates, with the loss tracked each iteration is started but incomplete, or it does not run."
+      beginning: "The sigmoid, binary cross-entropy and gradient descent updates, with the loss tracked each iteration runs but gives wrong results when checked against a falling loss curve, or the answer is hardcoded."
+      progressing: "The sigmoid, binary cross-entropy and gradient descent updates, with the loss tracked each iteration runs and is correct when checked against a falling loss curve, with one small defect or missing check."
+      proficient: "The sigmoid, binary cross-entropy and gradient descent updates, with the loss tracked each iteration runs, is correct when checked against a falling loss curve, and the submission shows how you verified it."
+    - weight: 5
+      description: "Part 2: library logistic regression with a Pipeline"
+      preemerging: "LogisticRegression in a Pipeline with scaling and optional polynomial features, switches to turn them on and off, and L1 and L2 options is started but incomplete, or it does not run."
+      beginning: "LogisticRegression in a Pipeline with scaling and optional polynomial features, switches to turn them on and off, and L1 and L2 options runs but gives wrong results when checked against results from each configuration, or the answer is hardcoded."
+      progressing: "LogisticRegression in a Pipeline with scaling and optional polynomial features, switches to turn them on and off, and L1 and L2 options runs and is correct when checked against results from each configuration, with one small defect or missing check."
+      proficient: "LogisticRegression in a Pipeline with scaling and optional polynomial features, switches to turn them on and off, and L1 and L2 options runs, is correct when checked against results from each configuration, and the submission shows how you verified it."
+    - weight: 6
+      description: "Part 2: classification metrics, confusion matrix, ROC curve and the effect of scaling"
+      preemerging: "The confusion matrix and ROC curve (plus decision regions when there are two features) is missing, or has no axis labels or legend."
+      beginning: "The confusion matrix and ROC curve (plus decision regions when there are two features) is labeled but does not show train and test RMSE, F1 and ROC AUC, with results with and without scaling."
+      progressing: "The confusion matrix and ROC curve (plus decision regions when there are two features) is labeled and shows train and test RMSE, F1 and ROC AUC, with results with and without scaling, with one unclear part."
+      proficient: "The confusion matrix and ROC curve (plus decision regions when there are two features) is labeled, shows train and test RMSE, F1 and ROC AUC, with results with and without scaling, and your written discussion refers to it."
+    - weight: 7
+      description: "Regularization analysis"
+      preemerging: "The Ridge and Lasso analysis (train and test RMSE versus lambda, and coefficient changes) is a sentence or two with no evidence from your own results."
+      beginning: "The Ridge and Lasso analysis (train and test RMSE versus lambda, and coefficient changes) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The Ridge and Lasso analysis (train and test RMSE versus lambda, and coefficient changes) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The Ridge and Lasso analysis (train and test RMSE versus lambda, and coefficient changes) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 7
+      description: "Reflection on generalization"
+      preemerging: "The reflection on overfitting and underfitting, with the train and test gap and the effect of regularization and normalization is a sentence or two with no evidence from your own results."
+      beginning: "The reflection on overfitting and underfitting, with the train and test gap and the effect of regularization and normalization is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The reflection on overfitting and underfitting, with the train and test gap and the effect of regularization and normalization cites specific numbers or plots from your run and explains the cause."
+      proficient: "The reflection on overfitting and underfitting, with the train and test gap and the effect of regularization and normalization cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: one or two notebooks (regression and classification), the plots, the roughly two page report, and the software versions list."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Notebooks are clearly labeled for the regression and the classification task (for example lastname_regression.ipynb and lastname_classification.ipynb), and X, y, theta, alpha and lambda keep the names the assignment uses, with one exception."
+      proficient: "Notebooks are clearly labeled for the regression and the classification task (for example lastname_regression.ipynb and lastname_classification.ipynb), and X, y, theta, alpha and lambda keep the names the assignment uses."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

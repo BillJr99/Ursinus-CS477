@@ -39,37 +39,155 @@ info:
         one: "No work to show yet."
         two: "Some work to show, but little of it supports the plan."
         three: "Work you can show that supports the plan, with what you learned so far."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names."
+        two: "Some draft files are named clearly, others are generic."
+        three: "Draft files say what they hold, in one consistent style."
   rubric:
-    - weight: 27
-      description: Model Design and Rationale
-      preemerging: Selects a model without clear justification or parameter reasoning.
-      beginning: Identifies a model type and describes basic parameters with limited rationale.
-      progressing: Provides detailed justification for model selection and tuning choices aligned with the problem domain.
-      proficient: Demonstrates expert reasoning for model architecture, parameters, and alternatives with evidence-based justification.
-    - weight: 22.5
-      description: Evaluation and Analysis
-      preemerging: Reports raw performance metrics without evaluation methodology.
-      beginning: Applies basic validation and discusses results in general terms.
-      progressing: Uses appropriate evaluation metrics, cross-validation, and clear comparison among methods.
-      proficient: Provides a comprehensive performance analysis, discusses trade-offs, and interprets statistical reliability.
-    - weight: 18
-      description: Explainability and Communication
-      preemerging: Minimal or unclear explanation of model decisions or features.
-      beginning: Uses basic interpretability methods but lacks connection to stakeholder understanding.
-      progressing: Employs established explainability tools (e.g., SHAP, PCA) and interprets key findings clearly.
-      proficient: Integrates explainability throughout, presenting results transparently for both expert and lay audiences.
-    - weight: 13.5
-      description: Implementation and Technical Quality
-      preemerging: Provides incomplete or poorly documented implementation.
-      beginning: Functional implementation with limited structure or testing.
-      progressing: Implements well-organized, reproducible code with modular design and documentation.
-      proficient: Delivers a robust, maintainable, and reproducible implementation with version control and testing.
-    - weight: 9
-      description: Presentation and Report
-      preemerging: Summarizes results without structure or clarity.
-      beginning: Provides basic overview with limited visual or narrative support.
-      progressing: Produces a coherent technical report and slides with meaningful visuals and data narratives.
-      proficient: Delivers a professional presentation and concise, well-structured report integrating visualizations, interpretations, and reflections.
+    - weight: 3
+      description: "Proposal: dataset, its source and ethical or bias considerations"
+      preemerging: "The proposal's dataset section is partly given, and the source and the ethical or bias considerations is missing."
+      beginning: "The proposal's dataset section is given, but the source and the ethical or bias considerations is unclear or incorrect."
+      progressing: "The proposal's dataset section is given with the source and the ethical or bias considerations, with one small gap."
+      proficient: "The proposal's dataset section is given with the source and the ethical or bias considerations, and you say why you chose it."
+    - weight: 3
+      description: "Proposal: problem, why it matters, preliminary model and features, and evaluation plan"
+      preemerging: "The one-page proposal's problem and plan is partly given, and why the problem matters, a preliminary model and features, and how you will evaluate and interpret the results is missing."
+      beginning: "The one-page proposal's problem and plan is given, but why the problem matters, a preliminary model and features, and how you will evaluate and interpret the results is unclear or incorrect."
+      progressing: "The one-page proposal's problem and plan is given with why the problem matters, a preliminary model and features, and how you will evaluate and interpret the results, with one small gap."
+      proficient: "The one-page proposal's problem and plan is given with why the problem matters, a preliminary model and features, and how you will evaluate and interpret the results, and you say why you chose it."
+    - weight: 5
+      description: "Exploratory data analysis and justified preprocessing"
+      preemerging: "The exploratory analysis and preprocessing choices is a sentence or two with no evidence from your own results."
+      beginning: "The exploratory analysis and preprocessing choices is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The exploratory analysis and preprocessing choices cites specific numbers or plots from your run and explains the cause."
+      proficient: "The exploratory analysis and preprocessing choices cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Normalization or standardization chosen and explained for your algorithm"
+      preemerging: "Your normalization or standardization choice: no answer, or an answer that does not address the question."
+      beginning: "Your normalization or standardization choice: an answer in a sentence with no reason."
+      progressing: "Your normalization or standardization choice: a correct answer with a reason from the course material or your results."
+      proficient: "Your normalization or standardization choice: a correct answer with a reason and an example or number from your own work."
+    - weight: 6
+      description: "Model selection and justification of the model form"
+      preemerging: "The justification of your model family (linear, tree-based, neural network or other) is a sentence or two with no evidence from your own results."
+      beginning: "The justification of your model family (linear, tree-based, neural network or other) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The justification of your model family (linear, tree-based, neural network or other) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The justification of your model family (linear, tree-based, neural network or other) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 5
+      description: "Hyperparameters and regularization to prevent overfitting"
+      preemerging: "The hyperparameter and regularization choices is a sentence or two with no evidence from your own results."
+      beginning: "The hyperparameter and regularization choices is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The hyperparameter and regularization choices cites specific numbers or plots from your run and explains the cause."
+      proficient: "The hyperparameter and regularization choices cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 4
+      description: "Validation splits or cross-validation"
+      preemerging: "The validation split or cross-validation is started but incomplete, or it does not run."
+      beginning: "The validation split or cross-validation runs but gives wrong results when checked against evidence that no test data leaked into training, or the answer is hardcoded."
+      progressing: "The validation split or cross-validation runs and is correct when checked against evidence that no test data leaked into training, with one small defect or missing check."
+      proficient: "The validation split or cross-validation runs, is correct when checked against evidence that no test data leaked into training, and the submission shows how you verified it."
+    - weight: 7
+      description: "Explainability method applied (feature importance, partial dependence, SHAP, LIME or PCA)"
+      preemerging: "The explainability figures is missing, or has no axis labels or legend."
+      beginning: "The explainability figures is labeled but does not show which features drive predictions, with at least one technique applied correctly."
+      progressing: "The explainability figures is labeled and shows which features drive predictions, with at least one technique applied correctly, with one unclear part."
+      proficient: "The explainability figures is labeled, shows which features drive predictions, with at least one technique applied correctly, and your written discussion refers to it."
+    - weight: 5
+      description: "Plain-language explanation of the model's predictions for a lay audience"
+      preemerging: "Your non-technical explanation of how and why the model behaves as it does: no answer, or an answer that does not address the question."
+      beginning: "Your non-technical explanation of how and why the model behaves as it does: an answer in a sentence with no reason."
+      progressing: "Your non-technical explanation of how and why the model behaves as it does: a correct answer with a reason from the course material or your results."
+      proficient: "Your non-technical explanation of how and why the model behaves as it does: a correct answer with a reason and an example or number from your own work."
+    - weight: 3
+      description: "Trust and responsible deployment"
+      preemerging: "The discussion of how explainability supports trust and responsible deployment is a sentence or two with no evidence from your own results."
+      beginning: "The discussion of how explainability supports trust and responsible deployment is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The discussion of how explainability supports trust and responsible deployment cites specific numbers or plots from your run and explains the cause."
+      proficient: "The discussion of how explainability supports trust and responsible deployment cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 4
+      description: "Evaluation metrics appropriate to the task"
+      preemerging: "The metrics (accuracy, F1, RMSE, AUC or others) is started but incomplete, or it does not run."
+      beginning: "The metrics (accuracy, F1, RMSE, AUC or others) runs but gives wrong results when checked against a baseline and the appropriate metric for your problem, or the answer is hardcoded."
+      progressing: "The metrics (accuracy, F1, RMSE, AUC or others) runs and is correct when checked against a baseline and the appropriate metric for your problem, with one small defect or missing check."
+      proficient: "The metrics (accuracy, F1, RMSE, AUC or others) runs, is correct when checked against a baseline and the appropriate metric for your problem, and the submission shows how you verified it."
+    - weight: 4
+      description: "Comparison of multiple models or configurations"
+      preemerging: "The model comparison table or plot is missing, or has no axis labels or legend."
+      beginning: "The model comparison table or plot is labeled but does not show at least two models or configurations on the same split."
+      progressing: "The model comparison table or plot is labeled and shows at least two models or configurations on the same split, with one unclear part."
+      proficient: "The model comparison table or plot is labeled, shows at least two models or configurations on the same split, and your written discussion refers to it."
+    - weight: 4
+      description: "Critical reflection on accuracy, interpretability and ethical trade-offs"
+      preemerging: "The reflection on trade-offs and limitations is a sentence or two with no evidence from your own results."
+      beginning: "The reflection on trade-offs and limitations is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The reflection on trade-offs and limitations cites specific numbers or plots from your run and explains the cause."
+      proficient: "The reflection on trade-offs and limitations cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 7
+      description: "10 minute presentation for a mixed technical and non-technical audience"
+      preemerging: "The presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) is a sentence or two with no evidence from your own results."
+      beginning: "The presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The presentation (problem, method, results and explainability, understandable to a layperson, and within 10 minutes) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 5
+      description: "Report covers data, modeling choices, evaluation and explainability in 3 to 5 pages"
+      preemerging: "The report is partly given, and its four sections (data, modeling choices, evaluation, explainability analysis) within 3 to 5 pages is missing."
+      beginning: "The report is given, but its four sections (data, modeling choices, evaluation, explainability analysis) within 3 to 5 pages is unclear or incorrect."
+      progressing: "The report is given with its four sections (data, modeling choices, evaluation, explainability analysis) within 3 to 5 pages, with one small gap."
+      proficient: "The report is given with its four sections (data, modeling choices, evaluation, explainability analysis) within 3 to 5 pages, and you say why you chose it."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, as the assignment's stages ask, in the course submission system (Canvas) with the code, report and slides together, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell how to install, run or reproduce the results."
+      progressing: "The README gives reproducible setup instructions (environment, data location, how to run each step), and the code is commented, with one gap."
+      proficient: "The README gives reproducible setup instructions (environment, data location, how to run each step), and the code is commented, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the full project code with README, the 3 to 5 page report, the 10 minute presentation, and the supporting figures and tables."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "Code, data, report and slides are mixed in one folder, or the project cannot be told apart from scratch work."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "A clear layout (code, data or data instructions, figures, report, slides), a README at the top, and a report that follows the stages in order."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files have default or unclear names (Untitled.ipynb, final_v3.py, slides.pptx)."
+      beginning: "Some files are named for what they hold, but others are generic or inconsistent."
+      progressing: "Files say what they hold (for example lastname_project_report.pdf, lastname_project_slides.pdf), and code and variables use clear, consistent names, with one exception."
+      proficient: "Files say what they hold (for example lastname_project_report.pdf, lastname_project_slides.pdf), and code and variables use clear, consistent names."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

@@ -25,49 +25,137 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Stages 1 and 2 working"
+        one: "The instance or the GA operators do not run yet."
+        two: "The fitness function and some operators run, but the loop does not finish."
+        three: "Instance, fitness, operators and the GA loop run, and a best and mean fitness plot is shown."
+      - description: "Plan for DEAP, TSP and ablations"
+        one: "No plan for the remaining stages."
+        two: "A plan names the remaining stages but not which ablations or how you will compare to DEAP."
+        three: "A plan names the DEAP comparison, the TSP crossover you will use, and at least two ablations."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Basic GA loop with partial operators; fragile under edge cases.
-      beginning: Correct selection and variation operators; runs on provided task.
-      progressing: Modular, well-tested GA with instrumentation and plots.
-      proficient: Robust design with clean APIs, reproducible experiments, and insightful diagnostics.
-    - weight: 27
-      description: Algorithmic Correctness and Reasoning
-      preemerging: Limited justification of choices and parameters.
-      beginning: Explains encoding and operators with small tests.
-      progressing: Provides ablations and compares operators quantitatively.
-      proficient: Deep reasoning, constraint treatment, and statistical comparison across seeds.
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Minimal comments and structure.
-      beginning: Clear structure with docstrings and basic tests.
-      progressing: Clean modular design, typing hints, and readable plots/tables.
-      proficient: Excellent organization, experiment harness, and reproducibility.
+    - weight: 6
+      description: "Stage 1: knapsack instance and penalized fitness"
+      preemerging: "The 40 item instance and the penalized fitness function is started but incomplete, or it does not run."
+      beginning: "The 40 item instance and the penalized fitness function runs but gives wrong results when checked against a hand-checked small case and the lambda=0 checkpoint explanation, or the answer is hardcoded."
+      progressing: "The 40 item instance and the penalized fitness function runs and is correct when checked against a hand-checked small case and the lambda=0 checkpoint explanation, with one small defect or missing check."
+      proficient: "The 40 item instance and the penalized fitness function runs, is correct when checked against a hand-checked small case and the lambda=0 checkpoint explanation, and the submission shows how you verified it."
     - weight: 9
-      description: Analysis and Interpretation
-      preemerging: Surface-level commentary.
-      beginning: Explains trends in fitness curves and parameter effects.
-      progressing: Connects diversity, selection pressure, and convergence behavior.
-      proficient: Insightful narrative with evidence-backed conclusions.
-    - weight: 9
-      description: Submission Completeness
-      preemerging: Partial artifacts or missing results.
-      beginning: Includes code and brief write-up.
-      progressing: Includes code, results, and plots with clear instructions.
-      proficient: Fully reproducible package with report, code, configs, and seed control.
+      description: "Stage 2.1 and 2.2: representation, selection, crossover, mutation and elitism"
+      preemerging: "The binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism is started but incomplete, or it does not run."
+      beginning: "The binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism runs but gives wrong results when checked against a small test for each operator (lengths stay n, elites survive), or the answer is hardcoded."
+      progressing: "The binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism runs and is correct when checked against a small test for each operator (lengths stay n, elites survive), with one small defect or missing check."
+      proficient: "The binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism runs, is correct when checked against a small test for each operator (lengths stay n, elites survive), and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 2.3: GA loop with best and mean fitness plot and a feasible best solution"
+      preemerging: "The best and mean fitness per generation plot is missing, or has no axis labels or legend."
+      beginning: "The best and mean fitness per generation plot is labeled but does not show convergence over the generations, with the best solution's total weight, capacity and value reported."
+      progressing: "The best and mean fitness per generation plot is labeled and shows convergence over the generations, with the best solution's total weight, capacity and value reported, with one unclear part."
+      proficient: "The best and mean fitness per generation plot is labeled, shows convergence over the generations, with the best solution's total weight, capacity and value reported, and your written discussion refers to it."
+    - weight: 8
+      description: "Stage 3a: DEAP re-solve and comparison with your GA"
+      preemerging: "The comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) is a sentence or two with no evidence from your own results."
+      beginning: "The comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 5
+      description: "Stage 3b: TSP cities, distance matrix and permutation initialization"
+      preemerging: "The 30 city instance, distance matrix, tour_length and random permutation initialization is started but incomplete, or it does not run."
+      beginning: "The 30 city instance, distance matrix, tour_length and random permutation initialization runs but gives wrong results when checked against tour_length on the identity order and a nearest-neighbor order, or the answer is hardcoded."
+      progressing: "The 30 city instance, distance matrix, tour_length and random permutation initialization runs and is correct when checked against tour_length on the identity order and a nearest-neighbor order, with one small defect or missing check."
+      proficient: "The 30 city instance, distance matrix, tour_length and random permutation initialization runs, is correct when checked against tour_length on the identity order and a nearest-neighbor order, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 3b: permutation-safe crossover (PMX or OX) and at least one permutation mutation"
+      preemerging: "Your chosen crossover and mutation is started but incomplete, or it does not run."
+      beginning: "Your chosen crossover and mutation runs but gives wrong results when checked against a check that every child is a valid permutation with no duplicates or missing cities, or the answer is hardcoded."
+      progressing: "Your chosen crossover and mutation runs and is correct when checked against a check that every child is a valid permutation with no duplicates or missing cities, with one small defect or missing check."
+      proficient: "Your chosen crossover and mutation runs, is correct when checked against a check that every child is a valid permutation with no duplicates or missing cities, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 3b: TSP GA loop, tour plot, nearest-neighbor baseline and reporting prompts"
+      preemerging: "The TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) is a sentence or two with no evidence from your own results."
+      beginning: "The TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 8
+      description: "Stage 4: at least two ablations with plots"
+      preemerging: "Each ablation plot (best and mean fitness per generation for each setting) is missing, or has no axis labels or legend."
+      beginning: "Each ablation plot (best and mean fitness per generation for each setting) is labeled but does not show at least two of the five listed parameters, with every setting in its list."
+      progressing: "Each ablation plot (best and mean fitness per generation for each setting) is labeled and shows at least two of the five listed parameters, with every setting in its list, with one unclear part."
+      proficient: "Each ablation plot (best and mean fitness per generation for each setting) is labeled, shows at least two of the five listed parameters, with every setting in its list, and your written discussion refers to it."
+    - weight: 4
+      description: "Stage 4: discussion of diversity, convergence speed, solution quality and premature convergence"
+      preemerging: "The ablation discussion is a sentence or two with no evidence from your own results."
+      beginning: "The ablation discussion is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The ablation discussion cites specific numbers or plots from your run and explains the cause."
+      proficient: "The ablation discussion cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 4
+      description: "Stage 5: ethics and responsible optimization reflection"
+      preemerging: "The short paragraph on penalty design, fairness and reproducibility is a sentence or two with no evidence from your own results."
+      beginning: "The short paragraph on penalty design, fairness and reproducibility is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The short paragraph on penalty design, fairness and reproducibility cites specific numbers or plots from your run and explains the cause."
+      proficient: "The short paragraph on penalty design, fairness and reproducibility cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the notebook or scripts (from-scratch GA and DEAP), the plots, the 2 to 3 page report, and the final best solution with its feasibility check."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Files say what they hold, and the code uses the assignment's names (fitness, init_individual, tournament_select, one_point_crossover, bit_flip_mutation, elitism, run_ga, pmx_crossover or ordered_crossover, swap_mutation) in one consistent style, with one exception."
+      proficient: "Files say what they hold, and the code uses the assignment's names (fitness, init_individual, tournament_select, one_point_crossover, bit_flip_mutation, elitism, run_ga, pmx_crossover or ordered_crossover, swap_mutation) in one consistent style."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

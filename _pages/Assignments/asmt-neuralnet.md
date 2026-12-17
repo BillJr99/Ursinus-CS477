@@ -38,49 +38,155 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Stage 2 linear layers"
+        one: "The Linear layer does not run yet."
+        two: "Forward runs, but backward is missing or wrong."
+        three: "Forward and backward run and two layers train with a falling loss."
+      - description: "Stage 3 activations or MLP started"
+        one: "No activation or MLP code yet."
+        two: "Activations are written, but the MLP does not run."
+        three: "Activations and an MLP forward pass run, with backward started."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Provides a working implementation aligned to the assignment specification with simple tests.
-      beginning: Implements core functionality and demonstrates usage on representative inputs.
-      progressing: Implements full specification with clear structure, tests, and discussion of edge cases.
-      proficient: Delivers a robust, well-structured implementation with comprehensive tests and justified design choices.
-    - weight: 27
-      description: Algorithmic Correctness and Reasoning
-      preemerging: Explains the algorithmic approach and verifies outputs on basic cases.
-      beginning: Explains design decisions and validates outputs on typical cases with reasoning.
-      progressing: Provides correctness arguments and empirical checks across varied cases.
-      proficient: Presents clear correctness reasoning and evidence of generalization with insightful error analysis.
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Organizes code into readable units with brief inline comments.
-      beginning: Uses functions/modules and docstrings to clarify behavior and interfaces.
-      progressing: Maintains consistent style, meaningful names, and explanatory docs where non-trivial.
-      proficient: Exhibits clean architecture, thoughtful abstractions, and thorough documentation throughout.
-    - weight: 9
-      description: Design Report
-      preemerging: Summarizes goals, approach, and evaluation setup.
-      beginning: Explains design decisions and trade-offs with small-scale results.
-      progressing: Details design rationale, experiments, and limitations with supporting figures/tables.
-      proficient: Delivers a concise, well-structured report with justified choices and actionable future work.
-    - weight: 9
-      description: Submission Completeness
-      preemerging: Provides required artifacts and basic run instructions.
-      beginning: Includes all artifacts with clear run instructions and parameters.
-      progressing: Includes scripts, configs, and reproducible steps with sample data.
-      proficient: Provides a fully reproducible package with results, seeds, and validation notes.
+    - weight: 3
+      description: "Stage 1: run the linear function estimator and answer the checkpoints"
+      preemerging: "Your Stage 1 checkpoint answers (with the estimator run and its output read): no answer, or an answer that does not address the question."
+      beginning: "Your Stage 1 checkpoint answers (with the estimator run and its output read): an answer in a sentence with no reason."
+      progressing: "Your Stage 1 checkpoint answers (with the estimator run and its output read): a correct answer with a reason from the course material or your results."
+      proficient: "Your Stage 1 checkpoint answers (with the estimator run and its output read): a correct answer with a reason and an example or number from your own work."
+    - weight: 3
+      description: "Stage 2.1: Linear layer forward"
+      preemerging: "Linear.forward is started but incomplete, or it does not run."
+      beginning: "Linear.forward runs but gives wrong results when checked against a shape check and a hand-computed value, or the answer is hardcoded."
+      progressing: "Linear.forward runs and is correct when checked against a shape check and a hand-computed value, with one small defect or missing check."
+      proficient: "Linear.forward runs, is correct when checked against a shape check and a hand-computed value, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 2.1: Linear layer backward (gradients for W and b, and dx)"
+      preemerging: "Linear.backward is started but incomplete, or it does not run."
+      beginning: "Linear.backward runs but gives wrong results when checked against a finite-difference gradient check, or the answer is hardcoded."
+      progressing: "Linear.backward runs and is correct when checked against a finite-difference gradient check, with one small defect or missing check."
+      proficient: "Linear.backward runs, is correct when checked against a finite-difference gradient check, and the submission shows how you verified it."
+    - weight: 5
+      description: "Stage 2.2: two linear layers composed with a training loop"
+      preemerging: "The two-layer training loop and its checkpoint answers is started but incomplete, or it does not run."
+      beginning: "The two-layer training loop and its checkpoint answers runs but gives wrong results when checked against a falling training loss, or the answer is hardcoded."
+      progressing: "The two-layer training loop and its checkpoint answers runs and is correct when checked against a falling training loss, with one small defect or missing check."
+      proficient: "The two-layer training loop and its checkpoint answers runs, is correct when checked against a falling training loss, and the submission shows how you verified it."
+    - weight: 5
+      description: "Stage 3.1: activation modules and gradients (ReLU and tanh)"
+      preemerging: "The activation forward and backward functions is started but incomplete, or it does not run."
+      beginning: "The activation forward and backward functions runs but gives wrong results when checked against a finite-difference or hand check, with the ReLU mask on the pre-activation, or the answer is hardcoded."
+      progressing: "The activation forward and backward functions runs and is correct when checked against a finite-difference or hand check, with the ReLU mask on the pre-activation, with one small defect or missing check."
+      proficient: "The activation forward and backward functions runs, is correct when checked against a finite-difference or hand check, with the ReLU mask on the pre-activation, and the submission shows how you verified it."
+    - weight: 7
+      description: "Stage 3.2: MLP forward and backward passes"
+      preemerging: "MLP.forward and MLP.backward is started but incomplete, or it does not run."
+      beginning: "MLP.forward and MLP.backward runs but gives wrong results when checked against a finite-difference gradient check on a tiny network, or the answer is hardcoded."
+      progressing: "MLP.forward and MLP.backward runs and is correct when checked against a finite-difference gradient check on a tiny network, with one small defect or missing check."
+      proficient: "MLP.forward and MLP.backward runs, is correct when checked against a finite-difference gradient check on a tiny network, and the submission shows how you verified it."
+    - weight: 4
+      description: "Stage 3.3: training on a nonlinear target with predictions versus ground truth"
+      preemerging: "The predictions versus ground truth plot is missing, or has no axis labels or legend."
+      beginning: "The predictions versus ground truth plot is labeled but does not show a fit that follows the nonlinear target."
+      progressing: "The predictions versus ground truth plot is labeled and shows a fit that follows the nonlinear target, with one unclear part."
+      proficient: "The predictions versus ground truth plot is labeled, shows a fit that follows the nonlinear target, and your written discussion refers to it."
+    - weight: 6
+      description: "Stage 4: credit score estimator with L2-regularized loss and weight interpretation"
+      preemerging: "The MSE plus L2 loss and the added regularization gradient is started but incomplete, or it does not run."
+      beginning: "The MSE plus L2 loss and the added regularization gradient runs but gives wrong results when checked against a loss curve and a ranking or interpretation of feature weights, or the answer is hardcoded."
+      progressing: "The MSE plus L2 loss and the added regularization gradient runs and is correct when checked against a loss curve and a ranking or interpretation of feature weights, with one small defect or missing check."
+      proficient: "The MSE plus L2 loss and the added regularization gradient runs, is correct when checked against a loss curve and a ranking or interpretation of feature weights, and the submission shows how you verified it."
+    - weight: 5
+      description: "Stage 5.2: softmax and cross-entropy"
+      preemerging: "The softmax and mean negative log-likelihood (with the epsilon guard) is started but incomplete, or it does not run."
+      beginning: "The softmax and mean negative log-likelihood (with the epsilon guard) runs but gives wrong results when checked against hand-computed probabilities for a small case, or the answer is hardcoded."
+      progressing: "The softmax and mean negative log-likelihood (with the epsilon guard) runs and is correct when checked against hand-computed probabilities for a small case, with one small defect or missing check."
+      proficient: "The softmax and mean negative log-likelihood (with the epsilon guard) runs, is correct when checked against hand-computed probabilities for a small case, and the submission shows how you verified it."
+    - weight: 6
+      description: "Stage 5.3: two-layer MNIST classifier with minibatch SGD, accuracy over epochs and H and learning-rate trials"
+      preemerging: "The accuracy over epochs and training loss plots is missing, or has no axis labels or legend."
+      beginning: "The accuracy over epochs and training loss plots is labeled but does not show the effect of different hidden sizes H and learning rates."
+      progressing: "The accuracy over epochs and training loss plots is labeled and shows the effect of different hidden sizes H and learning rates, with one unclear part."
+      proficient: "The accuracy over epochs and training loss plots is labeled, shows the effect of different hidden sizes H and learning rates, and your written discussion refers to it."
+    - weight: 3
+      description: "Stage 6: TensorFlow version runs"
+      preemerging: "The TensorFlow credit score model is started but incomplete, or it does not run."
+      beginning: "The TensorFlow credit score model runs but gives wrong results when checked against its training curve and weights printed, or the answer is hardcoded."
+      progressing: "The TensorFlow credit score model runs and is correct when checked against its training curve and weights printed, with one small defect or missing check."
+      proficient: "The TensorFlow credit score model runs, is correct when checked against its training curve and weights printed, and the submission shows how you verified it."
+    - weight: 7
+      description: "Stage 7: your own dataset and network, with a hyperparameter report"
+      preemerging: "The report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) is a sentence or two with no evidence from your own results."
+      beginning: "The report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 8
+      description: "Short report: checkpoints and what each added component buys"
+      preemerging: "The short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) is a sentence or two with no evidence from your own results."
+      beginning: "The short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) cites specific numbers or plots from your run and explains the cause."
+      proficient: "The short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the code for all stages (the provided notebooks, extended), the short report (Markdown or PDF) that addresses the checkpoints, and the training plots (loss per stage and MNIST accuracy over epochs)."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Files say what they hold, and the code keeps the provided names (Linear, ReLU, Tanh, MLP, forward, backward, dW, db) and adds yours in one consistent style, with one exception."
+      proficient: "Files say what they hold, and the code keeps the provided names (Linear, ReLU, Tanh, MLP, forward, backward, dW, db) and adds yours in one consistent style."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."

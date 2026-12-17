@@ -28,49 +28,131 @@ info:
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
-      - description: "Plan"
-        one: "No plan yet."
-        two: "A plan with gaps: some steps, but not how you will test them."
-        three: "A clear plan: the steps, the data you need, and how you will check it works."
-      - description: "Working start"
-        one: "Little or no code runs yet."
-        two: "Part of the program runs, or it runs only on the simplest case."
-        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Synthetic HMM and forward algorithm"
+        one: "The simulation or forward algorithm does not run yet."
+        two: "The simulation runs, but the forward algorithm is missing or wrong."
+        three: "The simulation and the forward algorithm run on the umbrella example."
+      - description: "Viterbi or hmmlearn started"
+        one: "Neither is started."
+        two: "One of them is started and does not finish."
+        three: "Viterbi runs on the synthetic data, or hmmlearn fits a first model."
       - description: "Questions for feedback"
         one: "No questions or notes."
-        two: "A question or a blocker is described, but not what you tried."
+        two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
+      - description: "Submitted on time"
+        one: "Submitted more than 2 days after the first-draft due date, or not at all."
+        two: "Submitted 1 to 2 days after the first-draft due date."
+        three: "Submitted by the first-draft due date."
+      - description: "Documentation"
+        one: "No comments or notes on what runs."
+        two: "Some comments or notes, but a reader cannot tell how to run the draft."
+        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
+      - description: "Files and organization"
+        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
+        two: "The draft files are there but loose, out of order, or with a few stray files."
+        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
+      - description: "Naming"
+        one: "Draft files have default names (Untitled.ipynb) and no function follows the assignment's names."
+        two: "Draft files are named sensibly, but the functions are generic or inconsistent."
+        three: "Draft files say what they hold, and functions and variables use the assignment's names in one consistent style."
   rubric:
-    - weight: 27
-      description: Implementation
-      preemerging: Produces a basic HMM implementation with partial functionality.
-      beginning: Implements forward and backward correctly for toy data.
-      progressing: Implements Viterbi decoding and validates against known examples.
-      proficient: Delivers a complete HMM class with solid structure, correctness, and documentation.
-    - weight: 27
-      description: Algorithmic Correctness and Reasoning
-      preemerging: Provides code that executes without major errors.
-      beginning: Explains algorithmic choices with test examples.
-      progressing: Validates correctness with consistency checks and detailed reasoning.
-      proficient: Provides thorough justification, comparison with library methods, and edge case analysis.
-    - weight: 18
-      description: Code Quality and Documentation
-      preemerging: Code runs with basic comments.
-      beginning: Uses structured code and brief docstrings.
-      progressing: Clear naming, modular structure, and good commenting.
-      proficient: High-quality, well-tested, and well-documented code with interpretable outputs.
+    - weight: 8
+      description: "Stage 1: transition, emission and initial probabilities, 100 simulated days and hidden versus observed plot"
+      preemerging: "The hidden versus observed sequence plot for 100 simulated days is missing, or has no axis labels or legend."
+      beginning: "The hidden versus observed sequence plot for 100 simulated days is labeled but does not show the Sunny and Rainy states and the umbrella observations."
+      progressing: "The hidden versus observed sequence plot for 100 simulated days is labeled and shows the Sunny and Rainy states and the umbrella observations, with one unclear part."
+      proficient: "The hidden versus observed sequence plot for 100 simulated days is labeled, shows the Sunny and Rainy states and the umbrella observations, and your written discussion refers to it."
     - weight: 9
-      description: Analysis and Interpretation
-      preemerging: Describes model behavior superficially.
-      beginning: Explains transition and emission patterns.
-      progressing: Connects parameters to sequence behavior and interpretability.
-      proficient: Provides insightful discussion of results, biases, and improvements.
+      description: "Stage 2: forward algorithm implementation"
+      preemerging: "The forward algorithm is started but incomplete, or it does not run."
+      beginning: "The forward algorithm runs but gives wrong results when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, or the answer is hardcoded."
+      progressing: "The forward algorithm runs and is correct when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, with one small defect or missing check."
+      proficient: "The forward algorithm runs, is correct when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, and the submission shows how you verified it."
     - weight: 9
-      description: Submission Completeness
-      preemerging: Provides partial artifacts.
-      beginning: Includes required files and brief report.
-      progressing: Includes runnable code, report, and clear plots.
-      proficient: Fully reproducible with documentation and reflection.
+      description: "Stage 3: Viterbi decoding compared with the true state path"
+      preemerging: "The Viterbi decoder is started but incomplete, or it does not run."
+      beginning: "The Viterbi decoder runs but gives wrong results when checked against the true simulated state path, with the agreement reported, or the answer is hardcoded."
+      progressing: "The Viterbi decoder runs and is correct when checked against the true simulated state path, with the agreement reported, with one small defect or missing check."
+      proficient: "The Viterbi decoder runs, is correct when checked against the true simulated state path, with the agreement reported, and the submission shows how you verified it."
+    - weight: 8
+      description: "Stage 4: hmmlearn on a real dataset with a state overlay plot"
+      preemerging: "The real sequence with the hmmlearn state overlay is missing, or has no axis labels or legend."
+      beginning: "The real sequence with the hmmlearn state overlay is labeled but does not show a stated dataset source and number of states."
+      progressing: "The real sequence with the hmmlearn state overlay is labeled and shows a stated dataset source and number of states, with one unclear part."
+      proficient: "The real sequence with the hmmlearn state overlay is labeled, shows a stated dataset source and number of states, and your written discussion refers to it."
+    - weight: 5
+      description: "Stage 4: interpretation of learned transition and emission matrices"
+      preemerging: "The interpretation of the transition matrix and the emission probabilities is a sentence or two with no evidence from your own results."
+      beginning: "The interpretation of the transition matrix and the emission probabilities is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The interpretation of the transition matrix and the emission probabilities cites specific numbers or plots from your run and explains the cause."
+      proficient: "The interpretation of the transition matrix and the emission probabilities cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 8
+      description: "Stage 5: the five discussion questions"
+      preemerging: "Your answers to the five Stage 5 questions: no answer, or an answer that does not address the question."
+      beginning: "Your answers to the five Stage 5 questions: an answer in a sentence with no reason."
+      progressing: "Your answers to the five Stage 5 questions: a correct answer with a reason from the course material or your results."
+      proficient: "Your answers to the five Stage 5 questions: a correct answer with a reason and an example or number from your own work."
+    - weight: 8
+      description: "Stage 6: creative option data, HMM design and state semantics"
+      preemerging: "The chosen option's data and HMM design (states, emissions) is partly given, and the meaning you give to each state is missing."
+      beginning: "The chosen option's data and HMM design (states, emissions) is given, but the meaning you give to each state is unclear or incorrect."
+      progressing: "The chosen option's data and HMM design (states, emissions) is given with the meaning you give to each state, with one small gap."
+      proficient: "The chosen option's data and HMM design (states, emissions) is given with the meaning you give to each state, and you say why you chose it."
+    - weight: 6
+      description: "Stage 6: model selection across at least two values of K"
+      preemerging: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability is a sentence or two with no evidence from your own results."
+      beginning: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability cites specific numbers or plots from your run and explains the cause."
+      proficient: "The comparison of at least two K values by average per-sequence log-likelihood and interpretability cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 7
+      description: "Stage 6: Viterbi on three examples, noise robustness, and library versus scratch"
+      preemerging: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn is a sentence or two with no evidence from your own results."
+      beginning: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn is described, but it is not tied to a plot, table or number from your run."
+      progressing: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn cites specific numbers or plots from your run and explains the cause."
+      proficient: "The three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn cites specific results, explains the cause, and says what you would change or test next."
+    - weight: 3
+      description: "Submitted on time"
+      preemerging: "Submitted 6 to 10 days after the due date."
+      beginning: "Submitted 3 to 5 days after the due date."
+      progressing: "Submitted 1 to 2 days after the due date."
+      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+    - weight: 3
+      description: "Submission logistics"
+      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
+      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
+      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
+      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+    - weight: 4
+      description: "Documentation"
+      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
+      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+    - weight: 3
+      description: "All required files included"
+      preemerging: "More than half of the items in What to Submit are missing."
+      beginning: "One or two required items are missing, empty, or will not open."
+      progressing: "Every required item is present and opens, but one is incomplete."
+      proficient: "Every item in What to Submit is present, opens, and is complete: the notebook or scripts (custom and hmmlearn HMMs), the plots (hidden versus observed, state overlay), and the concise report that answers the discussion questions."
+    - weight: 3
+      description: "Nothing extraneous"
+      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      progressing: "One or two stray files that do not affect the work."
+      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+    - weight: 3
+      description: "Organization"
+      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
+      progressing: "A clear structure with one inconsistency."
+      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+    - weight: 3
+      description: "Naming"
+      preemerging: "Files and functions have default or unclear names (Untitled.ipynb, final2.py, x1)."
+      beginning: "Some files or functions are named clearly, but others are generic or inconsistent."
+      progressing: "Files say what they hold, and the code uses the model's standard names (A or transmat, B or emission, pi, alpha, forward, viterbi) in one consistent style, with one exception."
+      proficient: "Files say what they hold, and the code uses the model's standard names (A or transmat, B or emission, pi, alpha, forward, viterbi) in one consistent style."
     - weight: 10
       description: "Use of first-draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
