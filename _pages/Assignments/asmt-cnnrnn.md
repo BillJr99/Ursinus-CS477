@@ -407,11 +407,14 @@ class CNN_RNN(nn.Module):
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. Code and results for **CNN (scratch + library)** and **RNN (scratch + library)**.  
 2. For the creative hybrid model: dataset code, training plots, and an analysis of temporal representations.  
 3. Discussion of architectural choices, convergence, and challenges.  
 4. Reproducibility: random seeds, model sizes, and runtime considerations.
+5. Submit everything as one ZIP file named `cnnrnn-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+6. Name your notebook and report after the assignment and your last name (for example `cnnrnn-<lastname>.ipynb` and `cnnrnn-<lastname>-report.pdf`). This page sets no other naming style.
+7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

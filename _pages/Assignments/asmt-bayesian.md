@@ -672,7 +672,7 @@ print("Threshold tau*", round(tau,3), "Confusion:\n", cm)
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. A notebook or scripts implementing:  
    - Beta–Binomial and Gaussian–Gaussian updates and predictions **from scratch**.  
@@ -680,5 +680,8 @@ print("Threshold tau*", round(tau,3), "Confusion:\n", cm)
 2. Plots/tables summarizing posterior parameters and predictive checks.  
 3. A concise report (2–3 pages) with derivations, sensitivity analyses, calibration discussion, and conclusions.  
 4. Reproducibility: fix random seeds and describe data preprocessing steps.
+5. Submit everything as one ZIP file named `bayesian-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+6. Name your notebook and report after the assignment and your last name (for example `bayesian-<lastname>.ipynb` and `bayesian-<lastname>-report.pdf`). This page sets no other naming style.
+7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

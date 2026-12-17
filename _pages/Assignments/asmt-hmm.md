@@ -466,7 +466,7 @@ Propose a small sequence modeling task relevant to your interests (e.g., **gestu
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. Python notebook or `.py` scripts implementing both custom and library-based HMMs.
 2. Generated plots of:
@@ -474,5 +474,8 @@ Propose a small sequence modeling task relevant to your interests (e.g., **gestu
    - Real dataset sequence with HMM state overlay
 3. A concise report answering discussion questions and interpreting learned parameters.
 4. (Optional) Explore one modification: Gaussian emissions or multi-sequence training.
+5. Submit everything as one ZIP file named `hmm-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+6. Name your notebook and report after the assignment and your last name (for example `hmm-<lastname>.ipynb` and `hmm-<lastname>-report.pdf`). This page sets no other naming style.
+7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

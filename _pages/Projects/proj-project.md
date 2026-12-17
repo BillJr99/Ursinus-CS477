@@ -259,6 +259,19 @@ You will assess the effectiveness of your approach using appropriate metrics (e.
 
 ---
 
+## What to Turn In
+
+1. Submit one ZIP file named `project-<lastname>.zip` on the course Learning Management System (Canvas), or a link to your Git repository there if the project is a repository. Include the items below inside it.
+2. Code and a `README.md` with reproducible setup instructions.
+3. Your report as a PDF named `project-<lastname>-report.pdf` (3 to 5 pages).
+4. Your 10-minute presentation slides as a PDF or PPTX named `project-<lastname>-slides.pdf` (or `.pptx`). Submit them with the ZIP and bring them to the presentation.
+5. Your figures and tables, in a `figures/` folder or embedded in the report.
+6. The Stage 1 proposal is an earlier, separate submission (`project-<lastname>-proposal.pdf`) and is not repeated in the final ZIP.
+7. Do not include large datasets (give a download script or link in the README), virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+8. If you work in a group, one member submits and every member's name appears in the README and the report.
+
+---
+
 ### Submission Rubric
 
 See the **rubric** section in this assignment for the detailed evaluation breakdown. Each stage contributes proportionally to your final project score.

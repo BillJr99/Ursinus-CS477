@@ -1110,11 +1110,15 @@ Choose or create your own dataset, and train a neural network either from scratc
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1) **Code** for all stages (you may continue using/augmenting the provided notebooks).  
 2) **Short report** (Markdown or PDF) addressing the **Checkpoints** and reflecting on what each added component buys you (depth, nonlinearity, regularization, minibatching, softmax/CE).  
 3) **Plots**: at minimum, training loss for each stage; for MNIST, include accuracy over epochs.
+4. Submit everything as one ZIP file named `neuralnet-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+5. Include the Stage 6 TensorFlow output (training curve and printed weights) and the Stage 7 report on your own network (dataset, hyperparameters, layers and neurons, data split, evaluation, and training and test results).
+6. Name your notebook and report after the assignment and your last name (for example `neuralnet-<lastname>.ipynb` and `neuralnet-<lastname>-report.pdf`). This page sets no other naming style.
+7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 # Hints & Troubleshooting
 

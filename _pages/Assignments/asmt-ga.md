@@ -567,12 +567,15 @@ Provide a short paragraph reflecting on these issues in your design choices.
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. A notebook (or scripts) implementing the **from-scratch GA** and, if available, the **DEAP** version.  
 2. Plots of best/mean fitness across generations for your baseline and ablations.  
 3. A brief report (2–3 pages) describing: encoding, operators, parameter choices, results, and a sensitivity analysis.  
 4. Your final best solution and a feasibility check: $$\sum_i w_i x_i \le W$$ and total value $$\sum_i v_i x_i$$.  
 5. (Optional) Explore **repair operators** that fix infeasible individuals instead of using penalties; compare outcomes.
+6. Submit everything as one ZIP file named `ga-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+7. Name your notebook and report after the assignment and your last name (for example `ga-<lastname>.ipynb` and `ga-<lastname>-report.pdf`). This page sets no other naming style.
+8. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

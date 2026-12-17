@@ -141,6 +141,12 @@ Take the Syllabus Quiz in Canvas.  It is built from this course's syllabus, so r
     - c) Yes, if I email the instructor first
     - d) Only during final exams week, not after it
 
+## What to Turn In
+
+1. Your survey answers (the six questions above), typed into your Canvas submission for this assignment.
+2. Your completed Syllabus Quiz, taken in Canvas.
+3. No files, ZIP, or documentation are needed.
+
 ## Self-Check
 
 - [ ] I submitted my survey answers in Canvas.

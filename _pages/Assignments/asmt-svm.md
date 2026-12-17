@@ -371,12 +371,15 @@ plt.show()
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. Your notebook or scripts implementing **linear SVM (scratch)** and **kernel SVM (library)**.  
 2. Plots of decision boundaries and confusion matrices for each section.  
 3. A short (2–3 page) report describing derivations, parameter effects, and reflections on generalization.  
 4. In the creative section, include your reasoning for feature engineering or robustness tests.  
 5. Reproducibility: Fix random seeds and include code comments.
+6. Submit everything as one ZIP file named `svm-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+7. Name your notebook and report after the assignment and your last name (for example `svm-<lastname>.ipynb` and `svm-<lastname>-report.pdf`). This page sets no other naming style.
+8. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

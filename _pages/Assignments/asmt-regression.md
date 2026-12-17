@@ -261,6 +261,9 @@ Evaluate your logistic models using a comprehensive set of metrics: **RMSE**, **
 
 ---
 
-## Deliverables
+## What to Turn In
 
 Submit one or two Jupyter notebooks (`.ipynb`), clearly labeled for the regression and classification tasks. Each notebook should include clean, well-commented code with narrative explanations in Markdown cells, describing your data choices, implementation steps, and evaluation results. Include plots of metrics versus hyperparameters (<span>\\(\lambda\\)</span>, <span>\\(\alpha\\)</span>) and figures showing loss curves, ROC curves, and residual analyses. Accompany your notebooks with a short, well-structured report (approximately two pages) summarizing your dataset rationale, modeling decisions, your findings on generalization, and the observed effects of regularization and normalization. Ensure reproducibility by fixing random seeds and listing software version information.
+
+1. Submit one ZIP file named `regression-<lastname>.zip` on the course Learning Management System (Canvas). It holds your one or two notebooks (`regression-<lastname>.ipynb`, or `regression-<lastname>-linear.ipynb` and `regression-<lastname>-logistic.ipynb`) and your report as a PDF (`regression-<lastname>-report.pdf`). This page sets no other naming style.
+2. Include a small data file only if the notebook cannot download your dataset. Do not include large datasets, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.

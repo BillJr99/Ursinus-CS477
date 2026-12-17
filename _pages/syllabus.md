@@ -196,6 +196,7 @@ schedule:
     - dtitle: "Programming Assignment: Warmup Due"
       dlink: "Assignments/Warmup"
       points: 10
+      rubricpath: "_pages/Assignments/asmt-warmup.md"
   - week: "2"
     date: "0"
     title: "Intelligent Agents and State-Space Problem Formulation"

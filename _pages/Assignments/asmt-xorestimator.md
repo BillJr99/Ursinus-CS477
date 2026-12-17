@@ -384,8 +384,11 @@ print(f"Augmented formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {w[2]:.3f}*(A
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. **Notes** with your recorded Playground weights, explicit formula, and truth‑table evaluation.  
 2. **Code** for Stage 3 and Stage 4.  
 3. A **short report** (1–2 pages) answering the Checkpoint questions and discussing accuracy differences and their meaning.
+4. Submit everything as one ZIP file named `xorestimator-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+5. Name your notebook and report after the assignment and your last name (for example `xorestimator-<lastname>.ipynb` and `xorestimator-<lastname>-report.pdf`). This page sets no other naming style.
+6. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.

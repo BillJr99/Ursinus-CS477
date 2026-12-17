@@ -474,11 +474,14 @@ plt.xlabel("Episode"); plt.ylabel("Avg Return"); plt.show()
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. A notebook or scripts implementing **Value Iteration** and **Q-Learning** from scratch (Stages 1–2).  
 2. Results for the **Gymnasium** task (Stage 3), or a substitute local environment if Gymnasium is unavailable.  
 3. For the **creative project** (Stage 4): code, plots (returns, visitation), and a short analysis (2–3 pages) with ablations.  
 4. Reproducibility: random seeds, hyperparameters, and clear documentation.
+5. Submit everything as one ZIP file named `rl-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+6. Name your notebook and report after the assignment and your last name (for example `rl-<lastname>.ipynb` and `rl-<lastname>-report.pdf`). This page sets no other naming style.
+7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

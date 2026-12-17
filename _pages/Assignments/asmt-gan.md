@@ -391,12 +391,15 @@ Propose a small dataset and domain (e.g., melodies, text embeddings, robot traje
 
 ---
 
-# What to Submit
+## What to Turn In
 
 1. A notebook implementing the **from-scratch GAN**, **library-based DCGAN**, and **creative challenge**.  
 2. Generated sample plots (and optionally saved images) across epochs.  
 3. Discussion: adversarial loss curves, convergence behavior, and observed artifacts.  
 4. Reflections: how stability and mode collapse issues arose and how you mitigated them.  
 5. Reproducibility: random seeds, hyperparameters, and code comments.
+6. Submit everything as one ZIP file named `gan-<lastname>.zip` on the course Learning Management System (Canvas). Submit one ZIP per student.
+7. Name your notebook and report after the assignment and your last name (for example `gan-<lastname>.ipynb` and `gan-<lastname>-report.pdf`). This page sets no other naming style.
+8. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---

@@ -202,14 +202,19 @@ In this assignment, you will complete **Problems 2, 5, 7, 8, 10, 11, 12, and 13*
    - **In code (Python recommended)**: Implement the algorithms or calculations in Python to verify correctness and provide additional insights.
    - **Write-up**: Provide a narrative that explains your process, highlights connections between hand-computation and implementation, and reflects on what you learned.
 
-4. Your final submission should include:
-   - Scans or photographs of your **handwritten solutions**.
-   - A **Python notebook or code file** reproducing the exercises.
-   - A **written report (1–2 pages)** containing:
-     - Introduction and overview of these Problems.
-     - Step-by-step derivations and explanations.
-     - Verification with code outputs.
-     - Reflection on computational trade-offs and ethical considerations in AI.
+## What to Turn In
+
+Your final submission includes:
+
+- Scans or photographs of your **handwritten solutions**.
+- A **Python notebook or code file** reproducing the exercises.
+- A **written report (1–2 pages)** containing:
+  - Introduction and overview of these Problems.
+  - Step-by-step derivations and explanations.
+  - Verification with code outputs.
+  - Reflection on computational trade-offs and ethical considerations in AI.
+
+Submit all files as one ZIP file named `aibyhand2-<lastname>.zip` on the course Learning Management System (Canvas). This page sets no other naming style, so name the files inside it after what they hold (for example `aibyhand2-<lastname>-report.pdf`, `aibyhand2-<lastname>.py`, and numbered scans such as `problem2.jpg`). Leave out virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---
 

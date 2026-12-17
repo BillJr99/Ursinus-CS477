@@ -193,7 +193,7 @@ In this assignment, you will complete **Problems I through Part IV** of the *AI 
 
 ---
 
-## Deliverables
+## What to Turn In
 
 - **Handwritten Solutions** (scanned or photographed).  
 - **Code Implementation** (Python).  
@@ -208,6 +208,8 @@ In this assignment, you will complete **Problems I through Part IV** of the *AI 
 ## Submission Instructions
 
 - Submit your report (PDF or Markdown) and all supporting files (images, code) as a ZIP file.
+- Name the ZIP file `aibyhand1-<lastname>.zip` and submit it on the course Learning Management System (Canvas). This page sets no other naming style, so name the files inside it after what they hold (for example `aibyhand1-<lastname>-report.pdf`, `aibyhand1-<lastname>.py`, and numbered scans such as `problem1.jpg`).
+- Leave out virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
 ---
 
