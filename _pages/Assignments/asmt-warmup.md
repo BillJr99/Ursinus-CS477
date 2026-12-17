@@ -8,6 +8,7 @@ info:
   chatname: "Microsoft Teams"
   submission: "Submit this assignment in Canvas: your survey answers and the Syllabus Quiz. There is no need to write up any documentation. You may also message me on Microsoft Teams if you have a question or want to say hello, but that is optional."
   points: 10
+  purpose: "To get to know each other, and to make sure you have read the syllabus before the first deadline."
   goals:
     - Introduce yourself so that I can get to know you.
     - Read the syllabus closely enough to know how late work, closing dates, and final exams week work.
@@ -43,109 +44,100 @@ info:
       beginning: "Only one of the two answered."
       progressing: "Both answered, one with little detail."
       proficient: "Both answered with enough detail for me to learn something about you."
-    - weight: 10
+    - weight: 9
       description: "Syllabus Quiz 1: the late penalty per day"
       preemerging: "The question is unanswered in Canvas."
       beginning: "Answered incorrectly."
       progressing: "Answered correctly after a retake."
       proficient: "Answered correctly (10% per day) on the first attempt."
-    - weight: 10
+    - weight: 9
       description: "Syllabus Quiz 2: when a deliverable closes"
       preemerging: "The question is unanswered in Canvas."
       beginning: "Answered incorrectly."
       progressing: "Answered correctly after a retake."
       proficient: "Answered correctly (10 days after its due date, or the last class day if sooner) on the first attempt."
-    - weight: 9
+    - weight: 8
       description: "Syllabus Quiz 3: how the On-Time Submissions category affects your grade"
       preemerging: "The question is unanswered in Canvas."
       beginning: "Answered incorrectly."
       progressing: "Answered correctly after a retake."
       proficient: "Answered correctly (10% of the final grade, 1 point off per late item) on the first attempt."
-    - weight: 9
+    - weight: 8
       description: "Syllabus Quiz 4: whether work is accepted in final exams week or after the final class meeting"
       preemerging: "The question is unanswered in Canvas."
       beginning: "Answered incorrectly."
       progressing: "Answered correctly after a retake."
       proficient: "Answered correctly (nothing is accepted then, even with a late penalty or an accommodation) on the first attempt."
     - weight: 8
-      description: "Submitted on time"
+      description: "On time"
       preemerging: "Submitted 6 to 10 days after the due date."
       beginning: "Submitted 3 to 5 days after the due date."
       progressing: "Submitted 1 to 2 days after the due date."
       proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
-    - weight: 6
-      description: "Submission logistics"
-      preemerging: "Survey answers or the quiz are not in Canvas, so the grader has to ask for them."
-      beginning: "Both are in Canvas, but the answers came through a different channel (such as a Teams message) in place of the Canvas submission."
-      progressing: "Both are in Canvas in one submission, with one answer entered in the wrong place."
-      proficient: "The survey answers are in one Canvas submission for this assignment and the Syllabus Quiz is taken in Canvas. (A Teams message is optional.)"
-    - weight: 5
-      description: "All required parts included"
+    - weight: 4
+      description: "Documented"
+      preemerging: "No name on the answers."
+      beginning: "Your name is there, but nothing says what AI tools you used, if any."
+      progressing: "Your name is there, with a note on AI use, but the answers are not numbered to their questions."
+      proficient: "Your name is at the top, the answers are numbered to their questions, and a last line says what AI tools you used and how, or that you used none."
+    - weight: 4
+      description: "Everything included"
       preemerging: "Only one of the two parts (survey or quiz) is present."
       beginning: "Both parts are present, but at least two survey questions or quiz questions are missing."
       progressing: "Both parts are present with one question missing."
-      proficient: "All six survey answers and all four quiz questions are present."
-    - weight: 5
-      description: "Documentation, organization and naming"
+      proficient: "All six survey answers are in, and all four quiz questions are answered."
+    - weight: 4
+      description: "Nothing extraneous"
+      preemerging: "The submission is mostly off topic or pasted from elsewhere."
+      beginning: "Long passages that do not answer the questions crowd out your own answers."
+      progressing: "Answers are present, with leftover notes or outline fragments."
+      proficient: "Only your own answers, with no pasted prompt, notes, or extra files."
+    - weight: 4
+      description: "Well organized"
       preemerging: "Survey answers are one block of text with no question numbers, or are unreadable."
       beginning: "Answers are present but not tied to the question they answer."
       progressing: "Answers are numbered 1 to 6 in the order of the questions, with one slip."
-      proficient: "Answers are numbered 1 to 6 in the order of the questions, in plain readable text, with no extra files attached."
+      proficient: "Answers are numbered 1 to 6 in the order of the questions, in plain readable text."
+    - weight: 4
+      description: "Properly named"
+      preemerging: "The submission gives no sign whose work it is."
+      beginning: "Your name is somewhere in the answers, but not at the top."
+      progressing: "Your name is at the top, but the answers sit in another assignment's submission."
+      proficient: "Your name is at the top of your own submission for this assignment, and it follows the same convention you use for your other files."
 tags:
   - introduction
 
 ---
 
-The purpose of this assignment is to get to know each other and to make sure you have read the syllabus before the first deadline.
+## What to Do
 
-## Personal Survey (5 Pts)
+Answer the six survey questions below in your Canvas submission for this assignment. Then take the Syllabus Quiz in Canvas. Plan on about an hour, including a second look at the syllabus.
 
-I gave a couple of fun facts about myself in class, but I want to get to know you better.  Please submit answers to the following questions in your Canvas submission for this assignment.  You may also send me a private message on {{ page.info.chatname }}, but that is optional.
+1. Type your name as you would like it used in class, and your pronouns if you would like to share them.
+2. Say why you are taking the course. Blunt honesty is fine here. If you are stuck, start with: "I am taking this course because ..., and I want it to help me ...."
+3. Say what you hope to learn: two or more specific topics or skills, and what you would like to be able to do with them.
+4. Say what worries you most in this course, with a reason, and one thing I could do to help.
+5. Share a fun fact about yourself.
+6. Add anything else you think I should know.
 
-1.  Your name as you would like it used in class, and your preferred pronouns (if you would like to share them)
-2.  What is your reason for taking the course?  (Blunt honesty is fine here.)
-3.  What do you hope to learn?
-4.  What are you the most worried about in this course?
-5.  A fun fact about yourself
-6.  Anything else you think I should know?
+You may also send me a private message on {{ page.info.chatname }}, but that is optional.
 
-## Syllabus (5 Pts)
+Then read the parts of [the course syllabus]({{ site.baseurl }}) about late work, when assignments close, the On-Time Submissions category, and final exams week. Take the Syllabus Quiz in Canvas. It asks these four questions, and you will pick your answers there:
 
-Please take a moment to familiarize yourself with [the course syllabus]({{ site.baseurl }}).
-
-### Syllabus Quiz
-
-Take the Syllabus Quiz in Canvas.  It is built from this course's syllabus, so read the parts about late work, when assignments close, the On-Time Submissions category, and final exams week first.  These are the questions it asks about those policies, and you will pick your answers in Canvas:
-
-1.  How much is taken off a late deliverable for each day it is late?
-    - a) 5% per day
-    - b) 15% per day
-    - c) 20% per day
-    - d) 10% per day
-
-2.  When does a deliverable close, so that Canvas no longer accepts it?
-    - a) 10 days after its due date, or the last class day if that comes first
-    - b) The day after it is due
-    - c) It never closes, so I can submit at any time
-    - d) 15 days after its due date
-
-3.  How does the On-Time Submissions category affect my grade?
-    - a) It is worth 20% of the final grade, and it only counts missed deliverables
-    - b) It is worth 10% of the final grade, and each late item takes 1 point off it
-    - c) It is extra credit and cannot lower my grade
-    - d) It is worth 10% of the final grade, and each late item takes 5 points off it
-
-4.  Will work be accepted during final exams week or after the final class meeting?
-    - a) Yes, with the usual late penalty
-    - b) No. Nothing is accepted then, even with a late penalty or an accommodation
-    - c) Yes, if I email the instructor first
-    - d) Only during final exams week, not after it
+1. How much is taken off a late deliverable for each day it is late?
+2. When does a deliverable close, so that Canvas no longer accepts it?
+3. How does the On-Time Submissions category affect your grade?
+4. Will work be accepted during final exams week or after the final class meeting?
 
 ## What to Turn In
 
 1. Your survey answers (the six questions above), typed into your Canvas submission for this assignment.
 2. Your completed Syllabus Quiz, taken in Canvas.
 3. No files, ZIP, or documentation are needed.
+
+## How It Is Graded
+
+The rubric below lists every item. Each survey answer and each quiz question has its own row, and the last six rows score the on-time submission and the shape of your answers.
 
 ## Self-Check
 
