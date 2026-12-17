@@ -24,38 +24,58 @@ info:
     - "Use explainability techniques (e.g., SHAP values, PCA, feature importance) to interpret and communicate your model."
     - "Prepare a technical report and presentation demonstrating the process, results, and implications."
 
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Problem and scope"
+        one: "The problem or the goal is unclear."
+        two: "The problem is stated, but the scope is too big or too vague to finish."
+        three: "A clear problem and a scope you can finish in the time left."
+      - description: "Plan and milestones"
+        one: "No plan for the remaining work."
+        two: "A plan, but the steps or dates are missing."
+        three: "Steps with dates and who does what, ready to check against."
+      - description: "Evidence of progress"
+        one: "No work to show yet."
+        two: "Some work to show, but little of it supports the plan."
+        three: "Work you can show that supports the plan, with what you learned so far."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Model Design and Rationale
       preemerging: Selects a model without clear justification or parameter reasoning.
       beginning: Identifies a model type and describes basic parameters with limited rationale.
       progressing: Provides detailed justification for model selection and tuning choices aligned with the problem domain.
       proficient: Demonstrates expert reasoning for model architecture, parameters, and alternatives with evidence-based justification.
-    - weight: 25
+    - weight: 22.5
       description: Evaluation and Analysis
       preemerging: Reports raw performance metrics without evaluation methodology.
       beginning: Applies basic validation and discusses results in general terms.
       progressing: Uses appropriate evaluation metrics, cross-validation, and clear comparison among methods.
       proficient: Provides a comprehensive performance analysis, discusses trade-offs, and interprets statistical reliability.
-    - weight: 20
+    - weight: 18
       description: Explainability and Communication
       preemerging: Minimal or unclear explanation of model decisions or features.
       beginning: Uses basic interpretability methods but lacks connection to stakeholder understanding.
       progressing: Employs established explainability tools (e.g., SHAP, PCA) and interprets key findings clearly.
       proficient: Integrates explainability throughout, presenting results transparently for both expert and lay audiences.
-    - weight: 15
+    - weight: 13.5
       description: Implementation and Technical Quality
       preemerging: Provides incomplete or poorly documented implementation.
       beginning: Functional implementation with limited structure or testing.
       progressing: Implements well-organized, reproducible code with modular design and documentation.
       proficient: Delivers a robust, maintainable, and reproducible implementation with version control and testing.
-    - weight: 10
+    - weight: 9
       description: Presentation and Report
       preemerging: Summarizes results without structure or clarity.
       beginning: Provides basic overview with limited visual or narrative support.
       progressing: Produces a coherent technical report and slides with meaningful visuals and data narratives.
       proficient: Delivers a professional presentation and concise, well-structured report integrating visualizations, interpretations, and reflections.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - machine-learning
   - explainable-ai

@@ -19,38 +19,58 @@ info:
     - "Interpret the neural network weights as a closed-form equation relating the inputs to the outputs via the computed weights and biases."
     - "Attempt to train a linear classifier on the XOR dataset (which is not possible), and add a nonlinear activation function to improve classification."
     - "Create a higher-dimension feature and use that to classify the data using linear classifiers only."
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Provides a working implementation aligned to the assignment specification with simple tests.
       beginning: Implements the core functionality accurately and demonstrates usage on representative inputs.
       progressing: Implements the full specification with clear structure, tests, and discussion of edge cases.
       proficient: Delivers a robust, well‑structured implementation with comprehensive tests and justified design choices.
-    - weight: 30
+    - weight: 27
       description: Algorithmic Correctness and Reasoning
       preemerging: Explains the algorithmic approach and verifies outputs on basic cases.
       beginning: Explains design decisions and validates outputs on typical cases with reasoning.
       progressing: Provides correctness arguments and empirical checks across varied cases.
       proficient: Presents clear correctness reasoning and evidence of generalization with insightful error analysis.
-    - weight: 20
+    - weight: 18
       description: Code Quality and Documentation
       preemerging: Organizes code into readable units with brief inline comments.
       beginning: Uses functions/modules and docstrings to clarify behavior and interfaces.
       progressing: Maintains consistent style, meaningful names, and explanatory docs where non‑trivial.
       proficient: Exhibits clean architecture, thoughtful abstractions, and thorough documentation throughout.
-    - weight: 10
+    - weight: 9
       description: Design Report
       preemerging: Summarizes goals, approach, and evaluation setup.
       beginning: Explains design decisions and trade‑offs with small‑scale results.
       progressing: Details design rationale, experiments, and limitations with supporting figures/tables.
       proficient: Delivers a concise, well‑structured report with justified choices and actionable future work.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Provides required artifacts and basic run instructions.
       beginning: Includes all artifacts with clear run instructions and parameters.
       progressing: Includes scripts, configs, and reproducible steps with sample data.
       proficient: Provides a fully reproducible package with results, seeds, and validation notes.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
 ---

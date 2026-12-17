@@ -22,38 +22,58 @@ info:
     - Instrument and visualize fitness over generations.
     - Re-solve with a GA library (DEAP) and compare performance.
     - Conduct sensitivity analysis over population size, mutation rate, and selection scheme.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Basic GA loop with partial operators; fragile under edge cases.
       beginning: Correct selection and variation operators; runs on provided task.
       progressing: Modular, well-tested GA with instrumentation and plots.
       proficient: Robust design with clean APIs, reproducible experiments, and insightful diagnostics.
-    - weight: 30
+    - weight: 27
       description: Algorithmic Correctness and Reasoning
       preemerging: Limited justification of choices and parameters.
       beginning: Explains encoding and operators with small tests.
       progressing: Provides ablations and compares operators quantitatively.
       proficient: Deep reasoning, constraint treatment, and statistical comparison across seeds.
-    - weight: 20
+    - weight: 18
       description: Code Quality and Documentation
       preemerging: Minimal comments and structure.
       beginning: Clear structure with docstrings and basic tests.
       progressing: Clean modular design, typing hints, and readable plots/tables.
       proficient: Excellent organization, experiment harness, and reproducibility.
-    - weight: 10
+    - weight: 9
       description: Analysis and Interpretation
       preemerging: Surface-level commentary.
       beginning: Explains trends in fitness curves and parameter effects.
       progressing: Connects diversity, selection pressure, and convergence behavior.
       proficient: Insightful narrative with evidence-backed conclusions.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Partial artifacts or missing results.
       beginning: Includes code and brief write-up.
       progressing: Includes code, results, and plots with clear instructions.
       proficient: Fully reproducible package with report, code, configs, and seed control.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
   - optimization

@@ -20,38 +20,58 @@ info:
     - Implement a GAN from scratch for a toy dataset.
     - Train a DCGAN on MNIST or similar data using a deep learning library.
     - Design a creative generative task using the GAN framework.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Partial or unstable training loop.
       beginning: Functional GAN with visible learning progression.
       progressing: Well-structured code, convergence plots, and saved samples.
       proficient: Stable training, reproducible results, insightful commentary.
-    - weight: 30
+    - weight: 27
       description: Conceptual Understanding
       preemerging: Minimal discussion of losses or dynamics.
       beginning: Correct objective and update equations.
       progressing: Discusses stability, gradients, and trade-offs.
       proficient: Deep interpretation of loss surfaces, failure modes, and evaluation.
-    - weight: 20
+    - weight: 18
       description: Analysis and Creativity
       preemerging: Limited exploration.
       beginning: Visual evaluation of samples.
       progressing: Experimentation with architectures or hyperparameters.
       proficient: Creative adaptation of GANs to new contexts or data.
-    - weight: 10
+    - weight: 9
       description: Code Quality & Documentation
       preemerging: Sparse comments or poor organization.
       beginning: Basic comments and modular code.
       progressing: Structured, readable, with intermediate logs and plots.
       proficient: Excellent organization, reproducibility, and interpretability.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Missing sections or results.
       beginning: Includes code and outputs.
       progressing: Includes clear report and reproducible results.
       proficient: Complete notebook, report, and discussion.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - deep-learning
   - generative-models

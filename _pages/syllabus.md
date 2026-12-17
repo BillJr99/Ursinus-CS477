@@ -219,6 +219,11 @@ schedule:
       dlink: "Assignments/GeneticAlgorithm"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-ga.md"
+    - dtitle: "Programming Assignment: Optimization with Genetic Algorithms First Draft Due"
+      dlink: "Assignments/GeneticAlgorithm"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-ga.md"
+      rubricsection: first_draft
   - week: "3"
     date: "1"
     title: "Genetic Algorithms: Encodings, Selection, Crossover, and Mutation"
@@ -277,6 +282,11 @@ schedule:
       dlink: "Assignments/Regression"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-regression.md"
+    - dtitle: "Programming Assignment: Regression First Draft Due"
+      dlink: "Assignments/Regression"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-regression.md"
+      rubricsection: first_draft
     readings:
     - rtitle: "Machine Learning for Engineers Chapter 1"
       rlink: "https://web.archive.org/web/20250324110207/https://ml-course.github.io/master/notebooks/01%20-%20Introduction.html"
@@ -355,6 +365,11 @@ schedule:
       dlink: "Assignments/AIByHand1"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-aibyhand1.md"         
+    - dtitle: "Programming Assignment: XOR Formula Estimator First Draft Due"
+      dlink: "Assignments/XOREstimator"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-xorestimator.md"
+      rubricsection: first_draft
     readings:
     - rtitle: "Neural Networks: Zero to Hero by Andrej Karpathy, Lecture 4: Activations, Gradients, and BatchNorm (Video; background for the Implementing a Neural Network assignment, Additional Resource)"
       rlink: "https://youtu.be/P6sfmUTpUmc"
@@ -380,6 +395,16 @@ schedule:
       dlink: "Assignments/XOREstimator"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-xorestimator.md"
+    - dtitle: "Programming Assignment: Implementing a Neural Network First Draft Due"
+      dlink: "Assignments/NeuralNet"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-neuralnet.md"
+      rubricsection: first_draft
+    - dtitle: "Programming Assignment: AI by Hand Part 1 First Draft Due"
+      dlink: "Assignments/AIByHand1"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-aibyhand1.md"
+      rubricsection: first_draft
   - week: "11"
     date: "0"
     title: "Informed Search: A* and Admissible Heuristics"
@@ -408,6 +433,11 @@ schedule:
       dlink: "Assignments/SupportVectorMachines"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-svm.md"        
+    - dtitle: "Written Assignment: AI by Hand Part 2 First Draft Due"
+      dlink: "Assignments/AIByHand2"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-aibyhand2.md"
+      rubricsection: first_draft
   - week: "12"
     date: "0"
     title: "Markov Decision Processes including Hidden Markov Models and Multi-Armed Bandit Problems"
@@ -439,6 +469,16 @@ schedule:
       dlink: "Assignments/CNN_RNN"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-cnnrnn.md"     
+    - dtitle: "Final Project: Final Project First Draft Due"
+      dlink: "Projects/Project"
+      points: 9
+      rubricpath: "_pages/Projects/proj-project.md"
+      rubricsection: first_draft
+    - dtitle: "Programming Assignment: Support Vector Machines First Draft Due"
+      dlink: "Assignments/SupportVectorMachines"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-svm.md"
+      rubricsection: first_draft
   - week: "12"
     date: "1"
     title: "Generative Adversarial Networks (GAN)"
@@ -453,6 +493,16 @@ schedule:
       dlink: "Assignments/GAN"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-gan.md"         
+    - dtitle: "Programming Assignment: Bayesian Inference First Draft Due"
+      dlink: "Assignments/BayesianInference"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-bayesian.md"
+      rubricsection: first_draft
+    - dtitle: "Programming Assignment: Convolutional and Recurrent Neural Networks First Draft Due"
+      dlink: "Assignments/CNN_RNN"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
+      rubricsection: first_draft
   - week: "13"
     date: "0"
     title: "Reinforcement Learning: Value Iteration, Q-Learning, and Genetic Algorithms"
@@ -476,6 +526,11 @@ schedule:
       dlink: "Assignments/ReinforcementLearning"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-rl.md"         
+    - dtitle: "Programming Assignment: Generative Adversarial Networks First Draft Due"
+      dlink: "Assignments/GAN"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-gan.md"
+      rubricsection: first_draft
   - week: "14"
     date: "0"
     title: "Explainable and Responsible AI"
@@ -493,6 +548,16 @@ schedule:
       dlink: "Assignments/GAN"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-gan.md"     
+    - dtitle: "Programming Assignment: Hidden Markov Models First Draft Due"
+      dlink: "Assignments/HMMModeling"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-hmm.md"
+      rubricsection: first_draft
+    - dtitle: "Programming Assignment: Reinforcement Learning First Draft Due"
+      dlink: "Assignments/ReinforcementLearning"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-rl.md"
+      rubricsection: first_draft
   - week: "14"
     date: "1"
     title: "Review"

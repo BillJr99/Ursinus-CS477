@@ -10,32 +10,52 @@ info:
     - Practice manual calculations of fundamental AI algorithms.
     - Reinforce conceptual understanding of search, logic, and probabilistic reasoning through worked examples.
     - Translate hand-computed procedures into Python code to verify correctness.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 25
+    - weight: 22.5
       description: Analysis
       preemerging: Outlines key ideas with concise summaries.
       beginning: Explains core ideas with some relevant detail and examples.
       progressing: Develops a clear, accurate analysis supported by well-chosen examples.
       proficient: Provides a comprehensive, insightful analysis that connects ideas to broader implications.
-    - weight: 25
+    - weight: 22.5
       description: Integration of External Sources
       preemerging: References a small set of relevant sources to ground claims.
       beginning: Uses multiple credible sources and connects them to the argument in most places.
       progressing: Integrates a range of authoritative sources to strengthen claims throughout.
       proficient: Synthesizes diverse, authoritative sources seamlessly to build a compelling argument.
-    - weight: 25
+    - weight: 22.5
       description: Synthesis and Original Insight
       preemerging: Combines ideas at a basic level with some personal perspective.
       beginning: Connects ideas with emerging original perspective and interpretation.
       progressing: Synthesizes perspectives with clear original contributions and implications.
       proficient: Offers sophisticated synthesis and original, thought-provoking insights with practical implications.
-    - weight: 25
+    - weight: 22.5
       description: Organization and Writing Quality
       preemerging: Presents a basic structure that communicates central ideas.
       beginning: Organizes content logically with generally clear prose and citation.
       progressing: Provides a well-structured, coherent narrative with appropriate citation and style.
       proficient: Delivers a polished, professional manuscript with excellent flow, style, and precise citation.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
 ---

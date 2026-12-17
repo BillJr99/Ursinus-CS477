@@ -20,38 +20,58 @@ info:
     - Implement a CNN and RNN from scratch on toy datasets.
     - Use PyTorch or TensorFlow to train deep CNNs and RNNs on real data.
     - Complete a scaffolded creative problem integrating spatial and/or temporal learning.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Partial implementation or unstable training.
       beginning: Working forward pass, partial backward pass.
       progressing: Full working models and convergence.
       proficient: Stable, modular, and reproducible code with strong results.
-    - weight: 30
+    - weight: 27
       description: Conceptual Understanding
       preemerging: Minimal derivations or explanations.
       beginning: Correct convolution and recurrence equations.
       progressing: Interprets activations and sequence dynamics.
       proficient: Deep analysis of gradients, receptive fields, and memory.
-    - weight: 20
+    - weight: 18
       description: Analysis and Creativity
       preemerging: Limited evaluation or insight.
       beginning: Basic metrics and qualitative evaluation.
       progressing: Visualization of filters, hidden states, or saliency maps.
       proficient: Innovative application or analysis; interpretable insights.
-    - weight: 10
+    - weight: 9
       description: Code Quality & Documentation
       preemerging: Sparse comments or hard-coded logic.
       beginning: Basic organization.
       progressing: Modular and well-commented.
       proficient: Fully reproducible, readable, and configurable code.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Missing results or plots.
       beginning: Includes code and metrics.
       progressing: Includes visualizations and clear explanation.
       proficient: Complete and well-structured notebook/report.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - deep-learning
   - convolutional-networks

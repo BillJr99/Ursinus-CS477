@@ -16,32 +16,52 @@ info:
     - Practice step-by-step reasoning with more complex problem scenarios (search, optimization, probability, and reasoning).
     - Implement hand-solved exercises in Python to validate correctness.
     - Reflect on computational, ethical, and societal implications of these algorithms at scale.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Main claim or purpose"
+        one: "The main point is not clear."
+        two: "A main point is present but needs to be sharper."
+        three: "A clear main point that the rest of the draft supports."
+      - description: "Evidence and sources"
+        one: "Little or no evidence or sources."
+        two: "Some evidence or sources, but gaps remain."
+        three: "Evidence and sources for each major point."
+      - description: "Complete draft"
+        one: "Large parts are missing."
+        two: "Most parts are present, in a rough order."
+        three: "Every part is present in a sensible order, ready for feedback."
   rubric:
-    - weight: 25
+    - weight: 22.5
       description: Analysis
       preemerging: Outlines key ideas with limited accuracy or depth.
       beginning: Explains the core ideas with some detail and attempts examples.
       progressing: Provides accurate and detailed derivations with clear explanation of steps.
       proficient: Delivers comprehensive, mathematically rigorous derivations, with careful explanation of underlying principles and connections.
-    - weight: 25
+    - weight: 22.5
       description: Integration of External Sources
       preemerging: Mentions sources with minimal integration.
       beginning: References multiple credible sources with some explanation.
       progressing: Integrates authoritative sources consistently to support claims.
       proficient: Synthesizes insights from diverse, high-quality sources seamlessly into the narrative.
-    - weight: 25
+    - weight: 22.5
       description: Synthesis and Original Insight
       preemerging: Provides basic connections among ideas.
       beginning: Connects hand calculations and code to personal insights.
       progressing: Integrates theory, code, and manual calculations into a coherent whole with clear implications.
       proficient: Offers novel, insightful synthesis, connecting hands-on exercises to broader technical, ethical, and societal impacts.
-    - weight: 25
+    - weight: 22.5
       description: Organization and Writing Quality
       preemerging: Content is fragmented or unclear.
       beginning: Content is somewhat organized, with occasional lapses in clarity.
       progressing: Well-structured, coherent narrative with clear flow and correct citation.
       proficient: Polished, professional writing with excellent organization, transitions, and precise citation.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
 ---

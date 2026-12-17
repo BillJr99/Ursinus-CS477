@@ -21,38 +21,58 @@ info:
     - Derive and implement linear SVM from scratch using hinge loss and gradient descent.
     - Apply scikit-learn SVMs with kernels to visualize decision boundaries.
     - Solve a new classification problem using SVMs (with scaffolding provided).
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Partial hinge-loss or missing gradient steps.
       beginning: Working linear SVM with gradient updates.
       progressing: Clean modular code with visualizations.
       proficient: Optimized implementation, clear diagnostics, reproducibility.
-    - weight: 30
+    - weight: 27
       description: Mathematical Understanding and Derivation
       preemerging: Minimal formulas or unclear reasoning.
       beginning: Correct hinge loss and gradient formulas.
       progressing: Shows derivations of primal and dual, interprets margin.
       proficient: Deep understanding, edge-case discussion, and generalization theory links.
-    - weight: 20
+    - weight: 18
       description: Application and Analysis
       preemerging: Limited evaluation or explanation.
       beginning: Basic accuracy evaluation.
       progressing: Visual comparisons across kernels and hyperparameters.
       proficient: Insightful analysis of trade-offs, kernel choice, and regularization effects.
-    - weight: 10
+    - weight: 9
       description: Code Quality & Documentation
       preemerging: Sparse comments.
       beginning: Basic docstrings.
       progressing: Modular, readable code with visual plots.
       proficient: Well-structured, documented, and reproducible experiments.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Incomplete files or results.
       beginning: Includes code and plots.
       progressing: Includes explanations and comparisons.
       proficient: Fully reproducible report and results.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
   - machine-learning

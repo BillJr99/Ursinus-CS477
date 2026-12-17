@@ -22,38 +22,58 @@ info:
     - Build a Naïve Bayes classifier (from scratch) for a toy text dataset.
     - Use scikit-learn to reproduce and compare results; analyze differences.
     - Conduct sensitivity analyses over priors and smoothing.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Partial functions for updates or prediction; fragile I/O.
       beginning: Correct posterior updates for at least one conjugate pair.
       progressing: Complete Beta–Binomial and Gaussian–Gaussian with tests and plots/tables.
       proficient: Clean, reusable code with checks, docstrings, and insightful visual summaries.
-    - weight: 30
+    - weight: 27
       description: Mathematical Correctness and Reasoning
       preemerging: Basic formulas without derivations.
       beginning: Correct derivations for one model; limited commentary.
       progressing: Clear derivations for both models; interprets parameters and credible intervals.
       proficient: Thorough reasoning, edge cases, prior sensitivity, and predictive interpretation.
-    - weight: 20
+    - weight: 18
       description: Naïve Bayes Modeling & Analysis
       preemerging: Minimal working NB; default settings.
       beginning: Implements smoothing and compares to scikit-learn.
       progressing: Performs calibration or threshold analysis; explains independence assumption.
       proficient: Deep dive on features/priors, error analysis, and robustness to shift.
-    - weight: 10
+    - weight: 9
       description: Code Quality & Documentation
       preemerging: Sparse comments.
       beginning: Basic docstrings and structure.
       progressing: Modular functions, type hints, and neat reporting.
       proficient: Excellent organization, reproducibility, and clarity.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Missing artifacts or instructions.
       beginning: Includes code and brief report.
       progressing: Includes code, results, and discussion.
       proficient: Fully reproducible with seeds, configs, and instructions.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
   - bayesian

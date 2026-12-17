@@ -25,38 +25,58 @@ info:
     - Apply scikit-learn’s hmmlearn to a small real dataset (e.g., UCI weather or POS tagging subset).
     - Compare parameters learned by EM with your manual estimates.
     - Discuss interpretability and potential biases.
+  first_draft:
+    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
+    rubric:
+      - description: "Plan"
+        one: "No plan yet."
+        two: "A plan with gaps: some steps, but not how you will test them."
+        three: "A clear plan: the steps, the data you need, and how you will check it works."
+      - description: "Working start"
+        one: "Little or no code runs yet."
+        two: "Part of the program runs, or it runs only on the simplest case."
+        three: "The core of the program runs on a simple case, and you can show it."
+      - description: "Questions for feedback"
+        one: "No questions or notes."
+        two: "A question or a blocker is described, but not what you tried."
+        three: "Specific questions about what is hard, with what you already tried."
   rubric:
-    - weight: 30
+    - weight: 27
       description: Implementation
       preemerging: Produces a basic HMM implementation with partial functionality.
       beginning: Implements forward and backward correctly for toy data.
       progressing: Implements Viterbi decoding and validates against known examples.
       proficient: Delivers a complete HMM class with solid structure, correctness, and documentation.
-    - weight: 30
+    - weight: 27
       description: Algorithmic Correctness and Reasoning
       preemerging: Provides code that executes without major errors.
       beginning: Explains algorithmic choices with test examples.
       progressing: Validates correctness with consistency checks and detailed reasoning.
       proficient: Provides thorough justification, comparison with library methods, and edge case analysis.
-    - weight: 20
+    - weight: 18
       description: Code Quality and Documentation
       preemerging: Code runs with basic comments.
       beginning: Uses structured code and brief docstrings.
       progressing: Clear naming, modular structure, and good commenting.
       proficient: High-quality, well-tested, and well-documented code with interpretable outputs.
-    - weight: 10
+    - weight: 9
       description: Analysis and Interpretation
       preemerging: Describes model behavior superficially.
       beginning: Explains transition and emission patterns.
       progressing: Connects parameters to sequence behavior and interpretability.
       proficient: Provides insightful discussion of results, biases, and improvements.
-    - weight: 10
+    - weight: 9
       description: Submission Completeness
       preemerging: Provides partial artifacts.
       beginning: Includes required files and brief report.
       progressing: Includes runnable code, report, and clear plots.
       proficient: Fully reproducible with documentation and reflection.
-
+    - weight: 10
+      description: "Use of first-draft feedback"
+      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
+      beginning: "The feedback is mentioned, but the revision changes little."
+      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
+      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
   - probabilistic-models
