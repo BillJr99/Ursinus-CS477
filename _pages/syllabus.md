@@ -176,6 +176,10 @@ schedule:
     title: "What Is Artificial Intelligence? History, Paradigms, and the Course Roadmap"
     link: "Activities/liascript-introai.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Warmup Handed Out"
+      dlink: "Assignments/Warmup"
+      points: 10
     readings:
     - rtitle: "Machine Learning Systems: Introduction"
       rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
@@ -188,6 +192,10 @@ schedule:
     title: "Course Tools: Python, NumPy, Jupyter, and Colab; Rational Agents"
     link: "Activities/liascript-introai.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Warmup Due"
+      dlink: "Assignments/Warmup"
+      points: 10
   - week: "2"
     date: "0"
     title: "Intelligent Agents and State-Space Problem Formulation"
