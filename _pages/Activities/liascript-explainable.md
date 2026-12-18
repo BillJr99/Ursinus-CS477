@@ -11,29 +11,34 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # Explainable and Responsible AI: Shapley Values, Fairness, and Governance
 
-This module develops the **mathematical foundations of feature attributions** via **Shapley values**, connects them to **model-agnostic explainability** in practice, and situates them within a broader **Responsible AI** program covering fairness, privacy, safety, and governance.
+A model that is accurate but cannot say why it decided something is hard to trust, debug, or defend. Today we build the math for explaining one prediction (Shapley values), then ask what it takes to use a model responsibly.
 
-We proceed from **theory $\to$ algorithms $\to$ diagnostics $\to$ policy**, with runnable snippets and in-class checks.
+**By the end of today you can:**
 
----
+- Say why we want explanations: trust and debugging, regulation, and safety and ethics
+- Compute a Shapley value and name its four axioms
+- Choose a baseline for the coalition value and say when the choice matters
+- Explain why exact Shapley values are expensive and name a faster method
+- Check an explanation for faithfulness and stability
+- Measure group fairness and name the stages where you can intervene
+- Say what a model card and human review add to governance
 
-## Open Colab: Shapley Values from Scratch on Credit Scoring NN
+<details><summary>Speaker notes</summary>
+
+This is the last unit, and it asks the question that comes after "does it work": can we say why, and is it fair? We go from theory to algorithm to diagnostics to policy. Keep the credit-scoring notebook open, because the code on the slides is the same idea in small form.
+
+</details>
+
+## Conventions and a First Cell
+
+- $f:\mathbb{R}^d \to \mathbb{R}$ is the prediction function (a score or logit).
+- A data point is $x \in \mathbb{R}^d$, with features indexed by $N = \{1,\dots,d\}$.
+- For a subset $S \subseteq N$, $x_S$ is $x$ restricted to the features in $S$.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/ExplainableAI_Shapley_From_Scratch_CreditNN.ipynb)
 
 [Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-1) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-3) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-5) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-6) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-explainableai-shapley-from-scratch-creditnn-12) <!-- code-viz link -->
 
----
-
-## 0. Setup & Conventions
-
-- $f:\mathbb{R}^d \to \mathbb{R}$ denotes a prediction function (e.g., score or logit).  
-- A data point is $x \in \mathbb{R}^d$ with features indexed by $N = \{1,\dots,d\}$.  
-- For a subset $S \subseteq N$, write $x_S$ for the restriction to features in $S$.
-
----
-
-## Code Cell
 <!-- run: id=cs477-liascript-explainable-1 viz=env -->
 ```python
 import numpy as np
@@ -42,68 +47,112 @@ print("Explainability utilities loaded.")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-explainable-1) <!-- code-viz link -->
 
----
+**Do:** Run the cell, then open the Colab notebook and run its first cell too.
 
-# Part I — Why Explainability?
+<details><summary>Speaker notes</summary>
 
-## 1. Motivations
+Nothing to compute yet. This is only the setup that the next cells use. The notation matters, though: S is a subset of features, and x sub S is the part of the input we keep.
 
-- **Trust & debugging:** Identify spurious correlations and data leakage.
-- **Regulation:** Right to explanation, model risk governance, auditability.
-- **Safety & ethics:** Detect harmful biases; enable human oversight.
+</details>
 
-**Model-agnostic** interpretability treats the model as a black box, perturbing inputs and observing outputs. **Local** explanations focus on a single instance; **global** explanations summarize across data.
+## Why Explain?
 
----
+- **Trust and debugging:** find spurious correlations and data leakage.
+- **Regulation:** a right to explanation, model risk governance, auditability.
+- **Safety and ethics:** detect harmful bias and enable human oversight.
 
-# Part II — Shapley Values: Theory
+**Model-agnostic** methods treat the model as a black box: change the inputs and watch the outputs. A **local** explanation covers one instance, and a **global** explanation summarizes across the data.
 
-## 2. Cooperative Game View
+**Discuss:** Name a decision you would want explained if a model made it about you. Is that local or global?
 
-Construct a game where **players are features**; the **value** of a coalition $S$ is the model output with only features in $S$ present (others “missing”). Let $v(S)$ denote this coalition value.
+**Do:** Pick one of the three motivations and give a case where its absence would cause real harm.
 
-The **Shapley value** for feature $i$ is
+<details><summary>Speaker notes</summary>
+
+A classic leakage story is a model that predicts disease from a hospital ward label: accurate in testing, useless in practice. An explanation would have shown the ward label as the top feature. Ask teams what their examples have in common.
+
+</details>
+
+## Features as Players in a Game
+
+Treat the features as **players** in a cooperative game. The value $v(S)$ of a coalition $S$ is the model output when only the features in $S$ are present and the others are "missing."
+
+The **Shapley value** of feature $i$ is its average marginal contribution over all coalitions:
+
 $$
 \phi_i(v) = \sum_{S\subseteq N\setminus\{i\}} \frac{|S|!(d-|S|-1)!}{d!} \big[ v(S\cup\{i\}) - v(S) \big].
 $$
 
-**Axioms satisfied by Shapley values**
-- **Efficiency:** $\sum_i \phi_i = v(N) - v(\emptyset)$
-- **Symmetry:** Identical contributors receive equal credit
-- **Dummy/Null player:** If $v(S\cup\{i\}) = v(S)$ for all $S$, then $\phi_i=0$
-- **Additivity:** Explanations add over sums of games
+**Discuss:** Why average over all coalitions instead of adding features in one fixed order?
 
-These map to desirable properties for model explanations.
+**Do:** With two features $a$ and $b$, list all the orders in which they can join, and write the marginal contribution of $a$ in each.
 
----
+<details><summary>Speaker notes</summary>
 
-## 3. Choosing the Coalition Value $v(S)$
+With two features there are two orders: a then b, and b then a. The weights in the formula are exactly the fraction of orders in which a given coalition comes just before feature i. Averaging removes the unfairness of whoever happens to go first.
 
-Common instantiations for a prediction function $f$ at instance $x$:
-- **Conditional expectation (interventional):**  
-  $$
-  v(S) = \mathbb{E}[f(X) \mid X_S = x_S].
-  $$
-- **Marginal baseline (observational):**  
-  $$
-  v(S) = \mathbb{E}_{X_{\bar{S}}}[f(x_S, X_{\bar{S}})].
-  $$
+</details>
 
-Choice affects faithfulness when features are **dependent**; conditional baselines preserve relationships but require a generative model.
+## The Four Axioms
 
----
+Shapley values satisfy these properties, and they are the only attribution that does:
 
-## 4. Exact vs. Approximate Computation
+- **Efficiency:** $\sum_i \phi_i = v(N) - v(\emptyset)$. The credit adds up to the whole change in output.
+- **Symmetry:** identical contributors receive equal credit.
+- **Dummy (null) player:** if $v(S\cup\{i\}) = v(S)$ for all $S$, then $\phi_i=0$.
+- **Additivity:** explanations add over sums of games.
 
-Exact Shapley requires $O(2^d)$ evaluations. Approximations:
-- **KernelSHAP:** weighted linear regression to match Shapley constraints.
-- **Sampling-based SHAP:** average marginal contributions over random permutations.
-- **TreeSHAP:** polynomial-time for tree ensembles via dynamic programming.
-- **DeepSHAP/GradientSHAP:** backpropagate attributions using reference distributions.
+**Discuss:** Which axiom would you drop if you needed to explain only the ranking of the features, and not their total?
 
----
+**Do:** Say in plain words what a feature with $\phi_i=0$ tells you about the model.
 
-## Code Cell — Monte Carlo Shapley (Didactic)
+<details><summary>Speaker notes</summary>
+
+Efficiency is the one students use most: the attributions sum to the difference between this prediction and the baseline prediction. We check that numerically in the code on a later slide. A zero value does not mean the feature is useless in the world, only that this model ignores it.
+
+</details>
+
+## Choosing the Coalition Value
+
+Two common ways to define $v(S)$ for prediction function $f$ at instance $x$:
+
+- **Conditional expectation (observational):** $v(S) = \mathbb{E}[f(X) \mid X_S = x_S]$.
+- **Marginal baseline (interventional):** $v(S) = \mathbb{E}_{X_{\bar{S}}}[f(x_S, X_{\bar{S}})]$.
+
+The choice affects faithfulness when features are **dependent**. Conditional baselines preserve the relationships between features, but they need a generative model to compute.
+
+**Discuss:** Income and credit limit are correlated. What impossible inputs can a marginal baseline create?
+
+**Do:** Say which baseline you would pick for a model with almost independent features, and why.
+
+<details><summary>Speaker notes</summary>
+
+The marginal baseline fills in missing features by drawing them independently, which can produce a high income with a tiny credit limit that never occurs in real data. The model has never seen that point, so its output there is meaningless. That is the quiz at the end of the deck.
+
+</details>
+
+## Exact and Approximate Computation
+
+Exact Shapley values need $O(2^d)$ model evaluations. For 30 features that is over a billion. The usual shortcuts:
+
+- **Sampling:** average marginal contributions over random permutations.
+- **KernelSHAP:** a weighted linear regression that matches the Shapley constraints.
+- **TreeSHAP:** polynomial time for tree ensembles, by dynamic programming.
+- **DeepSHAP and GradientSHAP:** backpropagate attributions using reference distributions.
+
+**Discuss:** Why does a tree ensemble allow an exact fast algorithm when a neural net does not?
+
+**Do:** Estimate how long exact Shapley would take for $d=40$ if one evaluation takes a millisecond.
+
+<details><summary>Speaker notes</summary>
+
+Two to the 40 is about a trillion, so about 35 years at a millisecond each. That is why every practical method approximates. Trees help because the model structure lets us reuse partial sums instead of re-running the model.
+
+</details>
+
+## Code: Monte Carlo Shapley
+
+The sampling method in a few lines. Each random permutation adds features one at a time, starting from a baseline, and credits each feature with the change it causes.
 
 <!-- run: id=cs477-liascript-explainable-2 viz=env -->
 ```python
@@ -135,26 +184,25 @@ print("Approx Shapley:", np.round(phi,3), "Sum:", np.round(phi.sum(),3), "Output
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-explainable-2) <!-- code-viz link -->
 
----
+**Discuss:** Why should the attributions sum to the output shift? Which axiom is that?
 
-# Part III — Practical SHAP with Credit Scoring NN
+**Do:** Run it with `M=10`, then `M=1000`. What happens to the sum compared with the output shift?
 
-## 5. Notebook Integration: From Scratch & Model-Agnostic SHAP
+<details><summary>Speaker notes</summary>
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/ExplainableAI_Shapley_From_Scratch_CreditNN.ipynb)
+Efficiency holds exactly for every permutation, because each permutation's contributions telescope from the baseline output to the full output. So the sum matches at any M. What improves with more samples is how each individual value settles down.
 
-This notebook builds a small neural network for credit scoring and implements **Shapley attributions from first principles**. It then compares with **KernelSHAP** or **GradientSHAP** to validate correctness and performance.
+</details>
 
-**Workflow**
-1. Train NN on tabular credit features.  
-2. Choose a **baseline/background** dataset (e.g., k‑medoids or training subset).  
-3. Compute local Shapley vectors $\phi(x)$ for selected applicants.  
-4. Aggregate to **global importance** by $\mathbb{E}[|\phi_i(x)|]$.  
-5. Visualize beeswarm/force plots and check consistency with domain knowledge.
+## In Practice: The Credit Scoring Notebook
 
----
+The notebook builds a small credit scoring network and computes Shapley attributions from first principles, then compares them with **KernelSHAP** or **GradientSHAP**.
 
-## Code Cell — KernelSHAP Skeleton (scikit-friendly)
+1. Train the network on tabular credit features.
+2. Choose a **background** dataset (for example, k-medoids or a training subset).
+3. Compute local Shapley vectors $\phi(x)$ for selected applicants.
+4. Aggregate to **global importance** with $\mathbb{E}[|\phi_i(x)|]$.
+5. Plot beeswarm or force plots and check them against domain knowledge.
 
 ```python
 import shap
@@ -167,20 +215,25 @@ phi = explainer.shap_values(X_test[:10], nsamples=300)
 print(np.array(phi).shape)
 ```
 
-**Notes**
-- Use **backgrounds** that reflect the population for stable attributions.
-- For tree models, prefer **TreeExplainer** for speed/consistency.
-- For deep nets, consider **DeepExplainer/GradientSHAP** with appropriate baselines.
+Use backgrounds that reflect the population. For trees, prefer `TreeExplainer`. For deep nets, consider `DeepExplainer` or GradientSHAP with suitable baselines.
 
----
+**Discuss:** Why would a poor background sample make the attributions unstable?
 
-# Part IV — Validating Explanations
+**Do:** In the notebook, compare your from-scratch values with KernelSHAP for the same applicant.
 
-## 6. Faithfulness & Robustness
+<details><summary>Speaker notes</summary>
 
-- **Sanity checks:** randomize model weights; explanations should degrade.  
-- **Ablation tests:** remove top‑$k$ features; performance should drop more than removing random features (monotonicity tests).  
-- **Stability:** small input perturbations should not wildly change attributions unless the decision boundary is highly nonlinear.
+The background defines what "missing" means. If it is not like the real population, the attributions explain a comparison nobody cares about. Matching the from-scratch values to a library is our correctness check, and it is the habit I want you to keep.
+
+</details>
+
+## Are the Explanations Any Good?
+
+An explanation can look convincing and still be wrong. Check it:
+
+- **Sanity check:** randomize the model's weights. The explanations should degrade.
+- **Ablation:** remove the top-$k$ features. Performance should fall more than when you remove random ones.
+- **Stability:** small input changes should not swing the attributions, unless the decision boundary is highly nonlinear.
 
 [[MC]]
 Which baseline choice can distort Shapley values under **strong feature dependence**?
@@ -188,63 +241,84 @@ Which baseline choice can distort Shapley values under **strong feature dependen
 - ( ) Conditional $\mathbb{E}[f(X)\mid X_S=x_S]$
 - ( ) Neither baseline has any effect
 
----
+**Discuss:** An explanation method gives the same output when the model's weights are random. What does that tell you?
 
-# Part V — Responsible AI: Fairness, Privacy, and Governance
+**Do:** Write the three-line test you would run for stability.
 
-## 7. Fairness Concepts & Metrics
+<details><summary>Speaker notes</summary>
 
-- **Group fairness:** demographic parity, equalized odds, equal opportunity.  
-- **Individual fairness:** similar individuals should receive similar predictions.  
-- **Calibration:** predicted probabilities reflect observed frequencies.
+If the method gives the same picture for a random model, it is explaining the data or the method, not the model. This is the sanity check from the literature on saliency maps. For stability, add small noise, recompute, and compare the top features.
 
-**Metrics**
-- **Demographic parity difference:**  
-  $$
-  \mathrm{DP} = |\Pr(\hat{Y}{=}1\mid A{=}0) - \Pr(\hat{Y}{=}1\mid A{=}1)|.
-  $$
-- **Equalized odds gap:** differences in TPR/FPR across groups.
+</details>
 
-**Interventions**
-- Pre‑processing (reweighing), in‑processing (fairness constraints), post‑processing (threshold adjustments).
+## Fairness: Concepts and Metrics
 
----
+- **Group fairness:** demographic parity, equalized odds, equal opportunity.
+- **Individual fairness:** similar individuals get similar predictions.
+- **Calibration:** predicted probabilities match observed frequencies.
 
-## 8. Privacy & Safety
+Two metrics:
 
-- **Data governance:** lineage, retention, consent, access control.  
-- **Differential Privacy (DP) basics:** $(\varepsilon,\delta)$‑DP bounds influence of any one record.  
-- **Robustness & security:** distribution shift monitoring, adversarial example awareness, red‑teaming.
+$$
+\mathrm{DP} = |\Pr(\hat{Y}{=}1\mid A{=}0) - \Pr(\hat{Y}{=}1\mid A{=}1)|
+$$
 
----
+**Demographic parity difference** is the gap in positive rates between groups $A=0$ and $A=1$. The **equalized odds gap** is the difference in true-positive and false-positive rates across groups.
 
-## 9. Documentation & Accountability
+You can intervene **before** training (reweighing), **during** training (fairness constraints), or **after** (threshold adjustment).
 
-- **Model cards** and **data sheets** describing intended use, limitations, and performance slices.  
-- **Human‑in‑the‑loop** review for high‑risk decisions.  
-- **Change management**: versioning models and explanation pipelines; audit trails.
+**Discuss:** Can a model satisfy demographic parity and still be unfair to individuals? Give an example.
 
----
+**Do:** A model approves 60% of group 0 and 45% of group 1. Compute DP.
 
-# Part VI — Case Study Workflow (Credit)
+<details><summary>Speaker notes</summary>
 
-1. **Define** use case and fairness constraints (e.g., equal opportunity).  
-2. **Measure** group metrics on validation slices; compare with business/ethical thresholds.  
-3. **Explain** decisions locally with Shapley; identify top drivers per group.  
-4. **Mitigate** with reweighing or constraint tuning; **re‑explain** to verify reduction in disparate impact.  
-5. **Govern** with documentation, human review triggers, and ongoing monitoring.
+The answer is 0.15. Parity says nothing about whether the right people were approved within each group, which is why it does not imply individual fairness. These metrics can also conflict with each other, so choosing one is a policy decision as well as a math one.
 
----
+</details>
 
-# Part VII — Exercises
+## Privacy, Safety, and Governance
 
-1. Implement Monte Carlo Shapley on a logistic model; compare with KernelSHAP.  
-2. Evaluate fairness metrics across sensitive attributes; propose mitigations.  
-3. Test explanation stability under small Gaussian noise on inputs.  
+- **Data governance:** lineage, retention, consent, access control.
+- **Differential privacy** $(\varepsilon,\delta)$: bounds the influence of any one record.
+- **Robustness and security:** monitor distribution shift, know adversarial examples, red-team.
+- **Model cards and data sheets:** intended use, limitations, performance on slices.
+- **Human review** for high-risk decisions.
+- **Change management:** version the models and the explanation pipelines, and keep audit trails.
+
+**Discuss:** Who should be able to overturn an automated credit decision, and how would they know it was wrong?
+
+**Do:** List three things a model card for a credit model must say.
+
+<details><summary>Speaker notes</summary>
+
+A model card should say what the model is for, what it is not for, the data it was trained on, and how it performs on different groups. Governance is the part that outlasts the code: who reviews, what triggers a review, and what gets logged.
+
+</details>
+
+## Case Study: Credit Scoring
+
+1. **Define** the use case and fairness constraints (for example, equal opportunity).
+2. **Measure** group metrics on validation slices and compare them with your thresholds.
+3. **Explain** decisions locally with Shapley values, and find the top drivers per group.
+4. **Mitigate** with reweighing or constraint tuning, then **re-explain** to check that disparate impact fell.
+5. **Govern** with documentation, human-review triggers, and ongoing monitoring.
+
+**Discuss:** Why re-explain after mitigation instead of only re-measuring the metric?
+
+**Do:** Choose one exercise below and start it before next class.
+
+**Exercises:**
+
+1. Implement Monte Carlo Shapley on a logistic model and compare it with KernelSHAP.
+2. Evaluate fairness metrics across sensitive attributes and propose mitigations.
+3. Test explanation stability under small Gaussian noise on the inputs.
 4. Create a **model card** summarizing use, risks, and monitoring plans for the credit model.
 
----
+Notebook: [Shapley Values - Credit Scoring NN (From Scratch)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/ExplainableAI_Shapley_From_Scratch_CreditNN.ipynb)
 
-## Open Colab Links 
+<details><summary>Speaker notes</summary>
 
-- Shapley Values — Credit Scoring NN (From Scratch): [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/ExplainableAI_Shapley_From_Scratch_CreditNN.ipynb)
+The loop is measure, explain, mitigate, explain again. Re-explaining matters because a fix can lower the metric by changing which features drive the decision, and we want to see whether it moved to a proxy for the sensitive attribute instead of away from it.
+
+</details>
