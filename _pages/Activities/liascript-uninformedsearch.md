@@ -11,48 +11,75 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # Intelligent Agents and Uninformed Search: BFS, DFS, and Uniform-Cost
 
-How does a program *solve a problem it has never seen before*? The classical AI answer: describe the problem as a **space of states**, then **search** that space for a path to a goal. This module builds the search machinery we will later supercharge with heuristics (A*) and adversaries (minimax).
+How does a program solve a problem it has never seen? The classical answer: describe the problem as a **space of states**, then **search** that space for a path to a goal. Today's search machinery is the base for A* and minimax later.
 
----
+**By the end of today you can:**
 
-## 1. Intuition First: The Maze in Your Head
+- Write a search problem as states, actions, a transition model, step costs and a goal test
+- Trace BFS, DFS and uniform-cost search by hand
+- Say which one is complete and optimal, and what each costs in memory
+- Explain why uniform-cost search tests for the goal when a node is expanded
 
-Imagine standing at the entrance of a corn maze:
+<details><summary>Speaker notes</summary>
+
+Today we learn one loop and three ways to fill it in. The loop is the same each time. The only thing that changes is which node we take off the frontier, and that single choice decides whether we get the shortest path, the cheapest path, or something that runs out of memory.
+
+</details>
+
+## The Maze in Your Head
+
+Imagine standing at the entrance of a corn maze.
 
 - Every junction is a **state**.
-- Every corridor you can walk down is an **action**.
+- Every corridor is an **action**.
 - The exit is the **goal**.
-- Your plan — the sequence of turns — is a **solution path**.
+- Your plan, the sequence of turns, is a **solution path**.
 
-Different exploration *personalities* give different algorithms:
+Different exploring personalities give different algorithms:
 
-- **Cautious ring-by-ring explorer** (check everything 1 turn away, then everything 2 turns away, ...) → **Breadth-First Search (BFS)**.
-- **Bold spelunker** (charge down one corridor to its end, backtrack only when stuck) → **Depth-First Search (DFS)**.
-- **Thrifty accountant** (always extend the *cheapest* route found so far, when corridors have different lengths) → **Uniform-Cost Search (UCS)**.
+- **Cautious, ring by ring** (everything one turn away, then two): **breadth-first search (BFS)**.
+- **Bold spelunker** (charge down one corridor, back up only when stuck): **depth-first search (DFS)**.
+- **Thrifty accountant** (always extend the cheapest route so far): **uniform-cost search (UCS)**.
 
-"**Uninformed**" means none of them use a compass or a map hint — no estimate of how far the goal is. (Adding that estimate is exactly what makes A* "informed.")
+"Uninformed" means none of them has a compass or any estimate of how far the goal is. Adding one is what makes A* "informed."
 
----
+**Discuss:** Which explorer would you hire if the maze were very wide? Very deep?
 
-## 2. Formalizing a Search Problem (Five Ingredients)
+**Do:** Choose one of your own: describe a different "personality" for exploring the maze.
 
-A search problem is a tuple:
+<details><summary>Speaker notes</summary>
 
-1. **States** $S$ — configurations of the world (e.g., "agent at junction 7"). *(What situations are possible?)*
-2. **Initial state** $s_0 \in S$ — where we start.
-3. **Actions** $A(s)$ — what we may do in state $s$.
-4. **Transition model** $\mathrm{Result}(s, a)$ — the state an action leads to, with **step cost** $c(s, a, s') \ge 0$.
-5. **Goal test** — is this state a goal?
+Keep the maze in your head all lesson. Whenever the code looks abstract, ask which explorer it is. The wide-versus-deep question previews the memory trade-off we will see in a few slides.
 
-A **solution** is a path from $s_0$ to a goal; an **optimal** solution minimizes the *sum* of step costs.
+</details>
 
-**Worked micro-example — the 8-puzzle:** states are tile arrangements (there are $9!/2 = 181{,}440$ reachable ones); actions slide the blank Up/Down/Left/Right; every step costs 1. Notice we never store the whole state space — we *generate* states on demand. That is the key trick that lets search scale.
+## A Search Problem
 
----
+A search problem has five parts:
 
-## 3. The Generic Search Skeleton
+1. **States** $S$: the possible configurations of the world.
+2. **Initial state** $s_0 \in S$.
+3. **Actions** $A(s)$: what we may do in state $s$.
+4. **Transition model** $\mathrm{Result}(s, a)$, with **step cost** $c(s, a, s') \ge 0$.
+5. **Goal test:** is this state a goal?
 
-Every uninformed algorithm is the same loop with a different **frontier** (the set of discovered-but-unexpanded nodes):
+A **solution** is a path from $s_0$ to a goal. An **optimal** solution has the smallest total step cost.
+
+**Example, the 8-puzzle:** states are tile arrangements (there are $9!/2 = 181{,}440$ reachable ones), actions slide the blank up, down, left or right, and every step costs 1. We never store the whole space. We generate states as we need them.
+
+**Discuss:** What are the states, actions and goal test for a route-planning app?
+
+**Do:** Write the five parts for a problem you choose.
+
+<details><summary>Speaker notes</summary>
+
+Writing down these five parts is half the work in practice. If you cannot say what the actions are, you cannot search. Generating states on demand is what lets us handle spaces too big to write down.
+
+</details>
+
+## The Generic Search Loop
+
+Every uninformed algorithm is this loop with a different **frontier**, the set of discovered but unexpanded nodes:
 
 ```text
 frontier  ← { start }
@@ -67,15 +94,23 @@ loop:
             insert child into frontier
 ```
 
-- Frontier = **FIFO queue** → BFS.
-- Frontier = **LIFO stack** → DFS.
-- Frontier = **priority queue ordered by path cost $g(n)$** → UCS.
+- **FIFO queue:** BFS.
+- **LIFO stack:** DFS.
+- **Priority queue ordered by path cost $g(n)$:** UCS.
 
----
+**Discuss:** Why do we keep an `explored` set?
 
-## 4. BFS, Step by Step, with Concrete Numbers
+**Do:** Circle the one line that changes between algorithms.
 
-Consider this graph (edge costs all 1); start at **A**, goal is **F**:
+<details><summary>Speaker notes</summary>
+
+The explored set stops us from looping forever when the graph has cycles, and from redoing the same work through different paths. The line that varies is the whole lesson. Everything else is bookkeeping.
+
+</details>
+
+## BFS by Hand
+
+Edge costs are all 1. Start at **A**, goal is **F**:
 
 ```text
         A
@@ -85,51 +120,71 @@ Consider this graph (edge costs all 1); start at **A**, goal is **F**:
     D   E    F
 ```
 
-1. Frontier (queue): `[A]`. Expand **A** → enqueue B, C. *(Everything 1 step away is now discovered.)*
-2. Frontier: `[B, C]`. Expand **B** → enqueue D, E.
-3. Frontier: `[C, D, E]`. Expand **C** → generate **F**. Goal found!
-4. Solution: `A → C → F`, length 2. We expanded just 3 nodes.
+1. Frontier (queue): `[A]`. Expand **A**, enqueue B and C.
+2. Frontier: `[B, C]`. Expand **B**, enqueue D and E.
+3. Frontier: `[C, D, E]`. Expand **C**, which generates **F**.
+4. Solution: `A → C → F`, length 2. We expanded 3 nodes.
 
-BFS expands nodes in order of **depth**, so the *first* goal it finds is a **shallowest** goal — optimal whenever all step costs are equal.
+BFS expands nodes by depth, so the first goal it finds is a shallowest goal. That is optimal when all step costs are equal. The price: with branching factor $b$ and solution depth $d$, BFS stores $O(b^d)$ nodes. At $b = 10$ and $d = 10$, that is about ten billion. Memory runs out before time does.
 
-**Cost of that guarantee:** with branching factor $b$ and solution depth $d$, BFS stores $O(b^d)$ nodes. At $b = 10$, $d = 10$, that is ~10 billion nodes. Memory, not time, is usually what kills BFS.
+**Discuss:** If BFS finds F while expanding C, why does it not yet expand F?
 
----
+**Do:** Trace BFS again on the same tree with the goal changed to **E**.
 
-## 5. DFS and the Depth-Limited Fix
+<details><summary>Speaker notes</summary>
 
-DFS pops the **newest** node first. On the same graph it might explore `A, B, D, E, C, F` — finding F last! DFS:
+The goal test happens when we remove a node, so F is found when we expand C and see it as a child. For the goal E, you expand A, B, and then find E as a child of B. Count the expansions and compare with the previous trace.
 
-- uses only $O(bm)$ memory ($m$ = maximum depth) — *excellent*;
-- is **not optimal** and, on infinite (or looping) spaces without an explored set, **not even complete**.
+</details>
 
-Two classic repairs:
+## DFS and Its Repairs
 
-1. **Depth-limited search:** refuse to go deeper than a cutoff $\ell$.
-2. **Iterative deepening (IDS):** run depth-limited search with $\ell = 0, 1, 2, \dots$ IDS gets BFS's completeness/optimality (unit costs) with DFS's memory. Re-expanding shallow nodes is cheaper than it looks: for $b=10$ the repeated work adds only about 11% more node expansions, because almost all nodes live at the deepest level.
+DFS removes the **newest** node first. On the same graph it might visit `A, B, D, E, C, F` and find F last.
 
----
+- It needs only $O(bm)$ memory, where $m$ is the maximum depth. That is excellent.
+- It is **not optimal**. On infinite or looping spaces without an explored set, it is not even complete.
 
-## 6. Uniform-Cost Search: When Steps Aren't Equal
+Two repairs:
 
-Now let edges have different costs. UCS always expands the frontier node with the smallest **path cost so far** $g(n)$.
+1. **Depth-limited search:** do not go deeper than a cutoff $\ell$.
+2. **Iterative deepening (IDS):** run depth-limited search with $\ell = 0, 1, 2, \dots$. You get BFS's completeness and, with unit costs, its optimality, using DFS's memory. Repeating the shallow levels is cheap: for $b = 10$ it adds only about 11% more expansions, because almost all the nodes sit at the deepest level.
 
-**Worked micro-example** — start **S**, goal **G**:
+**Discuss:** Why is repeating the shallow levels so cheap?
+
+**Do:** Count the nodes in a complete tree with $b = 3$ at each depth from 0 to 4, then compare the deepest level with all the others together.
+
+<details><summary>Speaker notes</summary>
+
+Count it out. With b equal to 3, the levels have 1, 3, 9, 27 and 81 nodes. The last level alone is 81, and the rest add up to only 40. So redoing them costs about half again at b of 3, and much less as b grows. That is why we accept the repeats to save memory.
+
+</details>
+
+## UCS: When Steps Aren't Equal
+
+Now edges have different costs. UCS expands the frontier node with the smallest path cost so far, $g(n)$.
 
 ```text
 S --1--> A --1--> G
 S --------3-----> G
 ```
 
-1. Frontier: `{S: 0}`. Expand S → A with $g=1$, G with $g=3$.
-2. Frontier: `{A: 1, G: 3}`. Expand **A** (cheapest) → G via A with $g = 1 + 1 = 2$; keep the better G entry.
-3. Frontier: `{G: 2}`. Expand G → goal test passes. Answer: `S → A → G`, cost **2** — not the direct edge of cost 3!
+1. Frontier: `{S: 0}`. Expand S. Add A with $g=1$ and G with $g=3$.
+2. Frontier: `{A: 1, G: 3}`. Expand **A**, the cheapest. G via A has $g = 1 + 1 = 2$, so keep that G.
+3. Frontier: `{G: 2}`. Expand G. The goal test passes. The answer is `S → A → G`, cost **2**, not the direct edge of cost 3.
 
-Note the subtle rule: UCS applies the goal test **when a node is expanded**, not when it is first generated — otherwise step 1 would have returned the worse cost-3 path. UCS is optimal for any nonnegative step costs, and it is exactly **Dijkstra's algorithm** wearing an AI hat (and exactly **A\*** with heuristic $h(n) = 0$).
+UCS applies the goal test when a node is **expanded**, not when it is generated. Otherwise step 1 would have returned the cost-3 path. UCS is optimal for any nonnegative step costs. It is Dijkstra's algorithm, and it is A* with $h(n) = 0$.
 
----
+**Discuss:** What would go wrong if we tested for the goal when a node was generated?
 
-## 7. Runnable Code: All Three Searches in 40 Lines
+**Do:** Change the direct edge to cost 1.5 and redo the trace. Which path wins?
+
+<details><summary>Speaker notes</summary>
+
+Generating G with a cost of 3 does not mean we have the best way to reach G. A cheaper route may still be waiting in the frontier. Only when G reaches the front of the priority queue do we know nothing cheaper is left. With 1.5, the direct edge costs less than 2, so the direct path wins.
+
+</details>
+
+## All Three in Code
 
 <!-- run: id=cs477-liascript-uninformedsearch-1 viz=env -->
 ```python
@@ -184,11 +239,17 @@ print("UCS:", ucs('S', 'G'))   # cheapest: (2, S->A->G)
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-uninformedsearch-1) <!-- code-viz link -->
 
-**What to look for:** BFS returns the *fewest-edges* path `S→G`, while UCS returns the *cheapest* path `S→A→G`. Same skeleton, different frontier, different guarantee.
+**Discuss:** Before you run it, which of the three will return a different path from the others?
 
----
+**Do:** Run it. Then add a node `B` with edges `S→B` (cost 1) and `B→G` (cost 5), and predict each algorithm's answer.
 
-## 8. Comparing the Algorithms (UDL Summary Table)
+<details><summary>Speaker notes</summary>
+
+BFS gives the fewest edges, which is S directly to G. UCS gives the cheapest, which goes through A for a cost of 2. DFS depends on the order of the neighbors. It is the same skeleton with a different frontier, and a different guarantee each time.
+
+</details>
+
+## Comparing the Algorithms
 
 | Property | BFS | DFS | IDS | UCS |
 |---|---|---|---|---|
@@ -196,21 +257,21 @@ print("UCS:", ucs('S', 'G'))   # cheapest: (2, S->A->G)
 | Complete? | Yes (finite $b$) | No (infinite depth) | Yes | Yes (costs $\ge \epsilon > 0$) |
 | Optimal? | Yes, if unit costs | No | Yes, if unit costs | **Yes** |
 | Time | $O(b^d)$ | $O(b^m)$ | $O(b^d)$ | $O(b^{1 + \lfloor C^*/\epsilon \rfloor})$ |
-| Memory | $O(b^d)$ 💥 | $O(bm)$ ✅ | $O(bd)$ ✅ | $O(b^{1 + \lfloor C^*/\epsilon \rfloor})$ |
+| Memory | $O(b^d)$ | $O(bm)$ | $O(bd)$ | $O(b^{1 + \lfloor C^*/\epsilon \rfloor})$ |
 
-($d$ = shallowest goal depth, $m$ = max depth, $C^*$ = optimal cost, $\epsilon$ = minimum step cost.)
+$d$ is the shallowest goal depth, $m$ the maximum depth, $C^*$ the optimal cost and $\epsilon$ the minimum step cost.
 
----
+**Discuss:** Memory is your binding constraint and all steps cost 1. Which do you choose?
 
-## 9. Looking Ahead
+**Do:** Pick a real problem and choose an algorithm from the table. Write your reason in one line.
 
-- Add a **heuristic estimate** $h(n)$ of remaining cost and order the frontier by $g(n) + h(n)$: you get **A\*** (see the *Informed Search* module).
-- Replace "reach a goal state" with "outsmart an opponent": **minimax** (see the *Heuristic Search* module).
-- Replace "find a path" with "find a good configuration": **local search and genetic algorithms** (next module!).
+<details><summary>Speaker notes</summary>
 
----
+Iterative deepening is the answer to the memory question. It is optimal with unit costs and its memory is only linear in the depth. UCS is the one to reach for when step costs differ. The rest of the course builds on these: A star adds a heuristic, and minimax adds an opponent.
 
-## Comprehension Quiz
+</details>
+
+## Check Yourself
 
 [[MC]]
 You are searching a space where every action costs 1 and memory is your binding constraint. Which algorithm gives an optimal solution with the least memory?
@@ -226,8 +287,12 @@ In the UCS worked example, why is the goal test applied when a node is *expanded
 - ( ) Generated nodes have no path cost yet.
 - ( ) It is a historical convention with no correctness consequence.
 
----
+**Looking ahead:** order the frontier by $g(n) + h(n)$ and you get **A\*** (the *Informed Search* module). Replace "reach a goal" with "outsmart an opponent" and you get **minimax** (the *Heuristic Search* module). Replace "find a path" with "find a good configuration" and you get **local search and genetic algorithms** (the next module).
 
-## Discussion Prompt
+> Web crawlers, "friend of a friend" features and puzzle solvers use variants of these searches. Pick one and identify its states and actions, and say why its designers might choose BFS-like or DFS-like exploration.
 
-> Web crawlers, social-network "friend of a friend" features, and puzzle solvers all use variants of these searches. Pick one and identify its states, actions, and why its designers chose BFS-like or DFS-like exploration.
+<details><summary>Speaker notes</summary>
+
+If you missed the first question, revisit the table. If you missed the second, revisit the UCS trace and the generated-versus-expanded rule. Bring your crawler or puzzle answer to our next class.
+
+</details>
