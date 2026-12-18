@@ -46,7 +46,7 @@ Uncertainty is measured by **entropy**. The reduction is **information gain**.
 
 <details><summary>Speaker notes</summary>
 
-Each good question removes about half of what is left, so twenty questions can separate about a million things. A bad question, like "is it a platypus," usually gets a no and learns almost nothing. The tree learner is doing exactly this, but it measures "about half" with a formula.
+Let students play the game before the discussion, and collect the question counts. Ask the Discuss question after a few rounds, so they can reason from their own games. Then point out that the tree learner plays this game and measures the quality of a question with a formula, which is what the next slides build.
 
 </details>
 
@@ -75,7 +75,7 @@ Check the middle row:
 
 <details><summary>Speaker notes</summary>
 
-It is the same, 0.811 bits, because the formula only cares about how mixed the node is, not which class is in the majority. Think of entropy as the number of yes or no questions you still expect to need. A pure node needs none. A coin flip needs one.
+Give pairs time with the arithmetic and check the logarithms around the room; most errors are there. Ask them to compare the two nodes before you say anything about the result. For the Discuss question, ask for one extreme case in words before they reach for the formula.
 
 </details>
 
@@ -124,7 +124,7 @@ Gini is the chance of mislabeling a random example if you label it by drawing fr
 
 <details><summary>Speaker notes</summary>
 
-Pure is 0. A 50/50 node is 1 minus a quarter plus a quarter, which is 0.5. Same shape as entropy: zero when pure and highest at an even mix. Because it avoids logs it is cheaper, and that is why it is the default.
+Let students compute both cases and then lay the results beside the entropy table. Ask what shape they notice and what stays the same between the two measures. Mention cost only after they have compared the formulas.
 
 </details>
 
@@ -145,7 +145,7 @@ Either way, judge the result on data the tree never saw.
 
 <details><summary>Speaker notes</summary>
 
-This is the overfitting row from last time, now with a concrete cause. A deep tree memorizes the noise in the training set. Training accuracy climbs forever while test accuracy peaks and then drops. Pruning is how we stop near the peak. We will see it with numbers in two slides.
+Ask for a prediction about what happens on new data before showing anything, and listen for the word memorize. For the sketch, have teams compare where they chose to stop and ask for a reason. This is the overfitting row from the previous module with a concrete cause. We will see it with numbers in two slides.
 
 </details>
 
@@ -165,7 +165,7 @@ Averaging $T$ nearly independent estimators cuts the variance by roughly a facto
 
 <details><summary>Speaker notes</summary>
 
-Averaging helps only when the errors differ. If every tree made the same mistake, the average makes it too. That is why the forest forces differences with random samples and random features. Feature importances are a first look at the explainability questions we take up in the Explainable AI module.
+Give pairs a minute on the Discuss question, and ask for an example with a number of trees, not a slogan. In the drawing task, circulate and ask where the three trees disagree and why. Feature importances are a first look at the explainability questions we take up in the Explainable AI module.
 
 </details>
 
@@ -200,7 +200,7 @@ print(export_text(DecisionTreeClassifier(max_depth=2, random_state=0).fit(Xtr, y
 
 <details><summary>Speaker notes</summary>
 
-Expect these patterns. Fully grown, `depth=None`, gets 1.00 on training but the biggest gap to test, so overfitting shows up in two numbers. Depth 3 usually beats both extremes, which is pruning in miniature. The forest matches or beats the best single tree without us tuning the depth. With this seed you should see depth 3 at about 0.89 test and the forest at about 0.90.
+Collect written predictions for the three depths before anyone runs the cell, then compare them with the output. When they read the printed tree aloud as if-then rules, listen for students who skip a branch. Run the cell yourself before class so you know what this seed produces.
 
 </details>
 
@@ -258,7 +258,7 @@ Why do random forests randomly restrict the features available at each split?
 
 <details><summary>Speaker notes</summary>
 
-If teams split on question two, point at the word greedy. The learner does not look ahead, it takes the biggest gain right now.
+If teams split on a question, ask each side to point at the exact word or line in the slide that supports its answer. Do not announce which option is correct.
 
 </details>
 
