@@ -88,7 +88,7 @@ Consistency implies admissibility. With a consistent heuristic, $f$ never decrea
 
 <details><summary>Speaker notes</summary>
 
-Think of a friend giving you directions. If they say "it's about ten minutes" and it is really five, you might walk right past a quicker route because you believed the worse estimate. An overestimate lets A* skip a good path. An underestimate only makes it do extra work. For the grid question, straight-line distance is never longer than the grid path, so it is admissible.
+Let teams argue the Discuss before you take answers. A friend giving directions is a good analogy to offer if they stall. For the Do, ask teams to say what rule the grid moves follow and compare it with what the straight line assumes. Listen for students who answer yes or no without a reason, and ask for the reason.
 
 </details>
 
@@ -111,7 +111,7 @@ where $g(n)$ is the cost so far and $h(n)$ is the estimated cost to go.
 
 <details><summary>Speaker notes</summary>
 
-F is the cheapest total cost of any path that goes through that node, as far as we can estimate. Node A has f of 7 and node B has 8, so A goes first. Notice B looks closer to the start but has a worse total. That is the benefit of looking at both parts together.
+Ask students to put f in their own words before you take any. For the Do, have teams compute both values and say which node goes first and why, then ask whether the node nearer the start was the right pick. Listen for students who look only at g or only at h.
 
 </details>
 
@@ -143,7 +143,7 @@ The goal test happens when a node is **popped**, as in uniform-cost search. On t
 
 <details><summary>Speaker notes</summary>
 
-Only the priority changes. Uniform-cost uses g, and A star uses g plus h. Everything else is the same loop you wrote last time. The check that skips a state we have already expanded with a better cost is what stops A star from going in circles.
+Have teams compare this loop with their uniform-cost code from last time, line by line, before anyone answers. Listen for students who point at the right place but cannot say why it matters. For the Do, ask teams to show their first three pops on the board and check each f value with the class.
 
 </details>
 
@@ -169,7 +169,7 @@ With an admissible but inconsistent $h$, a state may be expanded again when a be
 
 <details><summary>Speaker notes</summary>
 
-The key move is step 1. The optimal path always has a node waiting on the frontier, and admissibility says that node looks no worse than the true best cost. So a worse goal can never jump ahead of it. If you only remember one thing, remember that the heuristic's job is to be optimistic.
+Give teams a minute to find the step before you discuss it. Have them write the proof in three sentences and read a few aloud. Common mistake: restating the conclusion as a reason. If teams stall, ask what A* would pop first if h overestimated at that node.
 
 </details>
 
@@ -236,7 +236,7 @@ print("Path:", path)
 
 <details><summary>Speaker notes</summary>
 
-When two entries have the same f, Python would try to compare the next item, which is the state, and that can fail or give odd orderings. The counter breaks ties first-in, first-out. The path cost is 5, which is also the Manhattan distance from the corner to the corner, so the wall did not force a detour. A second wall might.
+Ask for the tie counter reason before you explain anything. Have teams predict the wall change in writing before they run. Afterward ask each team to say what they expected and what the run showed. Listen for students who reason from the grid picture rather than guessing.
 
 </details>
 
@@ -256,7 +256,7 @@ To test consistency, check every edge $s \to s'$ for $h(s) \le c(s,a) + h(s')$.
 
 <details><summary>Speaker notes</summary>
 
-Manhattan distance pretends there are no walls. For the 8-puzzle, you can relax "a tile can only slide into the blank" to "a tile can move anywhere" (misplaced tiles) or to "a tile can move to any adjacent square" (sum of Manhattan distances). The second is bigger, so it is the better of the two.
+Let teams work out their relaxations before you compare them. Listen for the phrase of which rule was dropped. Ask each team which of their two heuristics they expect to be larger and why. Accept any valid relaxation, and check that the team can state the rule it dropped.
 
 </details>
 
@@ -272,7 +272,7 @@ If $h_1,\dots,h_k$ are admissible, so is $h_{\max}(s)=\max_i h_i(s)$, and it dom
 
 <details><summary>Speaker notes</summary>
 
-A bigger estimate that still never overshoots is closer to the truth, so it prunes more of the frontier. That is why the best heuristics are the largest ones you can prove admissible. Taking the max of several is a free improvement.
+Have teams write a short reason before you take answers. Connect it to the frontier: ask what a larger h does to which nodes get popped. For the Do, check that students can say which of their two heuristics is larger at every state, not just at one example. Common mistake: calling a heuristic bigger because it looks harder to compute.
 
 </details>
 
@@ -290,7 +290,7 @@ A* is complete on finite graphs with positive step costs. In the worst case, tim
 
 <details><summary>Speaker notes</summary>
 
-The worst case is 15. Plenty of real systems, like game maps, happily trade a slightly longer path for a much faster answer. IDA star and RBFS are for when the open list will not fit in memory. They trade some repeated work for much less storage.
+Have teams compute the bound on their own before you confirm it. For the Discuss, collect real examples from the class, and ask what they gain and what they risk. Listen for students who treat the bound as the expected cost rather than the worst case.
 
 </details>
 
@@ -324,7 +324,7 @@ def astar_counting(start, is_goal, neighbors, cost, h):
 
 <details><summary>Speaker notes</summary>
 
-With h of zero you get uniform-cost search, and the count shows how much work the heuristic saves. Try the same comparison on a bigger grid, since the gap grows with the size. This counter is the tool for the inconsistent-heuristic exercise below.
+Have teams predict before they run and write their prediction. Ask them to report both counts and say what the gap means. Offer a larger grid to teams that finish early. Remind them the counter is the tool they need for the inconsistency exercise next.
 
 </details>
 
@@ -338,7 +338,7 @@ Take Manhattan distance and lower it by 2 at one state. It is still admissible, 
 
 <details><summary>Speaker notes</summary>
 
-The inequality needs h at the parent to be at most the step cost plus h at the child. Lowering h at a child makes the right-hand side smaller for edges into it, and the inequality can fail. We stay admissible but lose the guarantee of one expansion per state.
+Give teams a few minutes to try an edge by hand before you discuss. Listen for students who check the inequality on edges out of the lowered state rather than into it. Ask teams to show one concrete edge where the inequality fails. For the Do, circulate and check their re-expansion counts against the same maze.
 
 </details>
 
