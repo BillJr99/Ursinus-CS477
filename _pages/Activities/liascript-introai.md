@@ -11,88 +11,145 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # What Is Artificial Intelligence? Course Introduction and Tools
 
-Welcome to CS477! Before we write a single algorithm, let's build an intuition for what "intelligence" means to a computer scientist, see where AI came from, and set up the tools (Python, Jupyter, and Colab) that we will use all semester.
+Before we write an algorithm, let's decide what "intelligence" means to a computer scientist, see where the field came from, and set up the tools we use all semester.
 
----
+**By the end of today you can:**
 
-## 1. Intuition First: What Makes Something "Intelligent"?
+- Sort a system into search-based or learning-based AI
+- Describe an agent by its percepts, actions and performance measure
+- Run a Python and NumPy cell, and compute a dot product by hand
+- Name one ethical question to ask about any AI system
 
-Think about three everyday systems:
+<details><summary>Speaker notes</summary>
 
-- A **thermostat** turns the heat on when the room is cold.
-- A **GPS app** finds the fastest route across town, even during rush hour.
-- A **spam filter** decides which emails you never see.
+Welcome to CS477. Today is about vocabulary and setup. Nothing here is hard, but we will use these words every week, so I want them to feel familiar. We finish by running code, so everyone leaves with a working environment.
 
-All three *sense* something about the world, *decide* something, and *act*. The differences are in **how much they must reason** and **how much they must learn**:
+</details>
 
-| System | Senses | Decides by... | Learns? |
+## What Makes Something "Intelligent"?
+
+Three everyday systems:
+
+| System | Senses | Decides by | Learns? |
 |---|---|---|---|
-| Thermostat | Temperature | A fixed rule ("if temp < 68, heat on") | No |
-| GPS routing | Map + traffic | **Searching** many possible routes | Not usually |
+| Thermostat | Temperature | A fixed rule: if temp < 68, heat on | No |
+| GPS routing | Map and traffic | **Searching** many possible routes | Not usually |
 | Spam filter | Email text | **Statistics learned from examples** | Yes |
 
-This table previews the two great traditions of AI that structure this course:
+All three sense, decide and act. They differ in how much they must reason and how much they must learn.
 
-1. **Knowledge-based / search-based AI** (the first half of the arc): we tell the machine *how the world works* (states, actions, rules, probabilities) and it **reasons** — searching, planning, and inferring.
-2. **Data-driven machine learning** (the second half): we give the machine *examples* and it **learns** the rules itself — regression, neural networks, and beyond.
+**Discuss:** Which of the three would you call intelligent, and why? Where would you draw the line?
 
-> **Checkpoint intuition:** A chess program that looks ahead ten moves is doing *search*. A program that predicts your next word by having read billions of sentences is doing *learning*. Modern systems (like game-playing agents and chatbots) combine both.
+**Do:** Add one more row to the table with a system from your own phone.
 
----
+<details><summary>Speaker notes</summary>
 
-## 2. A Two-Minute History in Four Waves
+There is no right answer to the line-drawing question, and that is the point. Notice that the thermostat has no model of the world, the GPS has a model it searches, and the spam filter has a model it built from data. Those three columns are really the outline for the whole course.
 
-1. **1950s–1960s: The founding.** Alan Turing asks "Can machines think?" and proposes the **imitation game** (the Turing Test). The 1956 Dartmouth workshop names the field "artificial intelligence."
-2. **1960s–1980s: Symbolic AI and expert systems.** Intelligence as logic: represent knowledge with symbols and rules, and reason by deduction. Successes in narrow domains; brittleness in the messy real world leads to "AI winters."
-3. **1990s–2010s: Probabilistic and statistical AI.** Uncertainty becomes first-class: Bayesian inference, hidden Markov models, and support vector machines. Deep Blue defeats Kasparov (1997) — a triumph of *search* plus *evaluation heuristics*.
-4. **2012–today: Deep learning and generative AI.** Neural networks trained on massive data dominate vision, speech, and language. AlphaGo (2016) fuses deep learning *and* search; large language models bring AI into daily writing, coding, and reasoning tasks.
+</details>
 
-Every wave is still with us. In this course you will implement ideas from **all four**.
+## Two Traditions
 
----
+1. **Knowledge-based and search-based AI** (the first half of the course). We tell the machine how the world works (states, actions, rules, probabilities), and it reasons: searching, planning and inferring.
+2. **Data-driven machine learning** (the second half). We give the machine examples, and it learns the rules: regression, neural networks and beyond.
 
-## 3. Defining AI: Four Classic Perspectives
+A chess program that looks ahead ten moves is doing *search*. A program that predicts your next word after reading billions of sentences is doing *learning*. Modern systems combine both.
 
-Textbooks organize definitions of AI along two axes — *thinking vs. acting* and *humanly vs. rationally*:
+**Discuss:** Is a chatbot search, learning, or both? What would you need to know to answer?
+
+**Do:** Label each system in your table from the last slide as search, learning or neither.
+
+<details><summary>Speaker notes</summary>
+
+A chatbot is mostly learning, but many of them also search, for example when they sample several answers and pick the best. Hold that thought until the language models module near the end of the term.
+
+</details>
+
+## A Short History in Four Waves
+
+1. **1950s-1960s, the founding.** Alan Turing asks "Can machines think?" and proposes the imitation game (the Turing Test). The 1956 Dartmouth workshop names the field.
+2. **1960s-1980s, symbolic AI.** Intelligence as logic: represent knowledge with symbols and rules, and reason by deduction. It works in narrow domains and is brittle in the messy real world, which leads to "AI winters."
+3. **1990s-2010s, probabilistic AI.** Uncertainty becomes a first-class idea: Bayesian inference, hidden Markov models and support vector machines. Deep Blue beats Kasparov (1997), a win for *search* plus *evaluation heuristics*.
+4. **2012 to today, deep learning and generative AI.** Neural networks trained on massive data dominate vision, speech and language. AlphaGo (2016) combines deep learning *and* search.
+
+Every wave is still with us, and you will implement ideas from all four.
+
+**Discuss:** Why might symbolic AI have worked in narrow domains and failed in messy ones?
+
+**Do:** Match each wave to one system you used this week.
+
+<details><summary>Speaker notes</summary>
+
+Pay attention to how each wave fixed a weakness of the one before. Rules were brittle, so we added probability. Hand-built features were limiting, so we let networks learn them. The waves also overlap. Deep Blue is a search story that happened in the middle of the statistical wave.
+
+</details>
+
+## Four Ways to Define AI
 
 | | **Humanly** | **Rationally** |
 |---|---|---|
 | **Thinking** | Cognitive modeling: simulate human thought | "Laws of thought": correct logical inference |
-| **Acting** | The Turing Test: behave indistinguishably from a person | **Rational agents: act to best achieve goals** |
+| **Acting** | The Turing Test: behave like a person | **Rational agents: act to best achieve goals** |
 
-We adopt the **rational agent** view: an **agent** perceives its **environment** through **sensors** and acts on it through **actuators**, choosing actions that maximize its expected **performance measure**.
+We use the **rational agent** view. An **agent** perceives its **environment** through **sensors** and acts on it through **actuators**, choosing actions that maximize its expected **performance measure**.
 
-Numbered micro-example — a vacuum-cleaner agent in a two-room world:
+**Discuss:** Why might "act rationally" be a better engineering goal than "act like a human"?
 
-1. **Percepts:** which room it is in, and whether that room is dirty. *(What can it see?)*
-2. **Actions:** `Left`, `Right`, `Suck`. *(What can it do?)*
-3. **Performance measure:** +1 point per clean room per time step. *(What counts as doing well?)*
-4. **A rational rule:** if dirty → `Suck`; else move to the other room. *(Given what it knows, no other rule earns more points.)*
+**Do:** Pick one cell of the table and name a system that fits it.
 
-Notice that rationality is **not** omniscience: the agent does the best it can *given its percepts*, not with perfect knowledge of the future. This idea returns when we study search (acting with a model), probability (acting under uncertainty), and reinforcement learning (acting while learning).
+<details><summary>Speaker notes</summary>
 
----
+Humans make mistakes, and we do not usually want to copy those. A rational agent gives us something we can measure: did it score well or not? That is why we use it. The other three quadrants are still worth knowing, because you will hear all of them in the news.
 
-## 4. The Course Roadmap (Where We Are Going)
+</details>
 
-- **Weeks 1–2:** Agents and **state-space search** — solving problems by exploring possibilities.
-- **Weeks 3–4:** **Optimization and genetic algorithms**, then **knowledge representation and logic**.
-- **Weeks 5–6:** **Probability** and **data/feature thinking** — the bridge into machine learning, ending with **decision trees**.
-- **Weeks 7–10:** **Machine learning core**: regression, clustering, model evaluation, SVMs, neural networks, PCA.
-- **Weeks 10–13:** **Search and probabilistic reasoning, revisited with power tools**: minimax, A*, Bayesian inference, HMMs, reinforcement learning.
-- **Weeks 12–15:** **Frontier topics**: GANs, explainable and responsible AI, and a wrap-up tour from sequence models to transformers and LLMs.
+## Example: A Vacuum Agent
 
----
+A vacuum cleaner in a two-room world:
 
-## 5. Your Toolkit: Python, Jupyter, and Colab
+1. **Percepts:** which room it is in, and whether that room is dirty.
+2. **Actions:** `Left`, `Right`, `Suck`.
+3. **Performance measure:** +1 point per clean room per time step.
+4. **A rational rule:** if dirty, `Suck`; otherwise move to the other room.
 
-All of our activities use **Python 3** with **NumPy** and **Matplotlib**, delivered as **Jupyter notebooks** that you can run in the cloud via **Google Colab** — no installation required.
+Rationality is *not* omniscience. The agent does the best it can given its percepts, not with perfect knowledge of the future.
 
-- A **notebook** is a sequence of **cells**: text cells (like this one) and code cells you can execute and modify.
-- Look for the **Open In Colab** badges throughout our modules — click one and you are running real course code in your browser.
-- Workflow habit: **read a cell → predict what it will print → run it → reconcile.** Prediction-before-execution is the fastest way to learn.
+**Discuss:** Suppose moving costs one point. Is the rule still rational? What changes?
 
-Try it right here — this page's code cells are runnable too:
+**Do:** Write the percepts, actions and performance measure for an AI system you used this week.
+
+<details><summary>Speaker notes</summary>
+
+Change the performance measure and the best rule changes with it. That is why the first question about any AI system is "what is it optimizing, and who chose that?" We will meet this idea again in search, in probability and in reinforcement learning.
+
+</details>
+
+## Where We Are Going
+
+- **Weeks 1-2:** agents and state-space search
+- **Weeks 3-4:** optimization and genetic algorithms, then knowledge and logic
+- **Weeks 5-6:** probability and data features, ending with decision trees
+- **Weeks 7-10:** machine learning core: regression, clustering, model evaluation, SVMs, neural networks, PCA
+- **Weeks 10-13:** search and probability revisited: minimax, A*, Bayesian inference, HMMs, reinforcement learning
+- **Weeks 12-15:** GANs, explainable and responsible AI, and a tour from sequence models to transformers and LLMs
+
+**Discuss:** Which topic do you most want to understand by the end of the term?
+
+**Do:** Write your answer on an index card or in the chat so we can come back to it in the last week.
+
+<details><summary>Speaker notes</summary>
+
+The first half asks how to make good decisions when we know the rules. The second half asks how to find the rules from data. Keep the syllabus open for exact dates, since weeks shift.
+
+</details>
+
+## Your Toolkit: Python, Jupyter and Colab
+
+We use **Python 3**, **NumPy** and **Matplotlib** in **Jupyter notebooks** that run in your browser through **Google Colab**. You install nothing.
+
+- A notebook is a sequence of **cells**: text cells and code cells you can run and edit.
+- Look for the **Open In Colab** badges in our modules.
+- Habit: **read a cell, predict what it prints, run it, reconcile.**
 
 <!-- run: id=cs477-liascript-introai-1 viz=env -->
 ```python
@@ -115,13 +172,19 @@ print("Distance from (0,0) to (3,4):", distance((0, 0), (3, 4)))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-introai-1) <!-- code-viz link -->
 
-**What to look for:** the third snippet computes $\sqrt{(3-0)^2 + (4-0)^2} = \sqrt{9+16} = \sqrt{25} = 5$. Distances like this quietly power much of machine learning (nearest neighbors, clustering, and more).
+**Discuss:** Before you run it, what do you expect the last line to print?
 
----
+**Do:** Run the cell. Then change one room to `"clean"` and predict the new score.
 
-## 6. NumPy in Three Moves
+<details><summary>Speaker notes</summary>
 
-NumPy gives us fast arrays — the data structure underneath every model we will build.
+The answer is 5, because the square root of 9 plus 16 is the square root of 25. Distances like this quietly power nearest neighbors, clustering and more. The habit matters more than the code: predict first, then run. You learn the most when your prediction is wrong.
+
+</details>
+
+## NumPy in Three Moves
+
+NumPy gives us fast arrays, the data structure under every model we build.
 
 <!-- run: id=cs477-liascript-introai-2 viz=env -->
 ```python
@@ -134,34 +197,46 @@ w = np.array([0.5, -1.0, 2.0])
 # Move 2: elementwise math (no loops!)
 print("x * w =", x * w)
 
-# Move 3: the dot product — the single most important operation in ML
+# Move 3: the dot product, the single most important operation in ML
 print("x . w =", x @ w)   # 1*0.5 + 2*(-1) + 3*2 = 4.5
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-introai-2) <!-- code-viz link -->
 
-Step by step, that dot product is:
+By hand, the dot product is:
 
-1. Multiply pairwise: $1 \times 0.5 = 0.5$, $\;2 \times (-1) = -2$, $\;3 \times 2 = 6$. *(Each feature times its weight.)*
-2. Add them up: $0.5 - 2 + 6 = 4.5$. *(One number summarizing the whole vector.)*
+1. Multiply pairwise: $1 \times 0.5 = 0.5$, $2 \times (-1) = -2$, $3 \times 2 = 6$. Each feature times its weight.
+2. Add them up: $0.5 - 2 + 6 = 4.5$. One number summarizes the whole vector.
 
-When we reach regression and neural networks, "make a prediction" will literally mean "take a dot product (plus a bias), maybe squash it." You already know the core operation.
+**Discuss:** What does a large positive weight say about its feature?
 
----
+**Do:** Change `w` so that `x @ w` is exactly 0, and check it by hand.
 
-## 7. Ethics from Day One
+<details><summary>Speaker notes</summary>
 
-AI systems increasingly make or shape decisions about **credit, hiring, healthcare, policing, and information access**. Throughout the course we pair each technique with its responsibilities:
+When we reach regression and neural networks, "make a prediction" will mean "take a dot product, add a bias, and maybe squash the result." So you already know the core operation. A weight is how much that feature matters, and its sign says which direction it pushes.
+
+</details>
+
+## Ethics From Day One
+
+AI systems shape decisions about credit, hiring, healthcare, policing and information. We pair every technique with a question:
 
 - Search and optimization: *what objective are we optimizing, and who chose it?*
 - Probabilistic inference: *what happens when base rates differ across groups?*
 - Machine learning: *where did the data come from, and whom does it represent?*
-- Generative AI: *what are the costs — attribution, labor, energy — of scale?*
+- Generative AI: *what are the costs of scale, in attribution, labor and energy?*
 
-We return to these questions formally in the **Explainable and Responsible AI** module, but you should raise them in *every* module.
+**Discuss:** Pick an AI system you used this week. What are its percepts, actions and performance measure, and who benefits when it performs well?
 
----
+**Do:** Write one sentence naming the person most affected if that system is wrong.
 
-## Comprehension Quiz
+<details><summary>Speaker notes</summary>
+
+We return to these questions formally in the Explainable and Responsible AI module, but I want you to raise them in every module. If you are not sure where to start, ask who chose the performance measure.
+
+</details>
+
+## Check Yourself
 
 [[MC]]
 Under the rational-agent definition, an agent is intelligent when it...
@@ -177,15 +252,13 @@ Which pairing correctly matches a system to its dominant AI tradition?
 - ( ) Thermostat → deep learning; GPS routing → expert systems.
 - ( ) Spam filter → logic-based deduction; thermostat → reinforcement learning.
 
----
+**Further exploration:**
 
-## Discussion Prompt
+- Skim the opening chapter of *Machine Learning Systems* (see the syllabus readings). Models are a small part of a much larger pipeline.
+- Browse Chris Tralie's Ursinus CS 477 materials at [https://ursinusai.github.io/F2025/](https://ursinusai.github.io/F2025/) and his [lecture video playlist](https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_) for another voice on the same topics.
 
-> Pick an AI system you used this week (autocomplete, recommendations, navigation, a chatbot). What are its percepts, actions, and performance measure — and who benefits when it "performs well"?
+<details><summary>Speaker notes</summary>
 
----
+If you missed either quiz question, come back to the vacuum agent. Rational means best given what the agent knows, not best with perfect knowledge.
 
-## Further Exploration
-
-- Skim the opening chapter of *Machine Learning Systems* (see the syllabus readings) for the systems-engineering view of AI: models are a small part of a much larger pipeline.
-- Browse Chris Tralie's Ursinus CS 477 materials at [https://ursinusai.github.io/F2025/](https://ursinusai.github.io/F2025/) and his [lecture video playlist](https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_) for an alternate voice on the same topics.
+</details>
