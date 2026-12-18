@@ -11,85 +11,119 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # Optimization and Local Search: From Hill Climbing to Genetic Algorithms
 
-Last week we searched for a **path**. This week we search for a **thing**: the best schedule, the best circuit layout, the best set of knapsack items. When only the final configuration matters (not how we got there), we can throw away the path and use **local search** — and when the landscape is treacherous, we can evolve solutions with **genetic algorithms (GAs)**.
+Last week we searched for a **path**. This week we search for a **thing**: the best schedule, the best circuit layout, the best set of knapsack items. When only the final answer matters, we can drop the path and use **local search**. When the landscape is treacherous, we can evolve solutions with a **genetic algorithm (GA)**.
 
----
+**By the end of today you can:**
 
-## Open Colab: Hill Climbing (Pacman, From Scratch)
+- Explain how hill climbing fails and name three traps
+- Describe a GA's loop and what selection, crossover and mutation each do
+- Run one GA generation by hand
+- Tune a GA's mutation rate and explain what you see
+- Say when a GA is the right tool, and when it is not
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HillClimbing_Pacman_From_Scratch.ipynb)
+<details><summary>Speaker notes</summary>
 
----
+Last week the route mattered. Today only the final configuration matters, so we stop remembering how we got there. That saves memory and opens a new family of methods.
 
-## Open Colab: Genetic Algorithm (From Scratch)
+</details>
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GeneticAlgorithm_FromScratch_ToyExample.ipynb)
+## Notebooks
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HillClimbing_Pacman_From_Scratch.ipynb) Hill climbing (Pacman, from scratch)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GeneticAlgorithm_FromScratch_ToyExample.ipynb) Genetic algorithm (from scratch)
 
 [Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-1) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-5) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-6) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-geneticalgorithm-fromscratch-toyexample-10) <!-- code-viz link -->
 
----
+**Do:** Open both notebooks now. We come back to them after the hand example.
 
-## 1. Intuition First: Fog on the Mountain
+<details><summary>Speaker notes</summary>
 
-Picture yourself on a foggy mountainside trying to reach the highest peak. You cannot see the summit — only the slope under your feet. A reasonable plan: **always step uphill**. That is **hill climbing**, and its failure modes are visible immediately:
+We will not run them until we have done a generation by hand, because the code makes more sense after you have seen the steps.
 
-- You might summit a **local maximum** — a small hill that is not the mountain.
-- You might wander a **plateau** where every direction feels flat.
-- You might straddle a **ridge** where every single step goes down even though a diagonal *pair* of steps goes up.
+</details>
 
-Every fix we study — random restarts, simulated annealing's "sometimes go downhill," and the population-based exploration of genetic algorithms — is a strategy for escaping these traps.
+## Hill Climbing: Fog on the Mountain
 
----
+You are on a foggy mountainside. You cannot see the summit, only the slope under your feet. A reasonable plan is to **always step uphill**. Three things go wrong:
 
-## 2. The Optimization Problem, Formally
+- A **local maximum**: a small hill that is not the mountain.
+- A **plateau**: every direction feels flat.
+- A **ridge**: every single step goes down, even though a diagonal pair of steps goes up.
 
-We seek
+**Discuss:** Which trap is hardest to notice while you are standing in it?
+
+<details><summary>Speaker notes</summary>
+
+The local maximum is the sneaky one, because from where you stand it looks exactly like the top. Every fix we study is a way out of these traps: random restarts, simulated annealing's willingness to go downhill, and the population of a GA.
+
+</details>
+
+## The Optimization Problem
+
+We want
 
 $$
 x^* = \arg\max_{x \in \mathcal{X}} f(x)
 $$
 
-where $\mathcal{X}$ is a (often astronomically large) space of **candidate solutions** and $f$ is an **objective** (or **fitness**) function. Local search keeps a *current* candidate and moves among **neighbors** $N(x)$; it uses $O(1)$ memory — no frontier at all.
+where $\mathcal{X}$ is a huge space of **candidate solutions** and $f$ is the **objective**, also called **fitness**. Local search keeps one *current* candidate and moves among its **neighbors** $N(x)$. It needs only $O(1)$ memory.
 
-Micro-steps for hill climbing:
+Hill climbing in four steps:
 
-1. Start at some $x$. *(Anywhere — often random.)*
-2. Look at neighbors $N(x)$ and their scores $f$. *(Feel the slope.)*
-3. If some neighbor $x'$ has $f(x') > f(x)$, move there and repeat. *(Step uphill.)*
-4. Otherwise stop: $x$ is a **local optimum**. *(No promise it is global!)*
+1. Start at some $x$, often random.
+2. Look at the neighbors $N(x)$ and their scores.
+3. If a neighbor $x'$ has $f(x') > f(x)$, move there and repeat.
+4. Otherwise stop. You are at a **local optimum**, and there is no promise it is global.
 
-The full treatment of hill climbing and its variants (first-choice, random-restart, simulated annealing) appears in the **Heuristic Search** module later in the course — today we take just enough to motivate evolution.
+**Do:** Pick a neighbor rule for the knapsack problem, such as "flip one item in or out." How many neighbors does a 10-item knapsack have?
 
----
+<details><summary>Speaker notes</summary>
 
-## 3. Genetic Algorithms: Evolution as a Search Strategy
+Ten items gives 10 neighbors. The neighbor rule is your design choice, and it decides how the landscape looks. Simulated annealing and other variants come back in the Heuristic Search module.
 
-A GA maintains not one candidate but a **population**, and improves it with operators borrowed from biology:
+</details>
 
-| Biology | GA Operator | What it does for search |
+## Genetic Algorithms: Evolution as Search
+
+A GA keeps a **population** of candidates, not just one, and improves it with operators borrowed from biology.
+
+| Biology | GA operator | What it does for search |
 |---|---|---|
-| Chromosome | **Encoding** (e.g., a bit string) | Represents one candidate solution |
-| Survival of the fittest | **Selection** | Focuses effort on promising candidates (exploitation) |
-| Reproduction | **Crossover** | Combines *parts* of two good solutions (big jumps) |
-| Mutation | **Mutation** | Randomly flips pieces (local exploration; preserves diversity) |
-| Generations | **Replacement / elitism** | Iterates; elitism guarantees the best never gets lost |
+| Chromosome | **Encoding** (such as a bit string) | Represents one candidate |
+| Survival of the fittest | **Selection** | Focuses effort on promising candidates |
+| Reproduction | **Crossover** | Combines parts of two good solutions |
+| Mutation | **Mutation** | Randomly flips pieces, which keeps diversity |
+| Generations | **Replacement and elitism** | Repeats; elitism never loses the best |
 
-The loop:
+**Discuss:** Which operator makes big jumps, and which makes small local changes?
+
+<details><summary>Speaker notes</summary>
+
+Crossover makes the big jumps. Mutation makes small local changes, and it is the only way to bring back a bit value that has vanished from the whole population. Selection pushes toward the good, and mutation pushes toward the new. Hold on to that tension.
+
+</details>
+
+## The GA Loop
 
 1. **Initialize** a random population of $P$ individuals.
-2. **Evaluate** the fitness $f$ of each individual.
-3. **Select** parents with probability increasing in fitness (roulette wheel or tournaments).
-4. **Crossover** pairs of parents to produce children.
-5. **Mutate** each child with small probability per gene.
-6. **Replace** the old population (optionally keeping the elite) and go to 2.
+2. **Evaluate** each individual's fitness $f$.
+3. **Select** parents, favoring higher fitness (roulette wheel or tournament).
+4. **Cross over** pairs of parents to make children.
+5. **Mutate** each child, with a small probability per gene.
+6. **Replace** the old population, optionally keeping the elite, and go to step 2.
 
----
+**Do:** On a sticky note, write which step uses randomness. (There is more than one.)
 
-## 4. One Generation, Fully By Hand
+<details><summary>Speaker notes</summary>
 
-**Problem:** maximize $f(x) = x^2$ for integers $x \in [0, 31]$, encoding $x$ as 5 bits. Population size 4.
+Randomness appears in four places: the initial population, the selection draw, the crossover cut point, and mutation. That is why we report averages over many seeds.
 
-**Step 1 — Evaluate.**
+</details>
+
+## One Generation by Hand
+
+**Problem:** maximize $f(x) = x^2$ for integers $x \in [0, 31]$. Encode $x$ in 5 bits. The population has 4 individuals.
 
 | # | Chromosome | $x$ | $f(x)=x^2$ | Share of total |
 |---|---|---|---|---|
@@ -98,24 +132,34 @@ The loop:
 | 3 | `01000` | 8  | 64  | $64/1170 \approx 0.06$ |
 | 4 | `10011` | 19 | 361 | $361/1170 \approx 0.31$ |
 
-Total fitness $= 169 + 576 + 64 + 361 = 1170$.
+The total fitness is $169 + 576 + 64 + 361 = 1170$. For **roulette-wheel selection**, spin a wheel whose slices are the shares above.
 
-**Step 2 — Select (roulette wheel).** Spin a wheel whose slice sizes are the shares above. Individual 2 (49%) will typically be drawn about twice; individual 3 (6%) will often vanish. Suppose we draw parents $\{1, 2\}$ and $\{2, 4\}$. *(Fitter individuals earn more offspring — but nothing is certain, which preserves diversity.)*
+**Discuss:** Which individual will probably be drawn most? Can individual 3 still be drawn?
 
-**Step 3 — Crossover.** Pick a random cut point, say after bit 4, for parents `0110|1` and `1100|0`:
+<details><summary>Speaker notes</summary>
+
+Individual 2 owns 49 percent of the wheel, so it will usually be drawn about twice in four spins. Individual 3 owns 6 percent, so it will often vanish, but not always. Nothing is certain, and that randomness preserves diversity. Suppose we draw parents 1 and 2, and parents 2 and 4.
+
+</details>
+
+## Crossover and Mutation by Hand
+
+**Crossover.** Take parents `0110|1` and `1100|0` with a cut after bit 4:
 
 - Child A = `0110` + `0` = `01100` ($x=12$)
-- Child B = `1100` + `1` = `11001` ($x=25$, fitness $625$ — **better than either parent!**)
+- Child B = `1100` + `1` = `11001` ($x=25$, fitness $625$)
 
-This is the magic of crossover: it can assemble the *high-order bits* of one parent with the *low-order bits* of another. *(Formally, short high-fitness patterns — "building blocks" — tend to proliferate.)*
+**Mutation.** Flip each bit with probability $p_m = 0.01$. If child B's third bit flips, it becomes `11101` ($x=29$, fitness $841$).
 
-**Step 4 — Mutate.** With probability, say, $p_m = 0.01$ per bit, flip bits. If child B's third bit flips: `11101` ($x=29$, fitness $841$). Mutation is the only way to reintroduce a bit value that has died out of the population entirely.
+**Do:** Cross over parents 2 and 4 (`11000` and `10011`) with a cut after bit 2. What are the two children and their fitness?
 
-**Step 5 — Replace and repeat.** After a few generations the population converges toward `11111` ($x=31$, fitness $961$).
+<details><summary>Speaker notes</summary>
 
----
+Child B beat both of its parents, 625 against 169 and 576. That is the magic of crossover: it joins the high-order bits of one parent to the low-order bits of the other. Short high-fitness patterns, called building blocks, tend to spread. For the Do, the children are `11011` (x equals 27, fitness 729) and `10000` (x equals 16, fitness 256). After a few generations the population heads toward `11111`, which is 31, fitness 961.
 
-## 5. Runnable Code: A Tiny GA
+</details>
+
+## A Tiny GA in Code
 
 <!-- run: id=cs477-liascript-optimizationga-1 viz=env -->
 ```python
@@ -150,32 +194,55 @@ print("final best:", max(pop, key=fitness), "fitness", fitness(max(pop, key=fitn
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-optimizationga-1) <!-- code-viz link -->
 
-**What to look for:** best fitness climbs quickly at first (easy gains from selection + crossover), then crawls — the classic **exploration/exploitation** tension. Try raising `P_MUT` to 0.2: too much mutation destroys good solutions faster than selection can keep them.
+**Discuss:** Predict how fast the best fitness reaches 20 out of 20.
 
----
+**Do:** Run it. Then set `P_MUT` to 0.2 and run it again.
 
-## 6. Design Choices That Make or Break a GA
+<details><summary>Speaker notes</summary>
 
-1. **Encoding.** Bit strings suit knapsack-style problems; permutations suit routing/scheduling (with order-preserving crossover); real-valued vectors suit parameter tuning.
-2. **Fitness shaping.** For *constrained* problems, subtract a **penalty** for constraint violations (e.g., knapsack weight over capacity) rather than discarding infeasible children outright.
-3. **Selection pressure.** Tournaments of size $k$: bigger $k$ → faster convergence but higher risk of **premature convergence** to a mediocre solution.
-4. **Diversity maintenance.** Mutation rate, immigrants (fresh random individuals), or fitness sharing keep the population from collapsing to clones.
-5. **Statistics across seeds.** GAs are randomized — report means over multiple runs, never a single lucky run. (You will do exactly this in the GA programming assignment.)
+With these settings the run reaches 20 out of 20 within 10 generations. That is quick, because this problem, called OneMax, is easy. Selection and crossover do the early work. With `P_MUT` at 0.2, the best fitness stalls near 18, because mutation destroys good solutions faster than selection can keep them. That is the exploration and exploitation tension in one number. Now run the GA notebook and read its visualization.
 
----
+</details>
 
-## 7. When Should You Reach for a GA?
+## Design Choices That Make or Break a GA
 
-- ✅ Objective is a **black box** (no gradients), the landscape is rugged, or candidates are discrete structures.
-- ✅ You can afford many fitness evaluations and want *good* solutions, not provably optimal ones.
-- ❌ The problem is smooth and differentiable — **gradient descent** (coming in the regression module!) will be far more efficient.
-- ❌ A classical exact algorithm exists (shortest paths → use UCS/A*, not evolution).
+1. **Encoding.** Bit strings fit knapsack problems, permutations fit routing and scheduling (with order-preserving crossover), and real vectors fit parameter tuning.
+2. **Fitness shaping.** For constrained problems, subtract a **penalty** for violations instead of discarding infeasible children.
+3. **Selection pressure.** A bigger tournament size $k$ converges faster, but risks **premature convergence** to a mediocre answer.
+4. **Diversity.** A higher mutation rate, fresh random individuals or fitness sharing keep the population from collapsing into clones.
+5. **Statistics.** Report the mean over several seeds, never one lucky run. You will do this in the GA assignment.
 
-GAs return later in the course as an alternative to reinforcement learning for policy search — see the **Reinforcement Learning** module.
+**Discuss:** Your GA's population is nearly identical after 5 generations. Which choice above do you change first?
 
----
+<details><summary>Speaker notes</summary>
 
-## Comprehension Quiz
+Raise mutation or inject random individuals. A population of clones has stopped exploring, so crossover just recombines copies of the same thing.
+
+</details>
+
+## When to Reach for a GA
+
+Use a GA when:
+
+- The objective is a **black box** with no gradients, the landscape is rugged, or the candidates are discrete structures.
+- You can afford many fitness evaluations and want *good* answers, not provably optimal ones.
+
+Use something else when:
+
+- The problem is smooth and differentiable. **Gradient descent**, coming in the regression module, is far more efficient.
+- A classical exact algorithm exists. Use UCS or A* for shortest paths.
+
+GAs return later as an alternative to reinforcement learning for policy search.
+
+**Do:** Name one problem from your own work that suits a GA and one that does not.
+
+<details><summary>Speaker notes</summary>
+
+A GA is a flexible tool, not a first resort. If you can compute a gradient or run an exact algorithm, do that.
+
+</details>
+
+## Check Your Understanding
 
 [[MC]]
 In the worked example, crossover of `01101` and `11000` produced `11001` with fitness 625, exceeding both parents (169, 576). Which GA principle does this illustrate?
@@ -191,8 +258,10 @@ Your GA's population becomes nearly identical after 5 generations and stops impr
 - (x) Increase the mutation rate or inject random individuals to restore diversity.
 - ( ) Remove elitism so the best individual can be lost.
 
----
+**Discuss:** Optimization is never neutral: a GA maximizes exactly the fitness function you write. Suppose you evolve staff schedules with fitness equal to "labor cost minimized." What stakeholder concerns does that objective silently ignore, and how would you encode them?
 
-## Discussion Prompt
+<details><summary>Speaker notes</summary>
 
-> Optimization is never neutral: a GA maximizes exactly the fitness function you write. Suppose you evolve staff schedules with fitness = "labor cost minimized." What stakeholder concerns does that objective silently ignore, and how would you encode them?
+Take the quiz first, then the discussion. The staff schedule question is the important one: the GA will find exactly what you ask for. If you forget fairness, rest days or preferences, the GA will happily violate them. Encoding a concern means adding it to the fitness, often as a penalty.
+
+</details>
