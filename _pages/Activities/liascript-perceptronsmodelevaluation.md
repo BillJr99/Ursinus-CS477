@@ -101,7 +101,7 @@ print(f'Test RMSE: {rmse:.3f}, Test R^2: {r2:.3f}')
 
 <details><summary>Speaker notes</summary>
 
-If you scale first, the scaler has seen the test data, and information leaks into training. The pipeline fits the scaler on the training rows only. This is called leakage, and it is the most common way a good-looking result turns out to be wrong. A smaller training set usually makes RMSE a little worse.
+Have teams predict which numbers will move before they rerun, and write the prediction down. After the run, ask them to explain the Discuss in terms of what the scaler is allowed to see. Listen for students who describe the result without giving a reason. Name the word leakage only after teams have tried to describe the problem themselves.
 
 </details>
 
@@ -128,7 +128,7 @@ For classification, use `StratifiedKFold` so each fold keeps the label proportio
 
 <details><summary>Speaker notes</summary>
 
-A large spread says the score depends heavily on which rows landed in the test fold, so you should not trust a single number. More folds means each model trains on more data but you run more models. Five or ten is the usual compromise.
+Ask teams to record mean and spread for each setting side by side before they interpret. Circulate and check that they are comparing like with like. Listen for students who read the spread as a sign of a bad model without saying what varies between folds. Ask for the trade-off in words, not just numbers.
 
 </details>
 
@@ -151,7 +151,7 @@ A large spread says the score depends heavily on which rows landed in the test f
 
 <details><summary>Speaker notes</summary>
 
-I suspect overfitting, and I would check for leakage as well. The three numbers are training score, cross-validated score and the gap between them. Only touch the held-out test set at the very end, once, after you have picked your model with CV.
+Give teams a minute to write their suspicion and first step before you take answers. For the Do, have them list three numbers in order and compare lists across teams. Common mistake: listing the test score as part of the diagnosis. Ask teams to justify the order they chose.
 
 </details>
 
@@ -177,7 +177,7 @@ $R^2 \le 1$. A value of 1 is perfect, 0 means no better than predicting the mean
 
 <details><summary>Speaker notes</summary>
 
-R squared is unitless, so it tells you how much of the pattern you captured. RMSE tells you whether the error is acceptable for the job. For houses, 500 dollars would be wonderful, and for a coffee it would be useless. You need both.
+Have teams discuss before you comment, and ask them to say which number they would trust for what purpose. For the Do, collect a few one-sentence meanings of RMSE and check that each includes the units of the data. Listen for students who treat R squared alone as a verdict.
 
 </details>
 
@@ -211,7 +211,7 @@ print(classification_report(yc_test, y_pred, target_names=data.target_names))
 
 <details><summary>Speaker notes</summary>
 
-If 95 percent of the cases are benign, a model that always says benign gets 95 percent accuracy and finds no cancer at all. That is why we split the report by class. Keep the report on screen for the next slides, because they explain every column in it.
+Give teams time to look at the report and answer the Discuss before you comment. Ask them to invent a dataset where the same report would be misleading. For the Do, check that each team finds the right row and column before moving on. Keep the report on screen, because the next slides explain each column.
 
 </details>
 
@@ -240,7 +240,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-Here the positive class is benign, so a false negative means we called a benign case malignant, and a false positive means we called a malignant case benign. Be careful about which class you named positive, because flipping it swaps the meaning of precision and recall. State it out loud every time.
+Have teams label the cells and name the positive class aloud before discussing cost. Then ask them to choose a costly cell for a cancer screen and defend the choice. Listen for students who pick a cell without checking which class is positive. Insist that every answer state the positive class first.
 
 </details>
 
@@ -263,7 +263,7 @@ With imbalanced classes, accuracy can mislead. Prefer precision, recall, F1 and 
 
 <details><summary>Speaker notes</summary>
 
-Precision is "when I raise my hand, am I right?" and recall is "of the real cases, how many did I raise my hand for?" The spam example hurts precision, since a real message was wrongly flagged. Use the harmonic mean for F1 because it punishes a model that is great at one and terrible at the other.
+Have teams work the Discuss before you explain any metric. Ask them to say which sentence in the definitions supports their answer. For the Do, circulate and check their counts against the matrix before they run the code. Listen for students who divide by the wrong total.
 
 </details>
 
@@ -290,7 +290,7 @@ AUC does not depend on one threshold, it is more robust to class imbalance than 
 
 <details><summary>Speaker notes</summary>
 
-A random guesser lies on the diagonal, with an AUC of one half. A perfect model goes straight up the left edge and then across the top, with an AUC of 1. The real curve sits between. Think of AUC as a ranking score: it does not care where you put the threshold.
+Give teams a minute to sketch before anyone speaks, and compare sketches across teams. Ask students to explain the shape in terms of the true and false positive rates. Check that their AUC values match their sketches. Common mistake: drawing the perfect curve as a straight line from corner to corner.
 
 </details>
 
@@ -315,7 +315,7 @@ print('CV F1  (5-fold): ', f'{f1_cv.mean():.3f} ± {f1_cv.std():.3f}')
 
 <details><summary>Speaker notes</summary>
 
-AUC tells you how well the scores rank. F1 tells you how well the labels turned out at one threshold. They answer different questions, so they can disagree, and the disagreement is informative.
+Ask teams to state, before they compare numbers, what question each metric answers. For the Do, have them compare spreads and justify which is steadier. Listen for students who treat the metrics as interchangeable. Ask what they would do if the two disagreed.
 
 </details>
 
@@ -352,7 +352,7 @@ In safety-critical tasks such as medical screening, prefer **high recall** (few 
 
 <details><summary>Speaker notes</summary>
 
-There is no single best threshold. It depends on what each kind of mistake costs, and that is a decision for people, not for the model. The code only prints the first five thresholds, so print more rows to find the one you want.
+Let teams argue their examples before you comment. For the Do, check that each team reports both the threshold and the precision it costs. The code prints only the first few rows, so remind them to print more. Accept any task with a reason tied to the cost of each mistake.
 
 </details>
 
@@ -397,7 +397,7 @@ Warm-up: rerun [the linear and logistic regression demo](https://colab.research.
 
 <details><summary>Speaker notes</summary>
 
-On clean data the two lines nearly coincide. On noisy, overlapping data they diverge, because logistic regression listens to every point and the SVM listens only to the ones near the line. Everything new about SVMs, meaning margins, support vectors and kernels, comes from the objective and not from the decision rule.
+Have teams predict before they discuss, and write it down. Circulate while they draw their boundaries and ask which points they circled and why. Listen for students who circle points far from the boundary. For the warm-up, check that each team states a prediction before running.
 
 </details>
 
@@ -432,7 +432,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-A point beyond the margin on the correct side costs nothing, which is the whole story behind support vectors. A very large C punishes every violation heavily, so the model contorts to fit the training data and overfits. A very small C lets many points violate the margin, and it can underfit.
+Have teams answer the hinge-loss question from the formula on the slide before you comment. For the Do, ask each team to commit to a direction and give a reason in terms of how much the model is penalized. Listen for students who guess without connecting C to the penalty. Come back to this when they tune C later.
 
 </details>
 
@@ -451,7 +451,7 @@ Support vectors are the training points with nonzero dual weights, and they defi
 
 <details><summary>Speaker notes</summary>
 
-Concentric circles cannot be split by a line in two dimensions. The RBF kernel, in effect, adds distance from the center as a new direction, and then a flat boundary in that bigger space looks like a circle in ours. We never compute that space, which is the kernel trick.
+Give teams a few minutes to sketch the circles before they discuss. Ask them what the kernel must do and to say it in their own words. For the Do, have each team commit to a prediction in writing before the next cell runs. Compare predictions with the results afterward.
 
 </details>
 
@@ -515,7 +515,7 @@ Always **scale features** for SVMs. For ROC and AUC, use `probability=True` (Pla
 
 <details><summary>Speaker notes</summary>
 
-The linear model should struggle, since no straight line separates the circles. Look at its recall and precision for each class, not only the overall accuracy. Scaling matters because the RBF kernel uses distances, so a feature measured in thousands would drown out a feature measured in tenths.
+Ask teams to read both reports class by class before they answer. Have them point to specific numbers that support their answer. Listen for students who report only overall accuracy. Ask why scaling matters here and take a few explanations before you offer any.
 
 </details>
 
@@ -561,7 +561,7 @@ print("w:", w, "b:", b)
 
 <details><summary>Speaker notes</summary>
 
-When the margin is at least 1, the only update shrinks w, which is the regularization term. Only violators pull w toward themselves. That is the hinge loss written as code. For this separable toy set, w should have two positive entries, since both clusters lie along the diagonal.
+Have teams find the line themselves before they discuss. Ask them to say what the update does for each kind of point. For the Do, check that they compare w with the cluster positions, not just print it. Listen for students who cannot connect the code to the hinge loss on the earlier slide.
 
 </details>
 
@@ -600,7 +600,7 @@ Use the same metrics as for logistic regression: precision, recall, F1 and AUC. 
 
 <details><summary>Speaker notes</summary>
 
-If the best value sits on the edge of your grid, the true best may be outside it, so widen the grid and rerun. Choosing by test score would leak the test set into the model choice, which is the single-use rule again.
+Have teams answer the Discuss with the test-set rule from earlier in mind. For the Do, ask each team to report where its best parameters sit in the grid and what they would try next. Listen for students who accept an edge result without question. Ask what they would change before rerunning.
 
 </details>
 
