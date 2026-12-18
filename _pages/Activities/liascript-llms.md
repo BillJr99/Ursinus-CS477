@@ -120,7 +120,7 @@ $$P(y_1,\dots,y_m \mid x) = \prod_{t=1}^{m} P(y_t \mid y_{<t}, x).$$
 
 <details><summary>Speaker notes</summary>
 
-The product is just the chain rule: the probability of the whole sentence is the probability of word one, times word two given word one, and so on. Training pushes each factor up. The bottleneck is what motivates attention in the next step.
+Give students a couple of minutes to write the product on paper, then have a neighbor check it. Watch for factors written without the conditioning on earlier words. Ask what each factor means in the decoder's loop. The bottleneck is what motivates attention in the next step.
 
 </details>
 
@@ -169,7 +169,7 @@ print("context vector:", np.round(weights @ V, 2))
 
 <details><summary>Speaker notes</summary>
 
-About 70 percent lands on "cat." Nothing has been learned here, since this is pure geometry. Training shapes the queries and keys so that the right geometry shows up. Notice the three operations: a dot product from week one, a softmax from logistic regression, and a weighted average, which is an expectation from the probability module.
+Collect written guesses before anyone runs the cell, then compare them with the printed weights. Ask students who guessed low or high what they assumed about softmax. Remind them that nothing has been learned here, since this is pure geometry, and that training shapes the queries and keys. For the Do, ask what changed in `q` and why. Point out the three operations: a dot product from week one, a softmax from logistic regression, and a weighted average, which is an expectation from the probability module.
 
 </details>
 
@@ -203,7 +203,7 @@ The 2017 transformer removes the RNN and keeps only attention:
 
 <details><summary>Speaker notes</summary>
 
-A generator writes one token at a time, so it must not peek at tokens that do not exist yet. An embedding model reads a finished text, and seeing both sides of a word gives a better vector. Same skeleton, two body plans. That is the whole GPT versus BERT story.
+Ask students to think about what each model has available at the moment it works. Listen for answers that blame size or training data instead of the task. Have them fill in the last row from memory and compare with the table. Summarize as one skeleton with two body plans.
 
 </details>
 
@@ -253,7 +253,7 @@ A pretrained LLM only imitates its training text. **Reinforcement learning from 
 
 <details><summary>Speaker notes</summary>
 
-Stage one is supervised learning. Stage two is learning a score, which is our performance-measure idea from week one. Stage three is the reinforcement learning module. The reward model is only as good as the people who ranked the responses, and that connects to the ethics questions from the first day.
+For the Do, let students match stages to weeks in pairs before comparing across the room. Accept any defensible match and ask for the reasoning. For the Discuss, ask who the rankers are and who is missing. Connect the answers to the ethics questions from the first day.
 
 </details>
 
@@ -282,7 +282,7 @@ Two hands-on paths, one visual and one code-first. Either makes a good final-pro
 
 <details><summary>Speaker notes</summary>
 
-When the cited chunk is off-topic, suspect retrieval first: the question and the right chunk were not near each other in embedding space. Check the retrieval before you blame the language model. And note the local path: if your documents are sensitive, running everything on your own machine means they never leave it.
+Have students sketch the pipeline first, then use the sketch to locate the failure. Ask what evidence at each step would tell them which box broke. Listen for answers that blame the language model without checking what it was given. Mention the local path: if documents are sensitive, running everything on your own machine means they never leave it.
 
 </details>
 
