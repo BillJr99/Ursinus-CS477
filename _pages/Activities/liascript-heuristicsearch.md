@@ -14,47 +14,47 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Heuristic Search: Hill Climbing and Minimax
 
-This module develops two foundational heuristic search strategies:
+Some problems have too many states to search exhaustively. Two ways around that: climb toward better states using only local information, or search a game tree against an opponent who is trying to beat you.
 
-1. **Hill Climbing** for single-agent optimization under limited information (greedy local improvement).
-2. **Minimax** for adversarial search in deterministic, perfect-information, zero-sum games with optional **alpha–beta pruning**.
+**By the end of today you can:**
 
-We will move from **intuition → formal models → algorithms → complexity → pitfalls → practice** and connect each concept to small executable code cells and proofs or proof sketches.
+- Run hill climbing and explain where it gets stuck
+- Choose a remedy: sideways moves, first-choice, or random restarts
+- Compute a minimax value by hand on a small game tree
+- Show which branches alpha-beta pruning skips, and why that is safe
 
----
+<details><summary>Speaker notes</summary>
 
-## Open Colab: Hill Climbing Tutorial
+Today has two halves. Hill climbing has one player and one objective, and we only look at neighbors. Minimax has two players with opposite goals. Both rely on a heuristic, which is a cheap guess at how good a state is, and both can be fooled by a bad one.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HillClimbing_Pacman_From_Scratch.ipynb)
+</details>
 
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hillclimbing-pacman-from-scratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hillclimbing-pacman-from-scratch-1) <!-- code-viz link -->
+## How Today Runs
 
----
+| Part | What your team does |
+|---|---|
+| Hill climbing | Run the climber on a toy landscape, then break it |
+| Remedies | Add restarts and first-choice, and compare |
+| Minimax | Evaluate a small tree by hand |
+| Alpha-beta | Cross out the branches that cannot matter |
+| Connect-4 | Choose an evaluation function |
 
-## Open Colab: Minimax Tutorial
+Colab notebooks for each part (open them after class if we run out of time):
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Minimax_Tutorial.ipynb)
+- Hill climbing: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HillClimbing_Pacman_From_Scratch.ipynb) [Visualize cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hillclimbing-pacman-from-scratch-1) <!-- code-viz link -->
+- Minimax: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Minimax_Tutorial.ipynb) [cell 2](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-2) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-3) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-4) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-5) <!-- code-viz link -->
+- Connect-4 with alpha-beta: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Connect4_Minimax_AlphaBeta_From_Scratch.ipynb) [Visualize cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-connect4-minimax-alphabeta-from-scratch-1) <!-- code-viz link -->
 
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-2): [cell 2](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-2) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-3) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-4) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-minimax-tutorial-5) <!-- code-viz link -->
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps one running list of "ways this algorithm fails."
 
----
+<details><summary>Speaker notes</summary>
 
----
+Keep that failure list. By the end you will have a short list for each algorithm, and the list is more useful than the algorithm's code when you decide what to use on a new problem.
 
-## Open Colab: Connect-4 Minimax with Alpha–Beta (From Scratch)
+</details>
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Connect4_Minimax_AlphaBeta_From_Scratch.ipynb)
+## Setup
 
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-connect4-minimax-alphabeta-from-scratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-connect4-minimax-alphabeta-from-scratch-1) <!-- code-viz link -->
-
-
-## 0. Environment & Utilities
-
-We will use plain Python for pseudocode-like demonstrations. No internet access is required. The Colab notebooks above provide richer, runnable examples (including a Pacman gridworld for hill climbing and a simple game tree for minimax).
-
----
-
-## Code Cell
 <!-- run: id=cs477-liascript-heuristicsearch-1 viz=env -->
 ```python
 import math
@@ -66,33 +66,17 @@ print("Utilities ready.")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-heuristicsearch-1) <!-- code-viz link -->
 
----
+**Do:** Run this cell first. The later cells reuse it.
 
-# Part I — Hill Climbing
+<details><summary>Speaker notes</summary>
 
-## 1. Problem Setting & Heuristic Landscape
+This only imports a few helpers and fixes the random seed so we all get the same numbers. Later cells depend on it, so run it before anything else.
 
-We assume a search space $ \mathcal{S} $ of states with a **neighbor** relation $ N: \mathcal{S} \to 2^{\mathcal{S}} $ and an **objective/score function** $ f: \mathcal{S} \to \mathbb{R} $ to be **maximized** (for minimization, use $ -f $).
+</details>
 
-**Goal.** Find a state $ s^\* $ such that
-$$
-s^\* \in \arg\max_{s \in \mathcal{S}} f(s).
-$$
+## Hill Climbing: The Idea
 
-**Locality assumption.** We only evaluate neighbors $ N(s) $ of the current state, not the global space.
-
-**Landscape hazards.**
-- **Local maxima:** states whose neighbors are not better, but which are not globally optimal.
-- **Plateaus:** flat regions where many neighbors share the same value.
-- **Ridges:** ascent requires a sequence of lateral moves.
-
----
-
-## 2. Greedy Ascent (Standard Hill Climbing)
-
-At each step, move to the neighbor with the **highest** value if it strictly improves the objective.
-
-### Pseudocode
+We have states, a **neighbor** function, and a score $f(s)$ to maximize. We can only look at the neighbors of where we stand.
 
 ```text
 function HILL-CLIMB(s, f, N):
@@ -102,13 +86,19 @@ function HILL-CLIMB(s, f, N):
         s := s_best
 ```
 
-**Termination.** Stops at a local maximum or a flat plateau where no strict improvement exists.
+Each step costs one evaluation per neighbor. The loop stops when no neighbor is strictly better.
 
-**Time per step.** $ O(\lvert N(s)\rvert) $ evaluations.
+**Discuss:** You are on a foggy mountain and can only see one step in each direction. What strategy are you using? When does it fail?
 
----
+**Do:** Sketch a one-dimensional landscape where this strategy gets stuck. Label the spot.
 
-## Code Cell — Generic Hill Climber
+<details><summary>Speaker notes</summary>
+
+Foggy mountain is the right picture. You always step uphill, and you stop when every direction is down. That could be the summit, or it could be a small bump on the way to the real summit. Three hazards to draw: a local maximum, a plateau where all neighbors are equal, and a ridge where you must go sideways before you can go up.
+
+</details>
+
+## Run It
 
 <!-- run: id=cs477-liascript-heuristicsearch-2 viz=env setup=cs477-liascript-heuristicsearch-1 -->
 ```python
@@ -136,19 +126,36 @@ print("Local optimum:", sol, "value:", f_int(sol))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-heuristicsearch-2) <!-- code-viz link -->
 
----
+**Discuss:** The true peak of this parabola is at $x = 7$, but the function adds $0.05$ at every multiple of 5. Predict where the climber stops from $x = 0$.
 
-## 3. Variants & Remedies
+**Do:** Run it, then change the start to `13` and predict again.
 
-1. **Steepest-Ascent vs. First-Choice.** Evaluate **all** neighbors and pick the best vs. sample neighbors randomly and move to the **first** improvement. First-choice reduces evaluation overhead when $ \lvert N(s)\rvert $ is large.
-2. **Stochastic Hill Climbing.** Select a better neighbor with probability proportional to its value gain.
-3. **Sideways Moves.** Allow $ f(s') = f(s) $ for up to $ k $ steps to cross plateaus; risk of cycling.
-4. **Random-Restart.** Repeat hill climbing from multiple random seeds; expected to find the global optimum in multimodal landscapes as the number of restarts grows.
-5. **Simulated Annealing (connection).** Occasionally accept **worse** moves with probability $ \exp(-\Delta/T) $, where $ T $ is a temperature parameter that decreases over time. Guarantees of global optimality require slow cooling schedules.
+<details><summary>Speaker notes</summary>
 
----
+From 0 the climber walks up: at x equals 5 the bonus makes it a little higher, but 6 and 7 are still higher, so it keeps going and ends at 7. The bonus is too small to trap it. Try making the bump bigger and see what changes. A small bump is a local maximum only if it is bigger than the dip around it.
 
-## Code Cell — First-Choice and Random-Restart
+</details>
+
+## Fixing the Failures
+
+1. **First-choice:** pick neighbors at random and take the first improvement. Cheaper when there are many neighbors.
+2. **Sideways moves:** allow equal-valued moves for up to $k$ steps to cross plateaus. Risk: cycling.
+3. **Random restart:** run again from random starts and keep the best. If one run finds the global optimum with probability $p$, then $r$ runs succeed with probability $1-(1-p)^r$.
+4. **Simulated annealing:** sometimes accept a worse move, with probability $\exp(-\Delta/T)$, where the temperature $T$ falls over time. Slow cooling is needed for a guarantee.
+
+Plain hill climbing is not complete and not optimal. It uses constant extra space.
+
+**Discuss:** Which remedy would you use for a landscape with many separate peaks? Which for a wide flat plateau?
+
+**Do:** Run the next cell and report how often 25 restarts find $x = 7$.
+
+<details><summary>Speaker notes</summary>
+
+Random restart is the simplest fix and often the best one, because it does not need you to understand the landscape. Annealing is the more principled idea: early on it explores, later it settles down. We meet it again in the optimization module.
+
+</details>
+
+## First-Choice and Random Restart
 
 <!-- run: id=cs477-liascript-heuristicsearch-3 viz=env setup=cs477-liascript-heuristicsearch-1,cs477-liascript-heuristicsearch-2 -->
 ```python
@@ -180,142 +187,137 @@ print("RR-HC best:", best, "value:", f_int(best))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-heuristicsearch-3) <!-- code-viz link -->
 
----
+**Do:** Change `restarts` to 1, then to 25, and run each several times. What changes?
 
-## 4. Convergence, Complexity, and Optimality
+<details><summary>Speaker notes</summary>
 
-- **Completeness.** Hill climbing is **not complete**: it can terminate at non-optimal plateaus or local maxima.
-- **Optimality.** Not optimal without exhaustive restarts; **random-restart** improves empirical optimality but provides only probabilistic guarantees.
-- **Time/Space.** Each iteration uses $ O(\lvert N(s)\rvert) $ time and constant space; total time depends on the shape of the landscape and number of restarts.
+On this easy landscape every restart succeeds, so you may not see a difference. That is useful to say out loud: restarts only help when there are several peaks. On a rugged landscape the formula one minus one minus p to the r tells you how many restarts you need.
 
-**Theorem (Plateau trapping).** If $ \exists s \in \mathcal{S} $ with a closed neighborhood in which $ f $ is constant and no strictly better neighbor exists within that neighborhood, standard hill climbing terminates on the plateau when entered.
+</details>
 
-*Proof sketch.* Improvement rule requires $ f(s') > f(s) $ to move; hence no exit if all accessible neighbors share equal value.
+## Hill Climbing on Pacman
 
----
-
-## 5. Heuristics for Pacman (Intuition)
-
-Let $ s $ denote a Pacman grid state with agent position $ p $, remaining food set $ F $, and ghosts $ G $. A typical heuristic combines distances:
+For a Pacman state with position $p$, food set $F$ and ghosts $G$, a heuristic score might be
 
 $$
-h(s) = -\alpha \cdot d(p, \text{nearest food}) \;-\; \beta \cdot |F| \;+\; \gamma \cdot \min_{g \in G} d(p, g),
+h(s) = -\alpha \cdot d(p, \text{nearest food}) - \beta \cdot |F| + \gamma \cdot \min_{g \in G} d(p, g),
 $$
 
-with positive weights $ \alpha, \beta, \gamma $. Hill climbing attempts to **maximize** $ h $, so larger ghost distance and smaller food distance count as improvement.
+with positive weights $\alpha, \beta, \gamma$. We maximize $h$, so closer food, less food left and farther ghosts all count as improvement.
 
----
+**Discuss:** Describe a Pacman position where this score leads the climber into a trap.
 
-# Part II — Minimax (Adversarial Search)
+**Do:** Choose weights that make Pacman cautious, then weights that make it greedy.
 
-## 6. Game Model
+<details><summary>Speaker notes</summary>
 
-A two-player, deterministic, zero-sum, perfect-information game is defined by
-$ (\mathcal{S}, A, P, T, U) $ where
+A classic trap: food is just past a ghost. The score says "ghost far away is good, food close is good," and those pull in opposite directions. The weights decide who wins. This is the first time you see that choosing the score is the real design work.
 
-- $ \mathcal{S} $: states; initial state $ s_0 $.
-- $ A(s) $: actions available at $ s $.
-- $ P(s) \in \{\text{MAX}, \text{MIN}\} $: player to act.
-- $ T(s,a) $: successor function.
-- $ U(s) $: terminal utility for MAX; MIN’s utility is $ -U(s) $.
+</details>
 
-**Assumptions.** Perfect play; both players are rational and minimize/maximize the same scalar utility.
+## Check: Plateaus
 
----
+[[MC]]
+Which variant is most likely to cross a broad plateau without evaluating every neighbor?
+- (x) First-Choice
+- ( ) Steepest-Ascent
+- ( ) Pure Random Walk
+- ( ) Deterministic Gradient with $k=0$
 
-## 7. Minimax Value and Policy
+**Do:** With your team, write the one-line reason for your answer before you look at the options again.
 
-Define the **minimax value** $ V^\*(s) $ recursively:
+<details><summary>Speaker notes</summary>
+
+The answer is first-choice. It samples neighbors and takes the first improvement, so it spends less on evaluation per step. A pure random walk crosses a plateau too, but it also wanders downhill, so it is not a good optimizer.
+
+</details>
+
+## Games: The Minimax Model
+
+Two players, take turns, no chance, everything visible, and one player's gain is the other's loss. MAX wants a large utility $U$, and MIN wants a small one.
+
+The **minimax value** of a state:
+
 $$
-V^\*(s) = \begin{cases}
-U(s), & \text{if } s \text{ is terminal},\\\\
-\max_{a \in A(s)} V^\*(T(s,a)), & \text{if } P(s)=\text{MAX},\\\\
-\min_{a \in A(s)} V^\*(T(s,a)), & \text{if } P(s)=\text{MIN}.\\
+V^*(s) = \begin{cases}
+U(s) & \text{if } s \text{ is terminal} \\
+\max_{a} V^*(T(s,a)) & \text{if MAX moves} \\
+\min_{a} V^*(T(s,a)) & \text{if MIN moves}
 \end{cases}
 $$
 
-The **optimal policy** for MAX at $ s $ selects an action attaining the outer max.
+We assume both players play perfectly. On a tree with branching factor $b$ and depth $d$, minimax looks at $O(b^d)$ nodes.
 
-**Complexity.** On a uniform game tree of branching factor $ b $ and depth $ d $, naive minimax examines $ O(b^d) $ nodes.
+**Discuss:** Why does MAX assume MIN will pick the worst outcome for MAX?
 
----
+**Do:** Write one sentence saying what the value of the root means in plain words.
 
-## Pseudocode — Depth-Limited Minimax
+<details><summary>Speaker notes</summary>
+
+The value at the root is the best score MAX can guarantee against an opponent who plays perfectly. If MIN plays worse, MAX can do better, but never worse. That guarantee is why we assume the worst.
+
+</details>
+
+## Minimax With a Depth Limit
 
 ```text
 function MINIMAX(s, depth, eval):
     if TERMINAL(s) or depth = 0:
         return eval(s)
     if P(s) = MAX:
-        value := -infinity
-        for a in A(s):
-            value := max(value, MINIMAX(T(s,a), depth-1, eval))
-        return value
-    else:  # MIN
-        value := +infinity
-        for a in A(s):
-            value := min(value, MINIMAX(T(s,a), depth-1, eval))
-        return value
+        return max over a of MINIMAX(T(s,a), depth-1, eval)
+    else:
+        return min over a of MINIMAX(T(s,a), depth-1, eval)
 ```
 
-**Evaluation function $ \text{eval}(s) $.** Approximates $ U(s) $ when $ s $ is non-terminal at the depth limit. Design mirrors the domain’s strategic features (material, mobility, threats, etc.).
+We rarely reach the end of a game, so at the depth limit we call an **evaluation function** `eval(s)` that guesses the outcome. A good one is cheap and correlates with the true result. Typical features: material (piece counts), mobility (legal moves), and position (center control, safety).
 
----
+**Discuss:** What happens if `eval` is wrong in a way that always favors MAX?
 
-## 8. Alpha–Beta Pruning
+**Do:** For tic-tac-toe, list three features you would put in `eval` and say which is cheapest to compute.
 
-**Idea.** Track bounds $ \alpha $ (best value for MAX so far on the path) and $ \beta $ (best for MIN). If a node’s value cannot improve its ancestor’s choice, **prune** its subtree.
+<details><summary>Speaker notes</summary>
 
-### Correctness Invariant
+A biased evaluation makes MAX overconfident, so it walks into positions that look good and are not. Search depth and evaluation quality trade off: a deeper search can rescue a mediocre evaluation, and a great evaluation can save depth.
 
-- At any node $ n $ on a path, $ \alpha $ is a lower bound on the achievable value for MAX above $ n $, and $ \beta $ is an upper bound for MIN above $ n $.
-- If at a MAX node we find a child with value $ v \ge \beta $, MIN will avoid this branch earlier; symmetric for MIN when $ v \le \alpha $.
+</details>
 
-### Complexity
+## Alpha-Beta Pruning
 
-With perfect move ordering, alpha–beta reduces time from $ O(b^d) $ to $ O(b^{d/2}) $ in the best case; space remains $ O(d) $ due to depth-first recursion.
-
----
-
-## Pseudocode — Alpha–Beta
+Keep two bounds while searching: $\alpha$, the best value MAX can already get on this path, and $\beta$, the best MIN can already get. If a node cannot change the choice above it, skip its remaining children.
 
 ```text
-function ALPHABETA(s, depth, eval, alpha=-infinity, beta=+infinity):
-    if TERMINAL(s) or depth = 0:
-        return eval(s)
+function ALPHABETA(s, depth, eval, alpha=-inf, beta=+inf):
+    if TERMINAL(s) or depth = 0: return eval(s)
     if P(s) = MAX:
-        value := -infinity
-        for a in ORDERED(A(s)):   # good ordering improves pruning
+        value := -inf
+        for a in ORDERED(A(s)):
             value := max(value, ALPHABETA(T(s,a), depth-1, eval, alpha, beta))
             alpha := max(alpha, value)
-            if alpha >= beta:     # beta-cutoff
-                break
+            if alpha >= beta: break      # beta cutoff
         return value
-    else:  # MIN
-        value := +infinity
+    else:
+        value := +inf
         for a in ORDERED(A(s)):
             value := min(value, ALPHABETA(T(s,a), depth-1, eval, alpha, beta))
             beta := min(beta, value)
-            if alpha >= beta:     # alpha-cutoff
-                break
+            if alpha >= beta: break      # alpha cutoff
         return value
 ```
 
----
+Pruning never changes the root's value, because a pruned branch cannot affect it. With perfect move ordering the time drops from $O(b^d)$ to $O(b^{d/2})$. Space stays $O(d)$. With bad ordering, you get plain minimax.
 
-## 9. Horizon Effect and Quiescence
+**Discuss:** Why does the order we examine moves change how much we prune?
 
-**Horizon effect.** Depth limit may hide imminent tactical events (captures, checks, forced wins).
+**Do:** Write the two cutoff conditions in your own words.
 
-**Quiescence search.** Extend search selectively in **non-quiescent** positions (volatile positions) until a stable evaluation is possible.
+<details><summary>Speaker notes</summary>
 
-**Transposition tables.** Memoize previously evaluated positions to avoid recomputation in games with repeated states.
+Think of MAX at the root who already has a move worth 3. Anything MIN could do below another move that gives MAX 2 or less is irrelevant, because MAX will just take the 3. We stop looking the moment we see that. If we look at the best moves first, we find good bounds early and prune more.
 
----
+</details>
 
-## 10. Worked Micro-Example
-
-We evaluate a small game tree by hand to illustrate alpha–beta cutoffs. Numbers denote returned values from leaves (MAX’s utility).
+## Trace It By Hand
 
 ```text
            MAX
@@ -323,17 +325,12 @@ We evaluate a small game tree by hand to illustrate alpha–beta cutoffs. Number
        MIN     MIN
       / | \   /   \
      3  12 8  2   14
-
-Move ordering: examine left to right.
-- At left MIN: value = min(3,12,8) = 3; alpha becomes max(-inf,3)=3 at root (MAX).
-- At right MIN: with alpha=3 and beta=+inf, first child 2 yields beta=min(+inf,2)=2;
-  since alpha (3) >= beta (2), prune the remaining child 14.
-Final value at root: max(3,2) = 3.
 ```
 
----
-
-## Code Cell — Tiny Minimax Engine (for experimentation)
+1. Left MIN: $\min(3, 12, 8) = 3$. The root now has $\alpha = 3$.
+2. Right MIN: the first child is 2, so $\beta = 2$.
+3. Since $\alpha = 3 \ge \beta = 2$, skip the leaf 14.
+4. Root value: $\max(3, 2) = 3$.
 
 <!-- run: id=cs477-liascript-heuristicsearch-4 viz=env -->
 ```python
@@ -387,174 +384,36 @@ print("AlphaBeta:", alphabeta(tree, depth=2, eval_fn=eval_leaf, max_turn=True))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-heuristicsearch-4) <!-- code-viz link -->
 
----
+**Discuss:** If the right MIN's leaves were `14` then `2`, would we still prune? Why or why not?
 
-## 11. Linking Heuristics to Evaluation Functions
+**Do:** Run the cell and check that both algorithms print the same value. Then reorder the right leaves and predict the result.
 
-For non-terminal states,
-- **Material features** (e.g., piece values in chess, token counts).
-- **Mobility** (number of legal moves).
-- **Positional factors** (control of center, king safety, distance-to-goal, etc.).
+<details><summary>Speaker notes</summary>
 
-**Design principle.** Make $ \text{eval}(s) $ correlate strongly with **expected game outcome** under optimal play, while being cheap to compute. Normalize features to comparable scales and combine linearly or with learned weights.
+With 14 first, beta becomes 14, which is not below alpha of 3, so no cutoff yet. Then 2 arrives, beta drops to 2, and we are done anyway because there are no more leaves. So this ordering prunes nothing. The answer is the same either way, and only the work changes. That is the whole point of alpha-beta.
 
----
+</details>
 
-## 12. Theoretical Guarantees (Highlights)
+## Horizon Effect and Better Search
 
-- **Minimax optimality.** If both players play optimally and the game is finite and deterministic, minimax returns the game-theoretic value.
-- **Alpha–beta correctness.** Pruning preserves the value of the root due to bound propagation invariants; pruned branches cannot influence the root’s value.
-- **Ordering effect.** With perfect ordering, the effective branching factor becomes $ \sqrt{b} $; with poor ordering, alpha–beta can degenerate to plain minimax.
+- **Horizon effect:** a depth limit can hide a capture or a forced win just past the limit.
+- **Quiescence search:** keep searching only the volatile positions (captures, immediate threats) until things calm down.
+- **Transposition table:** remember positions already evaluated, because different move orders reach the same position.
+- **Iterative deepening:** search depth 1, 2, 3, and so on. Use the best line from the last pass to order moves in the next.
 
----
+**Discuss:** Why does iterative deepening cost so little extra? (Recall where most nodes sit in a tree.)
 
-# Part III — Synthesis & Practice
+**Do:** Pick one of the four and describe a game situation where it would help.
 
-## 13. When to Use What?
+<details><summary>Speaker notes</summary>
 
-- **Hill climbing** excels in continuous or combinatorial spaces where local improvements are meaningful and evaluation is cheap; use **random-restart** and **sideways moves** to mitigate local traps.
-- **Minimax** is appropriate for adversarial domains with explicit turn-taking and a clear terminal utility; use **alpha–beta**, **move ordering**, and **quiescence** to search deeper.
+Most of the nodes are at the deepest level, so redoing the shallow levels adds little. And the shallow results give a good first guess for ordering, which makes pruning better. That is why chess programs use iterative deepening even when they know the target depth.
 
----
+</details>
 
-## 14. Exercises
+## Connect-4: Ordering and Evaluation
 
-1. *Hill climbing on plateaus.* Construct a 2D grid landscape with broad flat regions. Compare standard vs. sideways-move hill climbing for varying $ k $. Report success rates and steps-to-convergence.
-2. *Random-restart analysis.* Empirically estimate the probability of finding the global optimum as a function of the number of restarts on a multimodal function (e.g., Rastrigin variants).
-3. *Minimax implementation.* Implement depth-limited minimax with alpha–beta on a simple game (tic-tac-toe with symmetry reduction). Measure node counts with different move orderings.
-4. *Evaluation design.* Propose and test an evaluation function for a connect-four variant. Compare plain minimax vs. alpha–beta with the same depth limit; report pruning statistics.
-5. *Horizon mitigation.* Implement a basic quiescence search that extends only capture moves until no immediate captures remain.
-
----
-
-## 15. Further Reading
-
-- R. S. Sutton and A. G. Barto. *Reinforcement Learning: An Introduction* (for connections between evaluation and policy improvement).
-- S. Russell and P. Norvig. *Artificial Intelligence: A Modern Approach* (chapters on local search and adversarial search).
-
----
-
-## Appendix A — Formal Notes
-
-**Hill climbing as greedy local search.**
-Given a graph $ G=(\mathcal{S},E) $ and $ f: \mathcal{S}\to\mathbb{R} $, the algorithm induces a path $ s_0, s_1, \dots, s_k $ with
-$ s_{i+1} \in \arg\max_{s' \in N(s_i)} f(s') $ and $ f(s_{i+1}) > f(s_i) $ when possible.
-Termination occurs when $ \forall s' \in N(s_k),\ f(s') \le f(s_k) $.
-
-**Alpha–beta pruning bound.**
-Let $ \alpha $ be a lower bound on MAX’s achievable value along the current path, and $ \beta $ an upper bound on MIN’s. If at a MIN node a child returns $ v \le \alpha $, then the parent MIN node will choose a value $ \le v \le \alpha $, which is $ \le $ the value already achievable elsewhere for MAX, so exploration cannot affect the ancestor choice; prune. The MAX case is symmetric.
-
----
-
-## Open Colab Links 
-
-- Hill Climbing: [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HillClimbing_Pacman_From_Scratch.ipynb)
-- Minimax: [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Minimax_Tutorial.ipynb)
-- Alpha Beta Pruning with Minimax using Connect 4: [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Connect4_Minimax_AlphaBeta_From_Scratch.ipynb)
-
----
-
-# Part I Supplement — Hill Climbing (Deep Dive)
-
-## Why Local Search Works (and Fails)
-
-Hill climbing performs **greedy local improvement** by following the gradient of a discrete landscape defined by a neighbor relation $N(s)$ and objective $f(s)$. It is attractive because of **$O(|N(s)|)$ time per step** and **$O(1)$ space**, but it is susceptible to:
-
-- **Local maxima** and **ridges** (requires sequences of lateral moves).
-- **Plateaus** (zero gradient regions).
-- **Noisy objectives** (stochastic evaluations).
-
-**Guarantee.** With strictly improving moves, the algorithm halts at a **1-opt** solution:
-$$
-\forall s' \in N(s_\mathrm{halt}):\ f(s') \le f(s_\mathrm{halt}).
-$$
-
----
-
-## Remedies with Theory Backing
-
-1. **First-Choice Hill Climbing:** reduces evaluation overhead; in large neighborhoods it approximates a random sample of $N(s)$ and succeeds quickly if the **density of improving neighbors** is nontrivial.
-2. **Sideways Moves ($k$-limit):** escape plateaus but risk cycles. Use **tabu memory** (recently visited states) to avoid short cycles.
-3. **Random Restarts:** If global optima occupy nonzero measure in the basin landscape, the success probability after $r$ independent restarts is
-$$
-1-(1-p)^r,
-$$
-where $p$ is the single-run success probability.
-4. **Stochastic Acceptance (Simulated Annealing):** occasional downhill moves with probability $\exp(-\Delta/T)$; with logarithmic cooling and ergodicity, global optimality is guaranteed in the limit.
-
----
-
-## Worked Exercise (Plateau Crossing)
-
-1. Construct a plateau where all $|N(s)|=d$ neighbors have equal value except one “exit” two steps away.  
-2. Compare expected steps for **steepest-ascent**, **first-choice**, and **sideways-$k$** variants.  
-3. Report empirical success over 100 trials.
-
-[[MC]]
-Which variant is most likely to traverse broad plateaus **without** exhaustive neighbor evaluation?
-- (x) First-Choice
-- ( ) Steepest-Ascent
-- ( ) Pure Random Walk
-- ( ) Deterministic Gradient with $k=0$
-
----
-
-# Part II Supplement — Minimax & Alpha–Beta (Deep Dive with Connect‑4)
-
-## From Game Theory to Search
-
-Two-player, zero-sum, perfect-information games admit a **game-theoretic value** defined by
-$$
-V^*(s) = \begin{cases}
-U(s), & \text{terminal} \\
-\max_{a \in A(s)} V^*(T(s,a)), & P(s)=\text{MAX} \\
-\min_{a \in A(s)} V^*(T(s,a)), & P(s)=\text{MIN}.
-\end{cases}
-$$
-
-On a uniform tree with branching factor $b$ and depth $d$, naive minimax evaluates $O(b^d)$ nodes.
-
----
-
-## Alpha–Beta in Practice
-
-Alpha–beta maintains bounds $\alpha$ and $\beta$ that permit **pruning** subtrees that cannot affect the root choice. With **good move ordering**, time shrinks to $O(b^{d/2})$ while space remains $O(d)$.
-
-**Move ordering heuristics** (especially effective in Connect‑4):
-- Prefer **center columns** first (more winning lines).
-- Try **immediate threats** and **forced wins** before neutral moves.
-- Reuse the previous iteration’s **principal variation** (iterative deepening).
-
----
-
-## Evaluation Functions for Connect‑4
-
-Design a fast, informative $\text{eval}(s)$ for nonterminal $s$:
-- **Material:** counts of open 2‑in‑a‑row and 3‑in‑a‑row patterns.
-- **Blocking:** penalties if opponent has immediate 3 with an open 4.
-- **Positional:** center-column weights.
-- **Terminal checks:** detect 4‑in‑a‑row swiftly; return $\pm \infty$ at leaves.
-
-A linear model is common:
-$$
-\text{eval}(s)=w_1\,\Phi_\text{two}(s)+w_2\,\Phi_\text{three}(s)+w_3\,\Phi_\text{center}(s)-w_4\,\Phi_\text{oppThreat}(s).
-$$
-
----
-
-## Notebook Integration: Connect‑4 Minimax + Alpha–Beta
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Connect4_Minimax_AlphaBeta_From_Scratch.ipynb)
-
-This notebook walks through:
-- Board representation and **legal move generation**.
-- Depth‑limited minimax with **alpha–beta pruning**.
-- **Iterative deepening** and **move ordering** strategies.
-- Instrumentation: **node counts**, **prune counts**, and **effective branching factor**.
-
----
-
-## Code Excerpt — Ordering + Alpha–Beta (Illustrative)
+Center columns take part in more winning lines, so try them first:
 
 ```python
 def order_moves(state, moves, player):
@@ -588,43 +447,58 @@ def alphabeta_connect4(state, depth, alpha, beta, maximizing):
         return value, best_move
 ```
 
----
+A fast linear evaluation, using counts of open twos and threes, center control and the opponent's threats:
 
-## Quiescence, Transpositions, and Iterative Deepening
+$$
+\text{eval}(s)=w_1\,\Phi_\text{two}(s)+w_2\,\Phi_\text{three}(s)+w_3\,\Phi_\text{center}(s)-w_4\,\Phi_\text{oppThreat}(s).
+$$
 
-- **Quiescence:** extend only **tactical** nodes (immediate wins/blocks) until calm.  
-- **Transposition Table:** hash positions; store (depth, value, bounds) to avoid recomputation.  
-- **Iterative Deepening:** search depth $1,2,\dots,d$; reuse best line (PV) to improve ordering.
+Check for four in a row first and return $\pm\infty$ at a win or loss. Other orderings to try first: immediate threats and forced wins.
+
+**Discuss:** Why is center control worth so much, both for search speed and for evaluation accuracy?
+
+**Do:** In the Colab, count nodes and prunes with center-first ordering and with random ordering at the same depth. Report the speedup.
+
+<details><summary>Speaker notes</summary>
+
+Center-first works for two reasons. The center column sits on more possible fours, so good moves tend to be there, and good moves first means more cutoffs. When you report your counts, also compute the effective branching factor, the nth root of the node count for depth n. You should see it fall with good ordering.
+
+</details>
+
+## Check: Move Ordering
 
 [[MC]]
-Which technique primarily **improves move ordering** for deeper alpha–beta searches?
+Which technique mainly **improves move ordering** for deeper alpha-beta searches?
 - ( ) Quiescence
-- (x) Iterative deepening with PV reordering
+- (x) Iterative deepening with principal-variation reordering
 - ( ) Transposition tables
 - ( ) Aspiration windows
 
----
+**Do:** Choose which of the two (hill climbing, minimax) you would try first on a new problem, and write your reason.
 
-## Measuring Search Efficiency (Activity)
+<details><summary>Speaker notes</summary>
 
-Instrument your Colab with counters:
-1. Number of nodes expanded per depth.
-2. Number of prunes (alpha/beta cutoffs).
-3. Effective branching factor $\hat{b} = N^{1/d}$.
+Iterative deepening gives you the best line from the previous pass, which you try first in the next pass. Hill climbing fits a one-player problem where local improvements make sense and evaluations are cheap. Minimax fits turn-taking with an opponent and a clear end utility. Alpha-beta, ordering and quiescence let you search deeper.
 
-**Exercise.** Compare **center-first ordering** vs. **random ordering** at the same depth; report speedup and PV stability.
+</details>
 
----
+## Practice and Reading
 
-## Discussion Prompt
+Try these after class:
 
-> In Connect‑4, why is center control disproportionately valuable for search efficiency and evaluation accuracy?
+1. **Plateaus:** build a grid landscape with broad flat regions. Compare standard and sideways-move hill climbing for several $k$. Report success rate and steps.
+2. **Restarts:** estimate the chance of finding the global optimum as the number of restarts grows, on a function with many peaks.
+3. **Minimax:** write depth-limited alpha-beta for tic-tac-toe. Count nodes under different move orderings.
+4. **Evaluation:** design and test an evaluation for a Connect-4 variant. Compare minimax and alpha-beta at the same depth.
+5. **Horizon:** add a quiescence search that extends only capture moves.
 
----
+**Reading:**
 
-# Part III Supplement — Synthesis & Practice Enhancements
+- S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, chapters on local search and adversarial search.
+- R. S. Sutton and A. G. Barto, *Reinforcement Learning: An Introduction*, for the link between evaluation and policy improvement.
 
-- **When to Use Local vs. Adversarial Search:** Map problems (TSP neighborhood search) vs. games (Connect‑4).  
-- **Hybridization:** Use **local search** to tune evaluation weights used by minimax.  
-- **Empirical Protocol:** fix seeds, count nodes, plot depth vs. nodes on log-scale; verify $O(b^{d/2})$ behavior with improved ordering.
+<details><summary>Speaker notes</summary>
 
+If you only do two, do the plateau exercise and the node-count comparison. They are the two that show you something you cannot get by reading.
+
+</details>
