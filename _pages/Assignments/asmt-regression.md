@@ -190,8 +190,8 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    \boldsymbol{\theta}^* = (\tilde{X}^\top \tilde{X})^{-1}\tilde{X}^\top \mathbf{y},
    $$
 
-   where $\tilde{X} = [\mathbf{1}\;X]$. Check your coefficients against the library's. Then fit the same model by gradient descent, plot the MSE versus iteration loss curve, and report which learning rate gave the best curve. Try several.
-4. Fit the library version (`LinearRegression`), adding scaled polynomial terms only if your data is nonlinear, with a switch to turn scaling on or off. Then fit Ridge and Lasso over $\lambda \in \{10^{-3}, 10^{-2}, 10^{-1}, 1, 10\}$. Compare coefficients, predictions, and train and test RMSE for every configuration, and say why you used polynomial terms or why you did not.
+   where $$\tilde{X} = [\mathbf{1}\;X]$$. Check your coefficients against the library's. Then fit the same model by gradient descent, plot the MSE versus iteration loss curve, and report which learning rate gave the best curve. Try several.
+4. Fit the library version (`LinearRegression`), adding scaled polynomial terms only if your data is nonlinear, with a switch to turn scaling on or off. Then fit Ridge and Lasso over $$\lambda \in \{10^{-3}, 10^{-2}, 10^{-1}, 1, 10\}$$. Compare coefficients, predictions, and train and test RMSE for every configuration, and say why you used polynomial terms or why you did not.
 5. Report train and test RMSE and R-squared, and plot residuals versus fitted values. Comment on any structure you see: a pattern in the residuals tells you what the model is missing.
 6. Fit logistic regression from scratch with the sigmoid and binary cross-entropy loss:
 
@@ -215,7 +215,7 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
 
 Submit one ZIP file on Canvas. It holds your one or two notebooks (clearly labeled for the regression and the classification task) and your report as a PDF. Name files clearly and use the same naming convention throughout; this page requires no particular names.
 
-1. One or two Jupyter notebooks (`.ipynb`) with clean, commented code, markdown explanations, and plots of metrics versus hyperparameters ($\lambda$, $\alpha$), loss curves, ROC curves, and residual plots.
+1. One or two Jupyter notebooks (`.ipynb`) with clean, commented code, markdown explanations, and plots of metrics versus hyperparameters ($$\lambda$$, $$\alpha$$), loss curves, ROC curves, and residual plots.
 2. A roughly two page report (PDF) with the dataset rationale, modeling choices, evaluation results, and key insights.
 3. A short list of your software versions (run `pip freeze` on what you used, or copy the versions from your notebook's first cell).
 4. A small data file only if the notebook cannot download your dataset. Do not include large datasets, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`).
