@@ -1,7 +1,7 @@
 ---
 layout: assignment
 permalink: Assignments/ReinforcementLearning
-title: "Assignment: Reinforcement Learning — From Scratch, with Libraries, and a Creative Challenge"
+title: "Assignment: Reinforcement Learning - From Scratch, with Libraries, and a Creative Challenge"
 
 info:
   points: 100
@@ -11,7 +11,10 @@ info:
     - Use a library environment (e.g., Gymnasium) with a baseline RL agent.
     - Analyze exploration, convergence, and policy quality with clear metrics.
     - Complete a scaffolded creative RL mini-project.
-  purpose: "This assignment develops practical proficiency with Reinforcement Learning, connecting Bellman equations to working agents. You will code tabular algorithms, then use libraries for scaled tasks, and finally solve a small creative problem."
+  purpose: "To connect the Bellman equations to working agents: code Value Iteration and Q-Learning from scratch, train an agent in a library environment, and then improve an agent on a small problem of your own."
+  tilt:
+    task: "Build Value Iteration and Q-Learning on a gridworld, train a Gymnasium agent, then tune and analyze a warehouse robot."
+    criteria: "I look for agents that converge to the policy value iteration finds, plots you refer to in words, and an analysis that ties each claim to your own numbers."
   concepts:
     - Markov Decision Processes (MDPs), policies, returns
     - Bellman expectation/optimality equations and contraction
@@ -55,111 +58,111 @@ info:
         three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
     - weight: 5
-      description: "Stage 1.1: 4x4 gridworld definition"
-      preemerging: "Your submission gives the gridworld (states, actions, terminals, step cost and transitions) only in part, and it is missing a plot or printout of the grid."
-      beginning: "Your submission gives the gridworld (states, actions, terminals, step cost and transitions), but it is unclear or incorrect on a plot or printout of the grid."
-      progressing: "Your submission gives the gridworld (states, actions, terminals, step cost and transitions) with a plot or printout of the grid, with one small gap."
-      proficient: "Your submission gives the gridworld (states, actions, terminals, step cost and transitions) with a plot or printout of the grid, and you say why you chose it."
+      description: "Stage 1.1: 4x4 gridworld (states, actions, terminals, step cost, transitions) and a printout or plot"
+      preemerging: "The gridworld is defined only in part."
+      beginning: "All parts are defined, but one is wrong or the grid is not shown."
+      progressing: "Defined and shown, with one small gap."
+      proficient: "Defined and shown, and you say why you chose it."
     - weight: 10
-      description: "Stage 1.2: value iteration, convergence check and policy arrows"
-      preemerging: "Your figure for the value iteration convergence (max change per sweep) and the policy arrows is missing, or has no axis labels or legend."
-      beginning: "Your figure for the value iteration convergence (max change per sweep) and the policy arrows is labeled but does not show a falling delta and arrows that point toward the terminal rewards."
-      progressing: "Your figure for the value iteration convergence (max change per sweep) and the policy arrows is labeled and shows a falling delta and arrows that point toward the terminal rewards, with one unclear part."
-      proficient: "Your figure for the value iteration convergence (max change per sweep) and the policy arrows is labeled, shows a falling delta and arrows that point toward the terminal rewards, and your written discussion refers to it."
+      description: "Stage 1.2: value iteration, with a figure of the convergence (max change per sweep) and the policy arrows"
+      preemerging: "Missing, or no axis labels or legend."
+      beginning: "Labeled, but does not show a falling delta and arrows that point toward the terminal rewards."
+      progressing: "Labeled and shows a falling delta and arrows that point toward the terminal rewards, with one unclear part."
+      proficient: "Labeled, shows a falling delta and arrows that point toward the terminal rewards, and your write-up refers to it."
     - weight: 10
-      description: "Stage 2: tabular Q-learning with epsilon-greedy exploration and comparison with value iteration"
-      preemerging: "Your code for the Q-learning loop is incomplete or does not run."
-      beginning: "Your code for the Q-learning loop runs but gives wrong results when checked against the optimal policy from value iteration, with the number of episodes needed for near-optimal returns reported, or you hardcoded the answer."
-      progressing: "Your code for the Q-learning loop runs and gives correct results when checked against the optimal policy from value iteration, with the number of episodes needed for near-optimal returns reported, with one small defect or missing check."
-      proficient: "Your code for the Q-learning loop runs and gives correct results when checked against the optimal policy from value iteration, with the number of episodes needed for near-optimal returns reported, and your submission shows how you verified it."
+      description: "Stage 2: tabular Q-learning with epsilon-greedy exploration, compared with value iteration"
+      preemerging: "Incomplete or does not run."
+      beginning: "Runs, but fails the optimal-policy check against value iteration (with the episodes needed for near-optimal returns reported), or is hardcoded."
+      progressing: "Runs and passes the optimal-policy check against value iteration (with the episodes needed for near-optimal returns reported), with one small defect."
+      proficient: "Runs, passes the optimal-policy check against value iteration (with the episodes needed for near-optimal returns reported), and your notebook shows how you checked."
     - weight: 8
-      description: "Stage 3: FrozenLake-v1 (or a stated local substitute) with moving-average return and tuning"
-      preemerging: "Your figure for the moving-average return curve is missing, or has no axis labels or legend."
-      beginning: "Your figure for the moving-average return curve is labeled but does not show the effect of the exploration and learning rates you adjusted."
-      progressing: "Your figure for the moving-average return curve is labeled and shows the effect of the exploration and learning rates you adjusted, with one unclear part."
-      proficient: "Your figure for the moving-average return curve is labeled, shows the effect of the exploration and learning rates you adjusted, and your written discussion refers to it."
+      description: "Stage 3: FrozenLake-v1 (or a stated local substitute), with the moving-average return curve and tuning"
+      preemerging: "Missing, or no axis labels or legend."
+      beginning: "Labeled, but does not show the effect of the exploration and learning rates you adjusted."
+      progressing: "Labeled and shows the effect of the exploration and learning rates you adjusted, with one unclear part."
+      proficient: "Labeled, shows the effect of the exploration and learning rates you adjusted, and your write-up refers to it."
     - weight: 7
       description: "Stage 4.1 and 4.2: warehouse environment and Q-learning scaffold completed"
-      preemerging: "Your code for the warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent is incomplete or does not run."
-      beginning: "Your code for the warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs but gives wrong results when checked against a trained agent that completes a delivery, or you hardcoded the answer."
-      progressing: "Your code for the warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs and gives correct results when checked against a trained agent that completes a delivery, with one small defect or missing check."
-      proficient: "Your code for the warehouse grid with moving hazards, pickup and drop-off rewards, and the Q-learning agent runs and gives correct results when checked against a trained agent that completes a delivery, and your submission shows how you verified it."
+      preemerging: "Incomplete or does not run."
+      beginning: "Runs, but fails the delivery check (a trained agent completes a delivery), or is hardcoded."
+      progressing: "Runs and passes the delivery check (a trained agent completes a delivery), with one small defect."
+      proficient: "Runs, passes the delivery check (a trained agent completes a delivery), and your notebook shows how you checked."
     - weight: 6
-      description: "Stage 4.3: reward shaping and hazards without reward hacking"
-      preemerging: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the reward and hazard changes (what you changed, the sample efficiency effect, and why it is not reward hacking) cites specific results, explains the cause, and says what you would change or test next."
+      description: "Stage 4.3: reward shaping and hazards: what you changed, the effect on sample efficiency, and why it is not reward hacking"
+      preemerging: "A sentence or two with no evidence from your results."
+      beginning: "Describes your results but names no plot, table or number from your run."
+      progressing: "Cites specific numbers or plots from your run and explains the cause."
+      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 7
-      description: "Stage 4.3: epsilon-greedy versus softmax exploration with visitation heatmaps"
-      preemerging: "Your figure for the state visitation heatmaps for both exploration methods is missing, or has no axis labels or legend."
-      beginning: "Your figure for the state visitation heatmaps for both exploration methods is labeled but does not show a comparison of how each explores."
-      progressing: "Your figure for the state visitation heatmaps for both exploration methods is labeled and shows a comparison of how each explores, with one unclear part."
-      proficient: "Your figure for the state visitation heatmaps for both exploration methods is labeled, shows a comparison of how each explores, and your written discussion refers to it."
+      description: "Stage 4.3: epsilon-greedy versus softmax exploration, with a state visitation heatmap for each"
+      preemerging: "Missing, or no axis labels or legend."
+      beginning: "Labeled, but does not show how each method explores."
+      progressing: "Labeled and shows how each method explores, with one unclear part."
+      proficient: "Labeled, shows how each method explores, and your write-up refers to it."
     - weight: 7
-      description: "Stage 4.3: ablation over alpha, gamma and hazard dynamics"
-      preemerging: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the ablation (several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality) cites specific results, explains the cause, and says what you would change or test next."
+      description: "Stage 4.3: ablation over several values of alpha, gamma and the hazard dynamics, with the effect on convergence and final policy quality"
+      preemerging: "A sentence or two with no evidence from your results."
+      beginning: "Describes your results but names no plot, table or number from your run."
+      progressing: "Cites specific numbers or plots from your run and explains the cause."
+      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 4
-      description: "Stage 4.3: greedy policy visualization for carrying and not carrying"
-      preemerging: "Your figure for the rendered greedy policy over the grid for the carrying and not-carrying cases is missing, or has no axis labels or legend."
-      beginning: "Your figure for the rendered greedy policy over the grid for the carrying and not-carrying cases is labeled but does not show an arrow in every cell."
-      progressing: "Your figure for the rendered greedy policy over the grid for the carrying and not-carrying cases is labeled and shows an arrow in every cell, with one unclear part."
-      proficient: "Your figure for the rendered greedy policy over the grid for the carrying and not-carrying cases is labeled, shows an arrow in every cell, and your written discussion refers to it."
+      description: "Stage 4.3: greedy policy drawn over the grid for carrying and not carrying"
+      preemerging: "Missing, or no axis labels or legend."
+      beginning: "Labeled, but does not show an arrow in every cell."
+      progressing: "Labeled and shows an arrow in every cell, with one unclear part."
+      proficient: "Labeled, shows an arrow in every cell, and your write-up refers to it."
     - weight: 4
       description: "Short analysis (2 to 3 pages) of the creative project with ablations"
-      preemerging: "Your written analysis of the creative project is a sentence or two with no evidence from your own results."
-      beginning: "Your written analysis of the creative project describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your written analysis of the creative project cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your written analysis of the creative project cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two with no evidence from your results."
+      beginning: "Describes your results but names no plot, table or number from your run."
+      progressing: "Cites specific numbers or plots from your run and explains the cause."
+      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 3
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Submission logistics"
-      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
-      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
-      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
-      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+      preemerging: "Wrong place or format, or split across several submissions."
+      beginning: "Right place, but a wrong file type, several submissions, or links that do not open."
+      progressing: "One submission with the right file types, with one broken link."
+      proficient: "One submission on Canvas, right file types, every link opens."
     - weight: 4
-      description: "Documentation"
-      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
-      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
+      description: "Documented"
+      preemerging: "Almost no comments or notes."
+      beginning: "Some comments, but a reader cannot tell how to run it."
       progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
-      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
     - weight: 3
       description: "All required files included"
-      preemerging: "More than half of the items in What to Turn In are missing."
-      beginning: "One or two required items are missing, empty, or will not open."
-      progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook or scripts (Value Iteration and Q-Learning, Gymnasium results or a local substitute, and the warehouse project), the plots, and the 2 to 3 page analysis."
+      preemerging: "More than half of the items are missing."
+      beginning: "One or two items are missing, empty, or will not open."
+      progressing: "Every item is present, but one is incomplete."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook or scripts (Value Iteration and Q-Learning, the Gymnasium results or a local substitute, and the warehouse project), the plots, and the 2 to 3 page analysis."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
-      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      preemerging: "Build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "Several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, old versions)."
       progressing: "One or two stray files that do not affect the work."
-      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+      proficient: "Only the required items, with no checkpoints, caches, environments, data dumps, old copies or secrets."
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
       beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
       progressing: "A clear structure with one inconsistency."
       proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
     - weight: 3
-      description: "Naming"
-      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
-      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
-      progressing: "The names the assignment specifies are followed (for example V, Q, policy, gamma, alpha, epsilon, episode), and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names the assignment specifies are followed (for example V, Q, policy, gamma, alpha, epsilon, episode), and any other names are clear and use one convention throughout. No particular convention is required."
+      description: "Properly named"
+      preemerging: "Default or unclear names (Untitled.ipynb, final2.py, x1), and the specified names are not used."
+      beginning: "Some names are clear, but others are generic or the style changes from file to file."
+      progressing: "The names the assignment specifies are followed (V, Q, policy, gamma, alpha, epsilon, episode). Files say whose work they are and which assignment, in the same convention as your other course files, and any other names are clear and consistent. One exception."
+      proficient: "The names the assignment specifies are followed (V, Q, policy, gamma, alpha, epsilon, episode). Files say whose work they are and which assignment, in the same convention as your other course files, and any other names are clear and consistent."
     - weight: 10
       description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
+      preemerging: "No sign the feedback was read."
+      beginning: "The feedback is mentioned, but little changes."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
       proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
@@ -169,13 +172,13 @@ tags:
   - exploration
 ---
 
-# Overview
+## What to Do
 
-In Reinforcement Learning (RL), an **agent** interacts with an **environment** modeled as an MDP and seeks a policy maximizing expected return. You will implement **Value Iteration** and **Q-Learning** from scratch, then use a **library environment** (e.g., Gymnasium) to benchmark a baseline agent. Finally, you will complete a **creative challenge** that requires design decisions and analysis.
+Work in one notebook and run the stages in order. In RL, an **agent** acts in an **environment** (an MDP) and learns a policy that maximizes its expected return. Set a random seed (for example `np.random.seed(0)`) and list your library versions in the first cell.
 
----
+### Stage 0: Setup
 
-## Stage 0 — Setup
+Paste this into your first cell. Gymnasium (`pip install gymnasium`) is only for Stage 3; if it will not install, use a simple environment you write yourself and say so.
 
 ```python
 import numpy as np
@@ -184,7 +187,6 @@ from dataclasses import dataclass
 np.set_printoptions(precision=4, suppress=True)
 ```
 
-(Optional libraries for Stage 3):
 ```python
 # You may need: pip install gymnasium
 try:
@@ -192,21 +194,18 @@ try:
     HAS_GYM = True
 except Exception as e:
     HAS_GYM = False
-    print("Gymnasium not available; you can still complete Stages 1–2.")
+    print("Gymnasium not available; you can still complete Stages 1-2.")
 ```
 
----
+### Stage 1: Value Iteration on a gridworld
 
-## Stage 1 — From Scratch: Value Iteration on a Toy Gridworld
+An MDP is $$(\mathcal{S}, \mathcal{A}, P, R, \gamma)$$ with discount $$\gamma\in[0,1)$$. Value iteration repeats the **Bellman optimality** update until the values stop changing:
 
-Let an MDP be $$(\mathcal{S}, \mathcal{A}, P, R, \gamma)$$ with discount $$\gamma\in[0,1)$$. The **Bellman optimality** update is
 $$
 V_{k+1}(s) \leftarrow \max_{a\in\mathcal{A}} \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V_k(s') \Big].
 $$
 
-### 1.1 Gridworld Definition
-
-We define a $$4\times4$$ grid with terminal states and a step cost.
+1. Read the 4x4 gridworld. Which states are terminal, and what does a step cost? Print or plot the grid.
 
 ```python
 @dataclass
@@ -236,7 +235,7 @@ class Gridworld:
         return s2, r
 ```
 
-### 1.2 Value Iteration
+2. Run value iteration, plot the largest change per sweep (`delta`), and draw the greedy policy as arrows. `delta` should fall, and the arrows should point toward the terminal states.
 
 ```python
 def value_iteration(env: Gridworld, theta=1e-6):
@@ -270,18 +269,15 @@ print("V* (reshape):\n", V_star.reshape(env.H, env.W))
 print("π* (0=U,1=R,2=D,3=L):\n", pi_star.reshape(env.H, env.W))
 ```
 
-**Checkpoint:** Verify $$\lVert V_{k+1}-V_k \rVert_\infty$$ decreases and the policy arrows point toward terminal rewards.
+### Stage 2: Tabular Q-Learning
 
----
+Q-Learning learns $$Q^*(s,a)$$ from samples, without knowing $$P$$ or $$R$$:
 
-## Stage 2 — From Scratch: Tabular Q-Learning
-
-Q-Learning learns $Q^*(s,a)$ from samples without knowing $P$ or $R$:
 $$
 Q(s,a) \leftarrow Q(s,a) + \alpha \Big[ r + \gamma\max_{a'} Q(s',a') - Q(s,a) \Big].
 $$
 
-We run episodes on the same gridworld using \(\epsilon\)-greedy exploration.
+1. Run it on the same gridworld with \(\epsilon\)-greedy exploration.
 
 ```python
 def run_q_learning(env: Gridworld, episodes=5000, alpha=0.1, gamma=0.95, eps_start=1.0, eps_end=0.05, eps_decay=0.995):
@@ -313,13 +309,11 @@ print("Policy from Q-Learning (reshaped):\n", pi_q.reshape(env.H, env.W))
 plt.plot(ret, alpha=0.6); plt.title("Episode Return (Q-Learning)"); plt.xlabel("Episode"); plt.ylabel("Return"); plt.show()
 ```
 
-**Checkpoint:** Compare $$\pi^*$$ from Value Iteration to the learned policy from Q-Learning. How many episodes are needed for near-optimal returns?
+2. Compare the learned policy to $$\pi^*$$. How many episodes does it take to reach near-optimal returns? Report that number.
 
----
+### Stage 3: A library environment (FrozenLake-v1)
 
-## Stage 3 — Library Baseline: Gymnasium Environment (FrozenLake-v1)
-
-Train a simple tabular Q-Learning agent on **FrozenLake-v1** (slippery), if Gymnasium is available.
+1. Train a tabular Q-Learning agent on the slippery FrozenLake.
 
 ```python
 if HAS_GYM:
@@ -354,15 +348,13 @@ else:
     print("Gymnasium not available; skip this stage or replace with another local environment.")
 ```
 
-**Checkpoint:** Report the moving-average return; adjust exploration and learning rates to improve stability.
+2. Report the moving-average return. Change the exploration and learning rates, plot what happens, and say which setting is most stable.
 
----
+### Stage 4: Creative mini-project, a warehouse robot
 
-## Stage 4 — Creative Mini-Project (Scaffold): **Warehouse Robot Navigator**
+A robot picks up an item and drops it off while hazards move across the grid. You shape the rewards, train the agent, and study how it learns.
 
-Design a small **warehouse grid** with moving hazards and a pickup/dropoff task. You will define the MDP, implement the reward structure, and train a Q-Learning agent. Instrument your code to analyze learning dynamics.
-
-### 4.1 Environment Scaffold
+1. Read the environment. Where do the hazards move, and when does an episode end?
 
 ```python
 @dataclass
@@ -430,7 +422,7 @@ class Warehouse:
         return 6
 ```
 
-### 4.2 Q-Learning Scaffold
+2. Train the agent and plot its moving-average return.
 
 ```python
 def train_warehouse(episodes=5000, alpha=0.2, gamma=0.99, eps_start=1.0, eps_end=0.05, eps_decay=0.999):
@@ -460,28 +452,37 @@ def train_warehouse(episodes=5000, alpha=0.2, gamma=0.99, eps_start=1.0, eps_end
 
 Qw, Rw = train_warehouse()
 plt.plot(np.convolve(Rw, np.ones(100)/100, mode="valid"))
-plt.title("Warehouse Navigator — Moving Avg Return")
+plt.title("Warehouse Navigator - Moving Avg Return")
 plt.xlabel("Episode"); plt.ylabel("Avg Return"); plt.show()
 ```
 
-### 4.3 Your Tasks
-
-1. **Shaping & Hazards.** Adjust rewards (pickup/drop/penalty) and hazard motion to improve sample efficiency without reward hacking.  
-2. **Exploration.** Compare \(\epsilon\)-greedy vs. softmax exploration; plot state visitation heatmaps.  
-3. **Ablation.** Vary $$\alpha$$, $$\gamma$$, and hazard dynamics; quantify effects on convergence and final policy quality.  
-4. **Policy Visualization.** Render the greedy policy over the grid for carrying/not-carrying.  
-5. **Stretch.** Replace Q-Learning with **SARSA** and compare stability.
-
----
+3. Do these tasks, and back every claim with a plot, table, or number from your run.
+   1. **Shaping and hazards.** Change the rewards and the hazard motion to learn faster, without reward hacking (scoring points in a way you did not intend).
+   2. **Exploration.** Compare \(\epsilon\)-greedy and softmax, with a state visitation heatmap for each.
+   3. **Ablation.** Vary $$\alpha$$, $$\gamma$$, and the hazard dynamics, and measure the effect on convergence and final policy quality.
+   4. **Policy view.** Draw the greedy policy over the grid, once carrying and once not carrying.
+   5. **Stretch (optional).** Replace Q-Learning with **SARSA** and compare stability.
+4. Write a short analysis (2 to 3 pages): what you changed, what the ablations showed, and what you would try next.
+5. Submit a first draft by its due date and use its feedback in your final draft.
 
 ## What to Turn In
 
-1. A notebook or scripts implementing **Value Iteration** and **Q-Learning** from scratch (Stages 1–2).  
-2. Results for the **Gymnasium** task (Stage 3), or a substitute local environment if Gymnasium is unavailable.  
-3. For the **creative project** (Stage 4): code, plots (returns, visitation), and a short analysis (2–3 pages) with ablations.  
-4. Reproducibility: random seeds, hyperparameters, and clear documentation.
-5. Submit everything as one ZIP file on the course Learning Management System (Canvas). Submit one ZIP per student.
-6. Name files clearly and use the same naming convention throughout. This page requires no particular names.
-7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+Submit one ZIP on Canvas per student. Name files so they say whose work they are and which assignment, in the same convention as your other course files. It holds:
 
----
+1. A notebook or scripts with **Value Iteration** and **Q-Learning** from scratch (Stages 1-2).
+2. Your Gymnasium results (Stage 3), or the local environment you used instead.
+3. The warehouse project (Stage 4): code, plots (returns, visitation), and the 2 to 3 page analysis with ablations.
+4. Seeds, hyperparameters, and library versions, with clear comments.
+
+Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). In a Git repository, add a `.gitignore` for them.
+
+## How It Is Graded
+
+The rubric has a row for each stage and each part of the analysis, then rows for timing, files, and use of the first-draft feedback.
+
+## Self-Check
+
+- [ ] `delta` falls and the arrows point toward the terminal states.
+- [ ] Your Q-Learning policy is close to the value iteration policy, and you report the episode count.
+- [ ] Every plot has axis labels and a legend, and your write-up refers to it.
+- [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
