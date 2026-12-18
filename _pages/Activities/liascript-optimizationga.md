@@ -55,7 +55,7 @@ You are on a foggy mountainside. You cannot see the summit, only the slope under
 
 <details><summary>Speaker notes</summary>
 
-The local maximum is the sneaky one, because from where you stand it looks exactly like the top. Every fix we study is a way out of these traps: random restarts, simulated annealing's willingness to go downhill, and the population of a GA.
+Give people a minute and take a few votes before saying anything. Ask each voter what they would see or feel while standing there. Then tie the traps to the fixes we study: random restarts, simulated annealing's willingness to go downhill, and the population of a GA.
 
 </details>
 
@@ -80,7 +80,7 @@ Hill climbing in four steps:
 
 <details><summary>Speaker notes</summary>
 
-Ten items gives 10 neighbors. The neighbor rule is your design choice, and it decides how the landscape looks. Simulated annealing and other variants come back in the Heuristic Search module.
+Let students count on paper first. Listen for people who count pairs or subsets instead of single flips, and ask them what rule they used. Stress that the neighbor rule is a design choice that decides how the landscape looks. Simulated annealing and other variants come back in the Heuristic Search module.
 
 </details>
 
@@ -100,7 +100,7 @@ A GA keeps a **population** of candidates, not just one, and improves it with op
 
 <details><summary>Speaker notes</summary>
 
-Crossover makes the big jumps. Mutation makes small local changes, and it is the only way to bring back a bit value that has vanished from the whole population. Selection pushes toward the good, and mutation pushes toward the new. Hold on to that tension.
+Ask for answers in pairs, then ask each pair to justify one operator. Push on the word "jump": how far does a child land from its parents? Ask what happens to a bit value that no one in the population carries. Hold on to the tension between selection and mutation for later slides.
 
 </details>
 
@@ -117,7 +117,7 @@ Crossover makes the big jumps. Mutation makes small local changes, and it is the
 
 <details><summary>Speaker notes</summary>
 
-Randomness appears in four places: the initial population, the selection draw, the crossover cut point, and mutation. That is why we report averages over many seeds.
+Collect sticky notes and compare. Ask who found more than one step, and have them point to the step. Connect the count to why we report averages over many seeds.
 
 </details>
 
@@ -138,7 +138,7 @@ The total fitness is $169 + 576 + 64 + 361 = 1170$. For **roulette-wheel selecti
 
 <details><summary>Speaker notes</summary>
 
-Individual 2 owns 49 percent of the wheel, so it will usually be drawn about twice in four spins. Individual 3 owns 6 percent, so it will often vanish, but not always. Nothing is certain, and that randomness preserves diversity. Suppose we draw parents 1 and 2, and parents 2 and 4.
+Have students vote on both questions before you discuss them. Listen for the idea that a low share is a small chance, not zero. Ask how this differs from always keeping the top two. Then announce the spins for the next slide: parents 1 and 2, and parents 2 and 4.
 
 </details>
 
@@ -155,7 +155,7 @@ Individual 2 owns 49 percent of the wheel, so it will usually be drawn about twi
 
 <details><summary>Speaker notes</summary>
 
-Child B beat both of its parents, 625 against 169 and 576. That is the magic of crossover: it joins the high-order bits of one parent to the low-order bits of the other. Short high-fitness patterns, called building blocks, tend to spread. For the Do, the children are `11011` (x equals 27, fitness 729) and `10000` (x equals 16, fitness 256). After a few generations the population heads toward `11111`, which is 31, fitness 961.
+Point out that child B scores higher than both of its parents, then ask why. Let students do the Do on paper and check each other's children, then ask for the fitness values. Watch for the cut placed after the wrong bit, and for students who forget to convert the children to x before squaring. Ask what the best possible chromosome is and whether crossover alone can reach it. Mention that short high-fitness patterns, called building blocks, tend to spread.
 
 </details>
 
@@ -200,7 +200,7 @@ print("final best:", max(pop, key=fitness), "fitness", fitness(max(pop, key=fitn
 
 <details><summary>Speaker notes</summary>
 
-With these settings the run reaches 20 out of 20 within 10 generations. That is quick, because this problem, called OneMax, is easy. Selection and crossover do the early work. With `P_MUT` at 0.2, the best fitness stalls near 18, because mutation destroys good solutions faster than selection can keep them. That is the exploration and exploitation tension in one number. Now run the GA notebook and read its visualization.
+Collect written predictions before anyone runs the code. After the first run, compare predictions with the printed generations and ask what made the problem easy. Have students record what the second run does, and ask them to explain the difference in terms of exploration and exploitation. Then move to the GA notebook and read its visualization.
 
 </details>
 
@@ -216,7 +216,7 @@ With these settings the run reaches 20 out of 20 within 10 generations. That is 
 
 <details><summary>Speaker notes</summary>
 
-Raise mutation or inject random individuals. A population of clones has stopped exploring, so crossover just recombines copies of the same thing.
+Have students pick one choice and defend it to a neighbor. Ask what crossover does when both parents are the same. Watch for the answer "larger tournament", and ask what that does to selection pressure.
 
 </details>
 
@@ -262,6 +262,6 @@ Your GA's population becomes nearly identical after 5 generations and stops impr
 
 <details><summary>Speaker notes</summary>
 
-Take the quiz first, then the discussion. The staff schedule question is the important one: the GA will find exactly what you ask for. If you forget fairness, rest days or preferences, the GA will happily violate them. Encoding a concern means adding it to the fitness, often as a penalty.
+Take the quiz first, then the discussion. Give the staff schedule question the most time. Ask students to name stakeholders (staff, managers, customers) and what each would want. Then ask where each concern would go in the algorithm. Link back to the fitness shaping slide.
 
 </details>
