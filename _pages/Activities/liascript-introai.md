@@ -61,7 +61,7 @@ A chess program that looks ahead ten moves is doing *search*. A program that pre
 
 <details><summary>Speaker notes</summary>
 
-A chatbot is mostly learning, but many of them also search, for example when they sample several answers and pick the best. Hold that thought until the language models module near the end of the term.
+Take a few opinions from teams, then ask what evidence each would need. Listen for students who answer with a label and no reasoning, and ask what they would look at to check. Do not give a verdict. Tell them the language models module near the end of the term returns to this question.
 
 </details>
 
@@ -80,7 +80,7 @@ Every wave is still with us, and you will implement ideas from all four.
 
 <details><summary>Speaker notes</summary>
 
-Pay attention to how each wave fixed a weakness of the one before. Rules were brittle, so we added probability. Hand-built features were limiting, so we let networks learn them. The waves also overlap. Deep Blue is a search story that happened in the middle of the statistical wave.
+Give teams a minute with the Discuss and take two or three answers. Listen for students who can say what each wave changed relative to the one before it. For the Do, ask a few teams to name a system and the wave they matched it to, and invite the class to disagree. Note that the waves overlap.
 
 </details>
 
@@ -99,7 +99,7 @@ We use the **rational agent** view. An **agent** perceives its **environment** t
 
 <details><summary>Speaker notes</summary>
 
-Humans make mistakes, and we do not usually want to copy those. A rational agent gives us something we can measure: did it score well or not? That is why we use it. The other three quadrants are still worth knowing, because you will hear all of them in the news.
+Let teams argue both sides before you comment. Listen for reasons that mention measuring success, not just copying people. For the Do, ask each team to say which cell they chose and what the system does there. Mention that all four quadrants appear in the news, so students recognize the vocabulary.
 
 </details>
 
@@ -120,7 +120,7 @@ Rationality is *not* omniscience. The agent does the best it can given its perce
 
 <details><summary>Speaker notes</summary>
 
-Change the performance measure and the best rule changes with it. That is why the first question about any AI system is "what is it optimizing, and who chose that?" We will meet this idea again in search, in probability and in reinforcement learning.
+Give teams a few minutes to work through the moving-cost case with the vacuum rule before taking answers. Ask them to say what they changed and why. Listen for students who change the rule without changing the performance measure first. Close by asking who chose the performance measure for the system each team described.
 
 </details>
 
@@ -178,7 +178,7 @@ print("Distance from (0,0) to (3,4):", distance((0, 0), (3, 4)))
 
 <details><summary>Speaker notes</summary>
 
-The answer is 5, because the square root of 9 plus 16 is the square root of 25. Distances like this quietly power nearest neighbors, clustering and more. The habit matters more than the code: predict first, then run. You learn the most when your prediction is wrong.
+Have students write a prediction for the last line before anyone runs the cell, then compare. After the run, ask students who were wrong what they expected and why. For the second part, ask teams to predict the new score and then check. Stress the habit: predict, run, reconcile.
 
 </details>
 
@@ -213,7 +213,7 @@ By hand, the dot product is:
 
 <details><summary>Speaker notes</summary>
 
-When we reach regression and neural networks, "make a prediction" will mean "take a dot product, add a bias, and maybe squash the result." So you already know the core operation. A weight is how much that feature matters, and its sign says which direction it pushes.
+Give teams a minute with the Discuss and take a few answers. Listen for students who talk about both the size and the sign of a weight. For the Do, ask a few teams to read out their weights and show the by-hand check. Common mistake: choosing all-zero weights, which satisfies the task but teaches nothing. Preview regression and neural networks briefly.
 
 </details>
 
@@ -259,6 +259,6 @@ Which pairing correctly matches a system to its dominant AI tradition?
 
 <details><summary>Speaker notes</summary>
 
-If you missed either quiz question, come back to the vacuum agent. Rational means best given what the agent knows, not best with perfect knowledge.
+After the quiz, ask students who missed a question to explain which option they picked and why. Send them back to the vacuum agent slide and the table comparing the three everyday systems. Ask for specific evidence from those slides, not general impressions.
 
 </details>
