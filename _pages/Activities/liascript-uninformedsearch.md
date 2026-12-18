@@ -104,7 +104,7 @@ loop:
 
 <details><summary>Speaker notes</summary>
 
-The explored set stops us from looping forever when the graph has cycles, and from redoing the same work through different paths. The line that varies is the whole lesson. Everything else is bookkeeping.
+Give teams a minute with the Discuss before you take answers. Ask a team to point at the line in the loop that makes the answer true. For the Do, have each team circle a line and compare circles with a neighbor. Listen for students who treat the rest of the loop as unimportant, and ask what would break if it were missing.
 
 </details>
 
@@ -133,7 +133,7 @@ BFS expands nodes by depth, so the first goal it finds is a shallowest goal. Tha
 
 <details><summary>Speaker notes</summary>
 
-The goal test happens when we remove a node, so F is found when we expand C and see it as a child. For the goal E, you expand A, B, and then find E as a child of B. Count the expansions and compare with the previous trace.
+Have teams answer the Discuss before you retrace anything. Ask where in the loop the goal test sits and what that means for when F is found. Then give them time to trace the second goal on their own and compare expansion counts with their neighbors. Common mistake: counting generated nodes as expanded nodes.
 
 </details>
 
@@ -155,7 +155,7 @@ Two repairs:
 
 <details><summary>Speaker notes</summary>
 
-Count it out. With b equal to 3, the levels have 1, 3, 9, 27 and 81 nodes. The last level alone is 81, and the rest add up to only 40. So redoing them costs about half again at b of 3, and much less as b grows. That is why we accept the repeats to save memory.
+Have teams build the count table on paper before anyone shares. Ask them to compare the last level with the sum of the others and to say what changes as b grows. Listen for students who count nodes per level incorrectly, and check their totals. Use the result to come back to the memory question.
 
 </details>
 
@@ -180,7 +180,7 @@ UCS applies the goal test when a node is **expanded**, not when it is generated.
 
 <details><summary>Speaker notes</summary>
 
-Generating G with a cost of 3 does not mean we have the best way to reach G. A cheaper route may still be waiting in the frontier. Only when G reaches the front of the priority queue do we know nothing cheaper is left. With 1.5, the direct edge costs less than 2, so the direct path wins.
+Ask teams to work the Discuss with the three-node graph before you explain anything. Have them redo the trace with the new cost and write the winning path. Listen for students who check the goal when it is first generated and ask them to find the earlier point at which they stopped. Common mistake: copying the old answer without retracing.
 
 </details>
 
@@ -245,7 +245,7 @@ print("UCS:", ucs('S', 'G'))   # cheapest: (2, S->A->G)
 
 <details><summary>Speaker notes</summary>
 
-BFS gives the fewest edges, which is S directly to G. UCS gives the cheapest, which goes through A for a cost of 2. DFS depends on the order of the neighbors. It is the same skeleton with a different frontier, and a different guarantee each time.
+Have teams commit to a prediction before running and write it down. After the run, ask for the answers for each algorithm and where they differed from the prediction. For the new node B, ask teams to predict first and then check. Remind them that DFS depends on neighbor order, so ask teams what order they assumed.
 
 </details>
 
@@ -267,7 +267,7 @@ $d$ is the shallowest goal depth, $m$ the maximum depth, $C^*$ the optimal cost 
 
 <details><summary>Speaker notes</summary>
 
-Iterative deepening is the answer to the memory question. It is optimal with unit costs and its memory is only linear in the depth. UCS is the one to reach for when step costs differ. The rest of the course builds on these: A star adds a heuristic, and minimax adds an opponent.
+Ask teams to state their memory-constrained choice and a reason before you discuss. For the Do, collect a few problems and choices and ask the class to challenge them. Listen for reasons that mention the cost structure of the problem and not just a favorite algorithm. Use the closing line to point to the next two modules.
 
 </details>
 
