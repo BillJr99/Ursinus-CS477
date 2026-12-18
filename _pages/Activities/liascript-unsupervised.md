@@ -1,4 +1,4 @@
-# K-Means Clustering and Nearest Neighbors — From Scratch to scikit-learn
+# K-Means Clustering and Nearest Neighbors: From Scratch to scikit-learn
 <!--
 author:   William M. Mongan
 language: en
@@ -13,72 +13,79 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 -->
 
-## About this course
-We learn **K-Means Clustering** and **Nearest Neighbor Classification** step by step — starting from geometry and intuition, building through vectorized NumPy code, and finishing with real-world datasets and `scikit-learn` implementations.
+# K-Means Clustering and Nearest Neighbors: From Scratch to scikit-learn
 
-We'll connect ideas from **unsupervised learning (K-Means)** and **instance-based learning (k-NN)**, explaining the math and code line-by-line.
+We find structure in unlabeled data with **K-Means**, then classify labeled data with **nearest centroids** and **k-nearest neighbors (k-NN)**. We build each from geometry, then in vectorized NumPy, then check it against `scikit-learn`.
 
----
+**By the end of today you can:**
 
-## Table of Contents
-1. Intuition: Clustering and Similarity
-2. K-Means Objective and Lloyd’s Algorithm
-3. Distance Computation — Loops vs Broadcasting
-4. K-Means in Code (From Scratch)
-5. K-Means with scikit-learn
-6. Real Example: Wine Dataset
-7. K-Means++ Initialization
-8. Nearest-Centroid Classification
-9. k-Nearest Neighbors (k-NN)
-10. Comparing K-Means, Nearest Centroid, and k-NN
-11. Choosing k and Validation
-12. Summary & Exercises
+- Explain K-Means as minimizing within-cluster squared distance, and run Lloyd's algorithm by hand
+- Compute all point-to-centroid distances without a Python loop
+- Initialize K-Means with k-means++ and say why it helps
+- Classify with nearest centroid and k-NN
+- Choose $K$ and $k$ with the elbow method, the silhouette score and cross-validation
 
----
+<details><summary>Speaker notes</summary>
 
-## 1. Intuition: Clustering and Similarity
+Three methods today, one thread: closeness. K-Means groups points that are close. Nearest centroid and k-NN label a new point by what it is close to. The code is short, but the skill we are really building is thinking in arrays instead of loops, which is the NumPy broadcasting slide.
 
-Before we classify, we often need to **find structure** in unlabeled data — that’s **clustering**.
+</details>
 
-**Goal:** Group points that are *similar* to each other.
+## Clustering: Finding Structure Without Labels
 
-- **Similarity** is usually measured via **distance** (Euclidean, Manhattan, cosine, etc.)
-- **K-Means** seeks *compact* spherical clusters.
+Before we classify, we often need to **find structure** in unlabeled data. That is **clustering**: group points that are *similar*.
 
-Imagine points in 2D — we want to draw circles grouping close points.
+Similarity is usually measured by **distance**: Euclidean, Manhattan, cosine and others. K-Means looks for *compact*, roughly round clusters.
 
----
+**Discuss:** Sketch 12 points in 2D that form three clear groups. Where would you draw the circles?
 
-## 2. K-Means Objective and Lloyd’s Algorithm
+<details><summary>Speaker notes</summary>
 
-### The Objective Function
+You did this by eye in a second, and that is the point: clustering automates what your eye does on a plot. The hard part is that with 50 features you cannot plot it, so we need a precise rule. The rule is the objective on the next slide.
 
-We want to partition $n$ data points $\{x_1, \dots, x_n\}$ into $K$ clusters $C_1, \dots, C_K$, with centroids $\mu_1, \dots, \mu_K$, minimizing the **within-cluster sum of squares (WCSS)**:
+</details>
+
+## The K-Means Objective
+
+Partition $n$ points $\{x_1, \dots, x_n\}$ into $K$ clusters $C_1, \dots, C_K$ with centroids $\mu_1, \dots, \mu_K$. Minimize the **within-cluster sum of squares (WCSS)**:
 
 $$
 \min_{C_1, \dots, C_K, \mu_1, \dots, \mu_K} \sum_{k=1}^K \sum_{x_i \in C_k} \|x_i - \mu_k\|^2.
 $$
 
-Each term measures how far points are from their cluster mean.
+Each term is how far a point sits from its cluster's mean.
 
-### Lloyd’s Algorithm
+**Discuss:** Why can we not minimize WCSS by just choosing $K = n$?
 
-1. **Initialize**: Pick K starting centroids (randomly or with k-means++).
-2. **Assignment step**: For each $x_i$, assign it to the nearest centroid:
-   $$C_k = \{x_i : \|x_i - \mu_k\|^2 \le \|x_i - \mu_j\|^2, \; \forall j\}$$
-3. **Update step**: Recompute each centroid as the mean of its cluster:
-   $$\mu_k = \frac{1}{|C_k|} \sum_{x_i \in C_k} x_i$$
-4. **Repeat** until assignments stop changing.
+<details><summary>Speaker notes</summary>
 
-This process monotonically decreases the objective and converges to a local minimum.
+With K equal to n, every point is its own cluster and WCSS is zero. That is a perfect score and a useless answer. So K is something we must choose, and we come back to that at the end.
 
----
+</details>
 
-## 3. Distance Computation — Loops vs Broadcasting
+## Lloyd's Algorithm
 
-We often need to compute distances between all data points and all centroids.
+1. **Initialize:** pick $K$ starting centroids, randomly or with k-means++.
+2. **Assign:** give each $x_i$ to its nearest centroid:
+   $C_k = \{x_i : \|x_i - \mu_k\|^2 \le \|x_i - \mu_j\|^2, \; \forall j\}$
+3. **Update:** move each centroid to the mean of its cluster:
+   $\mu_k = \frac{1}{|C_k|} \sum_{x_i \in C_k} x_i$
+4. **Repeat** until the assignments stop changing.
 
-### Loop Implementation
+Each iteration lowers the objective, so the algorithm converges to a **local minimum**.
+
+**Do:** With your team, run two iterations by hand on the points 1, 2, 3, 10, 11, 12 with $K=2$ and starting centroids 1 and 2.
+
+<details><summary>Speaker notes</summary>
+
+Start: centroids 1 and 2. Assign: point 1 goes to centroid 1, and every other point goes to centroid 2. Update: the centroids become 1 and 7.6, which is the mean of 2, 3, 10, 11 and 12. Assign again: 1 and 2 go left, and 2 and 3 are closer to 1 than to 7.6, so the left cluster is 1, 2, 3 and the right is 10, 11, 12. Update gives 2 and 11, and the next pass changes nothing. Notice it found the obvious clusters from a bad start.
+
+</details>
+
+## Distances Without Loops
+
+We need the distance from every point to every centroid. Loops work but are slow, $O(n \times k \times f)$ in Python:
+
 ```python
 def pairwise_sq_dists_loops(X, centers):
     n, f = X.shape
@@ -89,39 +96,8 @@ def pairwise_sq_dists_loops(X, centers):
             D[i, j] = np.sum((X[i] - centers[j])**2)
     return D
 ```
-This is easy to read but slow — O(n × k × f) explicit loops.
 
-### Broadcasting Trick (Vectorized NumPy)
-```python
-D = ((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
-```
-This uses **NumPy broadcasting**: expands arrays so that subtraction is done pairwise without loops.
-
-- `X[:, None, :]`: shape (n, 1, f)
-- `centers[None, :, :]`: shape (1, k, f)
-- Subtraction → shape (n, k, f)
-- Squared and summed → (n, k)
-
----
-
-### 3.1 Broadcasting Trick — Squared Distance Matrix (No Python Loops)
-
-We often need the full matrix of **squared Euclidean distances** between all data points `X` (shape `(n, f)`) and all centroids `centers` (shape `(k, f)`).
-
-**Goal:** build `D` of shape `(n, k)` where  
-`D[i, j] = || X[i, :] - centers[j, :] ||^2` — *without* Python loops.
-
----
-
-#### Core Idea (NumPy Broadcasting)
-
-We can give NumPy compatible shapes so it **automatically expands** dimensions:
-
-- `X[:, None, :]` has shape `(n, 1, f)`  
-- `centers[None, :, :]` has shape `(1, k, f)`
-
-Subtracting them gives a tensor of shape `(n, k, f)` with **all pairwise differences**.  
-Then square and sum over the **feature axis** (`axis=2`) to get the distance matrix `(n, k)`.
+NumPy **broadcasting** does it in one line. Give the arrays compatible shapes and NumPy expands them for you:
 
 ```python
 import numpy as np
@@ -131,18 +107,22 @@ import numpy as np
 D = ((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
 ```
 
-Shapes:
-- `X[:, None, :]` → `(n, 1, f)`
-- `centers[None, :, :]` → `(1, k, f)`
-- subtraction → `(n, k, f)`
-- `** 2` → `(n, k, f)`
-- `.sum(axis=2)` → `(n, k)`
+- `X[:, None, :]` has shape `(n, 1, f)`
+- `centers[None, :, :]` has shape `(1, k, f)`
+- Subtracting gives `(n, k, f)`: all pairwise differences
+- Squaring and summing over the feature axis (`axis=2`) gives `(n, k)`
 
----
+**Discuss:** What would go wrong if we summed over `axis=1` instead?
 
-#### Concrete Example (Small Numbers)
+<details><summary>Speaker notes</summary>
 
-Let’s compute distances from 3 points to 2 centroids in 2D:
+Axis 1 is the centroid axis, so we would add up distances to different centroids, which means nothing. The sum has to run over the features, axis 2, because that is what the squared Euclidean distance adds up. The loop version and the one-liner give the same answer, and the one-liner runs in optimized C.
+
+</details>
+
+## A Small Example
+
+Distances from 3 points to 2 centroids, in 2D:
 
 <!-- run: id=cs477-liascript-unsupervised-1 viz=env -->
 ```python
@@ -168,28 +148,24 @@ print(D)
 #   [(5-0)^2 + (6-0)^2,  (5-1)^2 + (6-1)^2]    # point 2 to A, B
 # ]
 # → [[ 5.,  1.],
-#    [25.,  8.],
-#    [61., 20.]]
+#    [25., 13.],
+#    [61., 41.]]
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-unsupervised-1) <!-- code-viz link -->
 
-Explanation for row 0 (`[1,2]`):
-- to `[0,0]`: `(1-0)^2 + (2-0)^2 = 1 + 4 = 5`
-- to `[1,1]`: `(1-1)^2 + (2-1)^2 = 0 + 1 = 1`
+**Discuss:** Without running it, which centroid is closest to point 0? To point 2?
 
----
+**Do:** Run it and check row 0 by hand.
 
-#### Why This Is Fast
+<details><summary>Speaker notes</summary>
 
-- **No Python loops**: all heavy lifting is done in optimized C/BLAS with vectorized ops.
-- **Single pass**: compute all pairwise differences in one shot.
+Row 0 is point (1, 2). To centroid A at the origin it is 1 plus 4, which is 5. To centroid B at (1, 1) it is 0 plus 1, which is 1. So B is closer, and the same holds for every row. Check that the printed matrix has shape 3 by 2, one row per point and one column per centroid.
 
----
+</details>
 
-#### Memory-Savvy Alternative (Same Result)
+## A Memory-Saving Alternative
 
-For very large `n` and `k`, `(n, k, f)` can be big.  
-Use the identity `||x - c||^2 = ||x||^2 + ||c||^2 - 2 x·c` to avoid building the `(n, k, f)` tensor:
+For very large $n$ and $k$, the `(n, k, f)` array gets big. Use the identity $\|x - c\|^2 = \|x\|^2 + \|c\|^2 - 2\, x\cdot c$ to avoid building it:
 
 ```python
 # X: (n, f), centers: (k, f)
@@ -199,13 +175,7 @@ XC   = X @ centers.T                               # (n, k)
 D_id = X_sq + C_sq - 2 * XC                        # (n, k)
 ```
 
-`D_id` equals `D` (up to minor floating-point differences), but typically uses **less memory**.
-
----
-
-#### Drop-In for K-Means
-
-Use either `D` or `D_id` when assigning labels:
+`D_id` equals `D` up to floating-point error. Either one gives the labels for the assignment step:
 
 ```python
 labels = np.argmin(D, axis=1)     # broadcasting version
@@ -213,11 +183,15 @@ labels = np.argmin(D, axis=1)     # broadcasting version
 labels = np.argmin(D_id, axis=1)  # identity version
 ```
 
-Both give the nearest centroid index for each data point, which is exactly what we need in the **assignment step** of Lloyd’s algorithm.
+**Do:** Run the identity version on the small example. Does it match `D`?
 
----
+<details><summary>Speaker notes</summary>
 
-## 4. K-Means in Code (From Scratch)
+It matches, up to tiny rounding differences. The trick trades one big three-dimensional array for a matrix multiply, which is very fast. For our small examples either form works, so use the clearer broadcasting version until memory becomes a problem.
+
+</details>
+
+## K-Means from Scratch
 
 ```python
 def kmeans_from_scratch(X, K, n_iters=100):
@@ -242,15 +216,15 @@ def kmeans_from_scratch(X, K, n_iters=100):
     return centers, labels
 ```
 
-- Initialization picks random points as centers.
-- Assignment step uses vectorized distance computation.
-- Update step recomputes the mean of assigned points.
+**Discuss:** Match each of Lloyd's four steps to a line or block of this function. What happens if a cluster ends up empty?
 
-**Convergence:** Each iteration decreases the WCSS objective.
+<details><summary>Speaker notes</summary>
 
----
+An empty cluster makes the mean of an empty array, which gives not-a-number values and a warning. Real implementations reseed an empty cluster. That is one reason to prefer the library version in practice. Each iteration lowers WCSS, which is why the loop can stop once the centroids stop moving.
 
-## 5. K-Means with scikit-learn
+</details>
+
+## K-Means in scikit-learn
 
 ```python
 from sklearn.cluster import KMeans
@@ -261,68 +235,27 @@ labels = km.labels_
 centers = km.cluster_centers_
 ```
 
-`n_init=10` means it runs the algorithm with 10 random initializations and picks the best result by WCSS.
+- `n_init=10` runs 10 random starts and keeps the one with the lowest WCSS.
+- `max_iter` caps the number of Lloyd iterations.
+- `tol` stops early once the centroids barely move.
 
-In practice, scikit-learn’s implementation of K-Means adds two useful **stopping criteria** that control convergence speed and precision:
-- **`max_iter`** — the maximum number of Lloyd iterations (assignment + update steps).
-- **`tol`** — a small tolerance value that determines when to stop early if centroids stop moving significantly.
+**Do:** Cluster the two-feature Wine data (scaled) with `K=3` and plot the clusters beside the true wine types. K-Means never sees the labels, so how close do the clusters come?
 
-**Visualization Tip:** Plot the clusters and centers to see how k-means organizes the data.
+<details><summary>Speaker notes</summary>
 
----
+Scale the features first, or the feature with the biggest units will dominate the distance. The clusters may roughly line up with the wine varieties, but K-Means only groups by feature similarity. It has no idea what a variety is. Wherever it matches the labels, that tells us the features really separate the classes.
 
-## 6. Real Example: Wine Dataset
+</details>
 
-We can use the **UCI Wine dataset** with two chemical features (so we can visualize easily).
+## K-Means++ Initialization
 
-Steps:
-1. Load dataset → scale features.
-2. Apply K-Means with `K=3`.
-3. Visualize clusters vs true wine types.
+Random starts can give a bad local minimum or lopsided clusters. **K-Means++** spreads the starting centroids out:
 
-Observe: Clusters may roughly correspond to varieties, but K-Means doesn’t know labels — it only groups by feature similarity.
+1. Pick the first centroid uniformly at random.
+2. For each remaining centroid, compute $D(x)$, the distance to the nearest centroid chosen so far. Pick the next one with probability $P(x_i) = \frac{D(x_i)^2}{\sum_j D(x_j)^2}$.
+3. Then run Lloyd's algorithm as usual.
 
----
-
-## 7. K-Means++ Initialization
-
-A key weakness of the original K-Means algorithm is **sensitivity to initialization**.  
-If the starting centroids are poorly chosen, the algorithm may converge to a **local minimum** or produce unbalanced clusters.
-
-The **K-Means++** initialization method addresses this by spreading out the initial centroids in a statistically sound way.
-
----
-
-### Algorithm Steps
-
-1. **Choose the first centroid** randomly from the data points.
-
-2. **For each remaining centroid**:
-   - Compute the distance \( D(x) \) from each data point \( x \) to the nearest already chosen centroid.
-   - Select the next centroid with probability proportional to \( D(x)^2 \).
-
-   This ensures that:
-   - Points far from existing centroids have a higher chance of being chosen.
-   - Initial centroids are well separated.
-
-3. **Proceed with Lloyd’s algorithm** (assignment + update steps).
-
----
-
-### Mathematical Intuition
-
-- The probability of picking a new centroid is proportional to the **squared distance** from existing centroids:
-  \[
-  P(x_i) = \frac{D(x_i)^2}{\sum_j D(x_j)^2}.
-  \]
-- This spreads centroids across regions of the dataset where variance is large.
-
-Theoretical result:
-- K-Means++ initialization guarantees that the expected WCSS (within-cluster sum of squares) is within \( O(\log K) \) of the global optimum before any iteration begins.
-
----
-
-### Example Implementation
+Far-away points are more likely to be chosen, so the starting centroids end up well separated. The expected WCSS is within $O(\log K)$ of the best possible before any iteration.
 
 ```python
 import numpy as np
@@ -346,28 +279,19 @@ def kmeans_plusplus_init(X, K, random_state=None):
     return np.array(centroids)
 ```
 
-This function can be used before Lloyd’s iterations to produce a much better starting point than random sampling.
+In scikit-learn this is the default: `KMeans(init='k-means++', n_clusters=K, random_state=42)`.
 
----
+**Discuss:** Why square the distance in the probability? What would plain $D(x)$ change?
 
-### Practical Benefits
+<details><summary>Speaker notes</summary>
 
-- Reduces the number of iterations to convergence.
-- Produces more stable, reproducible clusters.
-- Minimizes the likelihood of empty or degenerate clusters.
+Squaring pushes the probability even harder toward distant points, so we spread out faster. Plain distance would work, but the squared version is the one with the log K guarantee. In practice k-means++ means fewer iterations and more repeatable clusters, and it makes empty clusters unlikely.
 
-In scikit-learn, this is the default:
-```python
-KMeans(init='k-means++', n_clusters=K, random_state=42)
-```
+</details>
 
-K-Means++ initialization is thus a **simple yet powerful improvement** that makes clustering faster and more reliable in practice.
+## Nearest-Centroid Classification
 
----
-
-## 8. Nearest-Centroid Classification
-
-Once we have centroids, we can classify a **new sample** by its nearest centroid.
+Once we have centroids, we can label a **new sample** by its nearest centroid:
 
 ```python
 x_new = np.array([[13.0, 5.0]])
@@ -375,26 +299,23 @@ D = ((x_new[:, None, :] - centers[None, :, :])**2).sum(axis=2)
 nearest = np.argmin(D, axis=1)
 ```
 
-This is called **Nearest Centroid Classification** — it assigns points to whichever cluster mean they’re closest to.
+It is simple, fast and easy to interpret. It works well when classes are compact and round, and fails when class boundaries are irregular.
 
-- Simple, fast, and interpretable.
-- Works well when classes are compact and spherical.
-- Fails when classes have irregular boundaries.
+**Discuss:** Draw two classes where nearest centroid fails. What shape did you draw?
 
----
+<details><summary>Speaker notes</summary>
 
-## 9. k-Nearest Neighbors (k-NN)
+The classic failure is a ring around a blob, or two crescents. Both classes can have the same centroid, or centroids that put the boundary in the wrong place. Nearest centroid draws a straight boundary halfway between centroids, so it cannot follow curved shapes.
 
-### Idea
-For a query point $x$, find its $k$ closest **training samples**, not centroids, and let them **vote** on the label.
+</details>
 
-- **Instance-based learning**: keeps all training points.
-- Decision boundaries are **nonlinear** and adapt to data.
+## k-Nearest Neighbors
 
-### Algorithm
-1. Compute distance from $x$ to all training points.
-2. Take the $k$ smallest distances.
-3. Predict the majority label among those $k$ neighbors.
+For a query point $x$, find its $k$ closest **training samples** (not centroids) and let them **vote**:
+
+1. Compute the distance from $x$ to every training point.
+2. Take the $k$ smallest.
+3. Predict the majority label among them.
 
 ```python
 from sklearn.neighbors import KNeighborsClassifier
@@ -403,56 +324,73 @@ knn.fit(X_train, y_train)
 y_pred = knn.predict(X_test)
 ```
 
-**Pros:**
-- Simple and effective when data are well-scaled.
-- No explicit training.
+k-NN is **instance-based**: it keeps every training point, so its boundaries bend to fit the data. It needs no training step, but prediction is slow on big data, and it is sensitive to feature scaling and irrelevant features.
 
-**Cons:**
-- Slow for large datasets (requires all distances).
-- Sensitive to feature scaling and irrelevant features.
+**Discuss:** Why does feature scaling matter so much to a method built only on distance?
 
----
+<details><summary>Speaker notes</summary>
 
-## 10. Comparing K-Means, Nearest Centroid, and k-NN
+If one feature is measured in thousands and another in fractions, the big one decides every distance and the small one is ignored. Scale first. Irrelevant features hurt for the same reason: they add distance that carries no signal.
+
+</details>
+
+## Comparing the Three
 
 | Aspect | K-Means | Nearest Centroid | k-NN |
 |---------|----------|------------------|------|
-| Type | Unsupervised | Supervised (prototype-based) | Supervised (instance-based) |
-| Stores | Only centroids | Centroids (from labeled data) | All training points |
+| Type | Unsupervised | Supervised (prototype) | Supervised (instance) |
+| Stores | Only centroids | Centroids from labeled data | All training points |
 | Decision boundary | Linear (Voronoi cells) | Linear | Nonlinear |
-| Speed (prediction) | Fast | Very fast | Slower (O(n)) |
-| Handles irregular shapes | No | No | Yes |
+| Prediction speed | Fast | Very fast | Slower, $O(n)$ |
+| Irregular shapes | No | No | Yes |
 | Needs labels | No | Yes | Yes |
 
----
+**Do:** For each row, say which method is the best choice and why. Which row is the trade-off between speed and flexibility?
 
-## 11. Choosing k and Validation
+<details><summary>Speaker notes</summary>
 
-### K in K-Means
-- Use **Elbow Method**: plot WCSS vs K; find the elbow point.
-- Use **Silhouette Score**: average separation vs cohesion.
+The trade-off row is boundary and speed together: k-NN bends to the data but pays at prediction time, and the centroid methods are fast but straight-edged. Pick the simplest method that fits the data, and check it on held-out data.
 
-### k in k-NN
-- Small $k$: sensitive to noise, overfits.
-- Large $k$: smoother decision boundary, underfits.
+</details>
 
-Use **cross-validation** to select optimal $k$.
+## Choosing K and k
 
----
+**K in K-Means:**
 
-## 12. Summary & Exercises
+- **Elbow method:** plot WCSS against $K$ and look for the bend.
+- **Silhouette score:** compares how close a point is to its own cluster against the nearest other one.
 
-### Summary
-- K-Means minimizes within-cluster distances via Lloyd’s alternating updates.
-- NumPy broadcasting enables efficient pairwise distance computation.
-- scikit-learn provides robust, optimized implementations.
-- Nearest-Centroid and k-NN are distance-based classifiers — both rely on proximity, but differ in whether they store prototypes or all instances.
+**k in k-NN:**
 
-### Exercises
+- Small $k$ is sensitive to noise and overfits.
+- Large $k$ gives a smoother boundary and underfits.
+- Pick it with **cross-validation**.
+
+**Do:** On the Wine data, plot WCSS for $K = 1, \dots, 8$ and mark the elbow.
+
+<details><summary>Speaker notes</summary>
+
+WCSS always decreases as K goes up, so we look for where the improvement slows, the elbow. It is a judgment call, which is why the silhouette score is a useful second opinion. For k-NN, cross-validation measures how each k does on data the model has not seen.
+
+</details>
+
+## Summary and Exercises
+
+- K-Means minimizes within-cluster distance by alternating assign and update steps.
+- Broadcasting computes all pairwise distances without loops.
+- scikit-learn gives robust, optimized versions of each.
+- Nearest centroid and k-NN both classify by closeness. One stores prototypes, the other stores every instance.
+
+**Do:**
+
 1. Implement K-Means with your own convergence criterion.
-2. Compare K-Means clusters with true labels on Iris or Wine datasets.
-3. Try Nearest Centroid vs k-NN and visualize decision boundaries.
-4. Experiment with feature scaling and distance metrics (e.g., Manhattan).
-5. Implement weighted k-NN (weights by inverse distance).
+2. Compare K-Means clusters with the true labels on Iris or Wine.
+3. Compare nearest centroid with k-NN and plot the decision boundaries.
+4. Try feature scaling and other distance metrics, such as Manhattan.
+5. Implement weighted k-NN, weighting by inverse distance.
 
----
+<details><summary>Speaker notes</summary>
+
+Pick at least exercises 2 and 3 before the next class. Comparing against the true labels is the quickest way to find out whether the clusters mean anything. If you get stuck, bring your plot and we will look at it together.
+
+</details>
