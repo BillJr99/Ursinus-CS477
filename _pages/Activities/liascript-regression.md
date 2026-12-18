@@ -50,7 +50,7 @@ The first is the regression tutorial. The second builds house price regression f
 
 <details><summary>Speaker notes</summary>
 
-The answer to the discussion question is the output squashing and the loss. Linear regression returns the score as is and uses squared error. Logistic regression squashes the score with a sigmoid and uses cross-entropy. Everything else is shared. This demo comes back in the SVM, trees and Bayesian inference modules as a common baseline for comparing classifiers.
+Collect guesses on the board without confirming any of them. The later slides settle the question, so come back to the guesses after the loss slide and again after the sigmoid slide. This demo returns in the SVM, trees and Bayesian inference modules as a common baseline for comparing classifiers.
 
 </details>
 
@@ -155,7 +155,7 @@ print("MSE at theta0=0, theta1=0:", mse(0, 0, X, y))
 
 <details><summary>Speaker notes</summary>
 
-If we just added the errors, positive and negative misses would cancel, and a terrible line could score zero. Squaring fixes that and also punishes big misses more than small ones. At zero weights the loss is large, because the line sits on the x axis. Near the true values it falls to about 0.5, close to the noise variance of 0.64.
+Give pairs a minute and listen for their reasons. Do not supply the reason; ask a follow-up if they stop at "it is better". When they run the cell, check that they read the printed number before and after changing the weights. Ask what loss they would expect at the best possible line, given how the data was generated.
 
 </details>
 
@@ -201,7 +201,7 @@ print("MSE (closed form):", mean_squared_error(y, theta0_star + theta1_star * X[
 
 <details><summary>Speaker notes</summary>
 
-The geometry is worth one sentence. The fitted values are the orthogonal projection of y onto the space spanned by the columns of X, so the residuals are perpendicular to every feature. The full derivation, step by step, is in the practice deck. The estimates land near the truth but not on it, because 100 noisy points cannot pin the line down exactly.
+Ask for numeric guesses before anyone runs the cell, and write them down. Listen for "exact" versus "close", and push for a reason either way. One sentence of geometry is enough here: the fitted values are the orthogonal projection of y onto the span of the columns of X. The full derivation, step by step, is in the practice deck.
 
 </details>
 
@@ -244,7 +244,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-With lr 0.1 and 200 steps the loss drops fast and flattens, and the answer matches the closed form. With 0.001 it is still far from done after 200 steps. With 1.0 on this data it overshoots on every step and the loss explodes. Same destination, different route: this loop is the same one that trains every model in the rest of the course. The two partial derivatives, with the chain rule written out, are in the practice deck. If you want the general machine behind them, the micrograd lecture there builds it from scratch.
+Have students predict the curve before they change `lr`. Circulate while they try the two rates, and ask each person to describe each curve in words and then say which part of the update rule produced it. Watch for students who read only the final numbers and skip the plot. This loop is the one that trains every model in the rest of the course. The partial derivatives, with the chain rule written out, are in the practice deck, along with the micrograd lecture that builds the general machine from scratch.
 
 </details>
 
@@ -292,7 +292,7 @@ Two numbers summarize held-out error:
 
 <details><summary>Speaker notes</summary>
 
-Compare against the noise level. We added noise with standard deviation 0.8, so an RMSE near 0.8 is about the best we can expect. A small test set can land a little lower or higher. Fit the scaler on training data only, which is why it sits inside the pipeline: that is how we avoid leakage. As the degree grows, training error keeps falling while test error eventually turns up, which is overfitting again. The longer treatment of RMSE and R squared, and how they relate, is in the practice deck.
+Before anyone answers, ask what the number should be compared against, and push for a reference point. Watch for students who evaluate on training data. The scaler sits inside the pipeline so it is fit on training data only; point at that line if leakage comes up. When they change the degree, ask them to report what they see in the test numbers, not just the training fit. The longer treatment of RMSE and R squared is in the practice deck.
 
 </details>
 
@@ -341,7 +341,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-Lasso when you suspect many features are useless and you want the model to drop them. Ridge when most features matter a little. On this example all the features are relevant, so lasso's habit of zeroing weights costs it accuracy and its RMSE climbs faster. Larger alpha means lower variance and higher bias. The practice deck has the geometric explanation with the diamond and the circle.
+Take a few answers to the Discuss question before they run the cell, and ask for a reason, not a verdict. In the Do, make sure teams compare the two curves at the same alpha values. Common mistake: assuming a bigger penalty means a better fit. Introduce the bias and variance vocabulary only after students have described the curves in their own words. The practice deck has the geometric explanation with the diamond and the circle.
 
 </details>
 
@@ -369,7 +369,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-Curvature means the model is missing a nonlinear pattern. A funnel, where the spread grows along the axis, is heteroscedasticity: the noise is not constant, so the usual error estimates are off. For real data with that problem, try transforming the target, for example a log of the price, or a robust method such as Huber regression. The House Price notebook walks through all of this on messy data.
+Have teams sketch the shapes they would expect to see before they run the cell. When they let the noise grow with x, ask them to predict the new plot first, then check. Listen for "looks random" with no explanation of what random would mean, and ask what pattern would count as not random. Follow up by asking what they would try next for each shape. The House Price notebook walks through this on messy data.
 
 </details>
 
@@ -403,7 +403,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-A line goes below 0 and above 1, and probabilities cannot. The sigmoid maps any real score into the open interval from 0 to 1. The threshold at 0.5 is where the model is undecided, and that point becomes the decision boundary. Because the score is linear in the features, that boundary is a straight line or plane in feature space.
+Give a minute on the Discuss question and ask for a reason. If nobody mentions it, ask what range a line can take. Watch for students who read the score z as a probability. For the Do, have them read the crossing off the plot, then confirm it by evaluating the function at that value. Tie the 0.5 threshold to the decision boundary only after they have found it themselves.
 
 </details>
 
@@ -423,7 +423,7 @@ $$ \nabla J = \frac{1}{n}X^\top(\hat{\mathbf{p}}-\mathbf{y}). $$
 
 <details><summary>Speaker notes</summary>
 
-The first is about 0.01 and the second is about 4.6. Being confidently wrong is punished hard, which is exactly what we want. Notice the gradient: prediction minus label, times the features. It is the same form as linear regression, just with a sigmoid inside the prediction. This loss is convex, so gradient descent will not get stuck. The derivation, the Hessian and numerical stability tricks are in the practice deck.
+Give a few minutes of paper work; the log values are on the slide. Check that each person computes both cases and compares them, then ask what the comparison says about the model. Common slips: using log base 10, or dropping the minus sign. The derivation, the Hessian and numerical stability tricks are in the practice deck.
 
 </details>
 
@@ -500,7 +500,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-The parameters mean what you expect. Theta 0 shifts the sigmoid left or right. Each other theta is the weight of one feature: positive pushes the probability toward 1 as that feature grows, negative toward 0. When the clusters overlap, the boundary stays but the model is less sure near it.
+Take predictions about the boundary before they edit the data, then have them shift the cluster and compare. Ask what each fitted parameter means for its feature, and listen for both sign and size. Watch for students who change the clusters but forget to rerun the earlier cells.
 
 </details>
 
@@ -565,7 +565,7 @@ print("\nEstimated logistic model:\n", equation)
 
 <details><summary>Speaker notes</summary>
 
-Points labeled 1 cluster where the sigmoid is near 1, and points labeled 0 where it is near 0. The middle of the curve is the decision boundary, where the probability is 0.5. Points in that band are the ones the model finds hard, and they are the ones that get misclassified.
+Ask students to point at points on the plot, not just describe them. Pairs may disagree about which point to pick; that argument is the learning. Ask for the point's position and its probability, and ask where the 0.5 line sits relative to it.
 
 </details>
 
@@ -620,7 +620,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-A false negative misses a cancer, which is usually worse, so we might lower the threshold and accept more false alarms. That is a decision about costs, not math, and ROC shows the whole trade-off at once. The practice deck goes deeper on F1 and support, ROC reading, the effect of C, and multiclass logistic regression with softmax on the iris data.
+Let teams argue the cost question, and press for who bears each kind of error. For the AUC sentence, collect two or three and ask what accuracy would miss if one class were rare. Watch for students who treat 0.5 as fixed. The practice deck goes deeper on F1 and support, ROC reading, the effect of C, and multiclass logistic regression with softmax on the iris data.
 
 </details>
 
@@ -636,6 +636,6 @@ A false negative misses a cancer, which is usually worse, so we might lower the 
 
 <details><summary>Speaker notes</summary>
 
-Both models are the same machinery with a different squashing function and loss. That idea carries straight into neural networks, where we stack many of these. If you only do one thing after class, work the exercises at the end of the practice deck: vary the learning rate, the polynomial degree and the classification threshold.
+Make two columns on the board, same and changed, and fill them from student answers before you point at anything. Connect forward to neural networks only after students have named the pieces. If you only do one thing after class, work the exercises at the end of the practice deck: vary the learning rate, the polynomial degree and the classification threshold.
 
 </details>
