@@ -1,7 +1,7 @@
 ---
 layout: assignment
 permalink: Assignments/GeneticAlgorithm
-title: "Assignment: Optimization with Genetic Algorithms (GA) — From Scratch and with Libraries"
+title: "Assignment: Optimization with Genetic Algorithms (GA) - From Scratch and with Libraries"
 
 info:
   points: 100
@@ -10,7 +10,7 @@ info:
     - Implement a Genetic Algorithm (GA) from scratch for a meaningful toy problem.
     - Compare your implementation with a reference library (e.g., DEAP) on the same task.
     - Analyze convergence, hyperparameters, and solution quality.
-  purpose: "This assignment develops practical competency with Genetic Algorithms by taking you from first principles to a robust implementation. You will engineer representation, selection, crossover, mutation, and replacement; study convergence; and reflect on design choices and ethics around optimization."
+  purpose: "In this assignment you build a genetic algorithm from scratch, check it against DEAP, and study how its settings change convergence. You also reflect on the design choices and ethics of optimization."
   concepts:
     - Representation (encoding) and fitness functions
     - Selection (roulette, tournament), crossover, mutation, elitism
@@ -56,82 +56,82 @@ info:
   rubric:
     - weight: 6
       description: "Stage 1: knapsack instance and penalized fitness"
-      preemerging: "Your code for the 40 item instance and the penalized fitness function is incomplete or does not run."
-      beginning: "Your code for the 40 item instance and the penalized fitness function runs but gives wrong results when checked against a hand-checked small case and the lambda=0 checkpoint explanation, or you hardcoded the answer."
-      progressing: "Your code for the 40 item instance and the penalized fitness function runs and gives correct results when checked against a hand-checked small case and the lambda=0 checkpoint explanation, with one small defect or missing check."
-      proficient: "Your code for the 40 item instance and the penalized fitness function runs and gives correct results when checked against a hand-checked small case and the lambda=0 checkpoint explanation, and your submission shows how you verified it."
+      preemerging: "The 40 item instance or the penalized fitness function is incomplete or does not run."
+      beginning: "Both run, but fitness is wrong on a small case you checked by hand, or the answer is hardcoded."
+      progressing: "Both run and fitness matches a hand-checked small case, with one small defect or the lambda = 0 checkpoint explained only partly."
+      proficient: "Both run, fitness matches a hand-checked small case, the lambda = 0 checkpoint is explained, and your submission shows how you checked."
     - weight: 9
       description: "Stage 2.1 and 2.2: representation, selection, crossover, mutation and elitism"
-      preemerging: "Your code for the binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism is incomplete or does not run."
-      beginning: "Your code for the binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism runs but gives wrong results when checked against a small test for each operator (lengths stay n, elites survive), or you hardcoded the answer."
-      progressing: "Your code for the binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism runs and gives correct results when checked against a small test for each operator (lengths stay n, elites survive), with one small defect or missing check."
-      proficient: "Your code for the binary encoding, tournament selection, one-point crossover, bit-flip mutation and elitism runs and gives correct results when checked against a small test for each operator (lengths stay n, elites survive), and your submission shows how you verified it."
+      preemerging: "The binary encoding, tournament selection, one-point crossover, bit-flip mutation or elitism is incomplete or does not run."
+      beginning: "They run, but a small test of an operator fails (child length is not n, elites do not survive), or the answer is hardcoded."
+      progressing: "They run and each operator passes a small test, with one small defect or missing test."
+      proficient: "They run, each operator passes a small test (lengths stay n, elites survive), and your submission shows the tests."
     - weight: 8
       description: "Stage 2.3: GA loop with best and mean fitness plot and a feasible best solution"
-      preemerging: "Your figure for the best and mean fitness per generation plot is missing, or has no axis labels or legend."
-      beginning: "Your figure for the best and mean fitness per generation plot is labeled but does not show convergence over the generations, with the best solution's total weight, capacity and value reported."
-      progressing: "Your figure for the best and mean fitness per generation plot is labeled and shows convergence over the generations, with the best solution's total weight, capacity and value reported, with one unclear part."
-      proficient: "Your figure for the best and mean fitness per generation plot is labeled, shows convergence over the generations, with the best solution's total weight, capacity and value reported, and your written discussion refers to it."
+      preemerging: "The best and mean fitness plot is missing, or has no axis labels or legend."
+      beginning: "The plot is labeled, but it does not show convergence, or the best solution's weight, capacity and value are not reported."
+      progressing: "The plot is labeled, shows convergence, and reports the best solution's weight, capacity and value, with one unclear part."
+      proficient: "The plot is labeled, shows convergence, reports the best solution's weight, capacity and value, and your discussion refers to it."
     - weight: 8
       description: "Stage 3a: DEAP re-solve and comparison with your GA"
-      preemerging: "Your discussion of the comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the comparison of your GA and DEAP (curves, final fitness, and your hypothesis for any difference) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two compares your GA and DEAP, with no evidence from your own results."
+      beginning: "The comparison describes the curves, but ties no plot, table or number to it."
+      progressing: "The comparison cites numbers or plots for both curves and the final fitness, and gives a hypothesis for any difference."
+      proficient: "The comparison cites numbers or plots, explains the cause of any difference, and says what you would test next."
     - weight: 5
       description: "Stage 3b: TSP cities, distance matrix and permutation initialization"
-      preemerging: "Your code for the 30 city instance, distance matrix, tour_length and random permutation initialization is incomplete or does not run."
-      beginning: "Your code for the 30 city instance, distance matrix, tour_length and random permutation initialization runs but gives wrong results when checked against tour_length on the identity order and a nearest-neighbor order, or you hardcoded the answer."
-      progressing: "Your code for the 30 city instance, distance matrix, tour_length and random permutation initialization runs and gives correct results when checked against tour_length on the identity order and a nearest-neighbor order, with one small defect or missing check."
-      proficient: "Your code for the 30 city instance, distance matrix, tour_length and random permutation initialization runs and gives correct results when checked against tour_length on the identity order and a nearest-neighbor order, and your submission shows how you verified it."
+      preemerging: "The 30 city instance, distance matrix, tour_length or random permutation initialization is incomplete or does not run."
+      beginning: "They run, but tour_length is wrong on the identity order or a nearest-neighbor order, or the answer is hardcoded."
+      progressing: "They run and tour_length is right on both orders, with one small defect or missing check."
+      proficient: "They run, tour_length is right on the identity order and a nearest-neighbor order, and your submission shows the check."
     - weight: 8
       description: "Stage 3b: permutation-safe crossover (PMX or OX) and at least one permutation mutation"
-      preemerging: "Your code for your chosen crossover and mutation is incomplete or does not run."
-      beginning: "Your code for your chosen crossover and mutation runs but gives wrong results when checked against a check that every child is a valid permutation with no duplicates or missing cities, or you hardcoded the answer."
-      progressing: "Your code for your chosen crossover and mutation runs and gives correct results when checked against a check that every child is a valid permutation with no duplicates or missing cities, with one small defect or missing check."
-      proficient: "Your code for your chosen crossover and mutation runs and gives correct results when checked against a check that every child is a valid permutation with no duplicates or missing cities, and your submission shows how you verified it."
+      preemerging: "Your crossover or mutation is incomplete or does not run."
+      beginning: "They run, but some children have duplicate or missing cities, or the answer is hardcoded."
+      progressing: "They run and every child is a valid permutation, with one small defect or missing check."
+      proficient: "They run, every child is a valid permutation with no duplicates or missing cities, and your submission shows the check."
     - weight: 8
       description: "Stage 3b: TSP GA loop, tour plot, nearest-neighbor baseline and reporting prompts"
-      preemerging: "Your discussion of the TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the TSP results (tour plot, best tour length against the nearest-neighbor baseline, and the effect of p_c, p_m and elitism) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on the TSP results, with no evidence from your own run."
+      beginning: "The tour plot and best length are shown, but the nearest-neighbor baseline or the effect of p_c, p_m and elitism is missing or has no numbers."
+      progressing: "The tour plot, best length and baseline are shown, and the effect of p_c, p_m and elitism is discussed with numbers, with one gap."
+      proficient: "The tour plot, best length and baseline are shown, the effect of p_c, p_m and elitism is discussed with numbers, the cause is explained, and you say what you would test next."
     - weight: 8
       description: "Stage 4: at least two ablations with plots"
-      preemerging: "Your figure for each ablation plot (best and mean fitness per generation for each setting) is missing, or has no axis labels or legend."
-      beginning: "Your figure for each ablation plot (best and mean fitness per generation for each setting) is labeled but does not show at least two of the five listed parameters, with every setting in its list."
-      progressing: "Your figure for each ablation plot (best and mean fitness per generation for each setting) is labeled and shows at least two of the five listed parameters, with every setting in its list, with one unclear part."
-      proficient: "Your figure for each ablation plot (best and mean fitness per generation for each setting) is labeled, shows at least two of the five listed parameters, with every setting in its list, and your written discussion refers to it."
+      preemerging: "The ablation plots (best and mean fitness per generation for each setting) are missing, or have no axis labels or legend."
+      beginning: "The plots are labeled, but they cover fewer than two of the five parameters or leave out settings from the list."
+      progressing: "The plots are labeled and cover at least two parameters with every listed setting, with one unclear part."
+      proficient: "The plots are labeled, cover at least two parameters with every listed setting, and your discussion refers to them."
     - weight: 4
       description: "Stage 4: discussion of diversity, convergence speed, solution quality and premature convergence"
-      preemerging: "Your ablation discussion is a sentence or two with no evidence from your own results."
-      beginning: "Your ablation discussion describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your ablation discussion cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your ablation discussion cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two, with no evidence from your own results."
+      beginning: "The discussion describes your results but ties no plot, table or number to them."
+      progressing: "The discussion cites numbers or plots and explains the cause."
+      proficient: "The discussion cites numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 4
       description: "Stage 5: ethics and responsible optimization reflection"
-      preemerging: "Your short paragraph on penalty design, fairness and reproducibility is a sentence or two with no evidence from your own results."
-      beginning: "Your short paragraph on penalty design, fairness and reproducibility describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your short paragraph on penalty design, fairness and reproducibility cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your short paragraph on penalty design, fairness and reproducibility cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on penalty design, fairness and reproducibility, with no link to your own work."
+      beginning: "The paragraph covers the topics in general, but not your own penalty, seeds or settings."
+      progressing: "The paragraph covers penalty design, fairness and reproducibility, with specifics from your run for most of them."
+      proficient: "The paragraph covers penalty design, fairness and reproducibility, each tied to a choice you made, and says what you would change."
     - weight: 3
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
       beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
       progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
-      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+      proficient: "One ZIP on Canvas, correct file types, and every link opens."
     - weight: 4
-      description: "Documentation"
+      description: "Documented"
       preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
       beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
-      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
-      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+      progressing: "Each function has a docstring or comment, each stage has a markdown note, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Each function has a docstring or comment, each stage has a markdown note, seeds, hyperparameters and library versions are listed, and a reader can run it from your notes alone."
     - weight: 3
       description: "All required files included"
       preemerging: "More than half of the items in What to Turn In are missing."
@@ -145,19 +145,19 @@ info:
       progressing: "One or two stray files that do not affect the work."
       proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
       beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
       progressing: "A clear structure with one inconsistency."
       proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
     - weight: 3
-      description: "Naming"
-      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      description: "Properly named"
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the function names the assignment gives are not used."
       beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
-      progressing: "The names the assignment specifies are followed (for example fitness, init_individual, tournament_select, one_point_crossover, bit_flip_mutation, elitism, run_ga, pmx_crossover or ordered_crossover, swap_mutation), and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names the assignment specifies are followed (for example fitness, init_individual, tournament_select, one_point_crossover, bit_flip_mutation, elitism, run_ga, pmx_crossover or ordered_crossover, swap_mutation), and any other names are clear and use one convention throughout. No particular convention is required."
+      progressing: "The function names the assignment gives are used (fitness, init_individual, tournament_select, one_point_crossover, bit_flip_mutation, elitism, run_ga, pmx_crossover or ordered_crossover, swap_mutation), and other names are clear and consistent, with one exception."
+      proficient: "The function names the assignment gives are used (fitness, init_individual, tournament_select, one_point_crossover, bit_flip_mutation, elitism, run_ga, pmx_crossover or ordered_crossover, swap_mutation), and other names are clear and use one convention throughout."
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Use of first draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -168,22 +168,19 @@ tags:
   - evolutionary-computation
 ---
 
-# Overview
+## What to Do
 
-In this assignment, you will implement a **Genetic Algorithm (GA)** to optimize a small but meaningful problem and compare it to a library-based GA solution. You will study the effects of representation, selection pressure, crossover, mutation, and elitism on solution quality and convergence.
+You build a genetic algorithm (GA) for the knapsack problem, check it against DEAP, extend it to the traveling salesman problem (TSP), and study how its settings matter. Work in one notebook, one section per stage. Fix the random seeds and note your library versions so a reader can rerun it.
 
-We use **$K$-item knapsack** as a running example: select items with values $v_i$ and weights $w_i$ to maximize total value subject to capacity $W$. The binary decision vector is $$x \in \{0,1\}^n$$.
+Knapsack: choose items with values $$v_i$$ and weights $$w_i$$ to maximize total value within capacity $$W$$. The decision vector is $$x \in \{0,1\}^n$$. We allow overweight solutions but penalize them:
 
-**Objective (penalized form):**
 $$
 \max_{x \in \{0,1\}^n} \; f(x) = \sum_{i=1}^n v_i x_i - \lambda \max\!\left(0, \sum_{i=1}^n w_i x_i - W \right).
 $$
 
----
+### Stage 0: Set up
 
-## Stage 0 — Setup
-
-Use Python 3.9+ and the libraries below. The DEAP section is optional if DEAP is unavailable in your environment; you may implement both parts in a single notebook.
+Use Python 3.9 or later. DEAP is needed only for Stage 3a and the optional DEAP TSP step. If you cannot install it, finish everything else and say so in your notebook.
 
 ```python
 import numpy as np
@@ -200,11 +197,11 @@ except Exception as e:
     print("DEAP not available; you can still complete the from-scratch portion.")
 ```
 
----
+### Stage 1: Build the instance and the fitness
 
-## Stage 1 — Problem Instance & Fitness
-
-We create a toy knapsack with $$n=40$$ items; values and weights are positive integers; capacity $W$ controls feasibility. The fitness uses a penalty coefficient $$\lambda$$ for overweight solutions.
+1. Make a 40 item instance. Weights and values are positive integers, and the capacity $$W$$ decides what is feasible.
+2. Write `fitness(x)`. It uses a penalty $$\lambda$$ for weight over capacity.
+3. Test `fitness` on a tiny case you can work out by hand.
 
 ```python
 n = 40
@@ -220,15 +217,11 @@ def fitness(x):
     return total_v - lam * overflow
 ```
 
-**Checkpoint:** What happens to solutions if you set $$\lambda=0$$? Explain why a positive penalty is required for constraint satisfaction.
+**Checkpoint:** What happens to the best solutions if you set $$\lambda = 0$$? Explain why a positive penalty is needed.
 
----
+### Stage 2: Write the GA
 
-## Stage 2 — GA From Scratch
-
-### 2.1 Representation & Initialization
-
-We use a binary vector (0/1) of length $n$.
+1. Use a binary vector of length $$n$$ as the representation.
 
 ```python
 def init_individual(n, p_one=0.3):
@@ -238,9 +231,7 @@ def init_population(pop_size, n):
     return [init_individual(n) for _ in range(pop_size)]
 ```
 
-### 2.2 Selection, Crossover, Mutation, Elitism
-
-We implement **tournament selection**, **one-point crossover**, and **flip-bit mutation**. Elitism keeps the top $k$ individuals from the previous generation.
+2. Add tournament selection, one-point crossover, bit-flip mutation and elitism (the top $$k$$ of the old population survive). Test each operator on a small case: children keep length $$n$$, and elites survive.
 
 ```python
 def tournament_select(pop, k=3):
@@ -273,7 +264,7 @@ def elitism(pop, new_pop, k=2):
     return new_pop
 ```
 
-### 2.3 Main GA Loop with Instrumentation
+3. Write the main loop, record best and mean fitness each generation, and plot them. Report the best solution's total weight, capacity and total value.
 
 ```python
 def run_ga(pop_size=80, generations=150, p_c=0.9, p_m=0.01, k_tourn=3, elite_k=2, seed=42):
@@ -310,15 +301,11 @@ print("Best fitness:", fitness(best))
 print("Weight used:", (weights*best).sum(), "/ capacity", W)
 ```
 
-**Checkpoint:** Report final constraint satisfaction $$\sum_i w_i x_i \le W$$ and total value $$\sum_i v_i x_i$$ of your best individual.
+**Checkpoint:** Is your best solution feasible, $$\sum_i w_i x_i \le W$$? What is its total value $$\sum_i v_i x_i$$?
 
----
+### Stage 3a: Check against DEAP
 
-## Stage 3 
-
-### Stage 3a - Library GA using DEAP
-
-If DEAP is available, re-solve the same knapsack instance.
+Re-solve the same instance with DEAP, and compare the two sets of curves and the final fitness.
 
 ```python
 if HAS_DEAP:
@@ -352,27 +339,19 @@ else:
     print("Skip DEAP portion; library not available in this environment.")
 ```
 
-**Comparison prompts**
-- How do best/mean fitness curves differ between your GA and DEAP?
-- Does DEAP converge faster or reach higher fitness? Hypothesize why (operator implementations, mutation rates, selection pressure).
+**Discuss in your report:** How do the best and mean curves differ between your GA and DEAP? Does DEAP converge faster or reach higher fitness? Give a hypothesis (operator details, mutation rate, selection pressure).
 
----
+### Stage 3b: The traveling salesman problem
 
-### Stage 3b — Traveling Salesman Problem (TSP) with a GA (Setup)
+Now the GA searches over city visit orders. Given $$N$$ cities with coordinates $$\{(x_i, y_i)\}_{i=1}^N$$, find a permutation $$\pi$$ that minimizes the closed tour length
 
-We extend the GA to a classic **combinatorial optimization** task: the **Traveling Salesman Problem** (TSP). You will implement a **permutation-based GA** that searches over city visit orders to minimize total tour length.
-
-> **You are given scaffolding below.** Implement the missing operators and complete the GA loop. You may also compare against a DEAP-based permutation GA if available.
-
-### Problem Definition
-
-Given $N$ cities with coordinates $$\{(x_i, y_i)\}_{i=1}^N$$, find a permutation $$\pi$$ of $$\{1,\dots,N\}$$ minimizing the closed tour length:
 $$
 L(\pi) \;=\; \sum_{k=1}^{N} d\big(\pi_k,\, \pi_{k+1}\big), \quad \text{with } \pi_{N+1} \equiv \pi_1,
 $$
-where $d(i,j)$ is Euclidean distance between cities $i$ and $j$.
 
-### 3b.1 Data & Distance Matrix
+where $$d(i,j)$$ is the Euclidean distance. The code below is scaffolding. You write the missing operators and finish the loop.
+
+1. Build 30 random cities and the distance matrix, and check `tour_length(np.arange(N))`. It must be a finite number, and it should drop when you reorder the cities with a nearest-neighbor tour.
 
 ```python
 import numpy as np
@@ -391,12 +370,7 @@ def tour_length(perm):
     return sum(D[perm[i], perm[(i+1) % N]] for i in range(N))
 ```
 
-**Checkpoint.** Verify `tour_length(np.arange(N))` returns a finite number and decreases if you rearrange cities sensibly (e.g., nearest-neighbor heuristic).
-
-### 3b.2 Representation & Initialization
-
-- **Representation:** a **permutation** (no duplicates) of `[0, 1, ..., N-1]`.
-- **Initialization:** random permutations.
+2. Represent a tour as a permutation of `[0, 1, ..., N-1]`, and start from random permutations.
 
 ```python
 def init_perm():
@@ -408,19 +382,7 @@ def init_population_perm(pop_size):
     return [init_perm() for _ in range(pop_size)]
 ```
 
-### 3b.3 Selection, Crossover, Mutation (Implement Me)
-
-For permutations, use **permutation-safe** operators:
-
-- **Selection:** tournament selection (works unchanged).
-- **Crossover (must be permutation-safe):**
-  - **Ordered Crossover (OX)**, **Partially Mapped Crossover (PMX)**, or **Cycle Crossover (CX)**.
-- **Mutation (permutation-preserving):**
-  - **Swap mutation** (swap two positions),
-  - **Insert mutation** (remove an element and reinsert elsewhere),
-  - **Scramble mutation** (randomly permute a slice).
-
-Below is **scaffolding**; complete `pmx_crossover` **or** `ordered_crossover`, and at least one mutation:
+3. Tournament selection works unchanged. Crossover and mutation must keep every child a valid permutation. Complete **one** crossover, `pmx_crossover` or `ordered_crossover` (Cycle Crossover is also allowed), and at least one mutation. Swap, insert and scramble mutation are all fine. Check that every child has no duplicate and no missing city.
 
 ```python
 def tournament_select_perm(pop, k=3):
@@ -468,7 +430,7 @@ def swap_mutation(p, p_m=0.2):
 # (Optional) insert_mutation / scramble_mutation can be added similarly
 ```
 
-### 3b.4 GA Loop (Permutation Version)
+4. Finish the loop and plot the best and mean tour length.
 
 ```python
 def run_ga_tsp(pop_size=120, generations=400, p_c=0.9, p_m=0.2, k_tourn=3, elite_k=4, seed=7):
@@ -515,7 +477,7 @@ plt.plot(mean_hist_tsp, label="Mean tour length")
 plt.xlabel("Generation"); plt.ylabel("Tour length"); plt.legend(); plt.tight_layout(); plt.show()
 ```
 
-### 3b.5 Visualization
+5. Plot the best tour.
 
 ```python
 def plot_tour(perm, title="GA TSP Tour"):
@@ -530,52 +492,54 @@ def plot_tour(perm, title="GA TSP Tour"):
 plot_tour(best_perm, title=f"GA TSP Tour (L={tour_length(best_perm):.3f})")
 ```
 
-### 3b.6 (Optional) DEAP Permutation GA
+6. Optional: build a DEAP permutation GA with `tools.cxOrdered` or `tools.cxPartialyMatched`, and `tools.mutShuffleIndexes`. Compare its convergence and final length to yours.
 
-If DEAP is available, you may implement a permutation GA using `tools.cxOrdered` or `tools.cxPartialyMatched`, and `tools.mutShuffleIndexes`. Compare convergence and final tour length to your scratch implementation.
+**Discuss in your report:** Which crossover (OX or PMX) did better on your instance? How did $$p_c$$, $$p_m$$ and elitism change convergence and diversity? How does your best tour compare to a nearest-neighbor baseline?
 
-**Reporting Prompts**
-- Which crossover (OX vs. PMX) performed better on your instance?  
-- How did $p_c$, $p_m$, and elitism affect convergence and diversity?  
-- Compare your GA tour length to a simple **Nearest Neighbor** heuristic baseline.
+### Stage 4: Ablations
 
----
+Run at least two of these, and plot best and mean fitness per generation for each setting:
 
-## Stage 4 — Sensitivity and Ablations
+1. Population size: $$N \in \{40, 80, 160\}$$
+2. Mutation rate: $$p_m \in \{0.005, 0.01, 0.05\}$$
+3. Tournament size: $$k \in \{2, 3, 5\}$$
+4. Crossover probability: $$p_c \in \{0.6, 0.9\}$$
+5. Elitism: on or off (set `elite_k` to 0)
 
-Conduct **at least two** of the following ablations, plotting best/mean fitness per generation:
+Discuss diversity, convergence speed and solution quality, and explain any premature convergence you see.
 
-1. **Population size:** $$N \in \{40, 80, 160\}$$  
-2. **Mutation rate:** $$p_m \in \{0.005, 0.01, 0.05\}$$  
-3. **Tournament size:** $$k \in \{2, 3, 5\}$$  
-4. **Crossover prob:** $$p_c \in \{0.6, 0.9\}$$  
-5. **Elitism:** Enable vs. disable (set elite\_k to 0)
+### Stage 5: Ethics and responsible optimization
 
-Discuss effects on **diversity**, **convergence speed**, and **solution quality**. Explain any observed **premature convergence**.
+Write a short paragraph on these three points, tied to your own choices:
 
----
+- **Penalty design:** the penalty decides which constraints win.
+- **Fairness:** if you were allocating resources, would the constraints exclude some groups more than others?
+- **Reproducibility:** report seeds and hyperparameters so others can audit your results.
 
-## Stage 5 — Ethics & Responsible Optimization (Short Reflection)
+### First draft
 
-Optimization choices can embed values and trade-offs:
-
-- **Penalty design** influences which constraints are prioritized.  
-- **Fairness:** when optimizing allocations (e.g., resources), ensure constraints do not disproportionately exclude groups.  
-- **Reproducibility:** report random seeds and hyperparameters to support auditability.
-
-Provide a short paragraph reflecting on these issues in your design choices.
-
----
+Submit a first draft by its due date, and use the feedback in your final draft. The draft needs Stages 1 and 2 working, a plan for DEAP, the TSP crossover and your ablations, and your questions.
 
 ## What to Turn In
 
-1. A notebook (or scripts) implementing the **from-scratch GA** and, if available, the **DEAP** version.  
-2. Plots of best/mean fitness across generations for your baseline and ablations.  
-3. A brief report (2–3 pages) describing: encoding, operators, parameter choices, results, and a sensitivity analysis.  
-4. Your final best solution and a feasibility check: $$\sum_i w_i x_i \le W$$ and total value $$\sum_i v_i x_i$$.  
-5. (Optional) Explore **repair operators** that fix infeasible individuals instead of using penalties; compare outcomes.
-6. Submit everything as one ZIP file on the course Learning Management System (Canvas). Submit one ZIP per student.
-7. Name files clearly and use the same naming convention throughout. This page requires no particular names.
-8. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+Submit one ZIP per student on Canvas with:
 
----
+1. A notebook (or scripts) with the from-scratch GA and, if DEAP is available, the DEAP version.
+2. Plots of best and mean fitness for your baseline and ablations.
+3. A report of 2 to 3 pages: encoding, operators, parameter choices, results, and the sensitivity analysis.
+4. Your final best solution with its feasibility check: $$\sum_i w_i x_i \le W$$ and total value $$\sum_i v_i x_i$$.
+5. Optional: try a repair operator that fixes infeasible individuals instead of using a penalty, and compare.
+
+Name files so they say whose work they are and which assignment, using the same convention as your other course files. Keep the function names used in the code above. Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+
+## How It Is Graded
+
+The rubric has a row for each stage, then rows for on time, logistics, documentation, files, organization, naming and use of first-draft feedback. Discussion rows ask you to cite a plot or number from your own run, explain the cause, and say what you would test next.
+
+## Self-Check
+
+- [ ] `fitness` is checked on a small case, and each operator has a test.
+- [ ] Every TSP child is a valid permutation.
+- [ ] Every plot has labeled axes and a legend, and the report refers to it.
+- [ ] At least two ablations are plotted with every listed setting.
+- [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
