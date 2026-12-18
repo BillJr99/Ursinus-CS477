@@ -76,7 +76,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Gamma is a patience dial. Low gamma means the agent is greedy for rewards now, and high gamma means it will accept short-term pain for a later payoff. The three-step path gives 0.81, and I like to show that discounting alone rewards the shorter route.
+Take answers to the Discuss from a few teams before moving on. Listen for the words "now" and "later". For the Do, walk the room and check that students discount each step by a different power of gamma. A common slip is to discount the first reward too. Ask them to compare the return of a three-step path with a five-step path.
 
 </details>
 
@@ -128,7 +128,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-The value of a state depends on the value of where we go next, and that is the recursion we exploit. If this slide goes by too fast, the next two will not make sense, so stop here for questions.
+Ask a couple of teams to say the Discuss answer in their own words. Then let teams attempt the corridor equation. Stop here for questions, because the next two slides depend on this one. Watch for students who write the equation for the goal cell itself instead of its neighbor.
 
 </details>
 
@@ -165,7 +165,7 @@ policy = {s: np.argmax([sum(p*(r + gamma*V[s2]) for (p,s2,r) in transitions[s][a
 
 <details><summary>Speaker notes</summary>
 
-This is a model-based method: it reads the transition table `transitions` directly. Information flows backward from the goal one step per sweep, so watch the values spread out from the goal.
+Have students point at lines in the code for the Discuss, and ask them to say what they would need to change if the table were missing. For the Do, ask them to describe in words how the values change from sweep to sweep. This sets up the comparison with Q-learning on the next slide.
 
 </details>
 
@@ -196,7 +196,7 @@ for each episode:
 
 <details><summary>Speaker notes</summary>
 
-Compare with value iteration. There we looped over every state and used the model. Here the agent walks through the world and uses only what it observes. With no exploration it never finds out that a better path exists.
+Ask students to compare the loops in the two methods before you say anything. For the trace, check that they update only the one cell the agent just visited. Listen for "it never tries anything new" as an answer to the Discuss, and follow up by asking what the agent would be missing out on.
 
 </details>
 
@@ -216,7 +216,7 @@ Which statement is **true** about Q-learning?
 
 <details><summary>Speaker notes</summary>
 
-If you have the model and the state space is small, value iteration is exact and fast. Q-learning is for when you do not have the model, or it is too large to write down.
+Ask for answers to the Discuss from a few teams. Listen for reasons that mention what you know about the world and how large the state space is. Give them a few minutes with the notebook, and ask them to compare their episode counts across teams.
 
 </details>
 
@@ -246,7 +246,7 @@ Two deeper dives, if you want them:
 
 <details><summary>Speaker notes</summary>
 
-The network replaces the table, and the update becomes a regression toward a moving target. That is why the replay buffer and the target network exist.
+Give a minute for the Discuss, and ask them to estimate the number of states in a small image. For the Do, have teams point at the pieces of the loss and name each one. Then ask what makes the target hard for a network to chase, and use that to introduce the replay buffer and the target network.
 
 </details>
 
@@ -293,7 +293,7 @@ for generation in range(100):
 
 <details><summary>Speaker notes</summary>
 
-The fitness function is the cumulative environment reward. The population is the exploration. In the notebook the policy is a weight vector, so you can watch evolution climb toward a higher score.
+Ask teams to match each piece of the GA to a piece of Q-learning for the Discuss. Listen for confusion about where randomness enters. In the notebook, ask them to describe what the best-fitness curve does and whether it ever goes down.
 
 </details>
 
