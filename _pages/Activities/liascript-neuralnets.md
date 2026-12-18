@@ -51,7 +51,7 @@ where $\sigma$ is an activation function applied to each element. The parameters
 
 <details><summary>Speaker notes</summary>
 
-The answer is 9: a 2 by 2 matrix and 2 biases for the first layer, then a 2 by 1 matrix and 1 bias for the second. Notice that the network is just a formula. There is nothing mysterious in it. What is new is that we choose the parameters by following a gradient instead of solving for them directly.
+Let teams count on paper and compare. Check that they count the weights and biases for both layers. Ask what is data and what is parameter before you move on. Say that the network is just a formula, and that what is new is how we find the parameters.
 
 </details>
 
@@ -77,7 +77,7 @@ So without a nonlinearity, a "deep" network is a linear model, however many laye
 
 <details><summary>Speaker notes</summary>
 
-The answer is a slope of 6 and an intercept of minus 1. This slide is the whole reason activation functions exist. Ask teams for their function that a line cannot fit, and write XOR on the board, because we fix it in a few slides.
+Give teams a few minutes with the algebra, and ask them to write the composition by hand. Ask them for their functions that a line cannot fit, and write XOR on the board, because we fix it in a few slides. Ask what this means for adding more layers.
 
 </details>
 
@@ -104,7 +104,7 @@ An **activation function** bends the space between layers. With it, a network ca
 
 <details><summary>Speaker notes</summary>
 
-Keep the "flat means small gradient" thought. It returns when we derive backprop, because every layer multiplies by the activation's slope, and a slope near zero kills the signal. The universal approximation theorem is a promise that a good network exists, not that training will find it.
+Ask for the Discuss answer before moving on, and ask what the gradient has to do with it. Keep that thought, because it returns when we derive backprop. For the Do, check that teams really draw the four points. Remind them that the universal approximation theorem promises a good network exists, and not that training will find it.
 
 </details>
 
@@ -128,7 +128,7 @@ The output layer often uses a different activation: the identity for regression,
 
 <details><summary>Speaker notes</summary>
 
-The answer is zero, one half, three. Say it out loud: affine, then activation, affine, then activation. That rhythm is the whole architecture of a multilayer network, and it is the order we will undo when we go backward.
+Check each team's answer by having them read their vector aloud. Say the rhythm aloud: affine, then activation, affine, then activation. That is the whole architecture of a multilayer network, and it is the order we undo when we go backward.
 
 </details>
 
@@ -280,7 +280,7 @@ The two classes are separable in $(h_1, h_2)$ space even though they were not in
 
 <details><summary>Speaker notes</summary>
 
-The final predictions should be near 0, 1, 1, 0. With a learning rate of 0.01 the loss sits at about 0.25 for all 10,000 epochs and every prediction stays near 0.5, because each step is tiny. That is our first look at the learning rate as a dial: too small is slow, too large overshoots. We come back to it at the end.
+Ask teams to write down predictions before running. After the second run, ask them to describe the loss curve and to explain the difference. Make sure they say it in terms of step size. That is our first look at the learning rate as a dial, and we come back to it at the end.
 
 </details>
 
@@ -296,7 +296,7 @@ These snapshots come from training the XOR network. The boundary starts nearly f
 
 <details><summary>Speaker notes</summary>
 
-The animation is a picture of gradient descent: each step moves the boundary a little in the direction that lowers the loss. The point where it stops moving is where the gradient is near zero.
+Have students look at the snapshots with a partner and agree on an epoch. Ask them to say what they are looking at in the picture. Remind them this is gradient descent in action, and ask what the gradient must be doing when the boundary stops moving.
 
 </details>
 
@@ -318,7 +318,7 @@ The per-sample views show each input's prediction early in training and late in 
 
 <details><summary>Speaker notes</summary>
 
-Weights are not random numbers once training is done. Each hidden unit picks out a direction in the input space. In XOR, one unit tends to behave like "at least one input is on" and the other like "both are on," and the output combines them. You will see the same idea in the explainability deck, where we ask what a network has learned.
+Ask teams to point at the weights they are talking about. Listen for explanations in terms of what each unit responds to. Let them find the pattern themselves. You will see the same idea in the explainability deck, where we ask what a network has learned.
 
 </details>
 
@@ -357,7 +357,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-This is the one slide to get right. Everything after it is the same idea with matrices. The gradient for $w$ is a product of local slopes along the path from $w$ to the loss. If any slope is near zero, the whole product is near zero, and that is the vanishing gradient problem.
+This is the one slide to get right, so give it time. Have teams label each factor with a colored pencil. For the Do, watch for students who copy a line instead of rebuilding it. Ask what would happen to the product if one factor were very small. Everything after this slide is the same idea with matrices.
 
 </details>
 
@@ -408,7 +408,7 @@ print("Finite diff   :", fd)
 
 <details><summary>Speaker notes</summary>
 
-The two numbers should agree to about eight digits. A finite-difference check is the single best tool for debugging a backward pass: it never trusts your calculus. When your lab backward function disagrees with it, the bug is in your code, not in the check.
+Ask for a guess on the digits before running. After the break-it step, have teams describe what they saw and say what that tells them about the check. A finite-difference check never trusts your calculus, so it is the best tool for debugging a backward pass. When the lab backward function disagrees with it, the bug is in the code, not in the check.
 
 </details>
 
@@ -446,7 +446,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Shapes are the best debugging tool in this whole unit. If a gradient has the wrong shape, the formula is wrong. If it has the right shape, you still have to check it, but you are usually close. Keep this table visible for the next four slides.
+Have teams check shapes with a pencil before moving on. Listen for explanations that mention what the gradient is used for. Shapes are the best debugging tool in this unit, so keep this table visible for the next four slides.
 
 </details>
 
@@ -473,7 +473,7 @@ where $\odot$ means element-by-element multiplication. The gradient flows from t
 
 <details><summary>Speaker notes</summary>
 
-The answer is 2 times minus 0.2, times 0.16, which is minus 0.064. The sign says the output should go up. Notice the slope factor 0.16 shrinks the gradient. A saturated sigmoid passes almost nothing back, which is why tanh and ReLU became popular in deeper networks.
+Ask for the Discuss answer before the arithmetic. For the Do, check that students substitute into all three factors, and ask them what the sign of the result tells them. Ask them to compare with the factor when the output is near 0.5. Connect to why tanh and ReLU became popular in deeper networks.
 
 </details>
 
@@ -503,7 +503,7 @@ The shapes check out: $A_1^\top$ is $h\times N$ and $\partial L/\partial Z_2$ is
 
 <details><summary>Speaker notes</summary>
 
-The weight multiplies a hidden activation, so its gradient is weighted by that activation. The bias multiplies nothing, because it just adds, so its gradient is the plain sum of the error signals. That one sentence explains both formulas.
+Ask teams to compare the two formulas side by side and say what multiplies what in the forward pass. Check the shapes of the bias gradient on paper. If they are stuck, ask what the forward pass did to produce the output from each parameter.
 
 </details>
 
@@ -532,7 +532,7 @@ The shapes check again: $(N\times o)(o\times h)=N\times h$.
 
 <details><summary>Speaker notes</summary>
 
-Going backward through a matrix multiply, you multiply by the transpose. Going backward through an elementwise activation, you multiply by its slope. Those are the only two moves in backprop, and every layer type you will meet is a variation on them.
+Have teams mark each matrix and activation on the last two slides, then compare. Check the shapes term by term. Listen for the words transpose and slope, and ask students to say in their own words when each one is used.
 
 </details>
 
@@ -554,7 +554,7 @@ $W_1$ is $d\times h$ and $b_1$ is $1\times h$, which matches. That is all of bac
 
 <details><summary>Speaker notes</summary>
 
-A third layer repeats the "to the hidden layer" slide and the "parameters" slide once more. That is why frameworks can automate this: backprop is the same two moves applied in reverse order, layer by layer.
+Ask students to answer the Discuss from the slide structure and not from memory. For the Do, check the list against the earlier slides. Then ask what frameworks can automate and why.
 
 </details>
 
@@ -591,7 +591,7 @@ dloss_db1 = np.sum(dloss_dz1, axis=0, keepdims=True)   # dL/db1 = sum of rows
 
 <details><summary>Speaker notes</summary>
 
-If you can do this matching exercise, you can read any hand-written backward pass. In the lab you fill in `Linear.backward` and `MLP.backward`, and it is exactly these lines, with the cached values stored on the layer.
+Have teams work with a pencil, drawing arrows from lines of code to formulas. Walk the room and ask students to explain one line. In the lab they fill in `Linear.backward` and `MLP.backward`, and it is exactly these lines, with the cached values stored on the layer.
 
 </details>
 
@@ -620,7 +620,7 @@ def softmax_cross_entropy_backward(probs, Y_onehot):
 
 <details><summary>Speaker notes</summary>
 
-The answer is minus 0.3, 0.2, 0.1. The gradient is the predicted probability minus the target: it pushes the correct class up and the others down, in proportion to how wrong we were. The derivation is a good exercise, and it is in the practice deck.
+Ask for the Discuss answer, then have teams compute the gradient on paper and compare. Look for sign errors. Ask them to describe what the gradient does to the correct class and to the others. The derivation is a good exercise, and it is in the practice deck.
 
 </details>
 
@@ -638,7 +638,7 @@ The answer is minus 0.3, 0.2, 0.1. The gradient is the predicted probability min
 
 <details><summary>Speaker notes</summary>
 
-For nan on step one, I check the learning rate and the shapes first, then a tiny batch. An unnoticed broadcast, where a shape of (N,1) quietly combines with (N,) into an N by N matrix, is the classic silent shape bug. Finite differences catch what the others miss.
+Ask each team to pick a different item and report. Listen for tests that would actually fail when the thing is broken. Ask how they would know the check itself is right. Remind them that finite differences catch what the other checks miss.
 
 </details>
 
@@ -655,7 +655,7 @@ For nan on step one, I check the learning rate and the shapes first, then a tiny
 
 <details><summary>Speaker notes</summary>
 
-A big gap between training and validation loss is overfitting. Weight decay, dropout, more data, or stopping early are the standard answers, and the practice deck has the gradient for weight decay. On this small XOR problem, `lr = 5` is still stable and gets to a tiny loss much sooner, about 0.0003 by epoch 2000 against 0.25. Do not trust that on a bigger network: a rate that works here can diverge there, so the safe habit is to sweep the learning rate.
+Ask for a diagnosis and a remedy before you give names. For the Do, have teams record both losses and compare them. Remind them not to trust one small problem: a learning rate that works here can diverge on a bigger network, so the safe habit is to sweep it.
 
 </details>
 
