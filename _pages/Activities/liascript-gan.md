@@ -11,101 +11,122 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # Generative Adversarial Networks (GAN)
 
-This module presents the theory, mathematics, and practical aspects of **Generative Adversarial Networks (GANs)**, focusing on the adversarial training framework between a **generator** and a **discriminator**.  
+A GAN learns to make new data by pitting two networks against each other: a forger and a detective. They learn what good data looks like by competing.
 
-We will derive the core min–max formulation, explain stability challenges, and explore modern extensions.  
-All concepts are tied to the provided notebook:
+**By the end of today you can:**
 
----
+- Explain the generator and discriminator and what each one is trying to do
+- Write the min-max objective and say what its optimum means
+- Read a GAN training loop and say which update happens when
+- Name the common failure modes (mode collapse, vanishing gradients, oscillation) and one remedy for each
+- Choose a metric (IS, FID) to judge generated samples
 
-## Open Colab: GAN on MNIST (From Scratch)
+<details><summary>Speaker notes</summary>
+
+So far we have predicted y from x. Today we model the data itself. The idea to hold on to is a game with two players, and the training is the game.
+
+</details>
+
+## Learning to Generate Data
+
+Supervised learning learns $p(y\mid x)$ from labeled pairs. **Generative modeling** learns $p(x)$, the distribution of the data itself. Then we can sample new digits that look like MNIST, or new images and sounds.
+
+A GAN trains two networks that compete:
+
+- **Generator $G$:** turns random noise into data that looks real.
+- **Discriminator $D$:** tells real data from generated data.
+
+At the ideal end of training, $p_G(x) = p_{data}(x)$, and $D$ can only guess.
+
+**Discuss:** Why might a forger and a detective improve each other?
+
+**Do:** Open the [GAN on MNIST notebook](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GAN_MNIST.ipynb) and run the first cells to see the generator's samples before any training.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GAN_MNIST.ipynb)
 
----
+<details><summary>Speaker notes</summary>
 
-# 1. Motivation: Learning to Generate Data
+Think of a counterfeiter and a bank examiner. No one hands the generator an answer key. Its only feedback is whether the discriminator was fooled.
 
-Traditional supervised learning learns $p(y\mid x)$ from labeled pairs.  
-**Generative modeling** instead seeks to learn a model of $p(x)$ — the distribution of data itself.  
+</details>
 
-Examples include:
-- Sampling new digits similar to MNIST examples.
-- Synthesizing realistic images or sounds.
-- Learning structured latent spaces for style transfer or interpolation.
+## The Min-Max Game
 
-GANs propose an adversarial training paradigm where two networks **compete**:  
-- **Generator (G):** tries to produce data resembling the real distribution.  
-- **Discriminator (D):** tries to distinguish real data from generated (fake) data.
-
-The resulting equilibrium ideally corresponds to $p_G(x) = p_{data}(x)$.
-
----
-
-# 2. Theoretical Framework
-
-## 2.1 Min–Max Game
-
-The **value function** of a GAN is defined as:
+The **value function** is
 
 $$
-V(G, D) = \mathbb{E}_{x \sim p_{data}(x)} [\log D(x)] + \mathbb{E}_{z \sim p_z(z)} [\log (1 - D(G(z)))].
+V(G, D) = \mathbb{E}_{x \sim p_{data}(x)} [\log D(x)] + \mathbb{E}_{z \sim p_z(z)} [\log (1 - D(G(z)))]
 $$
 
-Training proceeds as:
+and training solves
+
 $$
 \min_G \max_D V(G, D).
 $$
 
-Here:
-- $p_z$ is a simple latent prior (e.g., uniform or Gaussian).
+- $p_z$ is a simple latent prior, such as uniform or Gaussian.
 - $G(z)$ maps latent noise to data space.
-- $D(x)$ outputs the probability that $x$ is real.
+- $D(x)$ is the probability that $x$ is real.
 
----
+**Discuss:** What does $D$ want each of the two terms to do? What does $G$ want?
 
-## 2.2 Optimal Discriminator
+**Do:** If $D$ is fooled completely and always outputs 0.5, what is $V$? (Hint: $\log 0.5 + \log 0.5$.)
 
-For a fixed $G$, we can analytically derive the optimal $D^*$:
+<details><summary>Speaker notes</summary>
+
+The discriminator pushes both terms up. The generator can only touch the second term, and it pushes it down. The answer is minus log 4, the constant on the next slide.
+
+</details>
+
+## The Optimal Discriminator
+
+For a fixed $G$, the best discriminator has a closed form:
 
 $$
 D^*(x) = \frac{p_{data}(x)}{p_{data}(x) + p_G(x)}.
 $$
 
-Substituting $D^*$ into $V(G,D)$ yields:
+Put $D^*$ back into $V$ and we get
 
 $$
 C(G) = V(G, D^*) = -\log(4) + 2 \cdot \text{JSD}(p_{data} \parallel p_G),
 $$
 
-where **JSD** is the Jensen–Shannon divergence.  
-Thus, minimizing the generator loss drives $p_G \to p_{data}$.
+where **JSD** is the Jensen-Shannon divergence. The generator's best case is to drive that divergence to zero, so minimizing it drives $p_G \to p_{data}$.
 
----
+**Discuss:** What is $D^*(x)$ when $p_G = p_{data}$?
 
-## 2.3 Training Objective Variants
+**Do:** Check your answer against the value of $V$ from the last slide.
 
-The original minimax generator loss $\log(1 - D(G(z)))$ can cause vanishing gradients.  
-Practically, we train $G$ to **maximize** $\log D(G(z))$ (non-saturating trick).
+<details><summary>Speaker notes</summary>
 
-Alternative formulations include:
-- **Least-Squares GAN:** use $(D(x) - y)^2$ loss for stability.
+When the two distributions match, the ratio is one half everywhere, and the value is minus log 4. At that point the discriminator has nothing left to learn.
+
+</details>
+
+## Training Objective Variants
+
+The original generator loss $\log(1 - D(G(z)))$ gives vanishing gradients early on, when $D$ easily spots fakes. In practice we train $G$ to **maximize** $\log D(G(z))$ instead (the non-saturating trick).
+
+Other formulations:
+
+- **Least-Squares GAN:** the loss $(D(x) - y)^2$ for stability.
 - **Wasserstein GAN (WGAN):** replaces JSD with Earth Mover distance for smoother gradients.
-- **WGAN-GP:** adds gradient penalty to enforce Lipschitz continuity.
+- **WGAN-GP:** adds a gradient penalty to enforce Lipschitz continuity.
 
----
+**Discuss:** Why is a gradient near zero a problem for a generator that is losing?
 
-# 3. Architecture Overview
+**Do:** Write both generator losses side by side and say which one gives a larger gradient when $D(G(z))$ is near 0.
 
-## 3.1 Generator Network
+<details><summary>Speaker notes</summary>
 
-Maps random vector $z \in \mathbb{R}^d$ to image space. Typically uses:
-- Transposed convolutions (a.k.a. deconvolutions)
-- Batch normalization
-- ReLU or LeakyReLU activations
-- Tanh output layer
+Early on, D(G(z)) is near zero, where the log of one minus that number is flat. Maximizing log D is steep exactly where we need it.
 
-Example generator snippet:
+</details>
+
+## The Generator
+
+The generator maps a random vector $z \in \mathbb{R}^d$ to image space. Image generators usually use transposed convolutions and batch normalization. This small version uses fully connected layers with ReLU and a tanh output:
 
 ```python
 import torch
@@ -126,11 +147,19 @@ class Generator(nn.Module):
         return self.model(z)
 ```
 
----
+**Discuss:** Why does the last layer use `Tanh`?
 
-## 3.2 Discriminator Network
+**Do:** What shape goes in, and what shape comes out, for `z_dim=100` and `img_dim=784`?
 
-Binary classifier distinguishing real from fake samples.
+<details><summary>Speaker notes</summary>
+
+Tanh squashes the output to minus one to one, so we scale the real images to the same range. The shapes are 100 in and 784 out, a flattened 28 by 28 image.
+
+</details>
+
+## The Discriminator
+
+The discriminator is a binary classifier: real or fake.
 
 ```python
 class Discriminator(nn.Module):
@@ -148,28 +177,38 @@ class Discriminator(nn.Module):
         return self.model(x)
 ```
 
----
+**Discuss:** Why use `LeakyReLU` here instead of `ReLU`?
 
-# 4. Training the GAN (Adversarial Optimization)
+**Do:** Count the layers. What does the final `Sigmoid` turn the output into?
 
-## 4.1 Alternating Updates
+<details><summary>Speaker notes</summary>
 
-1. **Sample minibatch of real data** $x \sim p_{data}(x)$  
-2. **Sample latent noise** $z \sim p_z(z)$  
-3. **Update discriminator** via:
-   $$
-   L_D = -[\log D(x) + \log (1 - D(G(z)))]
-   $$
-4. **Update generator** via:
-   $$
-   L_G = -\log D(G(z))
-   $$
+LeakyReLU keeps a small gradient for negative inputs. The sigmoid gives the probability that the input is real, which is what binary cross-entropy expects.
 
-These updates alternate — typically one $D$ update per $G$ update.
+</details>
 
----
+## Alternating Updates
 
-## 4.2 Code Excerpt — MNIST GAN Training Loop
+Each step has four parts:
+
+1. Sample a minibatch of real data $x \sim p_{data}(x)$.
+2. Sample latent noise $z \sim p_z(z)$.
+3. Update the discriminator: $L_D = -[\log D(x) + \log (1 - D(G(z)))]$
+4. Update the generator: $L_G = -\log D(G(z))$
+
+We usually alternate one $D$ update with one $G$ update.
+
+**Discuss:** Why do we `detach()` the fake images when training the discriminator?
+
+**Do:** Find the discriminator update and the generator update in the loop on the next slide.
+
+<details><summary>Speaker notes</summary>
+
+Detach stops the discriminator step from changing the generator. Only the generator update should do that.
+
+</details>
+
+## The Training Loop
 
 ```python
 import torch.optim as optim
@@ -199,47 +238,60 @@ for epoch in range(num_epochs):
         g_opt.zero_grad(); g_loss.backward(); g_opt.step()
 ```
 
----
+**Discuss:** In the generator update, the target is `ones_like`. Why do we label fakes as real here?
 
-# 5. Training Behavior and Stability
+**Do:** In the notebook, run a few epochs and plot the generator and discriminator losses.
 
-## 5.1 Common Issues
-- **Mode collapse:** generator produces limited diversity.
-- **Vanishing gradients:** discriminator too strong early on.
-- **Oscillations:** adversarial objectives fail to converge.
+<details><summary>Speaker notes</summary>
 
-## 5.2 Remedies
-- Label smoothing for real/fake labels.
-- Feature matching loss.
-- Minibatch discrimination.
-- Wasserstein distance and gradient penalty (WGAN-GP).
-- Two-time-scale update rule (TTUR).
+For the generator we label its fakes as real, because its goal is to fool the discriminator. That is the non-saturating loss in code.
 
----
+</details>
 
-# 6. Evaluating GAN Performance
+## When Training Goes Wrong
 
-Quantitative metrics:
-- **Inception Score (IS):** measures realism and diversity.
-- **Fréchet Inception Distance (FID):** distance between real and generated feature statistics.
-- **Precision/Recall for Generative Models:** disentangles fidelity and coverage.
+| Problem | What you see | Remedies |
+|---|---|---|
+| **Mode collapse** | The generator produces limited variety | Minibatch discrimination, feature matching |
+| **Vanishing gradients** | $D$ is too strong early on | Non-saturating loss, label smoothing |
+| **Oscillation** | The adversarial losses never settle | WGAN-GP, two-time-scale update rule (TTUR) |
 
-Qualitative evaluation:
-- Visual inspection of generated samples over epochs.
-- Interpolation in latent space to check smoothness.
+**Discuss:** All of your generated digits look like the same "1". Which problem is that?
 
----
+**Do:** Pick the remedy you would try first, and say what you would change in the loop.
 
-# 7. Applications and Extensions
+<details><summary>Speaker notes</summary>
 
-- **Conditional GANs (cGAN):** conditioning on class labels or attributes.
+That is mode collapse: the generator found one output that fools the discriminator and stopped exploring. Which remedy works depends on the data.
+
+</details>
+
+## Evaluating a GAN
+
+**Quantitative:**
+
+- **Inception Score (IS):** realism and diversity.
+- **Fréchet Inception Distance (FID):** distance between the feature statistics of real and generated data.
+- **Precision and recall for generative models:** separates fidelity from coverage.
+
+**Qualitative:** look at samples over epochs, and interpolate in latent space to check that it is smooth.
+
+**Discuss:** Why is the loss curve not a good measure of sample quality in a GAN?
+
+**Do:** In the notebook, interpolate between two latent vectors and describe the images in between.
+
+<details><summary>Speaker notes</summary>
+
+In a classifier, a falling loss means progress. In a GAN each loss depends on the other player, so the curves can stay flat while samples improve.
+
+</details>
+
+## Applications and Check
+
+- **Conditional GANs (cGAN):** condition on class labels or attributes.
 - **CycleGAN:** unpaired image-to-image translation.
 - **StyleGAN:** progressive growing, adaptive instance normalization.
-- **Diffusion Models:** modern extensions inspired by GANs but using denoising score matching.
-
----
-
-# 8. Discussion and Exercises
+- **Diffusion models:** a modern successor that uses denoising score matching.
 
 [[MC]]
 Which of the following best describes the goal of the generator in a GAN?
@@ -248,13 +300,16 @@ Which of the following best describes the goal of the generator in a GAN?
 - ( ) Directly compute the likelihood $p(x)$.
 
 **Exercises:**
-1. Modify the latent dimension $z_{dim}$ and observe its effect on diversity.  
-2. Replace fully-connected layers with convolutional ones (DCGAN).  
-3. Compare training with BCE loss vs. least-squares GAN loss.  
+
+1. Modify the latent dimension `z_dim` and observe its effect on diversity.
+2. Replace fully connected layers with convolutional ones (DCGAN).
+3. Compare training with BCE loss and the least-squares GAN loss.
 4. Plot generator and discriminator losses per epoch to detect instability.
 
----
+**Do:** Choose one exercise and run it in the notebook before next class.
 
-# 9. Open Colab Links 
+<details><summary>Speaker notes</summary>
 
-- GAN on MNIST (From Scratch): [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GAN_MNIST.ipynb)
+If you remember one thing: the generator never sees the data directly. It learns only from how the discriminator reacts.
+
+</details>
