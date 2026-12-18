@@ -354,7 +354,7 @@ Give teams a few minutes to try an edge by hand before you discuss. Listen for s
 
 - S. Russell and P. Norvig, *Artificial Intelligence: A Modern Approach*, chapters on informed search and heuristics.
 - R. E. Korf, "Real-time heuristic search" and "Depth-first iterative-deepening."
-- H. Felner, "Position Paper: Additive pattern database heuristics."
+- A. Felner, R. E. Korf and S. Hanan, ["Additive Pattern Database Heuristics,"](https://arxiv.org/abs/1107.0050) *Journal of Artificial Intelligence Research* 22, 2004.
 
 <details><summary>Speaker notes</summary>
 
