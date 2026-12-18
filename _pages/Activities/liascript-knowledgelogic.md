@@ -11,80 +11,114 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # Knowledge Representation and Logical Reasoning
 
-Search finds solutions by *trying things*. A **knowledge-based agent** finds them by *thinking*: it stores facts and rules in a **knowledge base (KB)** and derives new conclusions by **inference**. This week we build that machinery — propositional logic, inference rules, and a taste of first-order logic and expert systems — and see both its power and the brittleness that pushed AI toward probability and learning.
+Search finds answers by *trying things*. A **knowledge-based agent** finds them by *thinking*. It stores facts and rules in a **knowledge base (KB)** and derives new conclusions by **inference**. Today we build that machinery with propositional logic and inference rules, take a quick look at first-order logic and expert systems, and see why AI moved toward probability.
 
----
+**By the end of today you can:**
 
-## 1. Intuition First: The Locked-Room Detective
+- Evaluate a propositional sentence, including implication
+- Say what $KB \models \alpha$ means, and check it with a truth table
+- Run forward chaining on a set of Horn clauses
+- Translate a sentence into first-order logic with quantifiers
+- Explain why expert systems were brittle
 
-A detective reasons: "The window was locked from the inside. If the window was locked from the inside, the intruder used the door. Therefore the intruder used the door." No trial and error, no search — just **combining known facts with rules** to obtain a fact nobody directly observed.
+<details><summary>Speaker notes</summary>
 
-That inference pattern has a 2,000-year-old name, **modus ponens**:
+Logic gives us certainty, and that is both its strength and the reason it fails on real data. We will build the engine today and break it on the last slide, which sets up the probability and learning that come next.
+
+</details>
+
+## The Locked-Room Detective
+
+A detective reasons: "The window was locked from the inside. If the window was locked from the inside, the intruder used the door. So the intruder used the door."
+
+There is no trial and error here. Known facts combine with a rule to give a fact nobody observed. That pattern is **modus ponens**:
 
 $$
 \frac{P, \quad P \Rightarrow Q}{Q}
 $$
 
-read: "from $P$ and $P \Rightarrow Q$, conclude $Q$." A knowledge-based agent is a program that does this at scale, thousands of times per second.
+"From $P$ and $P \Rightarrow Q$, conclude $Q$." A knowledge-based agent does this thousands of times per second.
 
----
+**Discuss:** Where does the detective's rule come from, and what if it is wrong?
 
-## 2. Propositional Logic: Syntax and Semantics
+**Do:** Write one everyday inference of your own in the form "$P$, and if $P$ then $Q$, so $Q$".
 
-**Syntax** — sentences are built from proposition symbols ($P$, $Q$, `Rain`, `WetGrass`, ...) and connectives:
+<details><summary>Speaker notes</summary>
 
-| Connective | Symbol | Reading | True when... |
-|---|---|---|---|
-| Negation | $\lnot P$ | "not P" | $P$ is false |
-| Conjunction | $P \land Q$ | "P and Q" | both true |
-| Disjunction | $P \lor Q$ | "P or Q" | at least one true |
-| Implication | $P \Rightarrow Q$ | "if P then Q" | **always, except when $P$ true and $Q$ false** |
-| Biconditional | $P \Leftrightarrow Q$ | "P iff Q" | both same |
+The conclusion is only as good as the rule. Keep that in your pocket for the last two slides.
 
-**Semantics** — a **model** (or "world") assigns true/false to every symbol. A sentence is **satisfiable** if *some* model makes it true, and **valid** if *every* model does.
+</details>
 
-**The big definition — entailment:**
+## Propositional Logic
+
+Sentences are built from symbols ($P$, $Q$, `Rain`) and connectives:
+
+| Connective | Symbol | True when... |
+|---|---|---|
+| Negation | $\lnot P$ | $P$ is false |
+| Conjunction | $P \land Q$ | both are true |
+| Disjunction | $P \lor Q$ | at least one is true |
+| Implication | $P \Rightarrow Q$ | always, except when $P$ is true and $Q$ is false |
+| Biconditional | $P \Leftrightarrow Q$ | both have the same value |
+
+A **model** assigns true or false to every symbol. A sentence is **satisfiable** if some model makes it true, and **valid** if every model does.
+
+**Entailment** is the key definition:
 
 $$
 KB \models \alpha \quad \iff \quad \text{every model that makes } KB \text{ true also makes } \alpha \text{ true.}
 $$
 
-Plain language: $\alpha$ is *guaranteed* by what we know — there is no possible world consistent with our knowledge where $\alpha$ fails.
+So $\alpha$ is guaranteed by what we know. No possible world consistent with the KB makes it false.
 
----
+**Discuss:** Why is $P \Rightarrow Q$ true when $P$ is false?
 
-## 3. Checking Entailment by Truth Table (Fully Worked)
+**Do:** Write the truth table for $P \Rightarrow Q$ and for $\lnot P \lor Q$. Compare them.
 
-**KB:** (1) $R \Rightarrow W$ ("if it rained, the grass is wet"), (2) $R$ ("it rained"). **Query:** $W$?
+<details><summary>Speaker notes</summary>
 
-Enumerate all $2^2 = 4$ worlds:
+Students often fight the false-premise row. Say it as a promise: "if it rains, the grass is wet" is only broken when it rains and the grass stays dry. The two truth tables match, which is a useful identity.
+
+</details>
+
+## Checking Entailment by Truth Table
+
+KB: (1) $R \Rightarrow W$ ("if it rained, the grass is wet") and (2) $R$ ("it rained"). Query: $W$?
+
+There are $2^2 = 4$ worlds:
 
 | $R$ | $W$ | $R \Rightarrow W$ | KB true? | $W$ true? |
 |---|---|---|---|---|
-| T | T | T | **✔ (both facts hold)** | ✔ |
-| T | F | F | ✘ | – |
-| F | T | T | ✘ ($R$ fails) | – |
-| F | F | T | ✘ ($R$ fails) | – |
+| T | T | T | yes | yes |
+| T | F | F | no | - |
+| F | T | T | no ($R$ fails) | - |
+| F | F | T | no ($R$ fails) | - |
 
-Exactly one world satisfies the KB, and $W$ holds there → $KB \models W$. ✅
+Exactly one world satisfies the KB, and $W$ holds there, so $KB \models W$.
 
-Numbered takeaways:
+1. Entailment is **model checking**: only look at rows where the KB is true.
+2. The table has $2^n$ rows for $n$ symbols. It is sound and complete, but exponential.
+3. Practical systems use inference rules, resolution or fast **SAT solvers** instead.
 
-1. Entailment is **model checking**: look only at rows where the KB is true. *(Worlds ruled out by our knowledge are irrelevant.)*
-2. The table has $2^n$ rows for $n$ symbols. *(Sound and complete, but exponential — the price of brute force.)*
-3. Practical systems avoid full tables using inference rules, resolution, or fast **SAT solvers** — the same technology that verifies hardware and schedules airlines today.
+**Discuss:** How many rows would a KB with 30 symbols need?
 
----
+**Do:** Add the fact $\lnot W$ to the KB and redo the table. What happens?
 
-## 4. Inference Rules and Forward Chaining
+<details><summary>Speaker notes</summary>
 
-For KBs of **Horn clauses** (rules with at most one positive conclusion, like $A \land B \Rightarrow C$), inference is efficient: repeatedly apply modus ponens until nothing new appears — **forward chaining**. (Its mirror image, **backward chaining**, starts from the query and works backwards — you have met this idea as recursion.)
+With $\lnot W$ no row survives, and the KB is inconsistent. That is a good moment to say that an inconsistent KB entails everything, which is why we care about consistency. About a billion rows for 30 symbols, which is why SAT solvers matter.
 
-**Worked example.** KB: facts $A$, $B$; rules $A \land B \Rightarrow C$, $\;C \Rightarrow D$, $\;D \land B \Rightarrow E$.
+</details>
 
-1. Known: $\{A, B\}$. Rule 1 fires → add $C$.
-2. Known: $\{A, B, C\}$. Rule 2 fires → add $D$.
-3. Known: $\{A, B, C, D\}$. Rule 3 fires → add $E$. Fixpoint reached.
+## Forward Chaining
+
+For **Horn clauses** (at most one positive conclusion, like $A \land B \Rightarrow C$), inference is efficient. Apply modus ponens until nothing new appears. This is **forward chaining**. Its mirror image, **backward chaining**, starts from the query and works back, like recursion.
+
+KB: facts $A$, $B$; rules $A \land B \Rightarrow C$, $C \Rightarrow D$, $D \land B \Rightarrow E$.
+
+1. Known $\{A, B\}$. Rule 1 fires and adds $C$.
+2. Known $\{A, B, C\}$. Rule 2 fires and adds $D$.
+3. Known $\{A, B, C, D\}$. Rule 3 fires and adds $E$. We have reached a fixpoint.
 
 <!-- run: id=cs477-liascript-knowledgelogic-1 viz=env -->
 ```python
@@ -105,53 +139,71 @@ print("Derived knowledge base:", sorted(facts))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-knowledgelogic-1) <!-- code-viz link -->
 
-**What to look for:** the loop is *data-driven* — each pass scans the rules and fires any whose premises are all known. This is exactly the engine inside classic **expert systems**.
+**Discuss:** Why can the loop stop when a full pass adds nothing?
 
----
+**Do:** Add the rule `({"E"}, "F")` and rerun. Then add a rule whose premise is never known. What does the loop do with it?
 
-## 5. First-Order Logic in One Slide
+<details><summary>Speaker notes</summary>
 
-Propositional logic cannot say "*all* humans are mortal" without a symbol per human. **First-order logic (FOL)** adds objects, relations, and quantifiers:
+The set of known facts only grows and is bounded by the symbols, so the loop must stop. The loop is data-driven: each pass scans every rule and fires those whose premises are all known. This is the engine inside classic expert systems.
 
-- $\forall x\; \mathrm{Human}(x) \Rightarrow \mathrm{Mortal}(x)$ — "for all $x$..."
-- $\exists x\; \mathrm{Enrolled}(x, \mathrm{CS477}) \land \mathrm{Loves}(x, \mathrm{Logic})$ — "there exists..."
+</details>
+
+## First-Order Logic in One Slide
+
+Propositional logic needs a new symbol for every human. **First-order logic** adds objects, relations and quantifiers:
+
+- $\forall x\; \mathrm{Human}(x) \Rightarrow \mathrm{Mortal}(x)$ for "for all $x$..."
+- $\exists x\; \mathrm{Enrolled}(x, \mathrm{CS477}) \land \mathrm{Loves}(x, \mathrm{Logic})$ for "there exists..."
 
 The classic syllogism becomes mechanical:
 
-1. $\forall x\; \mathrm{Human}(x) \Rightarrow \mathrm{Mortal}(x)$ *(rule)*
-2. $\mathrm{Human}(\mathrm{Socrates})$ *(fact)*
-3. **Instantiate** the rule with $x = \mathrm{Socrates}$, then apply modus ponens → $\mathrm{Mortal}(\mathrm{Socrates})$. ∎
+1. $\forall x\; \mathrm{Human}(x) \Rightarrow \mathrm{Mortal}(x)$ (rule)
+2. $\mathrm{Human}(\mathrm{Socrates})$ (fact)
+3. Instantiate the rule with $x = \mathrm{Socrates}$, then apply modus ponens to get $\mathrm{Mortal}(\mathrm{Socrates})$.
 
-FOL powers logic programming (Prolog), semantic-web ontologies, and database query languages — SQL's `WHERE` clause is a fragment of it.
+FOL powers Prolog, semantic-web ontologies and database queries. SQL's `WHERE` clause is a fragment of it.
 
----
+**Discuss:** Why is "every student passed" a hard sentence to write in propositional logic?
 
-## 6. Expert Systems: Triumph and Brittleness
+**Do:** Write "someone in this room has a laptop" and "everyone in this room has a laptop" in FOL.
 
-1970s–80s **expert systems** (MYCIN for infections, DENDRAL for chemistry, XCON for configuring computers) encoded hundreds of `IF–THEN` rules from human specialists and, within their domains, matched expert performance.
+<details><summary>Speaker notes</summary>
 
-Why they faded — and why it matters for the rest of this course:
+The first uses an existential with a conjunction. The second uses a universal with an implication. A common slip is to write the universal with a conjunction, which says everything in the world is in this room.
 
-| Weakness | The fix (later in this course) |
+</details>
+
+## Expert Systems: Triumph and Brittleness
+
+In the 1970s and 80s, **expert systems** such as MYCIN (infections), DENDRAL (chemistry) and XCON (configuring computers) encoded hundreds of `IF-THEN` rules from specialists. Within their domains they matched expert performance.
+
+They faded for reasons that shape the rest of this course:
+
+| Weakness | The fix, later in this course |
 |---|---|
-| Certainty required; real evidence is noisy | **Probability & Bayesian inference** (weeks 5, 11–12) |
-| Rules hand-written; knowledge acquisition bottleneck | **Learning rules/models from data** (weeks 6–10) |
-| No graceful degradation outside the rule set | Statistical generalization; ensembles |
+| Rules need certainty, and real evidence is noisy | Probability and Bayesian inference |
+| Experts must write the rules by hand | Learning rules and models from data |
+| No graceful behavior outside the rule set | Statistical generalization, ensembles |
 
-A modern synthesis: today's systems often pair a learned model with logical **constraints** (e.g., "an insulin dose must never exceed X") — knowledge representation is not dead, it moved into the guardrails.
+Knowledge representation did not die. Today it often shows up as logical **constraints** around a learned model, for example "an insulin dose must never exceed X".
 
----
+**Discuss:** Why is a hard constraint around a learned model safer than a learned rule?
 
-## 7. Ethics Checkpoint: Whose Knowledge?
+**Do:** Name one place where you would want a hard rule even with a very good model.
 
-A rule base is a frozen viewpoint. MYCIN encoded 1970s Stanford treatment norms; a loan-approval rule set encodes its authors' assumptions about "creditworthiness." Two questions to carry forward:
+<details><summary>Speaker notes</summary>
+
+A learned model can be wrong in a way nobody predicted, and a hard rule gives a guarantee. Use the insulin example to make it concrete.
+
+</details>
+
+## Whose Knowledge?
+
+A rule base is a frozen point of view. MYCIN encoded 1970s Stanford treatment norms. A loan-approval rule set encodes its authors' ideas of "creditworthiness".
 
 1. **Provenance:** who wrote the rules (or labeled the data), and what did they not know?
-2. **Contestability:** an `IF–THEN` rule can at least be *inspected and appealed* — a property we will fight to recover when we reach neural networks and **explainable AI**.
-
----
-
-## Comprehension Quiz
+2. **Contestability:** an `IF-THEN` rule can be inspected and appealed. We will want to recover that property when we reach neural networks and explainable AI.
 
 [[MC]]
 $KB \models \alpha$ means:
@@ -167,8 +219,12 @@ In the forward-chaining example, why can the algorithm safely stop when a full p
 - ( ) Horn clauses expire after one use.
 - ( ) The rules are removed as they fire.
 
----
+**Discuss:** Choose a policy you know well, such as a syllabus rule, a return policy or a dorm policy. Write it as 3 to 5 formal rules, then find an edge case where the rules and the *intent* disagree. What does that teach you about deploying rule-based AI?
 
-## Discussion Prompt
+**Do:** Write your rules and edge case on the board, and trade with another team.
 
-> Choose a policy you know well (a course syllabus rule, a return policy, a dorm policy). Write it as 3–5 formal rules, then find an edge case where the formalization and the *intent* disagree. What does this teach you about deploying rule-based AI?
+<details><summary>Speaker notes</summary>
+
+This is the exit question. Edge cases are where the frozen point of view shows. We will return to it when we talk about explainability.
+
+</details>
