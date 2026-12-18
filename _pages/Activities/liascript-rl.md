@@ -11,92 +11,136 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 # Reinforcement Learning: Value Iteration, Q-Learning, and Genetic Algorithms
 
-This module explores three pillars of **Reinforcement Learning (RL)** — **dynamic programming**, **temporal-difference learning**, and **evolutionary search** — to reveal how agents learn optimal behavior through experience or simulated evolution.
+An agent acts, sees what happens, and learns what to do next. Today we compare three ways to get there: dynamic programming (value iteration), temporal-difference learning (Q-learning) and evolutionary search (genetic algorithms).
 
----
+**By the end of today you can:**
 
-## Open Colab: RL from Scratch (Toy Gridworld)
+- Name the parts of an MDP and write the discounted return
+- Explain a value function and the Bellman optimality equation
+- Run value iteration, and say what it needs to know that Q-learning does not
+- Write the Q-learning update and explain epsilon-greedy exploration
+- Describe how a genetic algorithm searches for a policy without gradients
+
+<details><summary>Speaker notes</summary>
+
+This is the third time we have asked a program to improve by itself, after regression and neural networks. The difference here is that no one hands the agent a label. It only gets a reward, and often a late one. Keep that in mind and the three methods will feel like three answers to one question.
+
+</details>
+
+## Notebooks
+
+**RL from scratch (toy gridworld)**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/RL_FromScratch_ToyGridworld.ipynb)
 
 [Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-rl-fromscratch-toygridworld-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-rl-fromscratch-toygridworld-1) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-rl-fromscratch-toygridworld-6) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-rl-fromscratch-toygridworld-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-rl-fromscratch-toygridworld-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-rl-fromscratch-toygridworld-9) <!-- code-viz link -->
 
----
-
-## Open Colab: Q-Learning vs. Value Iteration (Gridworld)
+**Q-learning vs. value iteration (gridworld)**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/QLearning_vs_ValueIteration_Gridworld.ipynb)
 
 [Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-1) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-qlearning-vs-valueiteration-gridworld-12) <!-- code-viz link -->
 
----
-
-## Open Colab: Genetic Algorithm (From Scratch)
+**Genetic algorithm from scratch**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GeneticAlgorithm_FromScratch_ToyExample.ipynb)
 
----
+**Discuss:** The three notebooks match the three methods. Which one do you think will need the most information about the world?
 
-# 1. Reinforcement Learning Overview
+**Do:** Open the toy gridworld notebook and keep it beside the slides.
 
-**Reinforcement Learning (RL)** is a framework in which an **agent** interacts with an **environment** modeled as a **Markov Decision Process (MDP)**, aiming to learn a policy that maximizes expected cumulative reward.
+<details><summary>Speaker notes</summary>
 
-At each time step $t$:
-- Agent observes state $S_t$
-- Chooses action $A_t$
-- Receives reward $R_{t+1}$
-- Transitions to $S_{t+1}$
+Students will meet all three methods on the same kind of grid, which makes the comparison fair. Tell them to open the notebooks now so that nobody waits for Colab later.
 
-Objective: maximize discounted return
+</details>
+
+## The RL Setup
+
+An **agent** interacts with an **environment** modeled as a **Markov Decision Process (MDP)**. At each step $t$ the agent:
+
+- observes a state $S_t$
+- chooses an action $A_t$
+- receives a reward $R_{t+1}$
+- moves to a state $S_{t+1}$
+
+It wants a policy that maximizes the discounted return:
 
 $$
 G_t = \sum_{k=0}^{\infty} \gamma^k R_{t+k+1}, \quad 0 \leq \gamma < 1
 $$
 
-**Two complementary on-ramps before the math:**
+**Discuss:** What does a $\gamma$ close to 0 make the agent care about? And a $\gamma$ close to 1?
+
+**Do:** In a gridworld with a reward of $+1$ at the goal, write the return for a path of three steps with $\gamma = 0.9$.
+
+<details><summary>Speaker notes</summary>
+
+Gamma is a patience dial. Low gamma means the agent is greedy for rewards now, and high gamma means it will accept short-term pain for a later payoff. The three-step path gives 0.81, and I like to show that discounting alone rewards the shorter route.
+
+</details>
+
+## Two On-Ramps
+
+Watch one before we use the math. The first has no equations. The second uses the notation in this module.
 
 [![Reinforcement Learning from scratch](https://img.youtube.com/vi/vXtfdGphr3c/0.jpg)](https://www.youtube.com/watch?v=vXtfdGphr3c)
 
-*Video summary (text equivalent):* a short animated cartoon that builds RL intuition with no equations — an agent tries actions, gets rewards, and gradually prefers what worked — ending with how the same trial-and-error loop, scaled up, trained AlphaGo.
+*Video summary (text equivalent):* a short animated cartoon that builds RL intuition with no equations. An agent tries actions, gets rewards, and gradually prefers what worked. It ends with how the same trial-and-error loop, scaled up, trained AlphaGo.
 
 [![Reinforcement Learning, by the Book (Mutual Information)](https://img.youtube.com/vi/NFo9v_yKQXA/0.jpg)](https://www.youtube.com/watch?v=NFo9v_yKQXA)
 
-*Video summary (text equivalent):* a visual walkthrough of the standard (Sutton & Barto) formalism — states, actions, rewards, returns, policies, and value functions — matching the notation used throughout this module, with gridworld animations for each definition.
+*Video summary (text equivalent):* a visual walkthrough of the standard (Sutton and Barto) formalism: states, actions, rewards, returns, policies and value functions. It matches the notation used throughout this module, with gridworld animations for each definition.
 
----
+**Discuss:** Which part of the cartoon was a state, which was an action and which was a reward?
 
-# 2. Value Functions and Optimality
+**Do:** Pick one video, and write two terms it used that you could now define.
 
-- **State-value function** under policy $\pi$:  
-  $$V^{\pi}(s) = \mathbb{E}_{\pi}[G_t | S_t = s]$$
-- **Action-value function:**  
-  $$Q^{\pi}(s,a) = \mathbb{E}_{\pi}[G_t | S_t = s, A_t = a]$$
+<details><summary>Speaker notes</summary>
 
-Bellman expectation equation:
-$$
-V^{\pi}(s) = \sum_a \pi(a|s) \sum_{s'} P(s'|s,a) [R(s,a,s') + \gamma V^{\pi}(s')]
-$$
+If time is short, show a minute of each and assign the rest. The goal is vocabulary, so listen for state, action, reward and policy.
 
-The **optimal value** and **optimal policy** satisfy:
-$$
-V^*(s) = \max_a Q^*(s,a), \quad Q^*(s,a) = \sum_{s'} P(s'|s,a) [R(s,a,s') + \gamma \max_{a'} Q^*(s',a')]
-$$
+</details>
 
----
+## Value Functions
 
-# 3. Value Iteration — Dynamic Programming Approach
-
-## 3.1 Algorithm
-
-Value Iteration iteratively applies the Bellman optimality operator:
+The **state-value** and **action-value** functions under a policy $\pi$ are
 
 $$
-V_{k+1}(s) \leftarrow \max_a \Big[R(s,a) + \gamma \sum_{s'} P(s'|s,a) V_k(s') \Big].
+V^{\pi}(s) = \mathbb{E}_{\pi}[G_t \mid S_t = s], \qquad Q^{\pi}(s,a) = \mathbb{E}_{\pi}[G_t \mid S_t = s, A_t = a].
 $$
 
-Converges to $V^*$ and yields optimal policy $\pi^*(s) = \arg\max_a Q^*(s,a)$.
+The Bellman expectation equation says a state's value is the average over actions and next states of reward plus discounted next value:
 
-## 3.2 Code Example (from Colab)
+$$
+V^{\pi}(s) = \sum_a \pi(a \mid s) \sum_{s'} P(s' \mid s,a) \big[R(s,a,s') + \gamma V^{\pi}(s')\big].
+$$
+
+The optimal values satisfy
+
+$$
+V^*(s) = \max_a Q^*(s,a), \quad Q^*(s,a) = \sum_{s'} P(s' \mid s,a) \big[R(s,a,s') + \gamma \max_{a'} Q^*(s',a')\big].
+$$
+
+**Discuss:** Why does the right side of $V^{\pi}$ contain $V^{\pi}$ again?
+
+**Do:** On a one-dimensional corridor with a goal at one end, write the Bellman equation for the cell next to the goal.
+
+<details><summary>Speaker notes</summary>
+
+The value of a state depends on the value of where we go next, and that is the recursion we exploit. If this slide goes by too fast, the next two will not make sense, so stop here for questions.
+
+</details>
+
+## Value Iteration
+
+Value iteration applies the Bellman optimality operator until the values stop changing:
+
+$$
+V_{k+1}(s) \leftarrow \max_a \Big[R(s,a) + \gamma \sum_{s'} P(s' \mid s,a) V_k(s') \Big].
+$$
+
+It converges to $V^*$, and the optimal policy is $\pi^*(s) = \arg\max_a Q^*(s,a)$.
 
 ```python
 import numpy as np
@@ -115,28 +159,25 @@ policy = {s: np.argmax([sum(p*(r + gamma*V[s2]) for (p,s2,r) in transitions[s][a
                         for a in actions]) for s in range(num_states)}
 ```
 
----
+**Discuss:** Which lines of this code use the transition probabilities? What would happen if we did not know them?
 
-# 4. Q-Learning — Model-Free Reinforcement Learning
+**Do:** Run it in the notebook, and print `V` after 1, 2 and 5 sweeps.
 
-## 4.1 Core Idea
+<details><summary>Speaker notes</summary>
 
-Q-learning learns $Q^*(s,a)$ **without knowing** transition probabilities or reward functions.
+This is a model-based method: it reads the transition table `transitions` directly. Information flows backward from the goal one step per sweep, so watch the values spread out from the goal.
 
-Update rule:
+</details>
+
+## Q-Learning
+
+Q-learning learns $Q^*(s,a)$ **without knowing** the transition probabilities or the reward function. After each step it nudges $Q$ toward what it just saw:
 
 $$
-Q(s,a) \leftarrow Q(s,a) + \alpha [R + \gamma \max_{a'} Q(s',a') - Q(s,a)]
+Q(s,a) \leftarrow Q(s,a) + \alpha \big[R + \gamma \max_{a'} Q(s',a') - Q(s,a)\big]
 $$
 
-- $\alpha$ – learning rate  
-- $\gamma$ – discount factor
-
-Exploration is typically achieved via $\epsilon$-greedy action selection.
-
----
-
-## 4.2 Pseudocode
+Here $\alpha$ is the learning rate and $\gamma$ is the discount. To explore, the agent usually picks a random action with probability $\epsilon$ and the best-known action otherwise ($\epsilon$-greedy).
 
 ```
 Initialize Q(s,a) arbitrarily
@@ -149,14 +190,19 @@ for each episode:
         s ← s'
 ```
 
----
+**Discuss:** What would happen with $\epsilon = 0$ from the start?
 
-## 4.3 Practical Comparison (Colab Integration)
+**Do:** Trace two steps of the loop on a four-cell corridor, starting from $Q = 0$ everywhere.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/QLearning_vs_ValueIteration_Gridworld.ipynb)
+<details><summary>Speaker notes</summary>
 
-This notebook visualizes convergence of Value Iteration and Q-learning on the same gridworld.  
-Observe how model-free learning (Q-learning) gradually approximates $Q^*$ through exploration.
+Compare with value iteration. There we looped over every state and used the model. Here the agent walks through the world and uses only what it observes. With no exploration it never finds out that a better path exists.
+
+</details>
+
+## Comparing the Two
+
+The Q-learning vs. value iteration notebook runs both on the same gridworld and plots convergence. Watch how Q-learning slowly approximates the $Q^*$ that value iteration computes exactly.
 
 [[MC]]
 Which statement is **true** about Q-learning?
@@ -164,49 +210,55 @@ Which statement is **true** about Q-learning?
 - ( ) It requires a known reward model.
 - ( ) It computes exact expectations instead of samples.
 
----
+**Discuss:** When would you choose value iteration anyway?
 
-# 5. From Tabular to Continuous Spaces
+**Do:** Run the notebook and record how many Q-learning episodes it takes to match the value-iteration policy.
 
-In continuous or high-dimensional spaces, we approximate $Q(s,a)$ with neural networks — leading to **Deep Q-Networks (DQNs)**.  
-The loss function becomes:
+<details><summary>Speaker notes</summary>
+
+If you have the model and the state space is small, value iteration is exact and fast. Q-learning is for when you do not have the model, or it is too large to write down.
+
+</details>
+
+## From Tables to Neural Networks
+
+When the state space is large or continuous, we approximate $Q(s,a)$ with a neural network (a **Deep Q-Network**) and minimize
 
 $$
-L(\theta) = \mathbb{E}_{(s,a,r,s')} [(r + \gamma \max_{a'} Q(s', a'; \theta^-) - Q(s,a;\theta))^2]
+L(\theta) = \mathbb{E}_{(s,a,r,s')} \big[(r + \gamma \max_{a'} Q(s', a'; \theta^-) - Q(s,a;\theta))^2\big].
 $$
 
-Key innovations:
-- Experience replay buffer
-- Target network for stability
-- ε-decay schedules for exploration
+Three ideas keep it stable: an **experience replay buffer**, a **target network** ($\theta^-$) and an $\epsilon$-decay schedule.
 
-**Deep dives on combining RL with neural networks:**
+Two deeper dives, if you want them:
 
 [![Reinforcement Learning with Neural Networks: Essential Concepts (StatQuest)](https://img.youtube.com/vi/9hbQieQh7-o/0.jpg)](https://www.youtube.com/watch?v=9hbQieQh7-o)
 
-*Video summary (text equivalent):* StatQuest explains, at the concept level, how a neural network can serve as a policy — mapping states to action probabilities — and how rewards tell us *which direction* to nudge the network's weights, the idea behind policy-gradient methods.
+*Video summary (text equivalent):* StatQuest explains, at the concept level, how a neural network can serve as a policy, mapping states to action probabilities, and how rewards tell us *which direction* to nudge the network's weights. This is the idea behind policy-gradient methods.
 
 [![Reinforcement Learning with Neural Networks: Mathematical Details (StatQuest)](https://img.youtube.com/vi/DVGmsnxB2UQ/0.jpg)](https://www.youtube.com/watch?v=DVGmsnxB2UQ)
 
-*Video summary (text equivalent):* the companion video works one weight update end to end — backpropagating through the policy network exactly as in our Neural Networks module, but with the reward signal standing in for a supervised label. Watch it after the Essential Concepts video.
+*Video summary (text equivalent):* the companion video works one weight update end to end. It backpropagates through the policy network exactly as in our Neural Networks module, but with the reward signal standing in for a supervised label. Watch it after the Essential Concepts video.
 
----
+**Discuss:** Why would a Q-table be a problem for a game with a screen full of pixels?
 
-# 6. Genetic Algorithms (GAs) for RL
+**Do:** Find the loss above in terms of the Q-learning update. Which part is the "target"?
 
-## 6.1 Overview
+<details><summary>Speaker notes</summary>
 
-A **Genetic Algorithm** (GA) is an **evolutionary search** method inspired by natural selection.  
-It evolves a population of candidate solutions using:
-- Selection (survival of the fittest)
-- Crossover (recombination)
-- Mutation (diversification)
+The network replaces the table, and the update becomes a regression toward a moving target. That is why the replay buffer and the target network exist.
 
-GAs can optimize RL policies **without gradients or differentiable models**.
+</details>
 
----
+## Genetic Algorithms
 
-## 6.2 Code Excerpt (From Scratch)
+A **genetic algorithm (GA)** is an evolutionary search. It evolves a population of candidates with three operators:
+
+- **Selection:** the fittest survive.
+- **Crossover:** two parents combine.
+- **Mutation:** random changes keep diversity.
+
+A GA can optimize a policy with no gradients and no differentiable model.
 
 ```python
 import numpy as np
@@ -235,16 +287,17 @@ for generation in range(100):
     population = new_pop
 ```
 
----
+**Discuss:** What plays the role of the reward here? What plays the role of exploration?
 
-## 6.3 GA Notebook Integration
+**Do:** Open the GA notebook and watch the best fitness over generations.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GeneticAlgorithm_FromScratch_ToyExample.ipynb)
+<details><summary>Speaker notes</summary>
 
-In this notebook:
-- Policies are encoded as weight vectors.
-- Fitness corresponds to cumulative environment reward.
-- Demonstrates evolution toward higher fitness over generations.
+The fitness function is the cumulative environment reward. The population is the exploration. In the notebook the policy is a weight vector, so you can watch evolution climb toward a higher score.
+
+</details>
+
+## Putting Them Together
 
 [[MC]]
 What is the **primary difference** between Q-learning and Genetic Algorithms?
@@ -252,38 +305,25 @@ What is the **primary difference** between Q-learning and Genetic Algorithms?
 - ( ) Both rely on explicit model gradients.
 - ( ) GAs require exact transition probabilities.
 
----
+| Method | Type | Exploration | Model-free | Key advantage |
+|--------|------|-------------|------------|---------------|
+| Value iteration | DP | Full state sweeps | No | Exact for small MDPs |
+| Q-learning | TD | $\epsilon$-greedy sampling | Yes | Learns from experience |
+| Genetic algorithm | Evolutionary | Population diversity | Yes | No gradient needed |
 
-# 7. Integrating GAs with RL
+**Hybrids** mix them: evolve hyperparameters or initial network weights for Q-learning, alternate gradient steps with evolutionary ones, or evolve architectures directly (neuroevolution, such as NEAT).
 
-**Hybrid methods** leverage both paradigms:
-- Use GAs to evolve hyperparameters or neural network initializations for Q-learning.
-- Alternate gradient-based and evolutionary updates.
-- “Neuroevolution” approaches (e.g., NEAT) evolve architectures directly.
+**Discuss:** Pick one task (a robot arm, a board game, an elevator controller). Which method would you start with, and why?
 
----
+**Do:** Choose one exercise to try after class:
 
-# 8. Exploration vs. Exploitation Across Methods
+1. Add asynchronous (online) updates to Q-learning.
+2. Add softmax action selection, and compare learning stability.
+3. Evolve a policy with a GA on the same gridworld, and compare convergence speed.
+4. Vary the mutation rate. What is the trade-off between exploration and convergence?
 
-| Method | Type | Exploration Mechanism | Model-Free | Key Advantage |
-|--------|------|------------------------|-------------|----------------|
-| Value Iteration | DP | Full state sweeps | No | Exact for small MDPs |
-| Q-Learning | TD | ε-Greedy sampling | Yes | Model-free learning |
-| Genetic Algorithm | Evolutionary | Population diversity | Yes | No gradient needed |
+<details><summary>Speaker notes</summary>
 
----
+I do not want a favorite. Each method trades a piece of knowledge for a piece of effort, and the table is the summary. The exercises are for the week, and the notebooks have everything you need.
 
-# 9. Discussion and Exercises
-
-1. Implement asynchronous updates for Q-learning (online).  
-2. Add softmax action selection and compare learning stability.  
-3. Implement GA-based policy evolution on the same gridworld and compare convergence speed.  
-4. Explore mutation rates: what trade-offs arise between exploration and convergence?  
-
----
-
-# 10. Open Colab Links (for convenience)
-
-- RL From Scratch (Toy Gridworld): [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/RL_FromScratch_ToyGridworld.ipynb)
-- Q-Learning vs. Value Iteration (Gridworld): [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/QLearning_vs_ValueIteration_Gridworld.ipynb)
-- Genetic Algorithm (From Scratch): [Open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GeneticAlgorithm_FromScratch_ToyExample.ipynb)
+</details>
