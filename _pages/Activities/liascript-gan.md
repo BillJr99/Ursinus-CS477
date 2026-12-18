@@ -46,7 +46,7 @@ At the ideal end of training, $p_G(x) = p_{data}(x)$, and $D$ can only guess.
 
 <details><summary>Speaker notes</summary>
 
-Think of a counterfeiter and a bank examiner. No one hands the generator an answer key. Its only feedback is whether the discriminator was fooled.
+Let teams offer their own comparisons before you offer one. Ask what feedback each player gets and what each player never sees. Give the notebook a few minutes and ask what the untrained samples look like.
 
 </details>
 
@@ -74,7 +74,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-The discriminator pushes both terms up. The generator can only touch the second term, and it pushes it down. The answer is minus log 4, the constant on the next slide.
+Have students point at each term in the formula and say whose job it is. For the numeric question, give them time with the hint and ask to see the arithmetic. Common slip: dropping the log or mixing bases. The next slide ties the result to a constant.
 
 </details>
 
@@ -100,7 +100,7 @@ where **JSD** is the Jensen-Shannon divergence. The generator's best case is to 
 
 <details><summary>Speaker notes</summary>
 
-When the two distributions match, the ratio is one half everywhere, and the value is minus log 4. At that point the discriminator has nothing left to learn.
+Ask for the value before students look back at the previous slide, then have them check against it. If answers disagree, ask each person to substitute into the formula. At that point ask what there is left for the discriminator to learn.
 
 </details>
 
@@ -120,7 +120,7 @@ Other formulations:
 
 <details><summary>Speaker notes</summary>
 
-Early on, D(G(z)) is near zero, where the log of one minus that number is flat. Maximizing log D is steep exactly where we need it.
+Ask students to sketch both loss curves as a function of D(G(z)) before they answer. Circulate during the writing task and check that both losses are written correctly. Listen for students who confuse maximizing with minimizing; have them say the direction aloud.
 
 </details>
 
@@ -153,7 +153,7 @@ class Generator(nn.Module):
 
 <details><summary>Speaker notes</summary>
 
-Tanh squashes the output to minus one to one, so we scale the real images to the same range. The shapes are 100 in and 784 out, a flattened 28 by 28 image.
+Ask for the output range before you reveal the reason, and ask what has to match it elsewhere in the code. For the shapes, have students trace them through the layers, line by line, instead of guessing.
 
 </details>
 
@@ -183,7 +183,7 @@ class Discriminator(nn.Module):
 
 <details><summary>Speaker notes</summary>
 
-LeakyReLU keeps a small gradient for negative inputs. The sigmoid gives the probability that the input is real, which is what binary cross-entropy expects.
+Let students compare the two activations in their own words, and ask what each does to a negative input. For the count, check that everyone includes the same layers. Then ask what the last layer is for and what loss it pairs with.
 
 </details>
 
@@ -204,7 +204,7 @@ We usually alternate one $D$ update with one $G$ update.
 
 <details><summary>Speaker notes</summary>
 
-Detach stops the discriminator step from changing the generator. Only the generator update should do that.
+Ask students to say what each network's parameters are during each step before they answer. If they struggle, have them trace which tensors carry gradients into which optimizer. Use the Do task to preview the next slide's loop.
 
 </details>
 
@@ -244,7 +244,7 @@ for epoch in range(num_epochs):
 
 <details><summary>Speaker notes</summary>
 
-For the generator we label its fakes as real, because its goal is to fool the discriminator. That is the non-saturating loss in code.
+Give teams a minute with the labeling question and ask for a one-sentence reason. When they run the epochs, ask what they expect the two loss curves to do before they plot them, and compare afterward.
 
 </details>
 
@@ -262,7 +262,7 @@ For the generator we label its fakes as real, because its goal is to fool the di
 
 <details><summary>Speaker notes</summary>
 
-That is mode collapse: the generator found one output that fools the discriminator and stopped exploring. Which remedy works depends on the data.
+Have teams name the symptom before the label. For the remedy, ask each team to name one change to the loop and what they would watch to see whether it worked. Which remedy works depends on the data, so accept more than one answer if the reasoning holds.
 
 </details>
 
@@ -282,7 +282,7 @@ That is mode collapse: the generator found one output that fools the discriminat
 
 <details><summary>Speaker notes</summary>
 
-In a classifier, a falling loss means progress. In a GAN each loss depends on the other player, so the curves can stay flat while samples improve.
+Ask for predictions about the loss curves before showing them. In the interpolation task, ask students to describe what changes smoothly and what does not. Ask what they would measure instead of the loss curve, and accept several answers.
 
 </details>
 
