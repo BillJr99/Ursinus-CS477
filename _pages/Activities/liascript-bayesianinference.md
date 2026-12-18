@@ -92,7 +92,7 @@ print("NumPy ready for small demonstrations.")
 
 <details><summary>Speaker notes</summary>
 
-Mixing up those two conditionals is the most common error in this unit. One asks how likely the data is if a hypothesis is true. The other asks how likely the hypothesis is after we saw the data. Everything today moves from the first to the second.
+Mixing up these two conditionals is the most common error in this unit, so listen for it in the Discuss answers. Have students say each quantity as a question in plain English. If they get stuck, ask which one an agent needs to act on.
 
 </details>
 
@@ -146,7 +146,7 @@ for p0 in priors:
 
 <details><summary>Speaker notes</summary>
 
-Wait for the base-rate answer before saying it. When a condition is rare, the healthy group is huge, so even a small false-positive rate produces more false alarms than true positives. A test can be excellent and still give a modest PPV.
+Have teams predict what will happen to PPV before they rerun. Wait for them to explain it in their own words before you add anything. If they get stuck, ask them to imagine 1,000 people and count who is in each group, as we did last time. Listen for the phrase "base rate".
 
 </details>
 
@@ -186,7 +186,7 @@ print("Posterior predictive mean for next trial:", posterior_predictive(a_post, 
 
 <details><summary>Speaker notes</summary>
 
-The prior acts like pretend flips: Beta(2, 2) is four imaginary flips, two of each. A strong prior needs a lot of data to move. This is the same trade-off we saw in regression with regularization, and I want students to notice that connection.
+Ask students to write their prediction on paper before they run the cell, so they can check it. After the Do, compare how far the posterior moved with the two priors, and connect it to regularization in regression. Ask what a prior of 20 and 20 says about how much they already believe.
 
 </details>
 
@@ -206,7 +206,7 @@ The mean is a **precision-weighted average** of $\mu_0$ and $\bar{x}$, where pre
 
 <details><summary>Speaker notes</summary>
 
-Precision is the right way to think about this. Each source gets weight in proportion to how sure it is. We will see exactly the same weighting again in the Kalman gain.
+Let teams do the hand calculation and compare answers. Ask them to say in words which source gets more weight and why. Then ask what changes as n grows. We will see the same weighting again in the Kalman gain, so tell them to remember it.
 
 </details>
 
@@ -259,7 +259,7 @@ On a $1 \times 3$ corridor with belief $[1, 0, 0]$, cell 0 has two destinations,
 
 <details><summary>Speaker notes</summary>
 
-Prediction always costs us certainty. Only an observation can buy it back, and that is the next slide.
+Ask for a sketch of the belief after many ticks before anyone runs anything. For the Do, check that students apply the motion model to every cell and not only the most likely one. Ask what an observation would do to this picture. That is the next slide.
 
 </details>
 
@@ -322,7 +322,7 @@ Edit the parameters, and predict before you run:
 
 <details><summary>Speaker notes</summary>
 
-With pure noise every cell is multiplied by the same constant, so normalization erases the update and the enemy learns nothing from sound. With perfect sound, each noise kills three quarters of the grid. A wider radius means more frequent updates, so the diffusion from the prediction step loses. That balance between predict and update is the whole filter.
+Have teams write down all three predictions before they touch the game, and then compare. Ask each team which prediction surprised them. Listen for explanations that mention both the prediction step and the update step, and push on any that mention only one.
 
 </details>
 
@@ -346,7 +346,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-If the belief has two humps, the mean can sit between them in a spot where the player is very unlikely to be. The estimator you pick should match the cost of being wrong.
+Ask for a sketch before any discussion. Have a team draw their two-peaked belief on the board and mark all three estimators. Then ask what cost of being wrong each one matches. The goal is for them to see that the estimator should match the cost, not the habit.
 
 </details>
 
@@ -378,7 +378,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-A single unseen word multiplies the whole product by zero, and the class is ruled out forever. Smoothing is a prior doing real work. That is why I say the "MLE with smoothing" you see in practice is MAP under a conjugate prior.
+Give teams a minute with the Discuss and ask them to describe what happens to the product. Then ask what we could do about it, and what that choice says about our beliefs before seeing data. Connect it to the prior from earlier today. For the Do, ask them to say what the cell is computing.
 
 </details>
 
@@ -449,7 +449,7 @@ print(nb.predict(vec.transform(["goal win team"])))
 
 <details><summary>Speaker notes</summary>
 
-The two programs are the same model. The by-hand version is there so you can see every probability, and the library version is what you would use in practice.
+Let students compare the two programs for a minute and say how each works. Ask what each one hides and what each one shows. Check that after adding documents, they say why the prediction did or did not change.
 
 </details>
 
@@ -476,7 +476,7 @@ In the notebook, look for these:
 
 <details><summary>Speaker notes</summary>
 
-Correlated features get counted twice, which is why the probabilities come out overconfident even when the labels are fine.
+Ask for an answer to the Discuss before the Do. Prompt them to think about what happens when the same evidence arrives twice. After the experiment, ask which model wins with little data and which with more, and whether the results match what they predicted.
 
 </details>
 
@@ -568,7 +568,7 @@ print("Most probable location:", np.argmax(belief))
 
 <details><summary>Speaker notes</summary>
 
-Localization needs continuous correction even with a perfect map, because every step adds motion noise. Each prediction widens the belief and each good sensor reading narrows it again.
+Ask students to sketch the belief before and after a noisier motion model. For the Do, ask them to describe which step widens the belief and which narrows it. Then ask why we cannot stop correcting after the first good reading.
 
 </details>
 
@@ -627,7 +627,7 @@ Increasing the **measurement noise** $R$ will generally make the Kalman gain $K_
 
 <details><summary>Speaker notes</summary>
 
-K is the weight between what we predicted and what we measured. Large measurement noise gives a small K, so we mostly trust the model. It is the precision-weighted average again.
+Give teams a minute to put the two formulas side by side. Ask them to say what each term plays the role of. For the Do, ask them to predict which setting follows the measurements faster before they run it. Then ask what K does in each case.
 
 </details>
 
@@ -647,7 +647,7 @@ To tune, start $R$ from the sensor specification and $Q$ from motion variance. T
 
 <details><summary>Speaker notes</summary>
 
-Range-bearing measurements are nonlinear in the position, so the linear update does not apply directly. That is the reason for the EKF and UKF.
+Give the Discuss a short open try, and ask what is different about the sensor. If no one connects it, ask what we assumed about the measurement in the plain Kalman filter. For the Do, ask teams to explain what in the map or the sensor made the uncertainty grow or shrink.
 
 </details>
 
@@ -684,7 +684,7 @@ print("Posterior probability:", round(post,4))
 
 <details><summary>Speaker notes</summary>
 
-Log-odds are how real systems accumulate evidence, because adding is cheap and stable. An LR below 1 pushes the belief down, and above 1 pushes it up.
+Ask each team for a guess on the Discuss and a way to check it. After the Do, ask which quantities changed and which stayed the same, and why. Connect it to why systems add in log space.
 
 </details>
 
@@ -707,7 +707,7 @@ Log-odds are how real systems accumulate evidence, because adding is cheap and s
 
 <details><summary>Speaker notes</summary>
 
-The credible interval is what most people think a confidence interval means. I want them to be able to say clearly which statement is which.
+Let teams write one sentence for each interval. Most will write the same sentence for both, and that is the point to surface. Ask them to say which statement is a claim about the parameter and which is a claim about the procedure. Keep the discussion short.
 
 </details>
 
