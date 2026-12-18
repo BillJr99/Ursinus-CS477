@@ -67,7 +67,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d404
 DTSTAMP:20250915T000000Z
 DTSTART;VALUE=DATE:20250915
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Optimization with Genetic Algorithms Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Genetic Algorithms Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -76,7 +76,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d405
 DTSTAMP:20250915T000000Z
 DTSTART;VALUE=DATE:20250915
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Optimization with Genetic Algorithms First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Genetic Algorithms First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -85,7 +85,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d406
 DTSTAMP:20250926T000000Z
 DTSTART;VALUE=DATE:20250926
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Optimization with Genetic Algorithms Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Genetic Algorithms Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -121,7 +121,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40a
 DTSTAMP:20251031T000000Z
 DTSTART;VALUE=DATE:20251031
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: XOR Formula Estimator Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: XOR Estimator Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -130,7 +130,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40b
 DTSTAMP:20251103T000000Z
 DTSTART;VALUE=DATE:20251103
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Implementing a Neural Network Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Neural Network Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -139,7 +139,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40c
 DTSTAMP:20251103T000000Z
 DTSTART;VALUE=DATE:20251103
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand Part 1 Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand 1 Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -148,7 +148,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40d
 DTSTAMP:20251103T000000Z
 DTSTART;VALUE=DATE:20251103
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: XOR Formula Estimator First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: XOR Estimator First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -157,7 +157,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40e
 DTSTAMP:20251107T000000Z
 DTSTART;VALUE=DATE:20251107
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Final Project: Final Project Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Final Project: Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -166,7 +166,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40f
 DTSTAMP:20251107T000000Z
 DTSTART;VALUE=DATE:20251107
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: XOR Formula Estimator Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: XOR Estimator Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -175,7 +175,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d410
 DTSTAMP:20251107T000000Z
 DTSTART;VALUE=DATE:20251107
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Implementing a Neural Network First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Neural Network First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -184,7 +184,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d411
 DTSTAMP:20251107T000000Z
 DTSTART;VALUE=DATE:20251107
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand Part 1 First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand 1 First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -193,7 +193,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d412
 DTSTAMP:20251110T000000Z
 DTSTART;VALUE=DATE:20251110
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand Part 1 Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand 1 Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -202,7 +202,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d413
 DTSTAMP:20251110T000000Z
 DTSTART;VALUE=DATE:20251110
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand Part 2 Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand 2 Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -211,7 +211,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d414
 DTSTAMP:20251114T000000Z
 DTSTART;VALUE=DATE:20251114
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Implementing a Neural Network Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Neural Network Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -220,7 +220,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d415
 DTSTAMP:20251114T000000Z
 DTSTART;VALUE=DATE:20251114
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Support Vector Machines Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: SVMs Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -229,7 +229,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d416
 DTSTAMP:20251114T000000Z
 DTSTART;VALUE=DATE:20251114
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand Part 2 First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand 2 First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -247,7 +247,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d418
 DTSTAMP:20251117T000000Z
 DTSTART;VALUE=DATE:20251117
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand Part 2 Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand 2 Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -256,7 +256,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d419
 DTSTAMP:20251117T000000Z
 DTSTART;VALUE=DATE:20251117
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Convolutional and Recurrent Neural Networks Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: CNNs and RNNs Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -265,7 +265,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d41a
 DTSTAMP:20251117T000000Z
 DTSTART;VALUE=DATE:20251117
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Final Project: Final Project First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Final Project: First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -274,7 +274,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d41b
 DTSTAMP:20251117T000000Z
 DTSTART;VALUE=DATE:20251117
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Support Vector Machines First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: SVMs First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -283,7 +283,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d41c
 DTSTAMP:20251121T000000Z
 DTSTART;VALUE=DATE:20251121
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Support Vector Machines Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: SVMs Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -292,7 +292,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d41d
 DTSTAMP:20251121T000000Z
 DTSTART;VALUE=DATE:20251121
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Generative Adversarial Networks Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: GANs Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -310,7 +310,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d41f
 DTSTAMP:20251121T000000Z
 DTSTART;VALUE=DATE:20251121
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Convolutional and Recurrent Neural Networks First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: CNNs and RNNs First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -328,7 +328,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d421
 DTSTAMP:20251124T000000Z
 DTSTART;VALUE=DATE:20251124
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Hidden Markov Models Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: HMMs Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -337,7 +337,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d422
 DTSTAMP:20251124T000000Z
 DTSTART;VALUE=DATE:20251124
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Reinforcement Learning Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: RL Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -346,7 +346,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d423
 DTSTAMP:20251124T000000Z
 DTSTART;VALUE=DATE:20251124
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Generative Adversarial Networks First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: GANs First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -355,7 +355,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d424
 DTSTAMP:20251201T000000Z
 DTSTART;VALUE=DATE:20251201
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Convolutional and Recurrent Neural Networks Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: CNNs and RNNs Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -364,7 +364,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d425
 DTSTAMP:20251201T000000Z
 DTSTART;VALUE=DATE:20251201
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Generative Adversarial Networks Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: GANs Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -373,7 +373,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d426
 DTSTAMP:20251201T000000Z
 DTSTART;VALUE=DATE:20251201
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Hidden Markov Models First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: HMMs First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -382,7 +382,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d427
 DTSTAMP:20251201T000000Z
 DTSTART;VALUE=DATE:20251201
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Reinforcement Learning First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: RL First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -391,7 +391,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d428
 DTSTAMP:20251205T000000Z
 DTSTART;VALUE=DATE:20251205
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Final Project: Final Project Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Final Project: Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -400,7 +400,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d429
 DTSTAMP:20251205T000000Z
 DTSTART;VALUE=DATE:20251205
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Hidden Markov Models Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: HMMs Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -409,7 +409,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d42a
 DTSTAMP:20251208T000000Z
 DTSTART;VALUE=DATE:20251208
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: Reinforcement Learning Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: RL Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
