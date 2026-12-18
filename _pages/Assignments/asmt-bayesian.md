@@ -400,7 +400,7 @@ print(classification_report(yte, yhat_sk, digits=3))
 # Confusion matrix
 cm = confusion_matrix(yte, yhat_sk)
 ConfusionMatrixDisplay(cm, display_labels=["class 0","class 1"]).plot()
-plt.title("Naïve Bayes — Confusion Matrix")
+plt.title("Naïve Bayes - Confusion Matrix")
 plt.show()
 ```
 
