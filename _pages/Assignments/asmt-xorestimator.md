@@ -1,7 +1,7 @@
 ---
 layout: assignment
 permalink: Assignments/XOREstimator
-title: "Assignment: XOR Formula Estimator (Step‑by‑Step Tutorial)"
+title: "Assignment: XOR Formula Estimator (Step-by-Step Tutorial)"
 
 info:
   points: 100
@@ -9,7 +9,10 @@ info:
     - Understand why XOR is not linearly separable and how a small neural net solves it.
     - Read weights/biases from an interactive model (TensorFlow Playground) to derive an explicit formula.
     - Fit a linear estimator to XOR, evaluate failure modes, and reason about feature engineering.
-  purpose: "You will explore the limitations of applying linear estimators to non-linear functions, but instead of overcoming this by adding a nonlinear activation function to the neural net, you will add a nonlinear feature that enables one to classify the output linearly."    
+  purpose: "To see why a linear model cannot learn XOR, how a small neural network does, and how adding one nonlinear feature lets a linear model solve it."
+  tilt:
+    task: "Read the weights of a tiny neural network on XOR, write them as a formula, fit a linear model, and fix it with a new feature."
+    criteria: "I look for numbers you recorded yourself, calculations that match the network, and explanations in your own words."
   concepts:
     - "Neural networks work by applying linear perceptrons in series, with a nonlinear activation function."
     - "Nonlinear relationships cannot be modeled by linear perceptrons alone."
@@ -53,194 +56,152 @@ info:
   rubric:
     - weight: 8
       description: "Stage 1: Playground weights and biases recorded"
-      preemerging: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network only in part, and it is missing a trained state (accuracy above 0.95 or a stable loss)."
-      beginning: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network, but it is unclear or incorrect on a trained state (accuracy above 0.95 or a stable loss)."
-      progressing: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network with a trained state (accuracy above 0.95 or a stable loss), with one small gap."
-      proficient: "Your submission gives the recorded hidden-neuron weights and biases and the output weights and bias from the preset Playground network with a trained state (accuracy above 0.95 or a stable loss), and you say why you chose it."
+      preemerging: "Fewer than half of the weights and biases are recorded."
+      beginning: "Most are recorded, but several are missing or not labeled by neuron."
+      progressing: "All are recorded, with one missing label or mistake."
+      proficient: "Every hidden-neuron weight and bias, and the output weights and bias, are recorded and labeled."
     - weight: 8
       description: "Stage 1: numeric formula, decision regions and the two-hyperplane explanation"
-      preemerging: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: no answer, or an answer that does not address the question."
-      beginning: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: an answer in a sentence with no reason."
-      progressing: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: a correct answer with a reason from the course material or your results."
-      proficient: "The explanation of how the hidden neurons combine to make XOR, with your numeric formula and a decision-region sketch: a correct answer with a reason and an example or number from your own work."
+      preemerging: "A formula or sketch only, with no explanation."
+      beginning: "A numeric formula and a sketch, but the explanation of how two hidden hyperplanes make XOR possible is missing or wrong."
+      progressing: "Formula, sketch and explanation, with one gap."
+      proficient: "A formula with your numbers, a labeled decision-region sketch, and an explanation in your own words of how two hidden hyperplanes make XOR possible."
     - weight: 8
       description: "Stage 2: hidden activations for the four truth-table inputs"
-      preemerging: "The four hidden-neuron evaluations: the setup and a first step are shown, but fewer than half of the steps."
-      beginning: "The four hidden-neuron evaluations: most steps are shown, with one or two errors that carry through to the answer."
-      progressing: "The four hidden-neuron evaluations: every step is shown and the final answer is correct, with one small slip in an intermediate value."
-      proficient: "The four hidden-neuron evaluations: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+      preemerging: "Fewer than two of the four inputs are computed."
+      beginning: "All four are attempted, but more than one has an arithmetic error."
+      progressing: "All four are computed, with one arithmetic slip."
+      proficient: "All four sets of hidden activations are computed correctly and shown in a table."
     - weight: 7
       description: "Stage 2: output for all four inputs, threshold at 0.5, and the formula and table"
-      preemerging: "The four output evaluations with the filled-in formula and the table of results: the setup and a first step are shown, but fewer than half of the steps."
-      beginning: "The four output evaluations with the filled-in formula and the table of results: most steps are shown, with one or two errors that carry through to the answer."
-      progressing: "The four output evaluations with the filled-in formula and the table of results: every step is shown and the final answer is correct, with one small slip in an intermediate value."
-      proficient: "The four output evaluations with the filled-in formula and the table of results: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
+      preemerging: "Outputs for fewer than all four inputs."
+      beginning: "All four outputs, but the threshold or the comparison with XOR is wrong."
+      progressing: "All four outputs are thresholded at 0.5 and compared with XOR, with one slip."
+      proficient: "All four outputs are thresholded at 0.5 and compared with XOR, with the formula filled in with your numbers and a table of the four evaluations."
     - weight: 8
-      description: "Stage 3: linear estimator fit to the XOR truth table and checkpoint answer"
-      preemerging: "Your code for the linear model fit (w1, w2, b) on the truth table is incomplete or does not run."
-      beginning: "Your code for the linear model fit (w1, w2, b) on the truth table runs but gives wrong results when checked against the reported error and the reason a linear model cannot reach zero error, or you hardcoded the answer."
-      progressing: "Your code for the linear model fit (w1, w2, b) on the truth table runs and gives correct results when checked against the reported error and the reason a linear model cannot reach zero error, with one small defect or missing check."
-      proficient: "Your code for the linear model fit (w1, w2, b) on the truth table runs and gives correct results when checked against the reported error and the reason a linear model cannot reach zero error, and your submission shows how you verified it."
+      description: "Stage 3: linear estimator fit to the XOR truth table, and the checkpoint answer"
+      preemerging: "The linear fit is incomplete or does not run."
+      beginning: "It runs, but the checkpoint answer (zero error or not, and why) is missing or wrong."
+      progressing: "It runs and the checkpoint answer is correct, with one gap in the reason."
+      proficient: "It runs, reports the loss and the fitted formula, and the checkpoint answer is correct with a reason."
     - weight: 6
       description: "Stage 3: revised model with two layers and a ReLU activation"
-      preemerging: "Your code for the two layer ReLU revision is incomplete or does not run."
-      beginning: "Your code for the two layer ReLU revision runs but gives wrong results when checked against the result you observe and a sentence on what happened, or you hardcoded the answer."
-      progressing: "Your code for the two layer ReLU revision runs and gives correct results when checked against the result you observe and a sentence on what happened, with one small defect or missing check."
-      proficient: "Your code for the two layer ReLU revision runs and gives correct results when checked against the result you observe and a sentence on what happened, and your submission shows how you verified it."
+      preemerging: "Not attempted."
+      beginning: "The code is changed, but it does not run, or you do not say what happened."
+      progressing: "It runs and you say what happened, with one gap."
+      proficient: "It runs on the truth table, and you explain what happened and why."
     - weight: 8
       description: "Stage 3.3: generalization accuracy and self-consistency accuracy"
-      preemerging: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) is incomplete or does not run."
-      beginning: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) runs but gives wrong results when checked against the reported numbers, or you hardcoded the answer."
-      progressing: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, with one small defect or missing check."
-      proficient: "Your code for both accuracies (random test points, and the Playground network on the truth table without labels) runs and gives correct results when checked against the reported numbers, and your submission shows how you verified it."
+      preemerging: "Only one accuracy is computed."
+      beginning: "Both are computed, but the function still has TODOs or the test points are wrong."
+      progressing: "Both are computed correctly, with one slip."
+      proficient: "Both are computed correctly and printed, and the function uses your recorded weights."
     - weight: 5
       description: "Stage 3.3: why compute both accuracies, and which model to trust"
-      preemerging: "The discussion of both accuracies and which model you trust: no answer, or an answer that does not address the question."
-      beginning: "The discussion of both accuracies and which model you trust: an answer in a sentence with no reason."
-      progressing: "The discussion of both accuracies and which model you trust: a correct answer with a reason from the course material or your results."
-      proficient: "The discussion of both accuracies and which model you trust: a correct answer with a reason and an example or number from your own work."
+      preemerging: "A sentence or two with no evidence from your results."
+      beginning: "Describes your results but names no plot, table or number from your run."
+      progressing: "Cites specific numbers or plots from your run and explains the cause."
+      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 6
       description: "Stage 4: interaction feature A1*A2 makes the linear model solve XOR"
-      preemerging: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 is incomplete or does not run."
-      beginning: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs but gives wrong results when checked against all four truth-table rows classified correctly, or you hardcoded the answer."
-      progressing: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs and gives correct results when checked against all four truth-table rows classified correctly, with one small defect or missing check."
-      proficient: "Your code for the augmented linear model with the A1*A2 feature and its formula b + w1*x1 + w2*x2 + w3*x3 runs and gives correct results when checked against all four truth-table rows classified correctly, and your submission shows how you verified it."
+      preemerging: "The feature is not added, or the code does not run."
+      beginning: "The feature is added and the code runs, but the augmented model still misclassifies a truth-table point."
+      progressing: "The augmented model classifies all four points, but the formula is missing or one weight is misread."
+      proficient: "The augmented model classifies all four points, and you give its formula and explain the weights."
     - weight: 4
       description: "Stage 4: representation versus learning reflection"
-      preemerging: "The reflection on engineered features versus learned features: no answer, or an answer that does not address the question."
-      beginning: "The reflection on engineered features versus learned features: an answer in a sentence with no reason."
-      progressing: "The reflection on engineered features versus learned features: a correct answer with a reason from the course material or your results."
-      proficient: "The reflection on engineered features versus learned features: a correct answer with a reason and an example or number from your own work."
+      preemerging: "A sentence or two with no evidence from your results."
+      beginning: "Describes your results but names no plot, table or number from your run."
+      progressing: "Cites specific numbers or plots from your run and explains the cause."
+      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 3
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Submission logistics"
-      preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
-      beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
-      progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
-      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+      preemerging: "Wrong place or format, or split across several submissions."
+      beginning: "Right place, but a wrong file type, several submissions, or links that do not open."
+      progressing: "One submission with the right file types, with one broken link."
+      proficient: "One submission on Canvas, right file types, every link opens."
     - weight: 4
-      description: "Documentation"
-      preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
-      beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
-      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
-      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+      description: "Documented"
+      preemerging: "Almost no comments or notes."
+      beginning: "Some comments, but a reader cannot tell how to run it."
+      progressing: "Notes and code comments explain each stage, with one gap."
+      proficient: "Notes and code comments explain each stage, and a reader can follow your calculations from the notes alone."
     - weight: 3
       description: "All required files included"
-      preemerging: "More than half of the items in What to Turn In are missing."
-      beginning: "One or two required items are missing, empty, or will not open."
-      progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: your notes with the Playground weights, the explicit formula and truth table, the code for Stages 3 and 4, and the short 1 to 2 page report."
+      preemerging: "More than half of the items are missing."
+      beginning: "One or two items are missing, empty, or will not open."
+      progressing: "Every item is present, but one is incomplete."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: your notes with the Playground weights, formula and truth-table evaluation, the code for Stages 3 and 4, and the 1 to 2 page report."
     - weight: 3
       description: "Nothing extraneous"
-      preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
-      beginning: "The submission includes several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, duplicate or old versions)."
+      preemerging: "Build output, a virtual environment, large data files, a secret, or several old copies."
+      beginning: "Several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, old versions)."
       progressing: "One or two stray files that do not affect the work."
-      proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
+      proficient: "Only the required items, with no checkpoints, caches, environments, data dumps, old copies or secrets."
     - weight: 3
-      description: "Organization"
-      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
+      description: "Well organized"
+      preemerging: "Notes, code and report are in no clear order."
       beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
       progressing: "A clear structure with one inconsistency."
-      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
+      proficient: "Notes, code and report follow the stage order with a heading per stage, and the code runs top to bottom without edits."
     - weight: 3
-      description: "Naming"
-      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
-      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
-      progressing: "The names the assignment specifies are followed (for example A1, A2, Z, w, b and v), and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names the assignment specifies are followed (for example A1, A2, Z, w, b and v), and any other names are clear and use one convention throughout. No particular convention is required."
+      description: "Properly named"
+      preemerging: "Default or unclear names (Untitled.ipynb, final2.py, x1), and the specified names are not used."
+      beginning: "Some names are clear, but others are generic or the style changes from file to file."
+      progressing: "Files say whose work they are and which assignment, in the same convention as your other course files, and names in code are clear and consistent. One exception."
+      proficient: "Files say whose work they are and which assignment, in the same convention as your other course files, and names in code are clear and consistent."
     - weight: 10
       description: "Use of first-draft feedback"
-      preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
-      beginning: "The feedback is mentioned, but the revision changes little."
+      preemerging: "No sign the feedback was read."
+      beginning: "The feedback is mentioned, but little changes."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
       proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
 ---
 
-# Overview
+## What to Do
 
-In this lab we will walk through training a neural network to learn the bitwise XOR function using three stages:
+In this tutorial a tiny neural network learns the **exclusive OR (XOR)** function, and you read its weights to see how. XOR is true (1) when exactly one input is true:
 
-1. **Playground Walkthrough (no coding):** Train a tiny neural net on XOR in TensorFlow Playground and **read off** the weights.
-2. **From Weights → Formula:** Use those weights to write an explicit formula for <span>\\(Z = \operatorname{XOR}(A_1, A_2)\\)</span> via hidden neurons.
-3. **Linear Estimator (coding):** Fit a **linear** model to the XOR truth table; evaluate performance vs. the neural net, and discuss why checking **two accuracies** is useful.
+| <span>\\(A_1\\)</span> | <span>\\(A_2\\)</span> | <span>\\(Z = A_1 \oplus A_2\\)</span> |
+|:---:|:---:|:---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
----
+No single straight line separates the 1s from the 0s, so XOR is **not linearly separable**. That is why it takes a hidden layer, or a new feature, to solve it. You will do three things: read the weights of a trained network (no coding), turn them into a formula, and fit a linear model in code.
 
-## The XOR Function
+### Stage 1: TensorFlow Playground
 
-The **exclusive OR (XOR)** is a classic logical function that outputs **true (1)** when exactly one of its two inputs is true, and **false (0)** otherwise. It is often denoted as: <span>\\(Z = A_1 \oplus A_2\\)</span>, where <span>\\(A_1, A_2 \in \(0,1\)\\)</span>.
-
-XOR is fundamental in AI and machine learning because it is **not linearly separable**: no single straight line (or hyperplane) can perfectly classify XOR in the input space. This property makes it a canonical example for demonstrating the need for **nonlinear models** and **hidden layers** in neural networks.
-
-### XOR Truth Table
-
-| <span>\\(A_1\\)</span>   |   <span>\\(A_2\\)</span> |   <span>\\(Z = A_1 \oplus A_2\\)</span>  |
-|---------|---------|-------------------------|
-|    0    |    0    |            0            |
-|    0    |    1    |            1            |
-|    1    |    0    |            1            |
-|    1    |    1    |            0            |
-
-### Key Observations
-- XOR outputs **1** when inputs differ, **0** when they are the same.
-- A single linear classifier cannot solve XOR.
-- Adding nonlinear transformations or hidden units allows a neural network to represent XOR correctly.
-
----
-
-## Stage 1 — TensorFlow Playground: Solve XOR and Read the Weights 
-
-Open this preset link to the XOR dataset:
-
-<https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.40997&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false>
-
-**Instructions**
-
-1. Click **Play** and let it train until training loss stabilizes (or accuracy <span>\\(> 0.95\\)</span>).  
-2. **Pause** training. Click on each hidden neuron to view its **incoming weights** (from <span>\\(A_1\\)</span> and <span>\\(A_2\\)</span>) and its **bias**. Record these in your notes:  
+1. Open the [XOR preset in TensorFlow Playground](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.40997&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false).
+2. Click **Play** and let it train until the loss levels off (or accuracy is above 0.95). Then **pause**.
+3. Click each hidden neuron and record its incoming weights and its bias:
    <span>\\(h_j = \tanh(w_{j1} A_1 + w_{j2} A_2 + b_j)\\)</span>.
-3. Click the output neuron to view **outgoing weights** <span>\\(v_j\\)</span> from hidden neurons and output bias <span>\\(c\\)</span>. Record:  
+4. Click the output neuron and record its weights from the hidden neurons and its bias:
    <span>\\(\hat{Z} = \sigma\big(\sum_j v_j h_j + c\big)\\)</span>.
-4. Sketch the **decision regions** you see. Which hidden neurons carve out which quadrants? How does the output combine them to realize XOR?
+5. Sketch the decision regions. Which hidden neurons carve out which quadrants, and how does the output combine them?
+6. **Checkpoint:** write the numeric formula with your own values for <span>\\(w_{j1}, w_{j2}, b_j, v_j, c\\)</span>. Then explain in your own words how two perpendicular hidden hyperplanes make XOR possible.
 
-**Checkpoint (report briefly):**
-- Write the specific numeric formula you see (fill in your <span>\\(w_{j1}, w_{j2}, b_j, v_j, c\\)<\span>).
-- Explain (in your own words) how two perpendicular hidden hyperplanes make XOR possible.
+### Stage 2: From weights to a formula
 
----
+1. Use your recorded values to compute <span>\\(h_j\\)</span> for the four inputs <span>\\((0,0), (0,1), (1,0), (1,1)\\)</span>.
+2. Compute <span>\\(\hat{Z}\\)</span> for each input and threshold at 0.5. Confirm the network gives XOR.
+3. Optional: replace tanh with its sign to see geometrically that the hidden neurons make two half-planes whose combination is XOR.
+4. **Deliverable:** your formula with the numbers filled in, and a table of the four evaluations.
 
-## Stage 2 — From Weights to an Explicit XOR Formula 
+### Stage 3: A linear estimator on XOR
 
-We now turn the Playground parameters into an explicit function that maps <span>\\((A_1, A_2) \in \(0,1\)^2\\)</span> to <span>\\(Z\in\(0,1\)\\)</span>.
+Now fit the linear model <span>\\(\hat{Z} = w_1 A_1 + w_2 A_2 + b\\)</span> to the truth table.
 
-**Given** your recorded parameters:
-
-- Hidden units: <span>\\(h_j = \tanh(w_{j1} A_1 + w_{j2} A_2 + b_j)\\)</span>.
-- Output: <span>\\(\hat{Z} = \sigma\Big(\sum_j v_j h_j + c\Big)\\)</span>.
-
-**Tasks**
-
-1. Substitute <span>\\(A_1, A_2\in\(0,1\)\\)</span> and compute <span>\\(h_j\\)</span> for the **four truth‑table inputs**:  
-   <span>\\((0,0), (0,1), (1,0), (1,1)\\)</span>.
-2. Evaluate <span>\\(\hat{Z}\\)</span> for all four inputs and threshold at 0.5 to obtain predicted bits. Confirm XOR is realized.
-3. (Optional) Use the **sign approximation** for <span>\\(\tanh\\)</span> to reason geometrically: the hidden neurons implement two half‑planes that, when linearly combined, produce XOR.
-
-**Deliverable:** A concise **formula** filled with your numeric weights, plus a **table** of the four evaluations.
-
----
-
-## Stage 3 — Linear Function Estimator on XOR 
-
-In this part you will train a **linear model** <span>\\(\hat{Z} = w_1 A_1 + w_2 A_2 + b\\)</span> on the XOR truth table and evaluate it. 
-
-### 3.1 Data: XOR Truth Table
+1. Set up the data.
 
 ```python
 import numpy as np
@@ -255,7 +216,7 @@ X_tt = np.array([
 Z_tt = np.array([0., 1., 1., 0.], dtype=np.float64)
 ```
 
-### 3.2 Linear Estimator (MSE fit)
+2. Fit the model by gradient descent on the mean squared error, and run it.
 
 ```python
 # Initialize parameters
@@ -285,16 +246,9 @@ print({"w": w, "b": b, "loss": loss})
 print(f"Linear formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {b:.3f}")
 ```
 
-**Checkpoint:** Does the **linear** model achieve zero error on the four truth‑table points? Why/why not? (Recall: XOR is **not** linearly separable).  How can you modify this code to perform better?
-
-#### Revising the Linear classifier
-
-Modify this code to use two layers, and to use a ReLU activation function.  What happens?
-
-### 3.3 Evaluate Two Accuracies 
-
-1. **Generalization accuracy** on *new random test points* sampled from <span>\\(\(0,1\)^2\\)</span>.
-2. **Self‑consistency accuracy**: Feed the **original truth‑table inputs** through your **trained Playground neural net** *without labels* and compare its predictions with the ground truth.
+3. **Checkpoint:** does the linear model reach zero error on the four points? Why or why not? How could you change the code to do better?
+4. Revise the model to use two layers and a ReLU activation. What happens?
+5. Compute two accuracies. The **generalization accuracy** uses new random test points. The **self-consistency accuracy** feeds the truth-table inputs through your own Playground network, so fill in the function with your weights from Stage 1.
 
 ```python
 # 1) Accuracy on random test points
@@ -308,7 +262,7 @@ print("Linear accuracy on random XOR test points:", acc_lin_random)
 # 2) Accuracy of the trained neural net on the original truth table
 # (You will manually enter the neural net’s formula from Stage 2 into a function.)
 
-def neural net_playground_predict(A1, A2):
+def neural_net_playground_predict(A1, A2):
     # TODO: Replace the placeholders with your recorded weights from Stage 1.
     # Example with H hidden units, tanh in hidden, sigmoid at output.
     # h_j = tanh(wj1*A1 + wj2*A2 + bj); Z_hat = sigmoid(sum_j vj*h_j + c)
@@ -317,45 +271,30 @@ def neural net_playground_predict(A1, A2):
 
 # Evaluate on the four truth-table points
 from math import isclose
-sig_neural net = []
+sig_neural_net = []
 for a1, a2, z in zip(X_tt[:,0], X_tt[:,1], Z_tt):
-    # TODO: zhat = neural net_playground_predict(a1, a2)
-    # TODO: sig_neural net.append( (zhat >= 0.5) == (z == 1.0) )
+    # TODO: zhat = neural_net_playground_predict(a1, a2)
+    # TODO: sig_neural_net.append( (zhat >= 0.5) == (z == 1.0) )
     pass
 
-# TODO: acc_neural net_truth = np.mean(sig_neural net)
-# print("neural net accuracy on original truth-table inputs:", acc_neural net_truth)
+# TODO: acc_neural_net_truth = np.mean(sig_neural_net)
+# print("neural net accuracy on original truth-table inputs:", acc_neural_net_truth)
 ```
 
-**Questions to answer in your report**
-- Why is it useful to compute **both** accuracies? What might it mean if the linear model’s random‑test accuracy is high but the neural net’s truth‑table accuracy is low (or vice versa)? Consider overfitting, calibration thresholds (0.5), and numerical quirks.
-- If your neural net and linear accuracies differ, which model’s behavior do you trust more for XOR, and why?
+6. In your report, answer: why compute **both** accuracies? What could it mean if the linear model scores high on random points but your network scores low on the truth table, or the reverse? Think about overfitting, the 0.5 threshold, and numerical quirks. If the two models disagree, which do you trust for XOR, and why?
 
----
+### Stage 4: Make a linear model work with a new feature
 
-## Stage 4 — Make Linear Work via Feature Engineering
+A new feature can lift the data into a space where a line does work. Add the interaction <span>\\(A_1 \cdot A_2\\)</span>, so the model sees <span>\\(X_{\text{aug}} = (A_1,\; A_2,\; A_1 A_2)\\)</span>. The product is 1 only when both inputs are 1, which is the case a line in the original plane cannot tell apart.
 
-The XOR function is **not linearly separable** in the original input space defined by the two binary features <span>\\(A_1\\)</span> and <span>\\(A_2\\)</span>. No straight line in the <span>\\((A_1,A_2)\\)</span> plane can cleanly divide the points labeled “1” (the off-diagonal) from those labeled “0” (the diagonal). This is why a simple linear model fails, even if it is trained optimally.
-
-### Adding Interaction Features
-
-By introducing the **interaction feature** <span>\\(A_1 \cdot A_2\\)</span>, we are effectively **lifting the data into a higher-dimensional space**: <span>\\(X_{\text{aug}} = \big(A_1,\; A_2,\; A_1\cdot A_2\big)\\)</span>.
-
-In this augmented feature space, a linear model is no longer constrained to operate only on the raw inputs. The product term captures the logical “AND” relationship between the two inputs, which is precisely the nonlinearity needed to represent XOR.  
-
-- When both <span>\\(A_1=1\\)</span> and <span>\\(A_2=1\\)</span>, the interaction term is 1; otherwise, it is 0.  
-- This allows the linear model in the augmented space to distinguish the <span>\\((1,1)\\)</span> case from the <span>\\((1,0)\\)</span> and <span>\\((0,1)\\)</span> cases, something impossible in the original two-dimensional input space.
-
-In other words, the **linear separator in augmented space corresponds to a nonlinear separator in the original space**. This is a classical example of the **kernel trick** intuition: you can solve a non-linear problem by embedding it into a feature space where it becomes linearly separable.  Another approach is to use a non-linear activation function like the `relu`, as we have done before.
-
-**What to do:** Add the interaction feature <span>\\(A_1\cdot A_2\\)</span> (or a nonlinear basis) so that a linear model in the **augmented** space can fit XOR.
+1. Run the augmented fit.
 
 ```python
 # Concatenate (np.c_) a column to the end of the X_tt truth table
 # This will be a new data feature: the product of X_tt[0] and X_tt[1]
 X_aug = np.c_[X_tt, (X_tt[:,0]*X_tt[:,1])]
 
-# Re‑fit linear model on augmented features
+# Re-fit linear model on augmented features
 w = rng.normal(size=(3,))
 b = rng.normal()
 for t in range(2000):
@@ -367,28 +306,30 @@ for t in range(2000):
     b -= 0.1 * grad_b
 
 pred = (X_aug @ w + b >= 0.5).astype(float)
-print("Augmented‑linear accuracy on XOR truth table:", (pred == Z_tt).mean())
+print("Augmented-linear accuracy on XOR truth table:", (pred == Z_tt).mean())
 print(f"Augmented formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {w[2]:.3f}*(A1*A2) + {b:.3f}")
 ```
 
-**Question:** how might this new feature influence your ability to classify the XOR truth table using a linear function?  What might that formula be?  It will be of the form `b + w1 * x1 + w2 * x2 + w3 * x3` where `x3 = x1 * x2`.  What might `b` and the `wi` weight values be?  Note that you can allow rounding to the nearest integer, so if you obtain a value of `0.5` or above, you can round that to `1`, and round smaller values to `0`.
-
-### Representation vs. Learning
-
-- **Representation (feature engineering):** By hand, we engineered the new feature <span>\\(A_1 \cdot A_2\\)</span>. This makes XOR linearly solvable, but only because we already *knew* what feature to add. In early machine learning practice, much effort went into designing clever features for each domain (e.g., polynomial expansions, Fourier bases, image descriptors).
-
-- **Learning (neural networks):** A neural network learns its own internal “features.” In Stage 1, the hidden neurons applied nonlinear activations (tanh) to affine combinations of <span>\\(A_1\\)</span> and <span>\\(A_2\\)</span>. These hidden activations **implicitly created new feature spaces**, such as “is <span>\\(A_1\\)</span> positive but <span>\\(A_2\\)</span> negative?” or “are both inputs large?”—which are nonlinear partitions of the input space. By combining them, the network effectively invented an internal representation equivalent to the engineered <span>\\(A_1 \cdot A_2\\)</span> feature, but without us needing to guess it.
-
-### Reflection
-- What does this say about **representation** vs. **learning**? How does the neural net implicitly learn useful features that make XOR linearly solvable at the output layer, versus how we provide input features to the neural net?
-
----
+2. The model has the form `b + w1 * x1 + w2 * x2 + w3 * x3`, where `x3 = x1 * x2`. What might `b` and each `wi` be? You may round to the nearest integer: values of 0.5 or above become 1, and smaller values become 0.
+3. **Reflection:** with the hand-made feature, XOR is linearly solvable, but only because we already knew which feature to add. A neural network builds its own features in its hidden layer. In Stage 1 the tanh neurons made new features out of <span>\\(A_1\\)</span> and <span>\\(A_2\\)</span>. What does this say about representation versus learning? How does the network learn features that make XOR linearly solvable at its output layer, and how does that differ from the features we give it?
+4. Submit a first draft by its due date and use its feedback in your final draft.
 
 ## What to Turn In
 
-1. **Notes** with your recorded Playground weights, explicit formula, and truth‑table evaluation.  
-2. **Code** for Stage 3 and Stage 4.  
-3. A **short report** (1–2 pages) answering the Checkpoint questions and discussing accuracy differences and their meaning.
-4. Submit everything as one ZIP file on the course Learning Management System (Canvas). Submit one ZIP per student.
-5. Name files clearly and use the same naming convention throughout. This page requires no particular names.
-6. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+Submit one ZIP on Canvas per student. Name files so they say whose work they are and which assignment, in the same convention as your other course files. It holds:
+
+1. **Notes** with your Playground weights, explicit formula, and truth-table evaluation.
+2. **Code** for Stages 3 and 4.
+3. A short **report** (1 to 2 pages) with your answers to the checkpoint questions and your discussion of the accuracies.
+
+Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). In a Git repository, add a `.gitignore` for them.
+
+## How It Is Graded
+
+The rubric has a row for each stage, then rows for timing, files, and use of the first-draft feedback.
+
+## Self-Check
+
+- [ ] Your recorded weights reproduce the network's output for all four inputs.
+- [ ] Your answers explain, in your own words, why a line fails and what the new feature changes.
+- [ ] The code runs top to bottom, and the ZIP holds only the required items.
