@@ -69,7 +69,7 @@ Nothing to compute yet. This is only the setup that the next cells use. The nota
 
 <details><summary>Speaker notes</summary>
 
-A classic leakage story is a model that predicts disease from a hospital ward label: accurate in testing, useless in practice. An explanation would have shown the ward label as the top feature. Ask teams what their examples have in common.
+Let several students answer before you add examples of your own. Ask each team what its examples have in common, and whether the explanation they want is about one prediction or about the model overall. If teams run out of cases, ask what the harm would have been and who would have noticed.
 
 </details>
 
@@ -89,7 +89,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-With two features there are two orders: a then b, and b then a. The weights in the formula are exactly the fraction of orders in which a given coalition comes just before feature i. Averaging removes the unfairness of whoever happens to go first.
+Give pairs time with the two-feature exercise and check that they list every order. Ask them to say in words what each number measures before moving on. For the Discuss question, ask for a concrete case where the order matters. The weights in the formula are the bridge back to the orders; connect them after students have done the exercise.
 
 </details>
 
@@ -108,7 +108,7 @@ Shapley values satisfy these properties, and they are the only attribution that 
 
 <details><summary>Speaker notes</summary>
 
-Efficiency is the one students use most: the attributions sum to the difference between this prediction and the baseline prediction. We check that numerically in the code on a later slide. A zero value does not mean the feature is useless in the world, only that this model ignores it.
+Take a few answers to the Discuss question and ask each speaker to name the axiom and say what would break. For the Do, ask for one sentence of plain words and one example. Efficiency is the one students use most, and we check it numerically on a later slide.
 
 </details>
 
@@ -127,7 +127,7 @@ The choice affects faithfulness when features are **dependent**. Conditional bas
 
 <details><summary>Speaker notes</summary>
 
-The marginal baseline fills in missing features by drawing them independently, which can produce a high income with a tiny credit limit that never occurs in real data. The model has never seen that point, so its output there is meaningless. That is the quiz at the end of the deck.
+Ask students to build one example input by hand before they answer, then ask whether it could occur in real data. For the baseline choice, ask for the reason along with the choice. The quiz at the end of the deck revisits this idea.
 
 </details>
 
@@ -146,7 +146,7 @@ Exact Shapley values need $O(2^d)$ model evaluations. For 30 features that is ov
 
 <details><summary>Speaker notes</summary>
 
-Two to the 40 is about a trillion, so about 35 years at a millisecond each. That is why every practical method approximates. Trees help because the model structure lets us reuse partial sums instead of re-running the model.
+Ask for a guess at the time before they calculate, then have them show the arithmetic. For the Discuss question, ask what information a tree stores that a neural network does not. Check that nobody confuses the number of features with the number of subsets.
 
 </details>
 
@@ -190,7 +190,7 @@ print("Approx Shapley:", np.round(phi,3), "Sum:", np.round(phi.sum(),3), "Output
 
 <details><summary>Speaker notes</summary>
 
-Efficiency holds exactly for every permutation, because each permutation's contributions telescope from the baseline output to the full output. So the sum matches at any M. What improves with more samples is how each individual value settles down.
+Collect predictions on the board before anyone runs the cell. Ask students to name the axiom out loud and say where it shows in the code. Compare the two runs side by side and ask what they notice about the sum and about the individual values.
 
 </details>
 
@@ -223,7 +223,7 @@ Use backgrounds that reflect the population. For trees, prefer `TreeExplainer`. 
 
 <details><summary>Speaker notes</summary>
 
-The background defines what "missing" means. If it is not like the real population, the attributions explain a comparison nobody cares about. Matching the from-scratch values to a library is our correctness check, and it is the habit I want you to keep.
+Ask what the background sample represents before students answer, and listen for answers about the population. Matching the from-scratch values to a library is our correctness check, and it is the habit I want you to keep. If the values differ, have students look for the cause before asking you.
 
 </details>
 
@@ -247,7 +247,7 @@ Which baseline choice can distort Shapley values under **strong feature dependen
 
 <details><summary>Speaker notes</summary>
 
-If the method gives the same picture for a random model, it is explaining the data or the method, not the model. This is the sanity check from the literature on saliency maps. For stability, add small noise, recompute, and compare the top features.
+Give pairs a minute with the sanity-check question and ask what conclusion they would draw from the result. For the test, ask them to write the three steps in order and say what number they would compare. This is the sanity check from the literature on saliency maps.
 
 </details>
 
@@ -273,7 +273,7 @@ You can intervene **before** training (reweighing), **during** training (fairnes
 
 <details><summary>Speaker notes</summary>
 
-The answer is 0.15. Parity says nothing about whether the right people were approved within each group, which is why it does not imply individual fairness. These metrics can also conflict with each other, so choosing one is a policy decision as well as a math one.
+Let students attempt the calculation and show the subtraction. For the Discuss question, ask for a concrete example, not a yes or no. Listen for students who treat one metric as the definition of fairness, and ask what the metric leaves out. These metrics can also conflict with each other, so choosing one is a policy decision as well as a math one.
 
 </details>
 
@@ -292,7 +292,7 @@ The answer is 0.15. Parity says nothing about whether the right people were appr
 
 <details><summary>Speaker notes</summary>
 
-A model card should say what the model is for, what it is not for, the data it was trained on, and how it performs on different groups. Governance is the part that outlasts the code: who reviews, what triggers a review, and what gets logged.
+Let teams draft their lists before you offer any items. For the Discuss question, listen for who has authority and how the person affected would learn of the decision. Governance is the part that outlasts the code: who reviews, what triggers a review, and what gets logged.
 
 </details>
 
@@ -319,6 +319,6 @@ Notebook: [Shapley Values - Credit Scoring NN (From Scratch)](https://colab.rese
 
 <details><summary>Speaker notes</summary>
 
-The loop is measure, explain, mitigate, explain again. Re-explaining matters because a fix can lower the metric by changing which features drive the decision, and we want to see whether it moved to a proxy for the sensitive attribute instead of away from it.
+Ask students what could change between the before and after versions besides the metric. Have them say what they would look at in the explanation, not just in the metric. When teams pick an exercise, check that they name what they will measure before they start.
 
 </details>
