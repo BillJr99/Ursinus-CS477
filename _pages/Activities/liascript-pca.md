@@ -54,7 +54,7 @@ Picture a cloud of points. PCA finds the axes of the ellipse (or ellipsoid) arou
 
 <details><summary>Speaker notes</summary>
 
-If many sensors track the same underlying thing, PC1 will capture that shared signal, and the leftover differences between sensors are mostly noise. That is the payoff: compress, denoise, visualize, and often improve a simple classifier downstream.
+Take two or three guesses before offering anything. Ask what it would mean for sensors to track each other, and what would be left over. Close by naming the payoff: compress, denoise, visualize, and often improve a simple classifier downstream.
 
 </details>
 
@@ -74,7 +74,7 @@ PCA rotates the coordinate system so the axes line up with the directions of **m
 
 <details><summary>Speaker notes</summary>
 
-PC1 runs along the slanted line, and PC2 is perpendicular to it. Projecting onto PC1 keeps most of the information, because the points barely move away from that line.
+Walk the room while students sketch. Look for PC2 drawn at a slant instead of at a right angle, and for axes that miss the slope of 2. Have two students compare sketches, then ask what you would lose by keeping only one of the two axes.
 
 </details>
 
@@ -106,7 +106,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-The answer is C equals the matrix of all ones, one in every entry. Both features have variance 1, and they have covariance 1, which means they move together perfectly. So all the points lie on the line x equals y. Our goal is now to find the direction $w$ of largest variance.
+Give students a few minutes to compute C on paper and compare with a neighbor. Watch for forgetting the divide by n-1, and for mixing up which entries are variances and which are covariances. Ask them to read the diagonal and off-diagonal entries aloud and say what each means. Then set up the goal: find the direction $w$ of largest variance.
 
 </details>
 
@@ -126,7 +126,7 @@ The function $w \mapsto w^\top C w$ over unit vectors is the **Rayleigh quotient
 
 <details><summary>Speaker notes</summary>
 
-Without the length constraint, you could make the variance as large as you like by making w longer. The constraint turns the question into a fair one: which direction, at a fixed length, gives the most spread? The next two slides show why the answer is an eigenvector.
+Ask students to try a few vectors on the formula before answering, such as $(0.7, 0.7)$ and $(7, 7)$. Listen for the idea of comparing directions fairly. The next two slides show why the answer is an eigenvector.
 
 </details>
 
@@ -151,7 +151,7 @@ The **explained variance ratio** is $\text{EVR}_k=\lambda_k/\sum_j \lambda_j$. H
 
 <details><summary>Speaker notes</summary>
 
-Because no point moves off the line, there is no spread in the perpendicular direction. Large eigenvalues mean lots of structure along that axis. In noisy, redundant data, the top eigenvectors capture the shared, stable structure and the low-variance directions are mostly noise.
+Ask students to picture the points on the line and sketch the projection onto $(1,-1)$. Let them say it in their own words before you confirm. Then connect eigenvalue size to structure: in noisy, redundant data, the top eigenvectors capture the shared, stable structure and the low-variance directions are mostly noise.
 
 </details>
 
@@ -190,7 +190,7 @@ PC1 is the diagonal, with more variance. PC2 is the anti-diagonal, with less. PC
 
 <details><summary>Speaker notes</summary>
 
-The first column squares to 4, 0, 1, 1, 4 and 0, which adds up to 10, and 10 over 5 is 2. Both directions matter here, but not equally: 2.4 against 1.6. That is a case where dropping PC2 would lose real information, unlike the last example.
+Have students do the sum on paper and compare. Watch for squaring only some of the entries, and for dividing by 6 instead of 5. Then compare the two eigenvalues and ask whether dropping PC2 here would cost as much as it did in the last example.
 
 </details>
 
@@ -214,7 +214,7 @@ So $w$ must be an **eigenvector** of $C$, and the multiplier $\alpha$ is the eig
 
 <details><summary>Speaker notes</summary>
 
-Subject to unit length, the best direction to aim is an axis of the covariance ellipsoid, and the longest axis has the most variance. The Lagrange multiplier is a technique for optimizing under a constraint. You do not need to rederive it, but you should be able to say why the answer is an eigenvector.
+This repeats the question from the Variance slide with the derivation in hand, so ask for a sharper answer. Have students point to the line of the derivation where the constraint appears. The Lagrange multiplier is a technique for optimizing under a constraint. Students do not need to rederive it, but they should be able to say why the answer is an eigenvector.
 
 </details>
 
@@ -261,7 +261,7 @@ All three give the same PCs. Only the computation differs. In practice we prefer
 
 <details><summary>Speaker notes</summary>
 
-With n equal to 3, we divide by 2: lambda one is 4 over 2, which is 2, and lambda two is 0. That matches what we found with the covariance matrix. The geometric picture: the SVD says any matrix is a rotation, then a scaling, then another rotation. A step-by-step SVD of this same example is in the practice deck.
+Have students commit to numbers on paper first, using $\lambda_k=\sigma_k^2/(n-1)$ and the number of samples in the PCA by Hand slide. Watch for forgetting to divide, and for dividing by n instead of n-1. Then have them compare against the eigenvalues from the covariance matrix. For the geometric picture, say that the SVD describes any matrix as a rotation, then a scaling, then another rotation. A step-by-step SVD of this same example is in the practice deck.
 
 </details>
 
@@ -277,7 +277,7 @@ With n equal to 3, we divide by 2: lambda one is 4 over 2, which is 2, and lambd
 
 <details><summary>Speaker notes</summary>
 
-You divide by the square roots, 2 and 1, so both axes end up with unit variance. Whitening is useful for methods that assume round clouds, but be careful: a tiny eigenvalue is mostly noise, and dividing by it blows that noise up.
+Let students try it on paper. Listen for dividing by the eigenvalue instead of its square root, and ask them to check the variance of the result. Whitening is useful for methods that assume round clouds, but be careful: a tiny eigenvalue is mostly noise, and dividing by it blows that noise up.
 
 </details>
 
@@ -293,7 +293,7 @@ The total "energy" is $\|\tilde{X}\|_F^2=\sum_i \sigma_i^2 = (n-1)\sum_j\lambda_
 
 <details><summary>Speaker notes</summary>
 
-The energies are 25, 4 and 1, which total 30, so rank 1 keeps 25 over 30, about 83 percent. This is image compression in disguise. Keep the big singular values, throw away the small ones, and the picture still looks fine.
+Watch for students who use the singular values directly instead of their squares. Ask what the "energy" formula on the slide says to add up. After the check, tie it to image compression: keep the big singular values, throw away the small ones, and the picture still looks fine.
 
 </details>
 
@@ -350,7 +350,7 @@ Fisher's criterion is the 1D idea behind **Linear Discriminant Analysis (LDA)**,
 
 <details><summary>Speaker notes</summary>
 
-Two long, thin classes lying side by side, with the gap between them perpendicular to the long axis. PC1 runs along the length, so both classes project onto the same range. The direction that separates them has small variance, so PCA throws it away. That is exactly the case where LDA does better.
+Have students draw before anyone speaks, then swap drawings and check each other's. Ask what direction PC1 would take on the drawing and where the classes land after projecting. Watch for drawings where the classes are far apart in the direction of most variance, since those do not make the point. Use the best drawings to lead into why a supervised method like LDA exists.
 
 </details>
 
@@ -370,7 +370,7 @@ Also **scale first**: PCA is not scale-invariant, so a feature in large units wi
 
 <details><summary>Speaker notes</summary>
 
-The test data helped choose the axes, so the model has already seen some of what it will be graded on. The score then overstates how well it will do on new data. Fit on train, transform on test, every time.
+Ask students to trace what information flows from the test set into the model at each step. Listen for the phrase "seen the answers" and press for what exactly was seen. End with the habit: fit on train, transform on test, every time.
 
 </details>
 
