@@ -65,7 +65,7 @@ Nobody can hand-write rules that recognize a cat in pixels. Given 100,000 labele
 
 <details><summary>Speaker notes</summary>
 
-Sorting a list, I can write the rules. Recognizing a handwritten seven, I cannot, and neither can you, but you can recognize one instantly. That gap is where machine learning lives.
+Collect examples on the board from several teams before offering your own. Push on any task students call impossible: ask what they would need to write down. Keep the two lists side by side so the contrast is visible.
 
 </details>
 
@@ -87,7 +87,7 @@ A **feature** is a measurable property we choose to show the learner. Each examp
 
 <details><summary>Speaker notes</summary>
 
-Choosing features is modeling. It is where your knowledge of the problem comes in, and also your judgment about fairness. A ZIP code can act as a proxy for race or income even if you never include either one.
+Choosing features is modeling. It is where your knowledge of the problem comes in, and also your judgment about fairness. For the Discuss question, let several students answer before you add anything, and ask what could go wrong if the stand-in were used. In the Do, have each team defend its three features to another team.
 
 </details>
 
@@ -107,7 +107,7 @@ Inside supervised learning, predicting a **number** is *regression* and predicti
 
 <details><summary>Speaker notes</summary>
 
-Customers by habits is unsupervised, because nobody gave us labels. The robot is reinforcement learning, because it gets rewards. House price is supervised regression. Turning the demand number into high or low turns regression into classification.
+Let teams sort the three examples before you confirm any placement, and ask each team for its reason. Where teams disagree, ask what the data would have to include for each reading to hold. For the Discuss question, ask what the output looks like in each version.
 
 </details>
 
@@ -155,7 +155,7 @@ A model that memorizes its training data can score 100% and still be useless. Wh
 
 <details><summary>Speaker notes</summary>
 
-Think of studying for an exam by memorizing last year's answers. You score perfectly on last year's exam and learn nothing. The test set is the new exam. We will name these two failure modes all semester, so learn the table.
+Give pairs a minute with the Discuss question and ask for a concrete scenario, not a definition. For the Do, ask which number each column of the table would make you doubt first. We will name these two failure modes all semester, so make sure the table is understood before moving on.
 
 </details>
 
@@ -213,7 +213,7 @@ print("test RMSE:", round(rmse, 2), " (noise floor was 4)")
 
 <details><summary>Speaker notes</summary>
 
-The learned weights land near the true values 3 and 20, and the test error approaches the noise level of 4, which is the best any model could do. Raise the noise and the weights get less exact. Why `lstsq` finds those weights is the opening question of week 7, and the answer is calculus plus linear algebra.
+Collect predictions on the board before anyone runs the cell, then compare them with the output. When students change the noise, ask them to say what they expect before rerunning. Why `lstsq` finds those weights is the opening question of week 7, and the answer is calculus plus linear algebra.
 
 </details>
 
@@ -244,7 +244,7 @@ Which scenario describes data leakage?
 
 <details><summary>Speaker notes</summary>
 
-If a team splits on the leakage question, ask which of the four options would be unavailable at the moment the transaction happens. That is the test for leakage.
+If a team splits on a question, have each side state its reasoning aloud and ask the other side to find the weak step. Do not announce which option is correct; ask which part of the problem statement would settle it.
 
 </details>
 
