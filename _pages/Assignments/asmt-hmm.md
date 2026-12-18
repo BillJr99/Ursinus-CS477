@@ -10,7 +10,7 @@ info:
     - Implement a toy-sized HMM from scratch for a real-world inspired sequential dataset.
     - Compare results with scikit-learn's hmmlearn implementation.
     - Interpret learned parameters (transition, emission, and initial probabilities).
-  purpose: "This assignment builds practical understanding of sequential probabilistic models by constructing and interpreting Hidden Markov Models (HMMs). Students will implement a toy HMM by hand, then use standard libraries to verify results. The purpose is to deeply connect mathematical formalism (transition/emission probabilities, likelihoods, decoding) with concrete data-driven examples."
+  purpose: "You build a Hidden Markov Model by hand, check it against hmmlearn, and connect the math (transitions, emissions, likelihood, decoding) to real data."
   concepts:
     - Markov assumption and sequential dependencies
     - Hidden vs. observed variables
@@ -59,82 +59,82 @@ info:
   rubric:
     - weight: 7
       description: "Stage 1: transition, emission and initial probabilities, 100 simulated days and hidden versus observed plot"
-      preemerging: "Your figure for the hidden versus observed sequence plot for 100 simulated days is missing, or has no axis labels or legend."
-      beginning: "Your figure for the hidden versus observed sequence plot for 100 simulated days is labeled but does not show the Sunny and Rainy states and the umbrella observations."
-      progressing: "Your figure for the hidden versus observed sequence plot for 100 simulated days is labeled and shows the Sunny and Rainy states and the umbrella observations, with one unclear part."
-      proficient: "Your figure for the hidden versus observed sequence plot for 100 simulated days is labeled, shows the Sunny and Rainy states and the umbrella observations, and your written discussion refers to it."
+      preemerging: "The hidden versus observed plot for 100 simulated days is missing, or has no axis labels or legend."
+      beginning: "The plot is labeled, but it does not show both the Sunny and Rainy states and the umbrella observations."
+      progressing: "The plot is labeled and shows the states and the observations, with one unclear part."
+      proficient: "The plot is labeled, shows the Sunny and Rainy states and the umbrella observations, and your discussion refers to it."
     - weight: 8
       description: "Stage 2: forward algorithm implementation"
-      preemerging: "Your code for the forward algorithm is incomplete or does not run."
-      beginning: "Your code for the forward algorithm runs but gives wrong results when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, or you hardcoded the answer."
-      progressing: "Your code for the forward algorithm runs and gives correct results when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, with one small defect or missing check."
-      proficient: "Your code for the forward algorithm runs and gives correct results when checked against a normalized last alpha row that sums to 1 and the sequence likelihood, and your submission shows how you verified it."
+      preemerging: "The forward algorithm is incomplete or does not run."
+      beginning: "It runs, but the normalized last alpha row does not sum to 1 or the sequence likelihood is wrong, or the answer is hardcoded."
+      progressing: "It runs, the normalized last alpha row sums to 1 and the likelihood is right, with one small defect or missing check."
+      proficient: "It runs, the normalized last alpha row sums to 1, the sequence likelihood is right, and your submission shows the check."
     - weight: 8
       description: "Stage 3: Viterbi decoding compared with the true state path"
-      preemerging: "Your code for the Viterbi decoder is incomplete or does not run."
-      beginning: "Your code for the Viterbi decoder runs but gives wrong results when checked against the true simulated state path, with the agreement reported, or you hardcoded the answer."
-      progressing: "Your code for the Viterbi decoder runs and gives correct results when checked against the true simulated state path, with the agreement reported, with one small defect or missing check."
-      proficient: "Your code for the Viterbi decoder runs and gives correct results when checked against the true simulated state path, with the agreement reported, and your submission shows how you verified it."
+      preemerging: "The Viterbi decoder is incomplete or does not run."
+      beginning: "It runs, but its path is not compared with the true simulated path, or the agreement is not reported, or the answer is hardcoded."
+      progressing: "It runs and its path is compared with the true path with the agreement reported, with one small defect or missing check."
+      proficient: "It runs, its path is compared with the true simulated path, the agreement is reported, and your submission shows how you verified it."
     - weight: 7
       description: "Stage 4: hmmlearn on a real dataset with a state overlay plot"
-      preemerging: "Your figure for the real sequence with the hmmlearn state overlay is missing, or has no axis labels or legend."
-      beginning: "Your figure for the real sequence with the hmmlearn state overlay is labeled but does not show a stated dataset source and number of states."
-      progressing: "Your figure for the real sequence with the hmmlearn state overlay is labeled and shows a stated dataset source and number of states, with one unclear part."
-      proficient: "Your figure for the real sequence with the hmmlearn state overlay is labeled, shows a stated dataset source and number of states, and your written discussion refers to it."
+      preemerging: "The real sequence with the hmmlearn state overlay is missing, or has no axis labels or legend."
+      beginning: "The plot is labeled, but the dataset source or the number of states is not stated."
+      progressing: "The plot is labeled, and the dataset source and number of states are stated, with one unclear part."
+      proficient: "The plot is labeled, the dataset source and number of states are stated, and your discussion refers to the plot."
     - weight: 4
       description: "Stage 4: interpretation of learned transition and emission matrices"
-      preemerging: "Your discussion of the interpretation of the transition matrix and the emission probabilities is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the interpretation of the transition matrix and the emission probabilities describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the interpretation of the transition matrix and the emission probabilities cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the interpretation of the transition matrix and the emission probabilities cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on the transition and emission matrices, with no evidence from your results."
+      beginning: "The discussion describes the matrices but ties no plot, table or number from your run to them."
+      progressing: "The discussion cites numbers or plots from your run and explains what the matrices mean."
+      proficient: "The discussion cites numbers or plots, explains what the matrices mean, and says what you would change or test next."
     - weight: 7
       description: "Stage 5: the five discussion questions"
-      preemerging: "Your answers to the five Stage 5 questions: no answer, or an answer that does not address the question."
-      beginning: "Your answers to the five Stage 5 questions: an answer in a sentence with no reason."
-      progressing: "Your answers to the five Stage 5 questions: a correct answer with a reason from the course material or your results."
-      proficient: "Your answers to the five Stage 5 questions: a correct answer with a reason and an example or number from your own work."
+      preemerging: "Answers are missing, or they do not address the questions."
+      beginning: "Each answer is a sentence with no reason."
+      progressing: "Each answer is correct and gives a reason from the course material or your results."
+      proficient: "Each answer is correct and gives a reason with an example or number from your own work."
     - weight: 7
       description: "Stage 6: creative option data, HMM design and state semantics"
-      preemerging: "Your submission gives the chosen option's data and HMM design (states, emissions) only in part, and it is missing the meaning you give to each state."
-      beginning: "Your submission gives the chosen option's data and HMM design (states, emissions), but it is unclear or incorrect on the meaning you give to each state."
-      progressing: "Your submission gives the chosen option's data and HMM design (states, emissions) with the meaning you give to each state, with one small gap."
-      proficient: "Your submission gives the chosen option's data and HMM design (states, emissions) with the meaning you give to each state, and you say why you chose it."
+      preemerging: "The data and HMM design (states, emissions) for your option are only partly given, with no meaning for each state."
+      beginning: "The data and design are given, but the meaning of each state is unclear or wrong."
+      progressing: "The data and design are given with the meaning of each state, with one small gap."
+      proficient: "The data and design are given with the meaning of each state, and you say why you chose them."
     - weight: 5
       description: "Stage 6: model selection across at least two values of K"
-      preemerging: "Your discussion of the comparison of at least two K values by average per-sequence log-likelihood and interpretability is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the comparison of at least two K values by average per-sequence log-likelihood and interpretability describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the comparison of at least two K values by average per-sequence log-likelihood and interpretability cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the comparison of at least two K values by average per-sequence log-likelihood and interpretability cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on comparing K values, with no evidence from your results."
+      beginning: "At least two K values are compared, but not by average per-sequence log-likelihood, or interpretability is not discussed."
+      progressing: "At least two K values are compared by average per-sequence log-likelihood and interpretability, with numbers, and you choose one."
+      proficient: "At least two K values are compared by average per-sequence log-likelihood and interpretability, you choose one with a reason, and say what you would test next."
     - weight: 6
       description: "Stage 6: Viterbi on three examples, noise robustness, and library versus scratch"
-      preemerging: "Your discussion of the three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the three decoded examples, the noise robustness check, and the comparison of your routines with hmmlearn cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on the decoded examples, noise check and library comparison, with no evidence from your results."
+      beginning: "One or two of the three parts (three decoded examples, noise check, library versus scratch) are missing, or they have no plots or numbers."
+      progressing: "All three parts are shown with plots or numbers, with one gap in the discussion."
+      proficient: "All three parts are shown with plots or numbers, and the discussion explains the changes in state assignments and why EM may reach different local optima."
     - weight: 10
-      description: "Rubric add-on: technical completeness and insight"
-      preemerging: "Data handling, training, decoding and metrics are mostly missing or wrong, and the discussion does not explain what the states mean or how well the model fits the data."
-      beginning: "Data handling, training, decoding and metrics are present but have errors or gaps, and the discussion names states and K without justifying them or judging the fit."
-      progressing: "Data handling, training, decoding and metrics are correct with one small gap, and the discussion gives clear state meanings and a reasoned choice of K, with the model-data fit judged briefly."
-      proficient: "Data handling, training, decoding and metrics are correct and complete, and the discussion gives clear state meanings, a thoughtful choice of K, and an honest account of how well the model fits the data."
+      description: "Technical completeness and insight (the add-on)"
+      preemerging: "Data handling, training, decoding and metrics are mostly missing or wrong, and the discussion does not say what the states mean or how well the model fits."
+      beginning: "Data handling, training, decoding and metrics are present but have errors or gaps, and the discussion names states and K without justifying them."
+      progressing: "Data handling, training, decoding and metrics are correct with one small gap, and the discussion gives clear state meanings and a reasoned K."
+      proficient: "Data handling, training, decoding and metrics are correct and complete, and the discussion gives clear state meanings, a thoughtful K, and an honest account of how well the model fits the data."
     - weight: 3
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
       beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
       progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
-      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+      proficient: "One ZIP on Canvas, correct file types, and every link opens."
     - weight: 3
-      description: "Documentation"
+      description: "Documented"
       preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
       beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
-      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
-      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+      progressing: "Each function has a docstring or comment, each stage has a markdown note, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Each function has a docstring or comment, each stage has a markdown note, seeds, hyperparameters and library versions are listed, and a reader can run it from your notes alone."
     - weight: 3
       description: "All required files included"
       preemerging: "More than half of the items in What to Turn In are missing."
@@ -148,19 +148,19 @@ info:
       progressing: "One or two stray files that do not affect the work."
       proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
       beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
       progressing: "A clear structure with one inconsistency."
       proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
     - weight: 3
-      description: "Naming"
-      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      description: "Properly named"
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment gives are not used."
       beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
-      progressing: "The names the assignment specifies are followed (for example A or transmat, B or emission, pi, alpha, forward, viterbi), and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names the assignment specifies are followed (for example A or transmat, B or emission, pi, alpha, forward, viterbi), and any other names are clear and use one convention throughout. No particular convention is required."
+      progressing: "The names the assignment gives are used (A or transmat, B or emission, pi, alpha, forward, viterbi), and other names are clear and consistent, with one exception."
+      proficient: "The names the assignment gives are used (A or transmat, B or emission, pi, alpha, forward, viterbi), and other names are clear and use one convention throughout."
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Use of first draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -170,18 +170,11 @@ tags:
   - probabilistic-models
 ---
 
-# Overview
+## What to Do
 
-This assignment focuses on modeling sequential data using **Hidden Markov Models (HMMs)**.  
-You will first build an HMM from scratch to gain a clear understanding of its internal mechanics, then apply and compare it to a real dataset using scikit-learn’s `hmmlearn`.
+A Hidden Markov Model (HMM) explains a sequence of observations through hidden states that follow a Markov chain. You build one from scratch on a toy weather example, check your code against `hmmlearn`, apply it to real data, then design your own HMM problem.
 
-We will model **weather-based sensor readings** as a meaningful but toy example.
-
----
-
-## Stage 0 — Setup
-
-You may use the following libraries:
+### Stage 0: Set up
 
 ```python
 import numpy as np
@@ -191,17 +184,11 @@ from sklearn.preprocessing import LabelEncoder
 np.random.seed(42)
 ```
 
----
+### Stage 1: A toy HMM
 
-## Stage 1 — HMM Intuition and Synthetic Example
+Two hidden states, **Sunny** and **Rainy**, drive what you can see: whether someone carries an umbrella (1) or not (0). Weather changes daily by a Markov chain, and each observation depends only on that day's state.
 
-Imagine a simple world with two hidden states — **Sunny** and **Rainy** — that influence observable **Umbrella usage** (1 for umbrella, 0 for no umbrella).
-
-The generative process assumes:
-- Weather transitions daily according to a Markov chain.
-- Observations depend probabilistically on the hidden state.
-
-Define transition, emission, and initial probabilities.
+1. Define the transition matrix `A`, emission matrix `B` and initial probabilities `pi`.
 
 ```python
 states = ['Sunny', 'Rainy']
@@ -219,9 +206,7 @@ B = np.array([[0.9, 0.1],   # Sunny → NoUmbrella/Umbrella
 pi = np.array([0.6, 0.4])
 ```
 
-**Task:**  
-1. Simulate 100 days of weather and umbrella usage.  
-2. Visualize the hidden vs. observed sequences.
+2. Simulate 100 days, and plot the hidden and observed sequences.
 
 ```python
 def sample_hmm(A, B, pi, n_steps):
@@ -244,26 +229,16 @@ plt.plot(obs_seq + 0.1, 'x-', label="Observation (0=NoUmbrella,1=Umbrella)")
 plt.legend(); plt.show()
 ```
 
----
+### Stage 2: The forward algorithm
 
-## Stage 2 — Implement Forward Algorithm
-
-The **Forward Algorithm** computes the likelihood of an observation sequence given the model parameters:
+The forward algorithm gives the likelihood of an observation sequence $$O$$ under the model $$\lambda$$:
 
 $$
-P(O | \lambda) = \sum_i \alpha_T(i)
+P(O | \lambda) = \sum_i \alpha_T(i), \qquad
+\alpha_t(j) = \left( \sum_i \alpha_{t-1}(i) a_{ij} \right) b_j(O_t),
 $$
 
-where:
-
-$$
-\alpha_t(i) = P(O_1, \dots, O_t, X_t = i | \lambda)
-$$
-
-**Recurrence:**
-$$
-\alpha_t(j) = \left( \sum_i \alpha_{t-1}(i) a_{ij} \right) b_j(O_t)
-$$
+where $$\alpha_t(i) = P(O_1, \dots, O_t, X_t = i | \lambda)$$. Run it on your simulated sequence.
 
 ```python
 def forward_algorithm(A, B, pi, O):
@@ -277,13 +252,11 @@ def forward_algorithm(A, B, pi, O):
     return alpha, np.sum(alpha[-1])
 ```
 
-**Checkpoint:** Verify `np.sum(alpha[-1])` ≈ 1 when normalized.
+**Checkpoint:** Normalize the last row of `alpha`. Does it sum to 1?
 
----
+### Stage 3: Viterbi decoding
 
-## Stage 3 — Implement Viterbi Decoding
-
-Compute the most likely hidden-state sequence given observations.
+Viterbi finds the most likely hidden state sequence for the observations. Run it on your simulated data.
 
 ```python
 def viterbi_decode(A, B, pi, O):
@@ -303,13 +276,11 @@ def viterbi_decode(A, B, pi, O):
     return states
 ```
 
-**Checkpoint:** Compare Viterbi path vs. true simulated state path.
+**Checkpoint:** How closely does the Viterbi path match the true simulated path? Report the agreement.
 
----
+### Stage 4: `hmmlearn` on real data
 
-## Stage 4 — Use `hmmlearn` on Real Data
-
-Now apply a trained HMM to a real sequential dataset. For example, we can use **weather patterns** from the UCI dataset or `sklearn.datasets.fetch_openml("daily-temperatures")`.
+Fit a model from `hmmlearn` to a real sequence, such as weather from a UCI dataset, or the one below.
 
 ```python
 from sklearn.datasets import fetch_openml
@@ -328,37 +299,28 @@ plt.plot(hidden_states[:200], label="HMM states")
 plt.legend(); plt.show()
 ```
 
-**Checkpoint:**  
-- Interpret transition matrix: does it capture daily regime shifts?  
-- What do emission probabilities correspond to? (e.g., low/mid/high temperature regimes)
+**Checkpoint:** State your dataset source and the number of states. What does the transition matrix say about daily regime shifts? What do the emission probabilities mean (low, mid and high temperature)?
 
----
+### Stage 5: Discuss
 
-## Stage 5 — Discussion
+Answer these in your report:
 
-Answer the following questions in your report:
+1. Compare your hand-built HMM and `hmmlearn`. How do the transition and emission probabilities differ?
+2. How does the number of hidden states change interpretability and likelihood?
+3. How does Viterbi decoding relate to Bayesian inference and MAP estimation?
+4. If your data had missing or noisy observations, how could the HMM handle them?
+5. How do HMMs differ, in concept and in practice, from feedforward networks for sequences?
 
-1. Compare your **hand-built HMM** and **hmmlearn** models. How do the transition/emission probabilities differ?
-2. Discuss how the number of hidden states influences interpretability and likelihood.
-3. Explain how Viterbi decoding relates to Bayesian inference and MAP estimation.
-4. If your dataset had missing or noisy observations, how could the HMM handle this?
-5. Reflect on how HMMs differ conceptually and practically from feedforward networks for sequence data.
+### Stage 6: Your own HMM problem
 
----
+Choose one option, or propose your own. Implement it end to end. Use your Stage 2 and 3 routines where they fit, then check against `hmmlearn`. You need:
 
----
+1. A clear modeling goal.
+2. The HMM design: states, emissions and priors.
+3. Training and decoding.
+4. An evaluation with an interpretation.
 
-## Stage 6 — Creative Mini-Project: Design & Solve a New HMM Problem
-
-In this stage, you will **define and solve your own HMM problem**. Choose **one** of the options below (or propose your own), implement it end-to-end, and explain your modeling decisions. Your solution must include: (i) a clearly stated modeling goal, (ii) HMM specification (states, emissions, priors), (iii) training/decoding, and (iv) evaluation with thoughtful interpretation.
-
-> **Deliverables:** A short write-up and runnable code cells. Use your Stage 2/3 **from-scratch** routines where appropriate (forward, Viterbi), and then **validate** using a library implementation (e.g., `hmmlearn`).
-
-### Option A — Digit Stroke Patterns via Row-Scan HMM (no downloads)
-
-Model **stroke regimes** within handwritten digits by scanning each image row-by-row as a time series. Use `sklearn.datasets.load_digits` (8×8 images).
-
-**Idea.** Each image becomes a length-8 sequence where observation at time $t$ is the **row intensity** (sum or mean of row pixels). Hidden states capture regimes like “blank”, “light stroke”, “heavy stroke”.
+**Option A: digit stroke patterns.** Scan each 8 by 8 image from `sklearn.datasets.load_digits` row by row as a length 8 sequence. Each observation is a row's intensity. Hidden states capture regimes such as blank, light stroke and heavy stroke.
 
 ```python
 import numpy as np
@@ -402,21 +364,11 @@ for idx in [0, 1, 2]:
     plot_decode(idx)
 ```
 
-**Questions.**
-1. What **semantics** do you assign to each state (e.g., “blank/light/heavy”)?  
-2. Compare **$$K=2$$ vs. $$K=4$$**: which yields more interpretable segmentation?  
-3. Compute sequence log-likelihoods and report **average per-time-step log-likelihood** by digit class; does the HMM capture class-specific structure?
+1. What meaning do you give each state?
+2. Compare $$K=2$$ and $$K=4$$. Which gives the more interpretable segmentation?
+3. Compute the average per-time-step log-likelihood by digit class. Does the HMM capture class-specific structure?
 
----
-
-### Option B — Character-Stream Topic HMM (self-contained text)
-
-Treat a character stream as observations; hidden states represent **latent writing modes** (e.g., vowel-heavy vs. consonant-heavy). Create a **two-state** HMM with **categorical emissions** over characters.
-
-**Mathematics.**
-- Hidden states $$Z_t \in \{1,2\}$$ with transition matrix $A$ and initial distribution $$\pi$$.
-- Emissions are categorical: $$X_t \mid Z_t=k \sim \mathrm{Cat}(\boldsymbol{\phi}_k)$$ over an alphabet $$\mathcal{V}$$.
-- Train with Baum–Welch (EM) or compare to your from-scratch forward–backward + M-step updates.
+**Option B: character stream.** Treat text as the observations. Hidden states stand for latent writing modes, such as vowel-heavy and consonant-heavy. Use a two-state HMM with categorical emissions $$X_t \mid Z_t=k \sim \mathrm{Cat}(\boldsymbol{\phi}_k)$$ over an alphabet $$\mathcal{V}$$, trained with Baum-Welch (EM). You may compare with your own forward-backward and M-step updates.
 
 ```python
 import numpy as np
@@ -442,46 +394,42 @@ for k in range(K):
     print(f"State {k}: ", [(alphabet[j], round(phi[k,j],3)) for j in top][:8])
 ```
 
-**Questions.**
-1. Do the two states separate **space/vowels vs. consonants**, or capture another structure?  
-2. If you **remove spaces** or **lowercase vowels**, how does $$\boldsymbol{\phi}_k$$ change?  
-3. Try $$K=3$$ and interpret each state’s character distribution.
+1. Do the two states separate vowels and spaces from consonants, or something else?
+2. If you remove spaces or lowercase the vowels, how does $$\boldsymbol{\phi}_k$$ change?
+3. Try $$K=3$$. What does each state's character distribution show?
 
----
+**Option C: your own.** Pick a small sequence task you care about, for example gesture phases from synthetic accelerometer data, or toy market regimes from generated returns. Give the data (generated, or its source), the HMM design, the training and decoding, and an evaluation with a meaningful metric such as segmentation purity or predictive log-likelihood.
 
-### Option C — (Design Your Own)
+**Evaluate your option:**
 
-Propose a small sequence modeling task relevant to your interests (e.g., **gesture phases** from synthetic accelerometer magnitudes; **toy market regimes** from generated returns). Provide:
-- Data-generation description (or data source, if allowed),
-- HMM design (states, emissions),
-- Training/decoding,
-- Evaluation with a meaningful metric (e.g., segmentation purity, predictive log-likelihood).
+1. **Model selection.** Compare at least two values of $$K$$. Choose $$K^*$$ by average per-sequence log-likelihood and interpretability.
+2. **Decoding.** Show Viterbi sequences for at least three examples.
+3. **Robustness.** Add a little observation noise, rerun, and describe how the state assignments change.
+4. **Library versus scratch.** Where you can, repeat training or decoding with your own routines and compare with `hmmlearn`. EM may land on different local optima.
 
----
+### First draft
 
-### Required Evaluation & Discussion
-
-1. **Model Selection.** Compare at least two values of $K$; choose $K^\*$ using **per-sequence average log-likelihood** and interpretability.  
-2. **Decoding.** Show Viterbi state sequences for at least **three** examples with plots or printed segments.  
-3. **Robustness.** Add small observation noise and re-evaluate; discuss changes in state assignments.  
-4. **Library vs. Scratch.** Where feasible, replicate training or decoding with your **from-scratch** routines and compare to `hmmlearn` output (note: EM may converge to different local optima).  
-
-**Rubric add-on (20 pts).**  
-- (10) Technical completeness: correct data handling, training, decoding, and metrics.  
-- (10) Insight: clear state semantics, thoughtful $K$ selection, and honest discussion of model–data fit.
-
----
+Submit a first draft by its due date, and use the feedback in your final draft. The draft needs the simulation and the forward algorithm running on the umbrella example, Viterbi or `hmmlearn` started, and your questions.
 
 ## What to Turn In
 
-1. Python notebook or `.py` scripts implementing both custom and library-based HMMs.
-2. Generated plots of:
-   - Hidden vs. observed sequences (synthetic example)
-   - Real dataset sequence with HMM state overlay
-3. A concise report answering discussion questions and interpreting learned parameters.
-4. (Optional) Explore one modification: Gaussian emissions or multi-sequence training.
-5. Submit everything as one ZIP file on the course Learning Management System (Canvas). Submit one ZIP per student.
-6. Name files clearly and use the same naming convention throughout. This page requires no particular names.
-7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+Submit one ZIP per student on Canvas with:
 
----
+1. A notebook or `.py` scripts with both your own and the `hmmlearn` HMMs.
+2. Plots of the hidden versus observed sequences (synthetic example), and a real dataset sequence with the HMM state overlay.
+3. A concise report that answers the discussion questions and interprets the learned parameters.
+4. Optional: one modification, such as Gaussian emissions or training on several sequences.
+
+Name files so they say whose work they are and which assignment, using the same convention as your other course files. Keep the names `A` or `transmat`, `B` or `emission`, `pi`, `alpha`, `forward` and `viterbi` where the code above uses them. Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+
+## How It Is Graded
+
+The rubric has a row for each stage and for the Stage 6 evaluation, a row for technical completeness and insight, then rows for on time, logistics, documentation, files, organization, naming and use of first-draft feedback. Discussion rows ask you to cite a plot or number from your own run.
+
+## Self-Check
+
+- [ ] The last `alpha` row, normalized, sums to 1.
+- [ ] You report how closely Viterbi matches the true path.
+- [ ] You state the real dataset's source and number of states.
+- [ ] Your Stage 6 work compares at least two values of $$K$$, shows three decoded examples, and checks noise.
+- [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
