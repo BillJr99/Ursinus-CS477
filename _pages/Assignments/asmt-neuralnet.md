@@ -9,7 +9,7 @@ info:
     - Build intuition for forward pass, loss, gradients, and backpropagation by implementing networks from scratch.
     - Progress from a fully-worked linear estimator to partially scaffolded implementations (multilayer, nonlinear, credit score weights, MNIST).
     - Explain each coding step in your own words and validate results with small tests/plots.
-  purpose: "This lab is designed to build practical intuition for how neural networks work by implementing each piece from first principles. You will (i) replicate the full learning loop—forward pass, loss, gradients, and parameter updates, (ii) practice chaining layers and applying the chain rule via backpropagation, and (iii) extend from linear models to nonlinear MLPs that use ReLU or tanh. Along the way, you will validate your implementations with small tests/plots, interpret model parameters on a toy credit-scoring dataset, and train a small classifier on MNIST using softmax, cross-entropy, and minibatching. The purpose is to explain each step in your own words and connect the code you write to the underlying mathematical ideas."    
+  purpose: "You build neural networks from first principles: the forward pass, loss, gradients and backpropagation. You go from a linear model to nonlinear networks, interpret weights on a credit score dataset, and train a digit classifier with softmax and cross-entropy."
   concepts:
     - Forward pass for linear and multilayer models
     - Mean Squared Error (MSE) and residuals
@@ -69,106 +69,106 @@ info:
   rubric:
     - weight: 3
       description: "Stage 1: run the linear function estimator and answer the checkpoints"
-      preemerging: "Your Stage 1 checkpoint answers (with the estimator run and its output read): no answer, or an answer that does not address the question."
-      beginning: "Your Stage 1 checkpoint answers (with the estimator run and its output read): an answer in a sentence with no reason."
-      progressing: "Your Stage 1 checkpoint answers (with the estimator run and its output read): a correct answer with a reason from the course material or your results."
-      proficient: "Your Stage 1 checkpoint answers (with the estimator run and its output read): a correct answer with a reason and an example or number from your own work."
+      preemerging: "The checkpoint answers are missing, or they do not address the questions."
+      beginning: "Each answer is a sentence with no reason."
+      progressing: "Each answer is correct and gives a reason from the course material or your run."
+      proficient: "Each answer is correct and gives a reason with an example or number from your own run of the estimator."
     - weight: 3
       description: "Stage 2.1: Linear layer forward"
-      preemerging: "Your code for Linear.forward is incomplete or does not run."
-      beginning: "Your code for Linear.forward runs but gives wrong results when checked against a shape check and a hand-computed value, or you hardcoded the answer."
-      progressing: "Your code for Linear.forward runs and gives correct results when checked against a shape check and a hand-computed value, with one small defect or missing check."
-      proficient: "Your code for Linear.forward runs and gives correct results when checked against a shape check and a hand-computed value, and your submission shows how you verified it."
+      preemerging: "Linear.forward is incomplete or does not run."
+      beginning: "It runs, but the output shape or a hand-computed value is wrong, or the answer is hardcoded."
+      progressing: "It runs and passes a shape check and a hand-computed value, with one small defect or missing check."
+      proficient: "It runs, passes a shape check and a hand-computed value, and your submission shows both checks."
     - weight: 6
       description: "Stage 2.1: Linear layer backward (gradients for W and b, and dx)"
-      preemerging: "Your code for Linear.backward is incomplete or does not run."
-      beginning: "Your code for Linear.backward runs but gives wrong results when checked against a finite-difference gradient check, or you hardcoded the answer."
-      progressing: "Your code for Linear.backward runs and gives correct results when checked against a finite-difference gradient check, with one small defect or missing check."
-      proficient: "Your code for Linear.backward runs and gives correct results when checked against a finite-difference gradient check, and your submission shows how you verified it."
+      preemerging: "Linear.backward is incomplete or does not run."
+      beginning: "It runs, but it fails a finite-difference gradient check, or the answer is hardcoded."
+      progressing: "It runs and passes a finite-difference gradient check, with one small defect or missing check."
+      proficient: "It runs, passes a finite-difference gradient check on a tiny batch, and your submission shows the check."
     - weight: 5
       description: "Stage 2.2: two linear layers composed with a training loop"
-      preemerging: "Your code for the two-layer training loop and its checkpoint answers is incomplete or does not run."
-      beginning: "Your code for the two-layer training loop and its checkpoint answers runs but gives wrong results when checked against a falling training loss, or you hardcoded the answer."
-      progressing: "Your code for the two-layer training loop and its checkpoint answers runs and gives correct results when checked against a falling training loss, with one small defect or missing check."
-      proficient: "Your code for the two-layer training loop and its checkpoint answers runs and gives correct results when checked against a falling training loss, and your submission shows how you verified it."
+      preemerging: "The two-layer training loop or its checkpoint answers are incomplete or do not run."
+      beginning: "The loop runs, but the training loss does not fall, or the answer is hardcoded."
+      progressing: "The loop runs with a falling loss, and the checkpoints are answered, with one small gap."
+      proficient: "The loop runs with a falling loss, and the checkpoints are answered correctly, including why stacked linear layers are still linear."
     - weight: 5
       description: "Stage 3.1: activation modules and gradients (ReLU and tanh)"
-      preemerging: "Your code for the activation forward and backward functions is incomplete or does not run."
-      beginning: "Your code for the activation forward and backward functions runs but gives wrong results when checked against a finite-difference or hand check, with the ReLU mask on the pre-activation, or you hardcoded the answer."
-      progressing: "Your code for the activation forward and backward functions runs and gives correct results when checked against a finite-difference or hand check, with the ReLU mask on the pre-activation, with one small defect or missing check."
-      proficient: "Your code for the activation forward and backward functions runs and gives correct results when checked against a finite-difference or hand check, with the ReLU mask on the pre-activation, and your submission shows how you verified it."
+      preemerging: "The activation forward or backward functions are incomplete or do not run."
+      beginning: "They run, but they fail a finite-difference or hand check, or the ReLU mask is not on the pre-activation, or the answer is hardcoded."
+      progressing: "They run, pass a finite-difference or hand check, and the ReLU mask uses the pre-activation, with one small defect or missing check."
+      proficient: "They run, pass a finite-difference or hand check, the ReLU mask uses the pre-activation, and your submission shows the check."
     - weight: 7
       description: "Stage 3.2: MLP forward and backward passes"
-      preemerging: "Your code for MLP.forward and MLP.backward is incomplete or does not run."
-      beginning: "Your code for MLP.forward and MLP.backward runs but gives wrong results when checked against a finite-difference gradient check on a tiny network, or you hardcoded the answer."
-      progressing: "Your code for MLP.forward and MLP.backward runs and gives correct results when checked against a finite-difference gradient check on a tiny network, with one small defect or missing check."
-      proficient: "Your code for MLP.forward and MLP.backward runs and gives correct results when checked against a finite-difference gradient check on a tiny network, and your submission shows how you verified it."
+      preemerging: "MLP.forward or MLP.backward is incomplete or does not run."
+      beginning: "They run, but they fail a finite-difference gradient check on a tiny network, or the answer is hardcoded."
+      progressing: "They run and pass a finite-difference gradient check on a tiny network, with one small defect or missing check."
+      proficient: "They run, pass a finite-difference gradient check on a tiny network, and your submission shows the check."
     - weight: 4
       description: "Stage 3.3: training on a nonlinear target with predictions versus ground truth"
-      preemerging: "Your figure for the predictions versus ground truth plot is missing, or has no axis labels or legend."
-      beginning: "Your figure for the predictions versus ground truth plot is labeled but does not show a fit that follows the nonlinear target."
-      progressing: "Your figure for the predictions versus ground truth plot is labeled and shows a fit that follows the nonlinear target, with one unclear part."
-      proficient: "Your figure for the predictions versus ground truth plot is labeled, shows a fit that follows the nonlinear target, and your written discussion refers to it."
+      preemerging: "The predictions versus ground truth plot is missing, or has no axis labels or legend."
+      beginning: "The plot is labeled, but the fit does not follow the nonlinear target."
+      progressing: "The plot is labeled and the fit follows the nonlinear target, with one unclear part."
+      proficient: "The plot is labeled, the fit follows the nonlinear target, and your discussion refers to it."
     - weight: 6
       description: "Stage 4: credit score estimator with L2-regularized loss and weight interpretation"
-      preemerging: "Your code for the MSE plus L2 loss and the added regularization gradient is incomplete or does not run."
-      beginning: "Your code for the MSE plus L2 loss and the added regularization gradient runs but gives wrong results when checked against a loss curve and a ranking or interpretation of feature weights, or you hardcoded the answer."
-      progressing: "Your code for the MSE plus L2 loss and the added regularization gradient runs and gives correct results when checked against a loss curve and a ranking or interpretation of feature weights, with one small defect or missing check."
-      proficient: "Your code for the MSE plus L2 loss and the added regularization gradient runs and gives correct results when checked against a loss curve and a ranking or interpretation of feature weights, and your submission shows how you verified it."
+      preemerging: "The MSE plus L2 loss or the added regularization gradient is incomplete or does not run."
+      beginning: "They run, but there is no loss curve, or the feature weights are not ranked or interpreted, or the answer is hardcoded."
+      progressing: "They run with a loss curve, and the feature weights are ranked and interpreted, with one small defect or missing check."
+      proficient: "They run with a loss curve, the L2 gradient matches the mini-check, and the feature weights are ranked and interpreted with their signs."
     - weight: 5
       description: "Stage 5.2: softmax and cross-entropy"
-      preemerging: "Your code for the softmax and mean negative log-likelihood (with the epsilon guard) is incomplete or does not run."
-      beginning: "Your code for the softmax and mean negative log-likelihood (with the epsilon guard) runs but gives wrong results when checked against hand-computed probabilities for a small case, or you hardcoded the answer."
-      progressing: "Your code for the softmax and mean negative log-likelihood (with the epsilon guard) runs and gives correct results when checked against hand-computed probabilities for a small case, with one small defect or missing check."
-      proficient: "Your code for the softmax and mean negative log-likelihood (with the epsilon guard) runs and gives correct results when checked against hand-computed probabilities for a small case, and your submission shows how you verified it."
+      preemerging: "The softmax or the mean negative log-likelihood (with the epsilon guard) is incomplete or does not run."
+      beginning: "They run, but the mini-check values are wrong, or the answer is hardcoded."
+      progressing: "They run and match the hand-computed values of the mini-check, with one small defect or missing check."
+      proficient: "They run, match the hand-computed values of the mini-check (about 0 and 0.693), and your submission shows the check."
     - weight: 6
       description: "Stage 5.3: two-layer MNIST classifier with minibatch SGD, accuracy over epochs and H and learning-rate trials"
-      preemerging: "Your figure for the accuracy over epochs and training loss plots is missing, or has no axis labels or legend."
-      beginning: "Your figure for the accuracy over epochs and training loss plots is labeled but does not show the effect of different hidden sizes H and learning rates."
-      progressing: "Your figure for the accuracy over epochs and training loss plots is labeled and shows the effect of different hidden sizes H and learning rates, with one unclear part."
-      proficient: "Your figure for the accuracy over epochs and training loss plots is labeled, shows the effect of different hidden sizes H and learning rates, and your written discussion refers to it."
+      preemerging: "The accuracy over epochs and training loss plots are missing, or have no axis labels or legend."
+      beginning: "The plots are labeled, but they do not show the effect of different hidden sizes H and learning rates."
+      progressing: "The plots are labeled and show the effect of different H and learning rates, with one unclear part."
+      proficient: "The plots are labeled, show the effect of different H and learning rates, and your discussion refers to them."
     - weight: 3
       description: "Stage 6: TensorFlow version runs"
-      preemerging: "Your code for the TensorFlow credit score model is incomplete or does not run."
-      beginning: "Your code for the TensorFlow credit score model runs but gives wrong results when checked against its training curve and weights printed, or you hardcoded the answer."
-      progressing: "Your code for the TensorFlow credit score model runs and gives correct results when checked against its training curve and weights printed, with one small defect or missing check."
-      proficient: "Your code for the TensorFlow credit score model runs and gives correct results when checked against its training curve and weights printed, and your submission shows how you verified it."
+      preemerging: "The TensorFlow credit score model is incomplete or does not run."
+      beginning: "It runs, but its training curve or printed weights are missing, or the answer is hardcoded."
+      progressing: "It runs and shows its training curve and printed weights, with one small gap."
+      proficient: "It runs, shows its training curve and printed weights, and you compare the weights with your Stage 4 results."
     - weight: 7
       description: "Stage 7: your own dataset and network, with a hyperparameter report"
-      preemerging: "Your report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) is a sentence or two with no evidence from your own results."
-      beginning: "Your report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your report on your own network (how you chose hyperparameters, the number of layers and neurons, how you split the data, how you evaluated, and your training and testing results) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on your network, with no evidence from your results."
+      beginning: "The report names your choices (hyperparameters, layers and neurons, data split, evaluation) but ties no plot, table or number to them."
+      progressing: "The report covers every choice and gives training and testing results with numbers or plots, and explains the cause of what you see."
+      proficient: "The report covers every choice with a reason, gives training and testing results with numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 8
       description: "Short report: checkpoints and what each added component buys"
-      preemerging: "Your short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) is a sentence or two with no evidence from your own results."
-      beginning: "Your short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your short report (the checkpoint answers, and what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy each add) cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "A sentence or two on what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy add, with no evidence from your results."
+      beginning: "The report describes each component but ties no plot, table or number from your run to it."
+      progressing: "The report cites numbers or plots from your run for the checkpoints and explains what most components add."
+      proficient: "The report answers the checkpoints, cites numbers or plots for what each component adds (depth, nonlinearity, regularization, minibatching, softmax with cross-entropy), and explains the cause."
     - weight: 3
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
       beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
       progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
-      proficient: "One submission, in the course submission system (Canvas) as the page lists, correct file types, and every link opens."
+      proficient: "One ZIP on Canvas, correct file types, and every link opens."
     - weight: 4
-      description: "Documentation"
+      description: "Documented"
       preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
       beginning: "Some comments or notes, but a reader cannot tell what each stage does or how to run it."
-      progressing: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, with one gap."
-      proficient: "Code has docstrings or comments on each function, markdown notes explain each stage, and seeds, hyperparameters and library versions are listed, and a reader can run it from the instructions alone."
+      progressing: "Each function has a docstring or comment, each stage has a markdown note, and seeds, hyperparameters and library versions are listed, with one gap."
+      proficient: "Each function has a docstring or comment, each stage has a markdown note, seeds, hyperparameters and library versions are listed, and a reader can run it from your notes alone."
     - weight: 3
       description: "All required files included"
       preemerging: "More than half of the items in What to Turn In are missing."
       beginning: "One or two required items are missing, empty, or will not open."
       progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: the code for all stages (the provided notebooks, extended), the short report (Markdown or PDF) that addresses the checkpoints, and the training plots (loss per stage and MNIST accuracy over epochs)."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: the code for all stages, the short report (Markdown or PDF) that addresses the checkpoints, the training plots (loss per stage and MNIST accuracy over epochs), the Stage 6 output, and the Stage 7 report."
     - weight: 3
       description: "Nothing extraneous"
       preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
@@ -176,19 +176,19 @@ info:
       progressing: "One or two stray files that do not affect the work."
       proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
       beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
       progressing: "A clear structure with one inconsistency."
       proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
     - weight: 3
-      description: "Naming"
-      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
+      description: "Properly named"
+      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment gives are not used."
       beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
-      progressing: "The names the assignment specifies are followed (for example Linear, ReLU, Tanh, MLP, forward, backward, dW and db), and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names the assignment specifies are followed (for example Linear, ReLU, Tanh, MLP, forward, backward, dW and db), and any other names are clear and use one convention throughout. No particular convention is required."
+      progressing: "The names the assignment gives are used (Linear, ReLU, Tanh, MLP, forward, backward, dW and db), and other names are clear and consistent, with one exception."
+      proficient: "The names the assignment gives are used (Linear, ReLU, Tanh, MLP, forward, backward, dW and db), and other names are clear and use one convention throughout."
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Use of first draft feedback"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -197,25 +197,23 @@ tags:
   - ai
 ---
 
-# Overview
+## What to Do
 
-In this lab, we will walk through building neural networks from scratch. You will:
+You build a neural network from scratch, one piece at a time. The first stage is complete, so you only run it. Each later stage hands you less. Use any Python editor, or [Google Colab](https://colab.research.google.com/). Look for the **TODO** comments: they mark what you write.
 
-1. **Run** a fully-worked linear estimator (no missing code).
-2. **Fill in** carefully isolated pieces for a multilayer linear network.
-3. **Extend** to a nonlinear MLP by implementing activations and their derivatives.
-4. **Interpret** weights on a **Credit Score** toy dataset (regularization + feature effects).
-5. **Train** a tiny NN on **MNIST**, implementing softmax, cross-entropy, and minibatching.
+| Stage | What you do |
+|---|---|
+| 1 | Run a complete linear estimator. |
+| 2 | Fill in a `Linear` layer, and chain two of them. |
+| 3 | Write ReLU and tanh and their gradients, then train an MLP on a nonlinear target. |
+| 4 | Add L2 regularization, and interpret weights on a credit score dataset. |
+| 5 | Write softmax and cross-entropy, and train a classifier on digits with minibatches. |
+| 6 | Run the TensorFlow version. |
+| 7 | Train a network on your own data. |
 
-Each major section explains *why* and *what to change*, with **TODO** comments throughout.  
+### Stage 0: Shared utilities
 
-You can implement your code in Python using an editor/interpreter of your choice, or use [Google Colab](https://colab.research.google.com/) to create a Jupyter notebook.
-
----
-
-## Stage 0 — Setup (Shared Utilities)
-
-Before each stage, you may want simple helpers for reproducibility and plotting.
+These helpers handle seeds, plotting and checking that two arrays match.
 
 ```python
 import math, random
@@ -242,13 +240,9 @@ def assert_close(name, got, want, atol=1e-7, rtol=1e-5):
         print("   shapes:", got.shape, "vs", want.shape)
 ```
 
----
+### Stage 1: A linear estimator (run it)
 
-## Stage 1 — **Linear Function Estimator (complete; just run it)**
-
-**Goal.** Fit a line <span>\\(\hat{y} = wx + b\\)</span> to noisy data. You will **not** implement anything—just run, read, and interpret it.
-
-**Concepts:** forward pass, mean squared error (MSE), gradients, update rule.
+Fit a line $$\hat{y} = wx + b$$ to noisy data. You write nothing here. Run it, read each step (forward pass, MSE, gradients, update), and answer the checkpoints.
 
 ```python
 # 1) Generate data from y = a*x + b + noise
@@ -282,22 +276,15 @@ plot_series(range(len(losses)), losses, title="MSE over steps")
 ```
 
 **Checkpoints (answer briefly in your report):**
-- Why does the MSE decrease? What would happen with a much larger learning rate?
-- If `x` were all near zero, which parameter (w or b) would be easier to learn? Why?
 
----
+1. Why does the MSE decrease? What would a much larger learning rate do?
+2. If `x` were all near zero, which parameter (`w` or `b`) would be easier to learn? Why?
 
-## Stage 2 — **Linear, Multi-Layer (fill in targeted pieces)**
+### Stage 2: Linear layers (fill in)
 
-We now stack **linear layers** without nonlinearities. A depth-2 linear network is still linear end-to-end—but this is great practice for shapes and chaining.
+Stacked linear layers with no activation are still one linear function overall, but they are good practice for shapes and chaining.
 
-**You will implement:**
-- A reusable `Linear` layer’s forward and backward.
-- A simple training loop that uses those layers.
-
-### 2.1 Define a Linear Layer
-
-Read the skeleton, then implement the TODOs.
+**2.1 Write a `Linear` layer.** Fill in the two TODOs.
 
 ```python
 class Linear:
@@ -336,29 +323,10 @@ class Linear:
         return dx
 ```
 
-#### `forward` Function
+- **Forward:** return `x @ self.W.T + self.b`. Each input row is multiplied by `W`, and `b` is added to every row. If `@` is not available, use `np.matmul(x, self.W.T)`.
+- **Backward:** `dout` is how the loss changes with the layer's output. Compute `self.dW` as `dout.T @ x`, `self.db` as `dout.sum(axis=0)` (the bias is added to every row, so its gradient sums over the batch), and `dx` as `dout @ self.W`, which you return so the previous layer can use it.
 
-**Why:**  
-- `x @ self.W.T` multiplies each input row by the columns of `W` (so the output has one column per output unit).  The `@` operator performs matrix multiplication in Python.  If your version of Python does not support the `@` operator, you can substitute it with `np.matmul` like this: `np.matmul(x, self.W.T)`.
-- `+ self.b` adds the bias to every row.
-
-#### `backward` Function
-
-**What to do:** (inside `def backward(self, dout):`):  
-This computes gradients for weights and bias, and the gradient to pass downstream.
-
-1. Set `self.dW` to `dout.T` matrix multiplied by `self.x`
-2. Set `self.db` to `dout.sum(axis=0)` to add these elements together
-3. Set `dx` to `dout` matrix multiplied by `self.W` and return `dx`
-
-**Why:**  
-- `self.dW` asks: "if I nudge a weight, how much does the loss change?" For matrices, the rule gives `dout.T @ X`.  
-- `self.db` is the sum across the batch because `b` is added to every row.  
-- `dx` tells the previous layer how the loss changes if inputs change: multiply by `W`.
-
-### 2.2 Compose Two Linear Layers
-
-We will create a two-layer linear model: `x -> Linear1 -> Linear2 -> yhat`. No activation yet.  Just run this code.
+**2.2 Compose two layers.** Run this. It chains `x -> lin1 -> lin2 -> yhat`, computes the MSE, sends the gradient back through `lin2` and then `lin1` (the chain rule in code), and updates each layer with SGD.
 
 ```python
 lin1 = Linear(in_dim=1, out_dim=4)
@@ -400,47 +368,17 @@ for epoch in range(200):
 plot_series(range(len(losses)), losses, title="Two-layer linear: MSE")
 ```
 
-**Why:**
-
-Here, we **chain two `Linear` layers together** to see how forward and backward passes compose.
-
-1. **Define two layers**  
-   - `lin1 = Linear(in_dim=1, out_dim=4)` expands a single input feature into a 4-dimensional hidden representation.  
-   - `lin2 = Linear(in_dim=4, out_dim=1)` collapses that hidden vector back to a single prediction.
-
-2. **Forward pass**  
-   - First call `h = lin1.forward(X)` to compute hidden features.  
-   - Then `yhat = lin2.forward(h)` to produce predictions.  
-   This illustrates how modules are chained together to form deeper networks.
-
-3. **Loss calculation**  
-   - Compute residuals `err = yhat - Y` and the mean squared error (MSE).  
-   - This is the same loss as Stage 1, but now passed through two layers.
-
-4. **Backward pass**  
-   - Start with gradient of MSE wrt predictions: `dyhat = (2.0/bs) * err`.  
-   - Push it through `lin2.backward(dyhat)` and then `lin1.backward(dh)`.  
-   This shows how the **chain rule** is implemented in code: each layer returns gradients for the one before it.
-
-5. **Parameter update**  
-   - After gradients are computed, each layer’s weights and biases are updated with SGD:  
-     `layer.W -= lr * layer.dW`, `layer.b -= lr * layer.db`.
-
-6. **Summary**  
-   Even with two layers, the composition is **still just a single linear function overall** (because no nonlinearity is added yet). This stage is practice for chaining layers and verifying backprop mechanics before introducing nonlinear activations in Stage 3.
-
 **Checkpoints:**
-- If loss steadily decreases, your `Linear` layer is working.
-- Verify `lin1.backward` and `lin2.backward` by finite differences on a tiny batch (e.g., 3 points). Briefly describe the result.
-- Why does stacking linear layers still represent a linear map overall?
 
----
+1. Does the loss fall steadily? If so, your `Linear` layer works.
+2. Check `lin1.backward` and `lin2.backward` by finite differences on a tiny batch (3 points). Describe the result.
+3. Why does stacking linear layers still give a linear map?
 
-## Stage 3 — **Nonlinear MLP (implement activations + their grads)**
+### Stage 3: A nonlinear MLP (fill in the activations)
 
-Introduce <span>\\(\sigma\\)</span> to gain expressivity. We will add **ReLU** by default and let you try **tanh**.
+A nonlinearity $$\sigma$$ gives the network more power. You write ReLU, ReLU's gradient and tanh's gradient.
 
-### 3.1 Activation Modules
+**3.1 Activations.**
 
 ```python
 def relu(x):
@@ -464,13 +402,11 @@ def tanh_backward(x, dout):
     return None
 ```
 
-**What to do:**
+1. `relu`: use `np.maximum(0, x)`.
+2. `relu_backward`: pass `dout` through where `x > 0`, and give 0 elsewhere. That is the chain rule with a mask: the upstream gradient times $$\sigma'(z)$$. You can use a loop, or `(x > 0)` as a mask in one line.
+3. `tanh_backward`: fill in the formula in the TODO.
 
-1. In the `relu` function, use the `np.maximum(0, x)` function to which returns `max(a, b)` for every element of `x`.
-2. In the `relu_backward` function, we want to pass through the values corresponding to `z` elements that were not trimmed by the ReLU function.  In other words, those values of `dout` that correspond to positive values of `z`.  For each element of `x` passed to the function, append an element to `dx` (initially an empty array): that value should be `0` if the current element of `x` is less than `0`, and should be the current element of `dout` (the gradient value for that element) otherwise.  This is our ReLU gradient, and you should return that `dx` array.  Note that this can be done in two lines of code rather than with a loop (although a nested loop will work!), using `(x > 0).astype(dout.dtype)`, which returns a matrix of `1` in all places where `x > 0` and `0` in all other locations.  That's not quite the right answer, but you could use that to set all the elements of `dx` that are equal to `1` to their corresponding element of `dout` via a multiplication operation.
-3. Fill in the formula for `tanh_backward` and return that result from the function.
-
-**Mini-check:**
+Check yourself:
 
 ```python
 z = np.array([-2., 0., 3.])
@@ -479,14 +415,7 @@ dout = np.array([10., 10., 10.])
 print("relu_backward:", relu_backward(z, dout))  # expect [0., 0., 10.]
 ```
 
-**Key Takeaways:**
-
-1. Notice how the chain rule looks in code: multiply the upstream gradient (dout) by the derivative of the activation (σ′(z)), implemented here as a simple mask.
-2. Numpy has functions to automatically create bitmasks for arrays.  In other words, you can figure out which values are positive in just one line of code, and then use that mask to pull out the values of `dout` with one more line of code.  See if you can find this!
-
-### 3.2 Multi-Layer Perceptron (MLP) with One Hidden Layer
-
-This code is complete as it uses the functions we defined previously, and you can just run it.
+**3.2 The MLP.** This is complete, so run it. `forward` caches the pre-activation `h_pre`, because the activation's gradient depends on the input to the nonlinearity. `backward` goes through `l2`, then the activation, then `l1`.
 
 ```python
 class MLP:
@@ -516,80 +445,7 @@ class MLP:
         return dx
 ```
 
-### Forward pass (`MLP.forward`)
-
-**Why:**
-
-```python
-z1 = self.l1.forward(x)
-```
-- Pass input `x` through the first linear layer.
-- Computes z1 = X W1^T + b1.
-- Shape: (B, in_dim) @ (in_dim, hidden_dim) = (B, hidden_dim).
-
-```python
-self.h_pre = z1
-```
-- Cache the raw pre-activation values for use in backprop.
-- Needed because ReLU/tanh derivatives depend on the *input* to the nonlinearity.
-
-```python
-if self.nonlin == "relu":
-    h = relu(z1)
-else:
-    h = tanh(z1)
-```
-- Apply the chosen nonlinearity elementwise.
-- ReLU: pass positives, zero-out negatives.
-- Tanh: squashes values smoothly into [-1, 1].
-
-```python
-yhat = self.l2.forward(h)
-```
-- Pass hidden activations through the second linear layer.
-- Computes predictions yhat = H W2^T + b2.
-
-```python
-return yhat, h
-```
-- Return both the predictions and hidden activations.
-- h is useful for visualization or debugging.
-
-### Backward pass (`MLP.backward`)
-
-**Why:**
-
-```python
-dh = self.l2.backward(dyhat)
-```
-- Backprop through the second linear layer.
-- dyhat is ∂L/∂ŷ from the loss.
-- Returns ∂L/∂h.
-
-```python
-if self.nonlin == "relu":
-    dz1 = relu_backward(self.h_pre, dh)
-else:
-    dz1 = tanh_backward(self.h_pre, dh)
-```
-- Backprop through the nonlinearity.
-- Uses the cached z1 (self.h_pre).
-- Implements chain rule: ∂L/∂z1 = ∂L/∂h ⊙ σ′(z1).
-
-```python
-dx = self.l1.backward(dz1)
-```
-- Backprop through the first linear layer.
-- Produces ∂L/∂x, useful if this MLP sits inside a larger model.
-
-```python
-return dx
-```
-- Return ∂L/∂x so the gradient can keep flowing backward.
-
-### 3.3 Train on a **nonlinear** target
-
-This code is complete as it uses the functions we defined previously, and you can just run it.
+**3.3 Train on a nonlinear target.** Run this too.
 
 ```python
 # Nonlinear data: y = sin(2*pi*x) + noise
@@ -620,23 +476,14 @@ plot_series(range(len(losses)), losses, title="Nonlinear MLP: MSE")
 ```
 
 **Questions:**
-- Swap `nonlin="tanh"`. Which fits better here and why? Reference bias/variance.
-- Try increasing the number of epochs from `1500` to `15000`.  What happens, and why?
-- Plot predictions versus ground truth to visually confirm fit.
 
----
+1. Swap in `nonlin="tanh"`. Which fits better here, and why? Refer to bias and variance.
+2. Raise the epochs from `1500` to `15000`. What happens, and why?
+3. Plot the predictions against the ground truth to see the fit.
 
-## Stage 4 — **Credit Score Feature Weight Estimator (interpretability)**
+### Stage 4: Credit scores and L2 regularization (fill in)
 
-We will fit a **linear classifier/regressor** and discuss **feature weights** and **regularization**.
-
-**You will implement:**
-- L2 regularization in the loss and gradients.
-- A simple interpretability pass over learned weights.
-
-### 4.1 Dataset & Model Skeleton
-
-Begin by defining sone input features about the people (credit utilization percentage, age, number of late payments), and a parallel array of their credit scores.  We will try to estimate the function that maps these features to credit scores for new people (for whom their actual credit score is not yet known).  We normalize the features so that they are all on the same scale by subtracting the mean of each feature from each element of that feature, and dividing by the standard deviation of that overall feature.
+Fit a linear model to estimate credit scores from three features (utilization, age, late payments), then read the weights. The features are normalized so they share a scale: subtract each feature's mean and divide by its standard deviation.
 
 ```python
 # Example synthetic credit-like features 
@@ -659,7 +506,7 @@ Xn = (Xc - mu)/sigma
 lin = Linear(in_dim=Xn.shape[1], out_dim=1)
 ```
 
-### 4.2 Loss with L2 Regularization (implement)
+Fill in the two TODOs in the training loop:
 
 ```python
 lam = 1e-2  # try 0, 1e-2, 1e-1
@@ -689,28 +536,14 @@ print("weights (on normalized features):\n", lin.W)
 print("bias:", lin.b)
 ```
 
+1. Compute the MSE: square `yhat - yc`, and take `np.mean`.
+2. Compute the L2 penalty: `lam` times the sum of squares of `lin.W` (use `np.sum`). With `lam = 0` you get plain MSE. A larger `lam` punishes large weights.
+3. Add the two terms and call the total `loss`, so it is appended to `losses`.
+4. Add the gradient of the penalty to `lin.dW` before the update: $$\partial/\partial W \, \lambda\|W\|^2 = 2\lambda W$$. Regularize the weights only, not the bias.
 
-**What to do:**
+Smaller weights lower variance and help generalization. A larger `lam` adds bias and cuts variance.
 
-1. Inside your training loop, compute the MSE loss (as a scalar from the error vector) so that we can plot it.  The error vector is `yhat - yc`.  Compute this, square it (you can square an entire vector just like you would square a single scalar value), and compute the mean with `np.mean`.  This is the Mean Squared Error (MSE).  We square the values so that they are always positive, so that direction doesn't offset the error artificially.
-2. Next, compute the L2 penalty.  This is the sum of the squares of all elements of `lin.W` (use `np.sum` to compute the sum).  Multiply that sum by the regularization strength multiplier `lam`.  This is referred to as lambda, and is a hyperparameter we use to tune training.  A lambda value of `0` disables regularlization and just uses MSE to calculate loss, while larger values of lambda penalize large weights and incentivize smaller weight values.  
-3. The total loss is the MSE loss plus this L2 regularlization penalty.  Add these two terms together.  Call this `loss` so that it appends to the `losses` array in the template above.  By adding this to the loss, we consider a result with large weights as more lossy than a result with smaller weights, with the hope that this will allow our model to better generalize to new data.
-4. Later, add the gradient of the L2 regularization penalty to `lin.dW`, right before the template code adds `lin.dW` to `lin.W`.  It is computed with the formula given in the `TODO` comment, and is the derivative of `lam*(lin.W**2)`, which is `2*lam*lin.W`.  This applies the L2 regularization penalty to the weight adjustments.
-
-**Why:**
-
-- L2 regularization (also called *weight decay*) discourages large weights by adding a penalty proportional to the squared magnitude of all weights.  
-- Mathematically, if  
-  L_total = L_data + λ ||W||²  
-  then  
-  ∂L_total/∂W = ∂L_data/∂W + 2λW
-- That’s why you add `2 * lam * W` to the gradient.  
-- The effect is to shrink weights toward zero:
-  * Smaller weights reduce variance and help generalization.  
-  * Larger `lam` increases the penalty (more bias, less variance).  
-- Note: only the weights (W) are regularized, not the biases (b).
-
-**Mini-check:** Compare gradients with and without regularization on the same batch.
+Check your gradient:
 
 ```python
 np.random.seed(3)
@@ -738,19 +571,14 @@ assert_close("L2 grad delta", dW_with_reg - dW_no_reg, 2*lam*lin.W)
 ```
 
 **Questions:**
-1. Which features carry the largest magnitude weights? What does the **sign** imply?  
-2. How does increasing `lam` affect weights and fit? Connect to **bias–variance** and overfitting risk.
-3. By hand, use the weights and biases to calculate the credit score of someone with `[0.30, 21, 0]`.  How does this compare to a person with `[0.30, 65, 0]`, and what does this mean?
 
----
+1. Which features have the largest weights? What does each sign mean?
+2. How does a larger `lam` change the weights and the fit? Connect it to bias, variance and overfitting.
+3. By hand, use the weights and bias to score someone with `[0.30, 21, 0]`. Compare them with `[0.30, 65, 0]`. What does the difference mean?
 
-## Stage 5 — **MNIST: Tiny Neural Net (classification)**
+### Stage 5: Digits with softmax and cross-entropy (fill in)
 
-Implement a minimal **two-layer** classifier with **softmax + cross-entropy**, minibatching, and accuracy. We provide most code; you fill in the key formulas.
-
-### 5.1 Data Loading (you may replace with your notebook’s loader)
-
-This code is complete.  It imports the MNIST dataset, and creates a function `one_hot` which creates an array of all `0` values except for the one target element whose value is `1`.
+You build a two-layer classifier with minibatch SGD. First load the data. This code is complete, and `one_hot` makes an array of 0s with a 1 at the true class. (The notebook uses scikit-learn's digits, a small MNIST-style set.)
 
 ```python
 from sklearn.datasets import load_digits
@@ -770,39 +598,13 @@ def one_hot(y, C):
 Y = one_hot(y, num_classes)
 ```
 
-### 5.2 Softmax + Cross-Entropy (fill in)
-
-When training neural networks for **classification tasks** such as MNIST digit recognition, a common combination is the **softmax activation** in the output layer with a **cross-entropy loss** function. 
-
-The network outputs raw **logits** <span>\\(z\\)</span>, which can be any real numbers. To interpret them as probabilities over classes (that add up to `100%` probability, or `1.0`), we apply the softmax function: 
+**5.2 Softmax and cross-entropy.** The network outputs raw scores (logits) $$z$$. Softmax turns them into probabilities that sum to 1:
 
 $$
 \hat{y}_i = \frac{e^{z_i}}{\sum_{j=1}^C e^{z_j}}
 $$
 
-- Each output <span>\\(\hat{y}_i\\)</span> is in <span>\\([0,1]\\)</span>.  
-- The probabilities sum to 1, making them interpretable as class likelihoods.
-
-**Cross-Entropy Loss: Comparing Probabilities to Labels:**
-For a one-hot label vector <span>\\(y\\)</span>, the cross-entropy loss is:
-
-<span>
-\\(
-L = -\sum_{i=1}^C y_i \log(\hat{y}_i)
-\\)
-</span>
-
-- If the correct class is <span>\\(k\\)</span>, this reduces to <span>\\(L = -\log(\hat{y}_k)\\)</span>.  
-- Intuitively, this penalizes the model heavily if it assigns low probability to the correct class.
-
-**Derivative of the Cross-Entropy Loss Function:**
-The derivative of the cross-entropy loss with respect to the logits (after softmax) simplifies dramatically:
-
-<span>
-\\(\nabla_z L = \hat{y} - y\\)
-</span>
-
-This is the difference between the predicted probabilities and the true labels, without computing the derivatives of the softmax function.
+For a one-hot label $$y$$, the cross-entropy loss is $$L = -\sum_{i=1}^C y_i \log(\hat{y}_i)$$. If the correct class is $$k$$, this is $$-\log(\hat{y}_k)$$: a heavy penalty when the model gives the right class a low probability. The gradient with respect to the logits is $$\nabla_z L = \hat{y} - y$$, so you never differentiate softmax directly.
 
 ```python
 def softmax(logits):
@@ -822,38 +624,15 @@ def softmax_cross_entropy_backward(probs, Y_true):
     return (probs - Y_true) / bs
 ```
 
-**What to do:** 
+Fill in `cross_entropy`, the mean negative log-likelihood:
 
-Implement the mean negative log-likelihood (use a tiny epsilon value `eps` to avoid accidentally computing `log(0)`).
+1. Take `np.log(probs + eps)`. The `eps` keeps you from computing `log(0)`.
+2. Multiply by `Y_true` so only the true class remains, sum across classes with `.sum(axis=1)`, and negate.
+3. Return the mean over the batch.
 
-1. Compute the log (use `np.log`) of the probability vector `probs`.  You can add `eps` to this to add the epsilon value to all elements in one line of code, just as if `probs` was a scalar value.  Similarly, you can pass that whole result to `np.log` which will calculate on all elements of the vector.
-2. Calculate the log-likelihood of each element being the correct class by calculating the product of `Y_true` by the log probability vector you just computed.  Since the log of a probability should always be negative (since it is the log of a value between `0` and `1`), multiply this result by `-1` to make it a negative log likelihood.  Then, call `.sum(axis=1)` on that vector.  You will end up with a vector that is `0` in all positions except the one-hot position, since we multiplied it by the one-hot vector `Y_true` earlier.  The one-hot position will have a likelihood corresponding to that correct classification.  To spread this likelihood out over the remaining positions, return the mean of the negative log likelihood vector, which corresponds to a measure of how "surprised" the model is by this classification.  For example:
+For example, with `Y_true[i] = [0, 1, 0]` and `logp[i] = [-2.0, -0.1, -3.0]`, only the middle term, $$-0.1$$, survives. A model that gives the right class probability 0.99 loses about 0.01. At probability 0.01, it loses about 4.6.
 
-```
-Y_true[i] = [0, 1, 0]
-logp[i]   = [-2.0, -0.1, -3.0]
-Y_true[i] * logp[i] = [0, -0.1, 0]
-```
-
-**Why:**  
-- Cross-entropy for one-hot `Y_true` is the negative log-probability assigned to the true class, averaged over the batch.
-- Probabilities are between 0 and 1, so their logarithms are ≤ 0.
-- If we summed raw log-probabilities, we would be maximizing a negative number, which doesn’t fit the idea of a "loss".
-- By taking the **negative log**, we turn the objective into a positive quantity that can be minimized with gradient descent.
-- Mathematically:
-  - **Likelihood**:  
-    <span>\\(L(\theta) = \prod_i p_\theta(y_i \mid x_i)\\)</span>
-
-  - **Log-likelihood** (to maximize):  
-    <span>\\(\log L(\theta) = \sum_i \log p_\theta(y_i \mid x_i)\\)</span>
-
-  - **Negative log-likelihood (NLL)** (to minimize):  
-    <span>\\(\sum_i \log p_\theta(y_i \mid x_i)\\)</span>
-- Intuition:  
-  - If the model assigns high probability to the correct class (e.g. 0.99), log(prob) ≈ –0.01 → NLL ≈ 0.01 (good, small loss).  
-  - If the model assigns low probability (e.g. 0.01), log(prob) ≈ –4.6 → NLL ≈ 4.6 (large penalty).
-  
-**Mini-check:** If the model predicts the true class with probability 1, the loss is ~0.
+Check yourself:
 
 ```python
 probs = np.array([[0.0, 1.0, 0.0]], dtype=np.float32)  # 100% on class 1
@@ -865,11 +644,9 @@ Y0 = np.array([[1,0,0]], dtype=np.float32)             # true class is 0
 print("CE 50/50:", cross_entropy(probs, Y0))           # ~ 0.693 (ln 2)
 ```
 
-*(Backward is already given to you — `(probs - Y_true)/batch` — so no TODO here.)*
+`softmax_cross_entropy_backward` is given.
 
-### 5.3 Two-Layer Classifier
-
-This code is complete and runs our code above.
+**5.3 Train the classifier.** This is complete. It builds `X -> fc1 -> ReLU -> fc2 -> softmax`, trains with minibatch SGD (each batch is a noisy gradient estimate), and plots the loss and accuracy. It reuses your earlier pieces, which is how libraries like PyTorch and TensorFlow are built.
 
 ```python
 D = X.shape[1]     # e.g. 784 for MNIST
@@ -920,23 +697,14 @@ plot_series(range(len(losses_mlp)), losses_mlp, title="MNIST MLP: loss over step
 plot_series(range(len(accs_mlp)), accs_mlp, title="MNIST MLP: running accuracy (subset)")
 ```
 
-**Why:**
-- This section puts everything together — linear layers, ReLU activation, softmax, and cross-entropy — into a *trainable classifier*.
-- The structure `X → fc1 → ReLU → fc2 → softmax` is the simplest neural net that can do non-linear classification.
-- We use **minibatch SGD** to train efficiently on subsets of MNIST data.  
-  - Each minibatch gives a noisy gradient estimate, but that noise helps escape poor local minima.  
-- The **loss curve** (from `cross_entropy`) shows whether the model is learning; the **accuracy curve** checks generalization.
-- Forward and backward steps reuse the building blocks from earlier stages (`Linear.forward`, `relu`, `softmax_cross_entropy_backward`), reinforcing the idea that complex models are built from simple, composable parts.
-- By coding the loop manually, students see how deep-learning libraries like PyTorch or TensorFlow automate these mechanics.
-- Intuition: after Stage 5.3, they’ve basically built a mini-PyTorch for MNIST — proving they understand the computational graph and gradient flow.
-
 **Checkpoints:**
-- Derive the fused gradient of softmax+CE to justify `softmax_cross_entropy_backward`.
-- Try different `H` and learning rates. How do training curves change?
 
----
+1. Derive the fused softmax and cross-entropy gradient to justify `softmax_cross_entropy_backward`.
+2. Try different `H` and learning rates. How do the training curves change?
 
-# Stage 6: Try it with TensorFlow
+### Stage 6: The same idea in TensorFlow
+
+Run this version of the credit score model. It uses `Dense` with an L2 regularizer, and prints the weights in standardized and original units. Compare them with your Stage 4 weights.
 
 ```python
 import math
@@ -1100,37 +868,44 @@ def main():
 
 if __name__ == "__main__":
     main()
-```	
+```
 
----
+### Stage 7: Your own network
 
-# Stage 7: Train Your Own Neural Network
+Pick or make a dataset, and train a neural network from scratch, with scikit-learn, or with TensorFlow. Write a report that says how you chose hyperparameters, how many layers and neurons you used, how you split the data, how you evaluated the model, and your training and testing results.
 
-Choose or create your own dataset, and train a neural network either from scratch, using the scikit libraries, or using TensorFlow.  Write a report about how you chose your hyperparameters for your model, how many layers and neurons you used, how you split your dataset, how you evaluated your model, and your training and testing results.
+### Hints
 
----
+- Start small: run tiny slices, and print shapes before a failing line. A matrix multiply `A @ B` needs matching inner dimensions.
+- If the loss is `nan` or diverges, lower the learning rate and check your gradients with finite differences.
+- If the loss does not fall, check that the ReLU mask uses the pre-activation `z1`, not the output `h`.
+- For cross-entropy, use `np.log(probs + 1e-9)`, never `log(0)`.
+- Normalize inputs, and set `np.random.seed(42)` so runs repeat.
+
+### First draft
+
+Submit a first draft by its due date, and use the feedback in your final draft. The draft needs the Stage 2 `Linear` layer training two layers, activations or the MLP started, and your questions.
 
 ## What to Turn In
 
-1) **Code** for all stages (you may continue using/augmenting the provided notebooks).  
-2) **Short report** (Markdown or PDF) addressing the **Checkpoints** and reflecting on what each added component buys you (depth, nonlinearity, regularization, minibatching, softmax/CE).  
-3) **Plots**: at minimum, training loss for each stage; for MNIST, include accuracy over epochs.
-4. Submit everything as one ZIP file on the course Learning Management System (Canvas). Submit one ZIP per student.
-5. Include the Stage 6 TensorFlow output (training curve and printed weights) and the Stage 7 report on your own network (dataset, hyperparameters, layers and neurons, data split, evaluation, and training and test results).
-6. Name files clearly and use the same naming convention throughout. This page requires no particular names.
-7. Do not include downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, or OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+Submit one ZIP per student on Canvas with:
 
-# Hints & Troubleshooting
+1. Code for all stages (you may extend the provided notebooks).
+2. A short report (Markdown or PDF) that answers the checkpoints and says what each added component buys you: depth, nonlinearity, regularization, minibatching, and softmax with cross-entropy.
+3. Plots: training loss for each stage, and accuracy over epochs for the digits classifier.
+4. The Stage 6 TensorFlow output (training curve and printed weights).
+5. The Stage 7 report on your own network: dataset, hyperparameters, layers and neurons, data split, evaluation, and training and test results.
 
-- Start small: run on tiny slices and verify shapes.
-- If loss is `nan` or diverges, reduce learning rate and check gradients.
-- Use finite-difference checks on tiny networks to validate your backward code.
-- Normalize inputs (zero-mean/unit-var) for stability when appropriate.
-- Seed randomness for repeatability when comparing trials.
+Name files so they say whose work they are and which assignment, using the same convention as your other course files. Keep the names `Linear`, `ReLU`, `Tanh`, `MLP`, `forward`, `backward`, `dW` and `db` where the code uses them. Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
-## Common Fixes When You’re Stuck
+## How It Is Graded
 
-- **Shape mismatch?** Print shapes right before a failing line. For matrix multiplies: `(A @ B)` needs inner dimensions equal.  
-- **Loss not decreasing?** Try a smaller learning rate; check ReLU backward mask uses the **pre-activation** (z1), not the post-activation (h).  
-- **Getting `nan`?** Reduce learning rate; for CE, make sure you’re using `np.log(probs + 1e-9)` (never log(0)).  
-- **Randomness?** Set `np.random.seed(42)` at the top for repeatable runs.
+The rubric has a row for each stage, one for the short report, then rows for on time, logistics, documentation, files, organization, naming and use of first-draft feedback. Code rows are checked by the tests the stage gives you (shape checks, finite differences, the mini-checks). Report rows ask you to cite a plot or number from your own run.
+
+## Self-Check
+
+- [ ] Stage 1 is run, and its checkpoints are answered.
+- [ ] `Linear.backward` and `MLP.backward` pass a finite-difference check on a tiny case.
+- [ ] Every mini-check (ReLU, L2 gradient, cross-entropy) prints what the comment expects.
+- [ ] You tried more than one `H` and learning rate in Stage 5.3.
+- [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
