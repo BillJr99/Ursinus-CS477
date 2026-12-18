@@ -5,6 +5,10 @@ title: "Written Assignment: AI By Hand - Part 1"
 
 info:
   points: 100
+  purpose: "To see how search, logic and probability algorithms really work by doing them on paper first, and then to check each one with a short Python program."
+  tilt:
+    task: "Work four AI by Hand problems on paper, write Python that reproduces each one, and report what you learned."
+    criteria: "I look for every step shown, code that computes the answer instead of copying it, a comparison of hand and code values, and a report that explains why each method works."
   submission: "Please submit all files as a ZIP file on the Course Learning Management System."
   goals:
     - Practice manual calculations of fundamental AI algorithms.
@@ -50,10 +54,10 @@ info:
       proficient: "Problem I by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
     - weight: 6
       description: "Problem I: Python code that verifies the hand result"
-      preemerging: "Your Problem I code is incomplete or does not run."
-      beginning: "Your Problem I code runs but gives wrong results when checked against your hand-computed values for Problem I, or you hardcoded the answer."
-      progressing: "Your Problem I code runs and gives correct results when checked against your hand-computed values for Problem I, with one small defect or missing check."
-      proficient: "Your Problem I code runs and gives correct results when checked against your hand-computed values for Problem I, and your submission shows how you verified it."
+      preemerging: "Problem I code is incomplete or does not run."
+      beginning: "Problem I code runs but its results do not agree with your hand values, or the answer is hardcoded."
+      progressing: "Problem I code runs and its results agree with your hand values, with one small defect or missing check."
+      proficient: "Problem I code runs, its results agree with your hand values, and your submission shows how you verified it."
     - weight: 7
       description: "Problem II: worked by hand"
       preemerging: "Problem II by hand: the setup and a first step are shown, but fewer than half of the steps."
@@ -62,10 +66,10 @@ info:
       proficient: "Problem II by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
     - weight: 6
       description: "Problem II: Python code that verifies the hand result"
-      preemerging: "Your Problem II code is incomplete or does not run."
-      beginning: "Your Problem II code runs but gives wrong results when checked against your hand-computed values for Problem II, or you hardcoded the answer."
-      progressing: "Your Problem II code runs and gives correct results when checked against your hand-computed values for Problem II, with one small defect or missing check."
-      proficient: "Your Problem II code runs and gives correct results when checked against your hand-computed values for Problem II, and your submission shows how you verified it."
+      preemerging: "Problem II code is incomplete or does not run."
+      beginning: "Problem II code runs but its results do not agree with your hand values, or the answer is hardcoded."
+      progressing: "Problem II code runs and its results agree with your hand values, with one small defect or missing check."
+      proficient: "Problem II code runs, its results agree with your hand values, and your submission shows how you verified it."
     - weight: 7
       description: "Problem III: worked by hand"
       preemerging: "Problem III by hand: the setup and a first step are shown, but fewer than half of the steps."
@@ -74,10 +78,10 @@ info:
       proficient: "Problem III by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
     - weight: 6
       description: "Problem III: Python code that verifies the hand result"
-      preemerging: "Your Problem III code is incomplete or does not run."
-      beginning: "Your Problem III code runs but gives wrong results when checked against your hand-computed values for Problem III, or you hardcoded the answer."
-      progressing: "Your Problem III code runs and gives correct results when checked against your hand-computed values for Problem III, with one small defect or missing check."
-      proficient: "Your Problem III code runs and gives correct results when checked against your hand-computed values for Problem III, and your submission shows how you verified it."
+      preemerging: "Problem III code is incomplete or does not run."
+      beginning: "Problem III code runs but its results do not agree with your hand values, or the answer is hardcoded."
+      progressing: "Problem III code runs and its results agree with your hand values, with one small defect or missing check."
+      proficient: "Problem III code runs, its results agree with your hand values, and your submission shows how you verified it."
     - weight: 7
       description: "Problem IV: worked by hand"
       preemerging: "Problem IV by hand: the setup and a first step are shown, but fewer than half of the steps."
@@ -86,22 +90,22 @@ info:
       proficient: "Problem IV by hand: every step is shown and labeled, every intermediate value is correct, and the final answer is clearly marked."
     - weight: 6
       description: "Problem IV: Python code that verifies the hand result"
-      preemerging: "Your Problem IV code is incomplete or does not run."
-      beginning: "Your Problem IV code runs but gives wrong results when checked against your hand-computed values for Problem IV, or you hardcoded the answer."
-      progressing: "Your Problem IV code runs and gives correct results when checked against your hand-computed values for Problem IV, with one small defect or missing check."
-      proficient: "Your Problem IV code runs and gives correct results when checked against your hand-computed values for Problem IV, and your submission shows how you verified it."
+      preemerging: "Problem IV code is incomplete or does not run."
+      beginning: "Problem IV code runs but its results do not agree with your hand values, or the answer is hardcoded."
+      progressing: "Problem IV code runs and its results agree with your hand values, with one small defect or missing check."
+      proficient: "Problem IV code runs, its results agree with your hand values, and your submission shows how you verified it."
     - weight: 4
       description: "Report: introduction and overview of the exercises"
-      preemerging: "Your submission gives your report's introduction only in part, and it is missing what each of Problems I to IV covers."
-      beginning: "Your submission gives your report's introduction, but it is unclear or incorrect on what each of Problems I to IV covers."
-      progressing: "Your submission gives your report's introduction with what each of Problems I to IV covers, with one small gap."
-      proficient: "Your submission gives your report's introduction with what each of Problems I to IV covers, and you say why you chose it."
+      preemerging: "The introduction is partial and does not say what each of Problems I to IV covers."
+      beginning: "The introduction is there but unclear or wrong about what each problem covers."
+      progressing: "The introduction says what each of Problems I to IV covers, with one small gap."
+      proficient: "The introduction says what each of Problems I to IV covers and why you approached them as you did."
     - weight: 4
       description: "Report: walkthrough of each problem (I to IV)"
-      preemerging: "Your submission gives your report's walkthrough only in part, and it is missing an explanation of what you did and why it works for every problem."
-      beginning: "Your submission gives your report's walkthrough, but it is unclear or incorrect on an explanation of what you did and why it works for every problem."
-      progressing: "Your submission gives your report's walkthrough with an explanation of what you did and why it works for every problem, with one small gap."
-      proficient: "Your submission gives your report's walkthrough with an explanation of what you did and why it works for every problem, and you say why you chose it."
+      preemerging: "The walkthrough is partial and does not explain what you did and why it works for each problem."
+      beginning: "The walkthrough covers every problem but is unclear or wrong about what you did and why it works."
+      progressing: "The walkthrough explains what you did and why it works for every problem, with one small gap."
+      proficient: "The walkthrough explains what you did and why it works for every problem, in your own words."
     - weight: 4
       description: "Report: verification comparing hand and code outputs"
       preemerging: "Your verification section (hand values next to code values, with any difference explained) is a sentence or two with no evidence from your own results."
@@ -110,28 +114,28 @@ info:
       proficient: "Your verification section (hand values next to code values, with any difference explained) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 4
       description: "Report: reflection on what the exercises show about AI algorithms at a low level"
-      preemerging: "Your reflection, drawing on the Reflection Prompts, is a sentence or two with no evidence from your own results."
-      beginning: "Your reflection, drawing on the Reflection Prompts, describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your reflection, drawing on the Reflection Prompts, cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your reflection, drawing on the Reflection Prompts, cites specific results, explains the cause, and says what you would change or test next."
+      preemerging: "Your reflection, drawing on the Reflection questions, is a sentence or two with no evidence from your own results."
+      beginning: "Your reflection, drawing on the Reflection questions, describes your results but does not tie them to a plot, table or number from your run."
+      progressing: "Your reflection, drawing on the Reflection questions, cites specific numbers or plots from your run and explains the cause."
+      proficient: "Your reflection, drawing on the Reflection questions, cites specific results, explains the cause, and says what you would change or test next."
     - weight: 3
-      description: "Submitted on time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      description: "On time"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
       beginning: "Submitted in the right place, but with the wrong file type, more than one submission, or links that do not open."
       progressing: "Submitted once in the right place with the right file types, with one broken link or stray file."
-      proficient: "One submission, as one ZIP file on the course LMS, correct file types, and every link opens."
+      proficient: "One submission, as one ZIP file on Canvas, with the right file types, and every link opens."
     - weight: 4
-      description: "Documentation"
+      description: "Documented"
       preemerging: "Almost no comments or notes, and a reader cannot tell how to run your work."
-      beginning: "Some comments or notes, but a reader cannot tell which code file and which scan belongs to which problem."
+      beginning: "Some comments or notes, but a reader cannot tell which code file and which scan belong to which problem."
       progressing: "Each code file has comments naming the problem it checks, and the report explains each problem and how to run the code, with one gap."
-      proficient: "Each code file has comments naming the problem it checks, and the report explains each problem and how to run the code, and a reader can run it from the instructions alone."
+      proficient: "Each code file has comments naming the problem it checks, the report explains each problem, and a reader can run the code from the instructions alone."
     - weight: 3
       description: "All required files included"
       preemerging: "More than half of the items in What to Turn In are missing."
@@ -145,19 +149,19 @@ info:
       progressing: "One or two stray files that do not affect the work."
       proficient: "Only the required items: no checkpoints, caches, virtual environments, data dumps, old copies or secrets."
     - weight: 3
-      description: "Organization"
+      description: "Well organized"
       preemerging: "Scans, code and report are mixed in one folder, or the scans are out of order or unreadable."
       beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
       progressing: "A clear structure with one inconsistency."
       proficient: "The ZIP has clear folders or prefixes for the hand work, the code and the report, with Problems I to IV in order, and every scan is upright and readable."
     - weight: 3
-      description: "Naming"
-      preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the assignment specifies are not used."
-      beginning: "Some names are clear or follow the assignment, but others are generic, or the naming style is inconsistent."
-      progressing: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout. No particular convention is required."
+      description: "Properly named"
+      preemerging: "Files have default or unclear names (Untitled.ipynb, final2.py, scan1.jpg), with nothing to say whose work it is or which problem."
+      beginning: "Some names are clear, but others are generic, or the naming style changes from file to file."
+      progressing: "Names say whose work it is, which assignment and which problem, and follow one convention, with one exception."
+      proficient: "Every file name says whose work it is and which assignment (and which problem, for scans and code), and follows the same convention as your other files for the course. No particular convention is required."
     - weight: 10
-      description: "Use of first-draft feedback"
+      description: "Use of the feedback on your first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."
       progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
@@ -166,67 +170,52 @@ tags:
   - ai
 ---
 
-## Assignment: AI By Hand - Part 1
+## What to Do
 
-In this assignment, you will complete **Problems I through Part IV** of the *AI by Hand* exercises. These activities emphasize working through algorithms both **by hand** and **in code**, ensuring that you gain a deep understanding of the mechanics underlying core AI techniques.
+You will work four problems from the *AI by Hand* book twice: on paper, then in Python. The code checks the paper, and the paper explains the code.
 
-### Instructions
+1. Open [AI by Hand - Vol 1](https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1) and find your problems: [Problem I](https://lnkd.in/gbsADceh), [Problem II](https://lnkd.in/gd6pwcKm), [Problem III](https://lnkd.in/gWdyydnd) and [Problem IV](https://lnkd.in/gwES9nhp).
+2. Start with Problem I. Work it on paper, show every step, label each intermediate value, and mark the final answer.
+3. Write Python that takes the same steps and prints the same intermediate values. The program has to compute the answer, so do not type the book's answer into it.
+4. Print your hand values next to the code values. If they differ, find out why. Here is a pattern to start from:
 
-1. Download and review the full *AI by Hand - Vol 1* book here:  
-   [AI by Hand - Vol 1 (Scribd)](https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1)
+   ```python
+   import numpy as np
 
-2. Complete the following specific parts from the text (linked below):
-   - [Problem I](https://lnkd.in/gbsADceh)
-   - [Problem II](https://lnkd.in/gd6pwcKm)
-   - [Problem III](https://lnkd.in/gWdyydnd)
-   - [Problem IV](https://lnkd.in/gwES9nhp)
+   hand = np.array([0.5, 0.25, 0.25])      # values copied from your paper work
+   computed = np.array([0.5, 0.25, 0.25])  # values your program printed
+   print("match:", np.allclose(hand, computed))
+   ```
 
-3. For each problem:
-   - **By hand**: Work through the computations step-by-step. Show all of your work.
-   - **In code (Python recommended)**: Implement the same procedure in code to verify your manual results.
-   - **Write-up**: Provide a clear, structured explanation of what you did, why it works, and what you learned.
-
-4. Your submission should include:
-   - Scans or photos of handwritten work.
-   - Python code implementations (in a notebook or text file).
-   - A written report (about 1–2 pages) summarizing your process and insights.
-
----
+5. Repeat steps 2 to 4 for Problems II, III and IV.
+6. Write a report of about 1 to 2 pages: an introduction (what each problem covers), a walkthrough (what you did and why it works), the verification, and a reflection on the questions below.
+7. Submit a first draft by its due date with Problems I and II worked by hand and their code started.
 
 ## What to Turn In
 
-- **Handwritten Solutions** (scanned or photographed).  
-- **Code Implementation** (Python).  
-- **Written Report** (PDF or Markdown):
-  - Introduction (overview of what the exercises covered).
-  - Detailed walkthrough of each problem (I–IV).
-  - Verification results comparing hand and code outputs.
-  - Reflection on what these exercises reveal about how AI algorithms function at a low level.
+Submit one ZIP file on Canvas. Name files so they say whose work they are and which problem they belong to, using the same convention as your other course files. This page requires no particular names.
 
----
+1. Scans or photos of your handwritten work for Problems I to IV.
+2. Your Python code (a notebook or a text file).
+3. Your report (PDF or Markdown).
 
-## Submission Instructions
+Leave out virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`).
 
-- Submit your report (PDF or Markdown) and all supporting files (images, code) as a ZIP file.
-- Submit the ZIP file on the course Learning Management System (Canvas). This page requires no particular names, so name the files inside it clearly (for example by problem and kind) and use the same naming convention throughout.
-- Leave out virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
+## How It Is Graded
 
----
+The rubric has a hand row and a code row for each problem, four rows for the report, and rows for timing, files and first-draft feedback.
 
-## Reflection Prompts
+## Self-Check
 
-- What was the most surprising aspect of manually computing these algorithms?
-- Did implementing the code help you understand the mathematical steps better? Why or why not?
-- How might doing small-scale hand calculations inform your understanding of large-scale AI models like Transformers?
-- How can manually simulating AI systems help us think about **fairness, bias, and transparency** in large-scale models?
+- [ ] Every step of every problem is on paper, with the final answer marked.
+- [ ] My code computes each answer, and I compared it with my hand values.
+- [ ] The ZIP holds only the scans, the code and the report.
 
----
+## Reflection
 
-## Resources
+In your report, answer:
 
-- Full *AI by Hand* book: [AI by Hand - Vol 1](https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1)
-- Individual parts for this assignment:
-  - [Problem I](https://lnkd.in/gbsADceh)
-  - [Problem II](https://lnkd.in/gd6pwcKm)
-  - [Problem III](https://lnkd.in/gWdyydnd)
-  - [Problem IV](https://lnkd.in/gwES9nhp)
+- What surprised you most about computing these algorithms by hand?
+- Did writing the code help you understand the math? Why or why not?
+- What might small hand calculations tell you about large models such as Transformers?
+- How can simulating AI systems by hand help us think about fairness, bias and transparency?
