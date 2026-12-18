@@ -13,111 +13,26 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Markov Decision Processes, Hidden Markov Models, and Multi‑Armed Bandits
 
-This module unifies three cornerstone frameworks for decision‑making under uncertainty:
+Three models, one theme: making good decisions when the world is uncertain. We start with the simplest one, the Markov chain, and add one idea at a time.
 
-1. **Markov Chains and Markov Decision Processes (MDPs)** for sequential control with **state, action, and reward**.
-2. **Hidden Markov Models (HMMs)** for **latent‑state** time series: filtering, smoothing, decoding, and learning.
-3. **Multi‑Armed Bandits (MABs)** for **exploration–exploitation** with minimal state.
+**By the end of today you can:**
 
-We proceed from **formalism $\to$ algorithms $\to$ guarantees $\to$ practice**, with tightly integrated notebooks.
+- Step a Markov chain forward and find its steady state
+- Explain how PageRank turns links into a Markov chain
+- Decode the most likely hidden states of an HMM with Viterbi
+- Write the Bellman equation and run value iteration
+- Compare epsilon-greedy, UCB1 and Thompson sampling on a bandit
 
----
+After class, the Colab notebooks, quizzes and exercises are in the [practice deck](liascript-mdphmmbandits-practice.md).
 
-## Open Colab: Markov Chains (Foundations)
+<details><summary>Speaker notes</summary>
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Markov_Chain_Tutorial.ipynb)
+Each of the three models answers a different question. A Markov chain asks where the system goes next. A hidden Markov model asks what is really going on behind what we can see. A bandit asks which option to try when we do not know the payoffs. The same idea sits under all three: the next step depends on a small, well-defined piece of the past. Keep that in mind and the rest is bookkeeping.
 
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-3): [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-3) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-4) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-5) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-6) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-markov-chain-tutorial-12) <!-- code-viz link -->
+</details>
 
----
+## Setup
 
-## Open Colab: A Bigram Markov Model of Language (Andrej Karpathy)
-
-Lecture 2 of Andrej Karpathy's [*Neural Networks: Zero to Hero*](https://github.com/karpathy/nn-zero-to-hero) (MIT licensed, vendored in this repository at `files/nn-zero-to-hero`) is a Markov chain over characters, built twice.
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part1_bigrams.ipynb)
-
-[![The spelled-out intro to language modeling: building makemore (Andrej Karpathy)](https://img.youtube.com/vi/PaCmpygFfXo/0.jpg)](https://www.youtube.com/watch?v=PaCmpygFfXo)
-
-*Video summary (text equivalent):* Karpathy trains a character-level model of names in two ways that turn out to be the same model. First he counts every character pair in the dataset into a 27×27 matrix and normalizes each row — this is a Markov chain transition matrix estimated by maximum likelihood, exactly the object in Section 1 below, just with letters instead of weather. He samples new names from it with a multinomial draw and scores the model by negative log likelihood. Then he rebuilds the identical distribution as a single-layer neural network trained by gradient descent, and shows the learned weights converge on the counts. The lesson for this module: an estimated transition matrix and a trained model are two routes to the same probability table, and NLL is how you tell whether either one fits.
-
----
-
-## Open Colab: Beyond the Markov Assumption — WaveNet (Andrej Karpathy)
-
-A bigram model conditions on one previous symbol; an HMM conditions on one hidden state. What if you need more context than that without the transition table exploding? Lecture 6 of *Neural Networks: Zero to Hero* answers with a hierarchy of dilated causal convolutions, and is useful background for the **Convolutional and Recurrent Neural Networks** assignment handed out with this module.
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/karpathy/nn-zero-to-hero/blob/master/lectures/makemore/makemore_part5_cnn1.ipynb)
-
-[![Building makemore Part 5: Building a WaveNet (Andrej Karpathy)](https://img.youtube.com/vi/t3YJ5hKiMQ0/0.jpg)](https://youtu.be/t3YJ5hKiMQ0)
-
-*Video summary (text equivalent):* Karpathy widens the model's context window from a couple of characters to eight, and rather than flattening all eight into one wide layer he fuses them in pairs, then pairs of pairs — a tree-shaped stack of dilated causal convolutions in the style of DeepMind's WaveNet (2016). "Causal" is the key word for this module: each position may only look at earlier positions, the same one-directional constraint that makes forward–backward inference on an HMM well defined. Much of the video is spent on the unglamorous but essential skill of reading and debugging tensor shapes as they move through a deep stack.
-
----
-
-## Open Colab: HMM – Viterbi/Forward–Backward (Core)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Viterbi_Colab.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-5): [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-5) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-6) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-9) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-12) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-viterbi-colab-13) <!-- code-viz link -->
-
----
-
-## Open Colab: HMM – Robot Localization Heatmaps (Filtering)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Robot_Localization_Heatmaps_From_Scratch.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-1) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-4) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-5) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-6) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-11) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-13) [cell 14](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-14) [cell 15](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-15) [cell 16](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-robot-localization-heatmaps-from-scratch-16) <!-- code-viz link -->
-
----
-
-## Open Colab: HMM – Speech Commands (Tiny/Fast)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Speech_Commands_Tiny_Fast.ipynb)
-
----
-
-## Open Colab: HMM – Image Recognition (From Scratch)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Image_Recognition_From_Scratch.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-1) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-3) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-4) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-5) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-image-recognition-from-scratch-12) <!-- code-viz link -->
-
----
-
-## Open Colab: HMM – ECG Artifact Detector (From Scratch)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_ECG_Artifact_Detector_From_Scratch.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-1) [cell 2](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-2) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-3) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-5) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-8) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-12) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-13) [cell 14](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-ecg-artifact-detector-from-scratch-14) <!-- code-viz link -->
-
----
-
-## Open Colab: HMM – Bull/Bear Market Detection (From Scratch)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Bull_Bear_Detection_From_Scratch.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-bull-bear-detection-from-scratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-hmm-bull-bear-detection-from-scratch-1) <!-- code-viz link -->
-
----
-
-## Open Colab: Multi‑Armed Bandits – Project Funding (From Scratch)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/ProjectFunding_MultiArmedBandit_FromScratch.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-1) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-3) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-12) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-13) [cell 14](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-14) [cell 15](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-15) [cell 16](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-projectfunding-multiarmedbandit-fromscratch-16) <!-- code-viz link -->
-
----
-
-## 0. Conventions & Utilities
-
-- Random variables in uppercase, realizations in lowercase, parameters by Greek letters.  
-- Vectors boldface like $\mathbf{p}$, matrices upper‑case Roman.  
-- All math uses $...$ and $$...$$ delimiters.
-
----
-
-## Code Cell
 <!-- run: id=cs477-liascript-mdphmmbandits-1 viz=env -->
 ```python
 import numpy as np
@@ -126,25 +41,19 @@ print("Utilities ready.")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-mdphmmbandits-1) <!-- code-viz link -->
 
----
+**Do:** Run the cell. Every later code cell assumes it has run.
 
-# Markov Chains: Overview
+<details><summary>Speaker notes</summary>
 
-## 1. Conceptual Introduction
+Run this first. Later cells use `np` without importing it again, so if one of them fails with a NameError, this is the cell you skipped.
 
-A **Markov Chain** is a mathematical model for situations where something moves between states over time, and the key assumption is:
+</details>
+
+## The Markov Property
 
 > **The future depends only on the present, not the past.**
 
-This is called the **Markov Property**.
-
-### Example Context
-You want to model the weather:
-
-- States: `Sunny`, `Cloudy`, `Rainy`.
-- Each day, the weather transitions to another state with a certain probability.
-
-We write these probabilities in a **transition matrix**:
+Let's model the weather with three states: `Sunny`, `Cloudy` and `Rainy`. Each row of the **transition matrix** is today, and each column is tomorrow.
 
 $$
 P = \begin{bmatrix}
@@ -154,98 +63,59 @@ P = \begin{bmatrix}
 \end{bmatrix}
 $$
 
-Each row corresponds to “today”, each column to “tomorrow”.
+**Discuss:** Why must every row sum to 1? What would a row that sums to 0.9 mean?
 
----
+**Do:** If today is Sunny, what is the chance that tomorrow is Rainy? Read it from the matrix.
 
-## 2. Numerical Example (Exact Arithmetic)
+<details><summary>Speaker notes</summary>
 
-Suppose today is **Sunny**. Represent this as a probability vector:
+This is a real assumption, not a fact of nature. Real weather remembers more than yesterday. We accept the simplification because it makes the math tractable, and it is often close enough. The answer to the Do is 0.1, the top-right entry. A row that sums to 0.9 has lost 10 percent of the probability somewhere, which is not a valid distribution.
 
-$$
-\mathbf{x}_0 = [1, 0, 0].
-$$
+</details>
 
-To find tomorrow’s distribution:
+## Stepping Forward by Hand
 
-$$
-\mathbf{x}_1 = \mathbf{x}_0 P
-$$
+Today is Sunny, so $\mathbf{x}_0 = [1, 0, 0]$. Tomorrow is $\mathbf{x}_1 = \mathbf{x}_0 P = [0.6,\ 0.3,\ 0.1]$.
 
-Compute:
+The day after is $\mathbf{x}_2 = \mathbf{x}_1 P$. Each entry is a weighted sum:
 
-$$
-\mathbf{x}_1
-= [1, 0, 0]
-\begin{bmatrix}
-0.6 & 0.3 & 0.1 \\\\
-0.4 & 0.4 & 0.2 \\\\
-0.2 & 0.6 & 0.2
-\end{bmatrix}
-= [0.6,\; 0.3,\; 0.1].
-$$
+- Sunny: $0.6(0.6)+0.3(0.4)+0.1(0.2)=0.36+0.12+0.02=0.50$
+- Cloudy: $0.6(0.3)+0.3(0.4)+0.1(0.6)=0.18+0.12+0.06=0.36$
+- Rainy: $0.6(0.1)+0.3(0.2)+0.1(0.2)=0.06+0.06+0.02=0.14$
 
-After two days:
+So $\mathbf{x}_2 = [0.50,\ 0.36,\ 0.14]$.
 
-$$
-\mathbf{x}_2 = \mathbf{x}_1 P.
-$$
+**Discuss:** Why do we multiply the vector on the left, $\mathbf{x}P$, and not on the right?
 
-We compute this explicitly:
+**Do:** Compute $\mathbf{x}_3$ with your team. Check that it sums to 1.
 
-$$
-\mathbf{x}_2 =
-[0.6, 0.3, 0.1]
-\begin{bmatrix}
-0.6 & 0.3 & 0.1 \\\\
-0.4 & 0.4 & 0.2 \\\\
-0.2 & 0.6 & 0.2
-\end{bmatrix}
-$$
+<details><summary>Speaker notes</summary>
 
-Compute each component:
+Each entry of the new vector is "the chance I was in state i, times the chance of moving from i to here," added over all i. That is a row vector times a matrix. If you flip the matrix so columns are today, you multiply on the right instead. Both are the same idea. Watch for arithmetic slips: the sum check catches most of them.
 
-- Sunny:
-  $$
-  0.6(0.6)+0.3(0.4)+0.1(0.2)=0.36+0.12+0.02=0.50
-  $$
-- Cloudy:
-  $$
-  0.6(0.3)+0.3(0.4)+0.1(0.6)=0.18+0.12+0.06=0.36
-  $$
-- Rainy:
-  $$
-  0.6(0.1)+0.3(0.2)+0.1(0.2)=0.06+0.06+0.02=0.14
-  $$
+</details>
 
-Thus:
+## Steady State
 
-$$
-\mathbf{x}_2 = [0.50, 0.36, 0.14].
-$$
-
----
-
-## 3. Theory: Regular Markov Chains and Steady-State
-
-A Markov chain is **regular** if some power of its transition matrix has **all positive entries**.
-
-If a chain is regular:
-
-> It has a unique **steady‑state distribution** $ \pi $ such that  
-> $ \pi P = \pi $.
-
-We solve the equation:
+A chain is **regular** if some power of $P$ has all positive entries. A regular chain has one **steady-state distribution** $\pi$ with
 
 $$
 \pi P = \pi, \qquad \pi_1 + \pi_2 + \pi_3 = 1.
 $$
 
-This is equivalent to finding the eigenvector of $ P^T $ with eigenvalue 1.
+Equivalently, $\pi$ is the eigenvector of $P^T$ with eigenvalue 1.
 
----
+For a general chain with states $\{1,\dots,S\}$, $P_{ij}=p(X_{t+1}{=}j \mid X_t{=}i)$ and the $t$‑step matrix is $P^t$. **Mixing** and **ergodicity** control how fast the chain reaches $\pi$.
 
-## 4. Code Example (Python)
+**Discuss:** If you start in a different state, does the long-run answer change?
+
+<details><summary>Speaker notes</summary>
+
+For a regular chain it does not change. That is the surprising part: the chain forgets where it started. The steady state is the long-run fraction of days in each weather. Next slide we find it two ways, by brute force and by eigenvectors.
+
+</details>
+
+## Finding the Steady State in Code
 
 <!-- run: id=cs477-liascript-mdphmmbandits-2 viz=env -->
 ```python
@@ -275,66 +145,39 @@ print("Steady state:", pi)
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-mdphmmbandits-2) <!-- code-viz link -->
 
----
+**Discuss:** Predict whether "After 10 days" and "Steady state" will match.
 
-## 5. PageRank as a Markov Chain
+**Do:** Run the cell. Change the starting vector to `[0, 0, 1]` and rerun.
 
-Google PageRank views the web as a Markov chain:
+<details><summary>Speaker notes</summary>
 
-- Pages = states  
-- Links = transition probabilities  
+After 10 days the two are already very close, so 10 steps is nearly enough. Changing the start barely matters, which is the forgetting we just discussed. The eigenvector line divides by its sum because an eigenvector has no fixed scale, and we need probabilities that add to 1.
 
-Basic PageRank formula:
+</details>
 
-$$
-P = dA + (1-d)\frac{1}{n}\mathbf{1}\mathbf{1}^T
-$$
+## PageRank: A Random Surfer
 
-with damping factor $ d \approx 0.85 $.
+PageRank estimates how important a web page is. Picture a surfer who:
 
-The steady state of this Markov chain gives the **PageRank** scores.
+- starts on a random page,
+- clicks a random link on each page, and
+- sometimes gets bored and jumps to a random page.
 
----
+Pages the surfer visits more often in the long run rank higher. That is a Markov chain: pages are states, links are transition probabilities, and boredom is the **damping factor** $d \approx 0.85$.
 
-### What Is PageRank?
+**Discuss:** What goes wrong if a page has no outgoing links?
 
-PageRank is Google’s original method for estimating how *important* a webpage is.
+<details><summary>Speaker notes</summary>
 
-Think of a **random surfer**:
+A page with no links is a dead end, and the surfer is stuck there forever. A chain that gets stuck has no useful steady state. The random jump fixes this, and we will see exactly how on the next slides.
 
-- They start on a random webpage.  
-- They click links at random to move to new pages.  
-- Sometimes they get bored and jump to a totally random page.  
+</details>
 
-Pages that the surfer visits *more often in the long run* get **higher PageRank**.
+## PageRank: The Link Matrix
 
-This is exactly how a **Markov chain** behaves:
+Three pages: **A** links to B and C, **B** links to C, and **C** links to A. If a page has several links, we split probability equally.
 
-- Pages = **states**
-- Links = **transition probabilities**
-- Teleportation = **damping factor** (usually $ d = 0.85 $)
-
----
-
-### Conceptual Walkthrough
-
-Suppose we have three pages:
-
-- **A** links to B and C  
-- **B** links to C  
-- **C** links to A  
-
-#### Build the link-following probability table
-
-If a page has multiple outgoing links, we split probability equally.
-
-| From → To | A | B | C |
-|-----------|---|---|---|
-| **A**     | 0 | 1/2 | 1/2 |
-| **B**     | 0 | 0 | 1 |
-| **C**     | 1 | 0 | 0 |
-
-This gives the transition matrix:
+Rows are "from" and columns are "to":
 
 $$
 A =
@@ -345,22 +188,23 @@ A =
 \end{bmatrix}
 $$
 
----
+**Do:** Check that each row sums to 1. Then draw the three pages and their links.
 
-### Adding Teleportation (Google Matrix)
+<details><summary>Speaker notes</summary>
 
-Google fixes "dead ends" by allowing the surfer to jump to *any* page occasionally.
+This matrix is just the link graph written as probabilities. Row A says: from A, half the time go to B and half to C. The sanity check, rows summing to 1, is the same one we used for the weather.
 
-The PageRank matrix is:
+</details>
+
+## PageRank: Adding Teleportation
+
+With probability $1-d$ the surfer jumps to any page. The Google matrix is
 
 $$
-P = dA + (1-d)\frac{1}{n}\mathbf{1}\mathbf{1}^T,
-\quad d=0.85,\ n=3
+P = dA + (1-d)\frac{1}{n}\mathbf{1}\mathbf{1}^T, \quad d=0.85,\ n=3
 $$
 
-Teleportation adds a small probability $ \frac{1-d}{3} = 0.05 $ to every entry.
-
-So the Google matrix $ P $ becomes:
+Teleportation adds $\frac{1-d}{3} = 0.05$ to every entry:
 
 $$
 P =
@@ -371,60 +215,19 @@ P =
 \end{bmatrix}
 $$
 
----
+Teleportation makes the chain **irreducible** and **aperiodic**, so it has a unique steady state $\pi = \pi P$. That steady state is the PageRank.
 
-### Computing PageRank (Beginner Math)
+**Discuss:** Why does every entry need to be positive for the steady state to be unique?
 
-Start with an equal guess:
+<details><summary>Speaker notes</summary>
 
-$$
-x^{(0)} = \left(\tfrac{1}{3},\tfrac{1}{3},\tfrac{1}{3}\right)
-$$
+If every entry is positive, you can get from any page to any other in one step, so the chain is regular and the steady state is unique. This is the theory from two slides ago paying off. Check the entries yourself: 0.85 times 1/2 is 0.425, plus 0.05 is 0.475.
 
-Apply the update:
+</details>
 
-$$
-x^{(k+1)} = x^{(k)} P
-$$
+## PageRank in Code
 
-After several rounds:
-
-$$
-x^{(\infty)} \approx (0.40,\ 0.15,\ 0.45)
-$$
-
-Meaning:
-
-- **C** is the most visited page ≈ 45%
-- **A** is second ≈ 40%
-- **B** is least visited ≈ 15%
-
-This ranking *is* the PageRank.
-
----
-
-### Math Theory Connection to Markov Chains
-
-A Markov chain describes how probabilities move between states.
-
-In PageRank:
-
-- States = webpages  
-- Transition matrix = Google matrix $ P $  
-- Teleportation ensures **irreducible + aperiodic** chain  
-- Therefore it has a **unique steady-state distribution**
-
-A steady state $ \pi $ satisfies:
-
-$$
-\pi = \pi P
-$$
-
-This eigenvector equation gives the PageRank.
-
----
-
-### Code Example
+Start with an equal guess, $x^{(0)} = (\tfrac13,\tfrac13,\tfrac13)$, and repeat $x^{(k+1)} = x^{(k)} P$ until it stops changing. This is **power iteration**.
 
 <!-- run: id=cs477-liascript-mdphmmbandits-3 viz=env -->
 ```python
@@ -454,407 +257,159 @@ print("PageRank:", pagerank(A))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-mdphmmbandits-3) <!-- code-viz link -->
 
----
+**Discuss:** Which page do you expect to rank highest? Why might A and C be close?
 
-### Summary
+**Do:** Run it, then change `d` to 0.5 and watch the ranks move toward equal.
 
-- PageRank models a “random surfer” as a Markov chain.  
-- We build a link-based probability matrix.  
-- We fix problems with *teleportation*.  
-- The steady state of the Google matrix is the PageRank ranking.  
-- Power iteration is an easy way to compute it.
+<details><summary>Speaker notes</summary>
 
----
+The ranks come out near (0.39, 0.21, 0.40): C is first, A is a close second, and B is last. C collects all of B's vote and half of A's, and C sends everything back to A, which is why A is close behind. Lowering d means more random jumping, so every page looks more alike.
 
-# Hidden Markov Models (HMMs): Overview
+</details>
 
-## Concept and Intuition
+## Hidden Markov Models: What Is Hidden?
 
-A Hidden Markov Model formalizes situations where:
+In an HMM the system moves through **hidden states** we cannot see. Each state emits an **observation** we can see. The hidden states follow a Markov chain.
 
-- The system evolves through **unseen (hidden) states** over time.
-- Each hidden state **probabilistically emits an observable symbol**.
-- State changes follow a **Markov process**:  
-  the next state depends *only* on the current state.
-- Learning or inference requires working backward from observations to the most plausible hidden structure.
+| Part | Symbol | Meaning |
+|---|---|---|
+| Hidden states | $S = \{s_1, \dots, s_N\}$ | what is really going on |
+| Observations | $O = (o_1, \dots, o_T)$ | what we can see |
+| Transitions | $a_{ij} = P(q_{t+1}=s_j \mid q_t=s_i)$ | how states change |
+| Emissions | $b_j(k) = P(\text{obs}=v_k \mid q_t=s_j)$ | what each state shows |
+| Start | $\pi_i = P(q_1 = s_i)$ | where we begin |
 
-**Key components**
-
-- Hidden states: $ S = \{s_1, \dots, s_N\} $  
-- Observations: $ O = (o_1, \dots, o_T) $ from alphabet $ V $
-- Transition probabilities:  
-  $ A = [a_{ij}] = P(q_{t+1}=s_j \mid q_t=s_i) $
-- Emission probabilities:  
-  $ B = [b_j(k)] = P(\text{obs}=v_k \mid q_t=s_j) $
-- Initial distribution:  
-  $ \pi = [\pi_i] = P(q_1 = s_i) $
-
-**Interpretive framing**
-
-HMMs encode both **temporal structure** (via transitions) and **signal generation** (via emissions). Inference therefore answers: *which hidden path through time most plausibly produced what we observed?*
-
----
-
-## The Viterbi Algorithm – A Conceptual Walkthrough
-
-The **Viterbi algorithm** solves the problem:
+The joint probability factors as
 
 $$
-\arg\max_{q_1,\ldots,q_T} \Pr(q_1,\ldots,q_T,\ O_1,\ldots,O_T)
+p(Z_{1:T}, X_{1:T}) = p(Z_1) \prod_{t=1}^{T-1} p(Z_{t+1}\mid Z_t) \prod_{t=1}^{T} p(X_t\mid Z_t).
 $$
 
-> **Conceptual narrative:**  
-> Imagine you see a sequence of *clues* (the observations $O_1, \dots, O_T$), and you believe those clues were produced by some hidden process (the hidden states $q_1, \dots, q_T$).  
->   
-> The question is:  
-> **“Among all possible hidden stories that could have produced these clues, which single story is most plausible?”**  
->   
-> The expression above says: “Pick the sequence of hidden states $q_1, \dots, q_T$ that maximizes the joint probability of *both* the hidden states and the observed data.”  
-> We are not just guessing each state separately; we are finding the *best overall path* through time.
+**Discuss:** You see a friend carrying an umbrella. What is hidden, and what do you observe?
 
-## Why We Need Dynamic Programming
+<details><summary>Speaker notes</summary>
 
-Naively, to solve
+The weather is hidden and the umbrella is observed. Notice that you only see the umbrella, but what you want is the weather. That is the whole point of an HMM: work backward from what you see to what is most plausible behind it. The product formula says the probability of a whole story is the start, times each transition, times each emission.
+
+</details>
+
+## Viterbi: The Question
+
+Viterbi finds
 
 $$
-\arg\max_{q_1,\ldots,q_T} \Pr(q_1,\ldots,q_T,\ O_1,\ldots,O_T),
+\arg\max_{q_1,\ldots,q_T} \Pr(q_1,\ldots,q_T,\ O_1,\ldots,O_T).
 $$
 
-we would have to consider **every possible sequence** of hidden states of length $T$. If there are $N$ states, that is $N^T$ possible paths — exponential in $T$.
+Among all hidden stories that could have produced our clues, which single story is most plausible? We want the best overall path, not the best guess at each time step separately.
 
-> **Conceptual narrative:**  
-> Exponential search is like trying to read every book in a huge library just to answer a single question.  
->   
-> The key idea of dynamic programming (and of Viterbi) is:  
-> - **Do not re-solve the same subproblem repeatedly.**  
-> - Instead, **store the “best so far” partial answers** and extend them step by step.  
->   
-> We want a method that says: “At time $t$, what is the best way to have arrived at each possible state, given what we have seen so far?”
+**Discuss:** Why might picking the best state at each time step separately give a bad path?
 
-## The Core Quantity $\delta_t(j)$
+<details><summary>Speaker notes</summary>
 
-We define:
+Each step's best state might not connect to the next step's best state, because a transition between them could be very unlikely. So we need the best path as a whole. That is why we need the transition probabilities in the score, not just the emissions.
+
+</details>
+
+## Viterbi: Why Dynamic Programming
+
+Trying every path means $N^T$ sequences for $N$ states and $T$ steps. That is exponential.
+
+Dynamic programming avoids this. Do not re-solve the same subproblem. Instead, at each time $t$, store the best way to have arrived at each state, and extend those step by step. The cost drops to $O(N^2 T)$.
+
+**Discuss:** With 3 states and 20 time steps, how many paths would brute force check?
+
+<details><summary>Speaker notes</summary>
+
+Three to the twentieth is about 3.5 billion. Dynamic programming needs about 3 squared times 20, or 180 operations. That gap is why this algorithm exists.
+
+</details>
+
+## Viterbi: Two Tables
 
 $$
 \delta_t(j) = \max_{q_1,\dots,q_{t-1}}
 \Pr(q_1,\dots,q_t=s_j,\ O_1,\dots,O_t)
 $$
 
-> **Conceptual narrative:**  
-> Think of $\delta_t(j)$ as the **score of the best story so far** that:
-> 1. Ends in state $s_j$ at time $t$, and  
-> 2. Is consistent with the first $t$ observations $O_1, \dots, O_t$.  
->   
-> Intuitively: for each time step $t$ and each state $s_j$, $\delta_t(j)$ tells you **how likely the most plausible story is if we *force* the story to currently be in state $s_j$**.
-
-## The Backpointer $\psi_t(j)$
-
-We define:
+$\delta_t(j)$ is the score of the best story so far that ends in state $s_j$ at time $t$ and fits the first $t$ observations.
 
 $$
-\psi_t(j) = \arg\max_i \ \delta_{t-1}(i)\, a_{ij}.
+\psi_t(j) = \arg\max_i \ \delta_{t-1}(i)\, a_{ij}
 $$
 
-> **Conceptual narrative:**  
-> The backpointer answers:  
-> **“If the best story at time $t$ ends in state $s_j$, which previous state $s_i$ did we come from?”**  
->   
-> Later, we reconstruct the most likely full path by following these backpointers backward like arrows left on a trail.
+$\psi_t(j)$ is the **backpointer**: if the best story ends in $s_j$, which state did it come from?
 
-## Initialization Step
+**Do:** Say in your own words what $\delta_2(\text{Rainy})$ means.
 
-$$
-\delta_1(j) = \pi_j \, b_j(O_1)
-$$
+<details><summary>Speaker notes</summary>
 
-> **Conceptual narrative:**  
-> At $t=1$, there is no past.  
-> $\pi_j$ is the probability of starting in $s_j$, and $b_j(O_1)$ is the probability of producing the first observation.  
-> This forms the **initial scores**.
+Think of delta as a scoreboard with one entry per state per time step. Psi is the trail of breadcrumbs we leave so we can walk the winning path backward at the end. We never need the full list of paths, only these two tables.
 
-## Recursion: Extending the Best Paths
+</details>
 
-$$
-\delta_t(j) = \Big( \max_i \delta_{t-1}(i)\, a_{ij} \Big) b_j(O_t)
-$$
+## Viterbi: Four Steps
 
-> **Conceptual narrative:**  
-> To end in $s_j$ at time $t$, we consider all possible predecessor states $s_i$.  
-> We choose the best one, extend that story into $s_j$, then weight it by the probability of emitting $O_t$.
+- **Initialize:** $\delta_1(j) = \pi_j \, b_j(O_1)$
+- **Recurse:** $\delta_t(j) = \Big( \max_i \delta_{t-1}(i)\, a_{ij} \Big) b_j(O_t)$
+- **Terminate:** $q_T^* = \arg\max_j \delta_T(j)$
+- **Backtrace:** $q_t^* = \psi_{t+1}(q_{t+1}^*)$ for $t=T-1,\dots,1$
 
-## Termination
+At $t=1$ there is no past, so we use the start probability and the first emission. After that, each state picks its best predecessor and then multiplies by its emission.
 
-$$
-q_T^* = \arg\max_j \delta_T(j)
-$$
+**Discuss:** Which step uses the transition probabilities $a_{ij}$?
 
-> **Conceptual narrative:**  
-> After processing all observations, pick the state with the highest final score as the endpoint of the best story.
+<details><summary>Speaker notes</summary>
 
-## Backtrace: Recovering the Whole Path
+Only the recursion uses the transitions. Initialization uses the start distribution, termination just picks the winner, and the backtrace just follows the pointers. If you can say what each of the four lines does in a sentence, you understand Viterbi.
 
-$$
-q_t^* = \psi_{t+1}(q_{t+1}^*) \quad t=T-1,\dots,1
-$$
+</details>
 
-> **Conceptual narrative:**  
-> Follow the backpointers backward to reconstruct the entire most-likely hidden sequence.
+## Umbrella World: The Model
 
-## Why This Is Efficient
+Two states, Sunny (S) and Rainy (R). We observe Umbrella ($U$) or No Umbrella ($\bar U$).
 
-> **Conceptual narrative:**  
-> Instead of enumerating $N^T$ paths, we compute only $N$ scores per time step.  
-> The algorithm runs in $O(N^2 T)$ time.
+- Start: $\pi_S = \pi_R = 0.5$
+- Transitions: $a_{SS} = 0.7$, $a_{SR} = 0.3$, $a_{RS} = 0.4$, $a_{RR} = 0.6$
+- Emissions: $b_S(U) = 0.1$, $b_S(\bar U) = 0.9$, $b_R(U) = 0.8$, $b_R(\bar U) = 0.2$
 
-## Worked Example: Umbrella World
+We see $O = (U,\ U,\ \bar U)$. What was the weather?
 
-We have two weather states: Sunny (S) and Rainy (R).  
-Observation symbols: Umbrella ($U$) and No Umbrella ($\bar U$).
+**Discuss:** Before computing anything, guess the weather on each day.
 
-Initial probabilities: $\pi_S = 0.5$, $\pi_R = 0.5$.  
+<details><summary>Speaker notes</summary>
 
-Emissions (now forming proper distributions that sum to 1):
+Get a guess on the board first, because the numbers should match your intuition. Two umbrellas in a row suggest rain. The third day has no umbrella, so it could be a switch to sun. Let's see what Viterbi says. Notice that umbrellas are rare when sunny, 10 percent, and common when rainy, 80 percent.
 
-- For Sunny:
-  - $b_S(U) = 0.1$
-  - $b_S(\bar U) = 0.9$
+</details>
 
-- For Rainy:
-  - $b_R(U) = 0.8$
-  - $b_R(\bar U) = 0.2$
+## Umbrella World: First Two Steps
 
-In this worked example, we will only consider the case where the actual observations are umbrellas, i.e., $O_1 = U$ and $O_2 = U$. That is why only $b_S(U)$ and $b_R(U)$ appear in the Viterbi calculations below.
-
-### Step 1: Initialization
+**Step 1.** Observation $O_1 = U$:
 
 $$
-\delta_1(S) = \pi_S \cdot b_S(U) = 0.5 \cdot 0.1 = 0.05
+\delta_1(S) = 0.5 \cdot 0.1 = 0.05, \qquad \delta_1(R) = 0.5 \cdot 0.8 = 0.40
+$$
+
+**Step 2.** Observation $O_2 = U$:
+
+$$
+\delta_2(S) = \max\{0.05\cdot 0.7,\ 0.40\cdot 0.4\} \cdot 0.1 = 0.16 \cdot 0.1 = 0.016 \quad(\text{backpointer } R)
 $$
 
 $$
-\delta_1(R) = \pi_R \cdot b_R(U) = 0.5 \cdot 0.8 = 0.40
+\delta_2(R) = \max\{0.05\cdot 0.3,\ 0.40\cdot 0.6\} \cdot 0.8 = 0.24 \cdot 0.8 = 0.192 \quad(\text{backpointer } R)
 $$
 
-> **Conceptual narrative:**  
-> At time $t=1$, we see an umbrella. Umbrellas are more common when it is rainy than when it is sunny, so the “Rainy” story starts out much more plausible.
+**Do:** Compute $\delta_3(S)$ and $\delta_3(R)$ for $O_3 = \bar U$. Then trace back the full path.
 
-### Step 2: Second Observation
+<details><summary>Speaker notes</summary>
 
-Observation $O_2 = U$.  
+After two umbrellas, the rainy story dominates by a factor of twelve. For the Do: delta 3 of S is the max of 0.016 times 0.7 and 0.192 times 0.4, which is 0.0768, times 0.9, which is about 0.069. Delta 3 of R is the max of 0.016 times 0.3 and 0.192 times 0.6, which is 0.1152, times 0.2, which is about 0.023. So the best ending is Sunny, coming from Rainy, giving Rainy, Rainy, Sunny. Check the code on the next slide agrees.
 
-Transitions:
-- $a_{SS} = 0.7$, $a_{SR} = 0.3$
-- $a_{RS} = 0.4$, $a_{RR} = 0.6$
+</details>
 
-#### Computing $\delta_2(S)$
-
-We consider all ways to end in $S$ at $t=2$, then pick the best one and multiply by the emission probability of seeing $U$ in $S$:
-
-$$
-\delta_2(S) = 
-\max
-\begin{cases}
-\delta_1(S)\cdot a_{SS} = 0.05\cdot 0.7 = 0.035 \\
-\delta_1(R)\cdot a_{RS} = 0.40\cdot 0.4 = 0.16
-\end{cases}
-\cdot b_S(U)
-= 0.16 \cdot 0.1
-$$
-
-Thus:
-
-$$
-\delta_2(S) = 0.016
-$$
-
-> **Conceptual narrative:**  
-> To end up sunny at $t=2$, the strongest story is: it was rainy at $t=1$ (which already fit the first umbrella well) and then switched to sunny. Even so, the final probability is modest, because umbrellas are rare when it is sunny.
-
-#### Computing $\delta_2(R)$
-
-Similarly, for ending in $R$ at $t=2$:
-
-$$
-\delta_2(R) = 
-\max
-\begin{cases}
-\delta_1(S)\cdot a_{SR} = 0.05\cdot 0.3 = 0.015 \\
-\delta_1(R)\cdot a_{RR} = 0.40\cdot 0.6 = 0.24
-\end{cases}
-\cdot b_R(U)
-= 0.24 \cdot 0.8
-$$
-
-Thus:
-
-$$
-\delta_2(R) = 0.192
-$$
-
-> **Conceptual narrative:**  
-> The strongest story is that it was rainy at $t=1$ and stays rainy at $t=2$. That story both explains the first umbrella and makes the second umbrella very likely.
-
-### Interpretation After Two Steps
-
-- $\delta_2(S) = 0.016$  
-- $\delta_2(R) = 0.192$
-
-> **Conceptual narrative:**  
-> After seeing two umbrellas in a row, the “always rainy so far” path dominates. Rain is overwhelmingly the most plausible hidden state at $t=2$ in this model.
-
----
-
-## Numerical Example: Weather and Umbrellas
-
-### Hidden states:
-- $ s_1 = \text{Sunny} $
-- $ s_2 = \text{Rainy} $
-
-### Observations:
-- `Umbrella`  
-- `NoUmbrella`
-
-### Transition matrix
-$$
-A = 
-\begin{bmatrix}
-0.7 & 0.3 \\
-0.4 & 0.6
-\end{bmatrix}
-$$
-
-### Emission matrix
-$$
-B = 
-\begin{bmatrix}
-0.1 & 0.9 \\
-0.8 & 0.2
-\end{bmatrix}
-$$
-
-Interpretation:
-
-- When **Sunny**, umbrellas appear only 10% of the time.  
-- When **Rainy**, umbrellas appear 80% of the time.  
-- Rain persists with probability 0.6, while sun persists with probability 0.7.
-
-### Observation sequence
-
-$$
-O = (\text{Umbrella},\ \text{Umbrella},\ \text{NoUmbrella})
-$$
-
-Goal: infer the most likely weather pattern behind these umbrella sightings.
-
----
-
-## Mathematical Foundations: The Viterbi Algorithm
-
-The **Viterbi algorithm** solves:
-
-$$
-\arg\max_{q_1,\ldots,q_T} \Pr(q_1,\ldots,q_T,\ O_1,\ldots,O_T)
-$$
-
-It does so by dynamic programming:
-
-### Recurrence
-
-Define  
-$$
-\delta_t(j) = \max_{q_1,\dots,q_{t-1}}
-\Pr(q_1,\dots,q_t=s_j,\ O_1,\dots,O_t)
-$$
-
-and the backpointer  
-$$
-\psi_t(j) = \arg\max_i \ \delta_{t-1}(i)\, a_{ij}.
-$$
-
-Then:
-
-- **Initialization**
-  $$
-  \delta_1(j) = \pi_j \, b_j(O_1)
-  $$
-
-- **Recursion**
-  $$
-  \delta_t(j) = \Big( \max_i \delta_{t-1}(i)\, a_{ij} \Big) b_j(O_t)
-  $$
-
-- **Termination**
-  $$
-  q_T^* = \arg\max_j \delta_T(j)
-  $$
-
-- **Backtrace**
-  $$
-  q_t^* = \psi_{t+1}(q_{t+1}^*) \quad \text{for} \ t=T-1,\dots,1
-  $$
-
-This converts an exponential search over all paths into a polynomial-time algorithm.
-
----
-
-## Worked Viterbi Example (First Two Steps)
-
-Let us compute the first steps explicitly for intuition.
-
-### Step 1: Initialization
-
-Observation $O_1 = \text{Umbrella}$.
-
-$$
-\delta_1(\text{Sunny}) = \pi_{\text{S}}\,b_{\text{S}}(U) = 0.5 \cdot 0.1 = 0.05
-$$
-$$
-\delta_1(\text{Rainy}) = \pi_{\text{R}}\,b_{\text{R}}(U) = 0.5 \cdot 0.8 = 0.40
-$$
-
-Rain is already more plausible given an umbrella.
-
-### Step 2: Second Observation $O_2=\text{Umbrella}$
-
-For Sunny at $t=2$:
-
-$$
-\delta_2(S) = \max
-\begin{cases}
-\delta_1(S)\cdot a_{SS} = 0.05\cdot0.7 = 0.035 \\
-\delta_1(R)\cdot a_{RS} = 0.40\cdot0.4 = 0.16
-\end{cases}
-\cdot\ b_S(U)=0.1
-$$
-
-Thus  
-$$
-\delta_2(S) = 0.16\cdot0.1=0.016
-\quad(\text{backpointer} = R)
-$$
-
-For Rainy at $t=2$:
-
-$$
-\delta_2(R) = \max
-\begin{cases}
-0.05\cdot0.3 = 0.015 \\
-0.40\cdot0.6 = 0.24
-\end{cases}
-\cdot b_R(U)=0.8
-$$
-
-Thus  
-$$
-\delta_2(R) = 0.24\cdot0.8 = 0.192
-\quad(\text{backpointer}=R)
-$$
-
-Rain continues to dominate.
-
----
-
-## Python Implementation
+## Viterbi in Python
 
 ```python
 import numpy as np
@@ -874,10 +429,6 @@ obs_map = {"Umbrella": 0, "NoUmbrella": 1}
 O = ["Umbrella", "Umbrella", "NoUmbrella"]
 Oidx = [obs_map[o] for o in O]
 ```
-
----
-
-## Viterbi Function
 
 ```python
 def viterbi(A, B, pi, O):
@@ -909,75 +460,119 @@ path, delta = viterbi(A, B, pi, Oidx)
 print("Most likely state sequence indices:", path)
 ```
 
----
+**Discuss:** Find the line of code for each of the four Viterbi steps.
 
-# Summary
+**Do:** Change the observations to all `"NoUmbrella"` and predict the path before you run it.
 
-- HMMs model sequential processes with hidden structure and observable outputs.  
-- The Viterbi algorithm provides an efficient method for decoding the most likely hidden trajectory.  
-- The weather/umbrella example illustrates how HMMs combine temporal dynamics with probabilistic emissions to infer underlying causes.  
+<details><summary>Speaker notes</summary>
 
----
+The output is `[1 1 0]`, which means Rainy, Rainy, Sunny, matching our hand calculation. State index 0 is Sunny and 1 is Rainy. With no umbrellas at all, you should get all Sunny. In real code with long sequences, these products underflow, so we work in log space, which is next.
 
-# Part I — Markov Chains and MDPs
+</details>
 
-## 1. Markov Chains (Recap)
+## HMM Inference: Forward and Backward
 
-A **discrete‑time Markov chain (DTMC)** with finite state space $\mathcal{S}=\{1,\dots,S\}$ is defined by a **row‑stochastic** transition matrix $P \in \mathbb{R}^{S\times S}$ with $P_{ij}=p(X_{t+1}{=}j \mid X_t{=}i)$.
-The **$t$‑step** transition matrix is $P^t$. The **stationary distribution** $\pi$ satisfies
+Viterbi finds one best path. Two other questions come up. How likely is the whole observation sequence? What is the state at time $t$, given all the data?
+
+**Forward** (filtering): $\alpha_t(k) = p(X_{1:t}, Z_t{=}k)$ with
+
 $$
-\pi^\top = \pi^\top P, \qquad \sum_i \pi_i = 1, \ \pi_i \ge 0.
+\alpha_{t+1}(j) = \Big[ \sum_i \alpha_t(i) A_{ij} \Big] \, b_j(X_{t+1}).
 $$
 
-**Mixing** and **ergodicity** control convergence to stationarity.
+**Backward:** $\beta_t(i) = p(X_{t+1:T} \mid Z_t{=}i)$ with
 
----
+$$
+\beta_t(i) = \sum_j A_{ij} \, b_j(X_{t+1}) \, \beta_{t+1}(j).
+$$
 
-## Code Cell — Power iteration for stationarity
+**Smoothing:** $p(Z_t=k \mid X_{1:T}) \propto \alpha_t(k)\,\beta_t(k)$.
+
+**Discuss:** Forward replaces Viterbi's max with a sum. What question does each answer?
+
+<details><summary>Speaker notes</summary>
+
+Viterbi asks for the single best story, so it takes a max. Forward asks for the total probability over all stories, so it adds them. Smoothing uses the future as well as the past, so it beats filtering when you can wait for more data. Filtering is what a robot needs in real time, and smoothing is what you do afterward.
+
+</details>
+
+## Log Space and Learning
+
+Long products of small probabilities underflow to zero. Work in **log space**, and replace the sum with `logsumexp`:
+
 ```python
-P = np.array([[0.9, 0.1],[0.3, 0.7]])
-pi = np.array([0.5, 0.5])
-for _ in range(20):
-    pi = pi @ P
-print("Approx stationary:", pi/pi.sum())
+def logsumexp(arr):
+    m = np.max(arr)
+    return m + np.log(np.sum(np.exp(arr - m)))
+
+def forward_log(pi, A, logB):
+    T = logB.shape[1]; K = A.shape[0]
+    alpha = np.full((K, T), -np.inf)
+    alpha[:,0] = np.log(pi) + logB[:,0]
+    for t in range(1, T):
+        for j in range(K):
+            alpha[j,t] = logsumexp(alpha[:,t-1] + np.log(A[:,j])) + logB[j,t]
+    return alpha
+
+pi = np.array([0.6, 0.4]); A = np.array([[0.7,0.3],[0.2,0.8]])
+# Emissions for a binary observation sequence, e.g., Bernoulli params per state
+B = np.array([[0.9,0.1,0.9],[0.2,0.8,0.2]]); x = np.array([1,0,1])
+logB = np.log(B*(x) + (1-B)*(1-x))
+alpha = forward_log(pi, A, logB)
+print("log p(x):", logsumexp(alpha[:,-1]))
 ```
 
----
+To **learn** the parameters, Baum-Welch runs EM. The E-step computes $\gamma_t(k)=p(Z_t{=}k\mid X)$ and $\xi_t(i,j)$ with forward-backward. The M-step re-estimates
 
-## 2. Markov Decision Processes (MDPs)
+$$
+\hat{\pi}_k = \gamma_1(k), \quad
+\hat{A}_{ij} = \frac{\sum_{t=1}^{T-1} \xi_t(i,j)}{\sum_{t=1}^{T-1} \gamma_t(i)}.
+$$
 
-An **MDP** is a tuple $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ with discount $\gamma \in [0,1)$. For a policy $\pi(a\mid s)$, define the **value function**
+**Do:** Run the cell. Why do we subtract `m` before taking `exp`?
+
+<details><summary>Speaker notes</summary>
+
+Subtracting the maximum keeps the largest term at exp of zero, which is 1, so nothing overflows or underflows. The result is the same because we add `m` back outside the log. Baum-Welch is only a sketch today. The idea is to guess the hidden states softly using the current model, then re-estimate the model from those guesses, and repeat.
+
+</details>
+
+## Markov Decision Processes
+
+An MDP adds **actions** and **rewards** to a Markov chain: $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ with discount $\gamma \in [0,1)$.
+
+For a policy $\pi(a\mid s)$, the **value function** is
+
 $$
 V^{\pi}(s) = \mathbb{E}_{\pi} \Bigg[ \sum_{t=0}^{\infty} \gamma^t R(S_t, A_t) \;\Big|\; S_0=s \Bigg].
 $$
-The **Bellman expectation** and **optimality** equations are
-$$
-V^{\pi}(s) = \sum_a \pi(a\mid s) \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) \, V^{\pi}(s') \Big],
-$$
+
+The **Bellman optimality equation** is
+
 $$
 V^*(s) = \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V^*(s') \Big].
 $$
 
-Define $Q^\pi(s,a)$ analogously; optimal $\pi^*$ is **greedy** w.r.t. $V^*$ (or $Q^*$).
+The optimal policy is **greedy** with respect to $V^*$.
 
----
+**Discuss:** What does a small $\gamma$ say about how the agent values the future?
 
-## 3. Algorithms: Policy/Value Iteration
+<details><summary>Speaker notes</summary>
 
-**Policy Iteration**
-1. Policy evaluation: solve linear system for $V^{\pi}$ or iterate to convergence.  
-2. Policy improvement: $\pi \leftarrow \text{Greedy}(V^{\pi})$.  
-Converges in finite steps for finite MDPs.
+A small gamma makes the agent short-sighted: a reward ten steps away is worth gamma to the tenth, which is almost nothing. A gamma near 1 makes it patient. The Bellman equation says the value of a state is the best immediate reward plus the discounted value of where you land. It defines V star in terms of itself, which is why we solve it by iteration.
 
-**Value Iteration**
+</details>
+
+## Value Iteration and Policy Iteration
+
+**Value iteration** applies the Bellman update until the values settle:
+
 $$
 V_{k+1}(s) \leftarrow \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V_k(s') \Big].
 $$
-Stop when $\lVert V_{k+1}-V_k \rVert_\infty \le \epsilon (1-\gamma)/(2\gamma)$.
 
----
+**Policy iteration** alternates two steps: evaluate $V^{\pi}$ for the current policy, then improve $\pi \leftarrow \text{Greedy}(V^{\pi})$. It converges in finitely many steps for a finite MDP.
 
-## Code Cell — Value Iteration (Toy Grid)
 ```python
 S, A = 4, [0,1]  # toy; two actions
 P = {
@@ -1001,163 +596,50 @@ for _ in range(100):
 print("V* ~", V)
 ```
 
----
+**Discuss:** Only state 2, action 0 pays a reward. Predict $V^*$ for each of the four states.
 
-## 4. Optimality, Contraction, and Complexity
+**Do:** Run it and compare with your prediction.
 
-The Bellman optimality operator $T[V](s) = \max_a \{ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V(s') \}$ is a **$\gamma$‑contraction** under $\lVert\cdot\rVert_\infty$:
-$$
-\lVert T[V]-T[W]\rVert_\infty \le \gamma \lVert V-W\rVert_\infty.
-$$
-Hence value iteration converges to $V^*$ from any initial $V_0$. Complexity per sweep is $O(|\mathcal{S}|^2 |\mathcal{A}|)$ for dense $P$.
+<details><summary>Speaker notes</summary>
 
+State 2 takes action 0 and collects the reward of 1, so its value is 1. State 1 is one step away, so it is worth gamma, 0.95. State 0 is two steps away, so gamma squared, about 0.9025. State 3 is a dead end with no reward, so 0. The values shrink with distance from the reward. That discounting is exactly what gamma does.
 
----
+</details>
 
-# Part II — Hidden Markov Models (HMMs)
+## Multi‑Armed Bandits
 
-## 5. Generative Structure
+$K$ arms have unknown reward distributions. At time $t$ you choose an arm $A_t$ and see a reward $R_t \sim \nu_{A_t}$. There is no state, only the **exploration-exploitation** trade-off.
 
-An HMM has latent states $Z_t \in \{1,\dots,K\}$ and observations $X_t$ with parameters $\{\pi, A, \{\theta_k\}\}$:
-- Initial $\pi_k = p(Z_1{=}k)$,
-- Transition $A_{ij}=p(Z_{t+1}{=}j \mid Z_t{=}i)$,
-- Emission $p(X_t \mid Z_t=k; \theta_k)$.
+**Cumulative regret** measures what you lost by not always pulling the best arm:
 
-**Independence:**
-$$
-p(Z_{1:T}, X_{1:T}) = p(Z_1) \prod_{t=1}^{T-1} p(Z_{t+1}\mid Z_t) \prod_{t=1}^{T} p(X_t\mid Z_t).
-$$
-
----
-
-## 6. Inference: Forward, Backward, and Viterbi
-
-**Forward (filtering):** $\alpha_t(k) = p(X_{1:t}, Z_t{k}\!=\!k)$ with
-$$
-\alpha_{t+1}(j) = \Big[ \sum_i \alpha_t(i) A_{ij} \Big] \, b_j(X_{t+1}), \quad b_j(x)=p(x\mid Z{=}j).
-$$
-
-**Backward:** $\beta_t(i) = p(X_{t+1:T} \mid Z_t{i}\!=\!i)$ with
-$$
-\beta_t(i) = \sum_j A_{ij} \, b_j(X_{t+1}) \, \beta_{t+1}(j).
-$$
-
-**Smoothing:** $p(Z_t=k \mid X_{1:T}) \propto \alpha_t(k)\,\beta_t(k)$.
-
-**Viterbi (decoding):**
-$$
-\delta_{t+1}(j) = \max_i \big[ \delta_t(i) + \log A_{ij} \big] + \log b_j(X_{t+1}), \quad
-\psi_{t+1}(j) = \arg\max_i \big[ \delta_t(i) + \log A_{ij} \big].
-$$
-
-Use **log‑space** to avoid underflow.
-
----
-
-## 7. Learning: EM/Baum–Welch (Sketch)
-
-Maximize $\log p(X_{1:T}\mid \Theta)$ via EM:
-- **E‑step:** compute $\gamma_t(k)=p(Z_t{=}k\mid X)$ and $\xi_t(i,j)=p(Z_t{=}i,Z_{t+1}{=}j\mid X)$ using forward–backward.
-- **M‑step:** update
-$$
-\hat{\pi}_k = \gamma_1(k), \quad
-\hat{A}_{ij} = \frac{\sum_{t=1}^{T-1} \xi_t(i,j)}{\sum_{t=1}^{T-1} \gamma_t(i)}, \quad
-\hat{\theta}_k \leftarrow \arg\max_{\theta} \sum_{t=1}^T \gamma_t(k) \log p(X_t\mid \theta).
-$$
-
----
-
-## Code Cell — Log‑space Forward (Toy)
-```python
-def logsumexp(arr):
-    m = np.max(arr)
-    return m + np.log(np.sum(np.exp(arr - m)))
-
-def forward_log(pi, A, logB):
-    T = logB.shape[1]; K = A.shape[0]
-    alpha = np.full((K, T), -np.inf)
-    alpha[:,0] = np.log(pi) + logB[:,0]
-    for t in range(1, T):
-        for j in range(K):
-            alpha[j,t] = logsumexp(alpha[:,t-1] + np.log(A[:,j])) + logB[j,t]
-    return alpha
-
-pi = np.array([0.6, 0.4]); A = np.array([[0.7,0.3],[0.2,0.8]])
-# Emissions for a binary observation sequence, e.g., Bernoulli params per state
-B = np.array([[0.9,0.1,0.9],[0.2,0.8,0.2]]); x = np.array([1,0,1])
-logB = np.log(B*(x) + (1-B)*(1-x))
-alpha = forward_log(pi, A, logB)
-print("log p(x):", logsumexp(alpha[:,-1]))
-```
-
----
-
-## 8. Domain‑Specific HMMs (with Colabs)
-
-### 8.1 Robot Localization (Filtering)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Robot_Localization_Heatmaps_From_Scratch.ipynb)
-
-- Motion and observation models on grids; visualize belief $b_t(x)$.
-- Effects of sensor noise vs. motion noise on convergence.
-
-[[MC]]
-If observation reliability increases while motion is unchanged, the steady‑state belief tends to:
-- (x) Concentrate more sharply around the true state.
-- ( ) Spread out.
-- ( ) Remain unchanged.
-
-### 8.2 Speech Commands (Tiny/Fast)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Speech_Commands_Tiny_Fast.ipynb)
-
-- Discrete HMM over quantized audio features; Viterbi decoding for keywords.
-
-### 8.3 Image Recognition (From Scratch)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Image_Recognition_From_Scratch.ipynb)
-
-- HMMs for sequential pixel/patch models; emission design and scalability considerations.
-
-### 8.4 ECG Artifact Detector (From Scratch)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_ECG_Artifact_Detector_From_Scratch.ipynb)
-
-- Binary latent state (“clean vs. artifact”); thresholding vs. HMM smoothing comparison.
-
-### 8.5 Bull/Bear Market Detection (From Scratch)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Bull_Bear_Detection_From_Scratch.ipynb)
-
-- Regime switching via HMM; state persistence and heavy‑tail emissions discussion.
-
----
-
-# Part III — Multi‑Armed Bandits (MABs)
-
-## 9. Problem Setup
-
-$K$ arms with unknown reward distributions. At time $t$, choose $A_t \in \{1,\dots,K\}$, observe $R_t \sim \nu_{A_t}$.
-**Cumulative regret** versus the best fixed arm $a^*$ is
 $$
 \mathcal{R}_T = T \mu^* - \sum_{t=1}^T \mathbb{E}[R_t], \qquad \mu^* = \max_a \mu_a.
 $$
 
----
+**Discuss:** You have a favorite restaurant and a new one just opened. When do you try it?
 
-## 10. Algorithms
+<details><summary>Speaker notes</summary>
 
-### $\varepsilon$‑Greedy
-With probability $\varepsilon_t$ explore; else exploit the empirical best. Typical $\varepsilon_t = c/t$.
+That is the whole bandit problem. If you always go to your favorite you may miss a better place. If you always try new places you waste dinners. Regret counts exactly how many dinners you wasted compared with always picking the best. The goal is regret that grows slowly.
 
-### UCB1 (Hoeffding)
-Select
-$$
-a_t = \arg\max_a \Big[ \hat{\mu}_a + \sqrt{\tfrac{2\ln t}{N_a(t)}} \Big],
-$$
-achieving $O(\sum_{a:\Delta_a>0} \tfrac{\ln T}{\Delta_a})$ regret where $\Delta_a=\mu^*-\mu_a$.
+</details>
 
-### Thompson Sampling (Beta–Bernoulli)
-Sample $\theta_a \sim \text{Beta}(\alpha_a,\beta_a)$ per arm and pick $\arg\max_a \theta_a$. Performs competitively and is simple to implement.
+## Three Strategies
 
----
+- **$\varepsilon$‑greedy:** with probability $\varepsilon_t$ explore, otherwise pull the empirical best arm. A typical choice is $\varepsilon_t = c/t$.
+- **UCB1:** pull $a_t = \arg\max_a \Big[ \hat{\mu}_a + \sqrt{\tfrac{2\ln t}{N_a(t)}} \Big]$. Its regret is $O(\sum_{a:\Delta_a>0} \tfrac{\ln T}{\Delta_a})$ with gaps $\Delta_a=\mu^*-\mu_a$.
+- **Thompson sampling:** draw $\theta_a \sim \text{Beta}(\alpha_a,\beta_a)$ for each arm and pull the arm with the largest draw.
 
-## Code Cell — UCB1 (Toy Bernoulli Arms)
+**Discuss:** In UCB1, what happens to the bonus for an arm we have pulled many times?
+
+<details><summary>Speaker notes</summary>
+
+The bonus term shrinks as the pull count grows, so well-explored arms are judged on their average alone, and rarely pulled arms get the benefit of the doubt. That is optimism in the face of uncertainty. Thompson sampling gets a similar effect from randomness: an uncertain arm has a wide posterior, so it sometimes draws a high number.
+
+</details>
+
+## UCB1 in Code
+
 ```python
 rng = np.random.default_rng(0)
 mus = np.array([0.2, 0.5, 0.6])
@@ -1178,44 +660,35 @@ regret = T*mus.max() - reward_sum
 print("Estimated means:", est, "Regret:", round(regret,2))
 ```
 
----
+**Discuss:** Which arm should get the most pulls? Which should get the fewest?
 
-## 11. Project Funding Bandits — Colab Integration
+**Do:** Run it. Then change `mus` to `[0.5, 0.55, 0.6]` and compare the estimated means with the true ones.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/ProjectFunding_MultiArmedBandit_FromScratch.ipynb)
+<details><summary>Speaker notes</summary>
 
-- Compare $\varepsilon$‑greedy, UCB1, and Thompson.  
-- Plot cumulative regret and arm‑pull counts; discuss exploration budgets.
+Arm 2, with mean 0.6, should be pulled most. Arm 0 with mean 0.2 should be pulled least, but it still gets a few pulls early so we can tell it is bad. When the arms are close together, as in the second run, the estimated means stay muddled, because it takes many more pulls to tell the arms apart. Each wrong pull costs less, but there are more of them. The gap Delta is in the denominator of the regret bound for exactly this reason.
 
-[[MC]]
-UCB1 balances exploration and exploitation by:
-- (x) Adding a confidence bonus that shrinks with $N_a(t)$ and grows with $\ln t$.
-- ( ) Sampling from posterior Beta distributions.
-- ( ) Cycling arms uniformly.
+</details>
 
----
+## Putting It Together
 
-# Part IV — Synthesis and Extensions
+- An **HMM** is an MDP with hidden state and no actions. A **POMDP** adds actions and an observation model $O(o\mid s,a)$, and plans in **belief space** with $b'(s') = \eta \, O(o\mid s',a) \sum_s P(s'\mid s,a) b(s)$.
+- Bandits minimize **regret**. MDPs maximize **discounted return**. In continuing tasks you may use **average reward** instead.
 
-## 12. POMDPs: Unifying MDPs and HMMs
+**Discuss:** Is a bandit an MDP? What is its state?
 
-An HMM is an MDP with **hidden state** and **no actions**. A **POMDP** generalizes MDPs with observation model $O(o\mid s,a)$. Planning often occurs in **belief space** with $b$ as state:
-$$
-b'(s') = \eta \, O(o\mid s',a) \sum_s P(s'\mid s,a) b(s).
-$$
-Approximate methods include **point‑based value iteration** and **Monte Carlo tree search** in belief space.
+**Do:** Open the [practice deck](liascript-mdphmmbandits-practice.md). Run at least one HMM notebook and the bandit notebook, then try the exercises.
 
----
+<details><summary>Speaker notes</summary>
 
-## 13. Regret vs. Discounted Return
+A bandit is an MDP with a single state. Every pull returns you to the same situation, so all that is left is the choice of action. That is the sense in which the three models nest: bandits are the simplest, MDPs add state, and POMDPs add hidden state. Next, we will use these ideas in reinforcement learning. The practice deck has the notebooks and exercises, and you should attempt them before the assignment.
 
-Bandits optimize **regret** while MDPs optimize **discounted return**. In episodic settings, cumulative reward and regret are linked; in continuing tasks, consider **average reward** formulations.
+</details>
 
----
+## Further Reading
 
-## 14. Exercises
+These are optional. Use them after class if you want more depth.
 
-1. **Value iteration** on a grid MDP with terminal rewards; compare synchronous vs. asynchronous sweeping.  
-2. **HMM smoothing:** implement forward–backward and verify that smoothed marginals dominate filtered ones in information (entropy reduction).  
-3. **Bandit comparison:** simulate Bernoulli arms with gaps $\Delta \in \{0.05,0.1,0.2\}$; compare regret of $\varepsilon$‑decreasing, UCB1, and Thompson.  
-4. **POMDP bridge:** implement a tiny POMDP as an HMM with actions by augmenting the transition matrix per action and performing belief updates.
+- [Karpathy, Zero to Hero, Lecture 2: Building makemore, a Bigram Character-Level Model (Video)](https://www.youtube.com/watch?v=PaCmpygFfXo)
+- [Karpathy, Zero to Hero, Lecture 2 Notebook: Bigram Counts, Maximum Likelihood, and Sampling](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmakemore%2Fmakemore_part1_bigrams.ipynb)
+- [Karpathy, Zero to Hero, Lecture 6 Notebook: Dilated Causal Convolutions](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmakemore%2Fmakemore_part5_cnn1.ipynb)
