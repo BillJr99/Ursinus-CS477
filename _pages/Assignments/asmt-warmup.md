@@ -70,10 +70,10 @@ info:
       proficient: "Answered correctly (nothing is accepted then, even with a late penalty or an accommodation) on the first attempt."
     - weight: 8
       description: "On time"
-      preemerging: "Submitted 6 to 10 days after the due date."
-      beginning: "Submitted 3 to 5 days after the due date."
-      progressing: "Submitted 1 to 2 days after the due date."
-      proficient: "Submitted by the due date. (The 10% per day late penalty and the 10 day closing date in the syllabus are applied separately.)"
+      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
+      beginning: "Submitted two or more days late, before the assignment locks."
+      progressing: "Submitted up to one day late."
+      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date. (The 10% per day late penalty applies separately.)"
     - weight: 4
       description: "Documented"
       preemerging: "No name on the answers."

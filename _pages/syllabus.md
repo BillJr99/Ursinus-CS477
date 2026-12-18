@@ -15,7 +15,7 @@ info:
   ical: files/CS477.ics
   course_prerequisites: "Prerequisites: Math 111 or equivalent and CS 274 or CS 275, or permission of instructor"
   course_start_date: "2025/08/25"
-  course_end_date: "2025/12/08"
+  course_end_date: "2025/12/8"
   course_description: "This course explores principles and methods for knowledge representation, reasoning, learning, problem solving, planning, heuristic search, and natural language processing. These principles are applied to problems which require building intelligent systems in a variety of domains. This course will satisfy the College requirement for a capstone experience in the major. Prerequisite: MATH-111 or equivalent; CS-271 or 274. Offered in fall of odd years. Three hours per week. Four semester hours. (O)"   
   welcome_message: "Welcome to CS477!"
   class_meets_days:
