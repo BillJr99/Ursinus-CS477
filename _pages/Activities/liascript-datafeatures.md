@@ -9,21 +9,41 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
            https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap
 -->
 
+
 # Thinking in Data and Features: A Machine Learning Overview
 
-We now cross the bridge from *programmed* intelligence (search, logic) to *learned* intelligence. Before any algorithm, machine learning requires a way of **seeing the world as data**: examples, features, labels, and the discipline of honest evaluation. Master this vocabulary now and every model for the rest of the semester — regression, trees, SVMs, neural networks — becomes a variation on one theme.
+Until now our programs followed rules we wrote. Machine learning finds the rules from examples. Before any algorithm, we need a way to describe the world as data, and a way to check honestly whether a model learned anything.
 
----
+**By the end of today you can:**
 
-## Open Colab: Feature Weights in a Credit Score Model
+- Describe a dataset as a table of examples, features and labels
+- Name the three learning paradigms and tell regression from classification
+- Explain why we evaluate on data the model never saw
+- Spot missing values, scaling problems, leakage and unrepresentative data
+
+<details><summary>Speaker notes</summary>
+
+Every model we meet this semester, from regression to trees to neural networks, uses the same vocabulary. If you learn these words today, the next ten weeks are variations on one theme. We will also meet the two things that go wrong most often: memorizing the training data, and leaking the answer into the features.
+
+</details>
+
+## Warm-Up: Feature Weights in a Credit Score
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/CreditScoreFeatureWeightEstimator.ipynb)
 
 [Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-creditscorefeatureweightestimator-7): [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-creditscorefeatureweightestimator-7) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-creditscorefeatureweightestimator-9) <!-- code-viz link -->
 
----
+**Discuss:** A bank wants to score loan applicants. Which facts about a person would you hand to a program, and which would you keep out?
 
-## 1. Intuition First: Programs That Write Themselves
+**Do:** Open the notebook and spend ten minutes reading how it estimates weights from data. Hold on to the idea that learning means estimating weights.
+
+<details><summary>Speaker notes</summary>
+
+Do not worry about the details of the notebook yet. I want you to see that the weights are not typed in by a person. They come out of the data. We will come back to how in week 7.
+
+</details>
+
+## Programs That Write Themselves
 
 Traditional programming:
 
@@ -37,13 +57,21 @@ Machine learning flips the arrows:
 data + answers  →  [ learning ]  →  rules (a "model")
 ```
 
-Nobody can hand-write rules that recognize a cat in pixels. But given 100,000 labeled photos, an algorithm can *find* rules — as parameters — that do. The catch: the learned rules are only as good, and only as fair, as the examples they came from.
+Nobody can hand-write rules that recognize a cat in pixels. Given 100,000 labeled photos, an algorithm can find those rules as parameters. The rules are only as good, and only as fair, as the examples they came from.
 
----
+**Discuss:** Name a task where you could write the rules yourself, and one where you could not.
 
-## 2. The Data Matrix: Examples × Features
+**Do:** Write one example of each on the board.
 
-Almost every dataset this semester will be a table $X \in \mathbb{R}^{n \times d}$: $n$ **examples** (rows), $d$ **features** (columns), plus — for supervised learning — a **label** vector $y$.
+<details><summary>Speaker notes</summary>
+
+Sorting a list, I can write the rules. Recognizing a handwritten seven, I cannot, and neither can you, but you can recognize one instantly. That gap is where machine learning lives.
+
+</details>
+
+## The Data Matrix: Examples by Features
+
+Most datasets this semester are a table $X \in \mathbb{R}^{n \times d}$: $n$ **examples** (rows) and $d$ **features** (columns). Supervised learning adds a **label** vector $y$.
 
 | # | sq. ft. ($x_1$) | bedrooms ($x_2$) | age in yrs ($x_3$) | price $y$ |
 |---|---|---|---|---|
@@ -51,14 +79,19 @@ Almost every dataset this semester will be a table $X \in \mathbb{R}^{n \times d
 | 2 | 2100 | 4 | 5  | \$389,000 |
 | 3 | 950  | 2 | 45 | \$155,000 |
 
-- A **feature** is a measurable property we *choose* to expose to the learner.
-- Each example is then a **point in $d$-dimensional space** — geometry we exploit constantly (distances → k-NN and clustering; separating planes → perceptrons and SVMs; projections → PCA).
+A **feature** is a measurable property we choose to show the learner. Each example is then a point in $d$-dimensional space. Distances give us k-NN and clustering, separating planes give us perceptrons and SVMs, and projections give us PCA.
 
-**Feature choice is modeling.** "Age of house" vs. "year built" carry the same information, but "distance to nearest school" vs. "ZIP code" do not — and a ZIP code can quietly proxy for race or income. Feature engineering is where domain knowledge *and* ethical judgment enter the pipeline.
+**Discuss:** "Age of house" and "year built" carry the same information. "Distance to the nearest school" and "ZIP code" do not. What could a ZIP code quietly stand in for?
 
----
+**Do:** Pick the label and three features for predicting whether a student passes a course.
 
-## 3. The Three Learning Paradigms
+<details><summary>Speaker notes</summary>
+
+Choosing features is modeling. It is where your knowledge of the problem comes in, and also your judgment about fairness. A ZIP code can act as a proxy for race or income even if you never include either one.
+
+</details>
+
+## Three Learning Paradigms
 
 | Paradigm | Given | Learns | Course examples |
 |---|---|---|---|
@@ -66,65 +99,87 @@ Almost every dataset this semester will be a table $X \in \mathbb{R}^{n \times d
 | **Unsupervised** | features only $(x_i)$ | structure in $X$ | k-means, density estimation, PCA |
 | **Reinforcement** | states, actions, rewards | a decision **policy** | value iteration, Q-learning |
 
-Within supervised learning: predict a **number** → *regression*; predict a **category** → *classification*.
+Inside supervised learning, predicting a **number** is *regression* and predicting a **category** is *classification*.
 
----
+**Discuss:** Is predicting tomorrow's electricity demand regression or classification? What if we predict only "high" or "low"?
 
-## 4. From Features to Predictions: Two Contrasting Styles
+**Do:** Sort these into the table: grouping customers by buying habits, a robot learning to walk, predicting a house price.
 
-To preview where we are headed, here are two ways a model can consume the same features:
+<details><summary>Speaker notes</summary>
 
-1. **Weighted sums (linear models).** Score $= w_1 x_1 + w_2 x_2 + \dots + b$. Learning = choosing weights. *(Weeks 7–9: regression, perceptrons, SVMs — and stacked weighted sums make neural networks.)*
-2. **Question trees (decision trees).** "Is sq. ft. > 1500? If yes, is age < 10? ..." Learning = choosing which questions to ask, in what order. *(This Friday's module!)*
+Customers by habits is unsupervised, because nobody gave us labels. The robot is reinforcement learning, because it gets rewards. House price is supervised regression. Turning the demand number into high or low turns regression into classification.
 
-Numbered micro-example of style 1 — a toy credit score:
+</details>
+
+## Two Ways to Use Features
+
+1. **Weighted sums (linear models).** Score $= w_1 x_1 + w_2 x_2 + \dots + b$. Learning means choosing the weights. This starts in weeks 7 to 9, and stacked weighted sums become neural networks.
+2. **Question trees (decision trees).** "Is sq. ft. > 1500? If so, is age < 10?" Learning means choosing which questions to ask and in what order. This is our next module.
+
+A toy credit score with a weighted sum:
 
 1. Features: income (\$k) $x_1 = 60$, late payments last year $x_2 = 2$.
-2. Learned weights: $w_1 = 1.5$ (income helps), $w_2 = -20$ (lateness hurts), bias $b = 10$.
-3. Score $= 1.5(60) - 20(2) + 10 = 90 - 40 + 10 = 60$. *(One dot product — the same operation from the intro module.)*
-4. Decision: approve if score $> 50$ → approve. *(A threshold turns regression into classification.)*
+2. Weights: $w_1 = 1.5$ (income helps), $w_2 = -20$ (lateness hurts), bias $b = 10$.
+3. Score $= 1.5(60) - 20(2) + 10 = 90 - 40 + 10 = 60$. This is one dot product.
+4. Approve if the score is above 50, so we approve. A threshold turns a number into a decision.
 
-The Colab notebook above lets you *reverse-engineer* such weights from data — worth 10 minutes to see "learning = estimating weights" concretely.
+**Discuss:** What happens to the score if the applicant has one more late payment?
 
----
+**Do:** Change the weights so lateness hurts less, and recompute the decision.
 
-## 5. Generalization: The Only Score That Counts
+<details><summary>Speaker notes</summary>
 
-A model that memorizes its training data can score 100% — and be useless. What we care about is performance on **unseen** data: **generalization**.
+The score is the same dot product from our intro module. The threshold is what makes it a classifier. That is the whole idea of a linear model, and the rest of the semester is about learning good weights.
 
-The discipline:
+</details>
 
-1. **Split** the data — e.g., 80% training / 20% test — *before* doing anything else.
+## Generalization: The Only Score That Counts
+
+A model that memorizes its training data can score 100% and still be useless. What matters is performance on **unseen** data. We call that **generalization**.
+
+1. **Split** the data first, for example 80% train and 20% test.
 2. **Fit** the model on the training set only.
-3. **Evaluate** on the untouched test set. This number is your honest estimate.
-4. Never tune on the test set; if you must tune, carve out a **validation set** (or cross-validate — details in the Model Evaluation module, week 9).
-
-Two failure modes to name now and diagnose all semester:
+3. **Evaluate** once on the untouched test set. That number is your honest estimate.
+4. Never tune on the test set. If you need to tune, hold out a **validation set** (or cross-validate, in the Model Evaluation module).
 
 | | **Underfitting** | **Overfitting** |
 |---|---|---|
-| Model is... | too simple | too flexible |
+| Model is | too simple | too flexible |
 | Training error | high | very low |
 | Test error | high | high |
-| Fix | richer features / model | more data, regularization, pruning |
+| Fix | richer features or model | more data, regularization, pruning |
 
----
+**Discuss:** Why is training accuracy a poor guide to how a model will do next month?
 
-## 6. Data Hygiene: Where Real Projects Live and Die
+**Do:** For each column of the table, say which of training and test error you would check first.
 
-Practitioners report that most ML effort is data work, not modeling. A minimal checklist:
+<details><summary>Speaker notes</summary>
 
-1. **Missing values** — drop, impute (mean/median), or add a "was-missing" flag; each choice changes the model.
-2. **Scaling** — features on wild scales (sq. ft. in thousands vs. bedrooms in single digits) distort distance-based and gradient-based methods; standardize: $x' = (x - \mu)/\sigma$.
-3. **Categorical encoding** — one-hot encode ("red/green/blue" → three 0/1 columns); beware inventing false orderings.
-4. **Leakage** — no feature may contain information unavailable at prediction time (e.g., "was the loan repaid" hiding inside a feature). Leakage produces spectacular test scores and catastrophic deployments.
-5. **Representativeness** — a model trained on one hospital's patients, one country's faces, or one decade's prices inherits those boundaries silently.
+Think of studying for an exam by memorizing last year's answers. You score perfectly on last year's exam and learn nothing. The test set is the new exam. We will name these two failure modes all semester, so learn the table.
 
-The *Machine Learning Systems* readings for this session expand each of these into full engineering practice (data pipelines, labeling, monitoring).
+</details>
 
----
+## Data Hygiene
 
-## 7. Runnable Code: The Whole Workflow in Miniature
+Most real ML effort is data work. Check these five things:
+
+1. **Missing values.** Drop them, fill them with the mean or median, or add a "was missing" flag. Each choice changes the model.
+2. **Scaling.** Features on wildly different scales distort distance-based and gradient-based methods. Standardize with $x' = (x - \mu)/\sigma$.
+3. **Categorical encoding.** One-hot encode "red/green/blue" as three 0/1 columns, so you do not invent a false order.
+4. **Leakage.** No feature may hold information you would not have at prediction time. Leakage gives spectacular test scores and failed deployments.
+5. **Representativeness.** A model trained on one hospital, one country or one decade inherits those limits silently.
+
+**Discuss:** A feature called "loan was repaid" is in a model that predicts loan repayment. What happens in training, and what happens in deployment?
+
+**Do:** Pick two items from the list and say how you would check for each in a real dataset.
+
+<details><summary>Speaker notes</summary>
+
+The Machine Learning Systems readings for this session go deeper on pipelines, labeling and monitoring. The one to remember is leakage. If a score looks too good, suspect leakage first.
+
+</details>
+
+## Runnable Code: The Whole Workflow
 
 <!-- run: id=cs477-liascript-datafeatures-1 viz=env -->
 ```python
@@ -152,16 +207,22 @@ print("test RMSE:", round(rmse, 2), " (noise floor was 4)")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-datafeatures-1) <!-- code-viz link -->
 
-**What to look for:** the learned weights land near the true $[3, 20]$, and test RMSE approaches the noise level $\sigma = 4$ — the best any model could do. When week 7 opens with regression, you will study *why* `lstsq` finds those weights (spoiler: calculus + linear algebra).
+**Discuss:** Before you run it, what weights and test error do you expect?
 
----
+**Do:** Run it, then change the noise from 4 to 20 and rerun. What happens to the weights and the test RMSE?
 
-## Comprehension Quiz
+<details><summary>Speaker notes</summary>
+
+The learned weights land near the true values 3 and 20, and the test error approaches the noise level of 4, which is the best any model could do. Raise the noise and the weights get less exact. Why `lstsq` finds those weights is the opening question of week 7, and the answer is calculus plus linear algebra.
+
+</details>
+
+## Check Yourself
 
 [[MC]]
-A colleague reports 99.8% accuracy... measured on the same data used to fit the model. What can you conclude?
+A colleague reports 99.8% accuracy, measured on the same data used to fit the model. What can you conclude?
 - ( ) The model will generalize roughly that well.
-- (x) Very little — training-set performance cannot distinguish learning from memorization.
+- (x) Very little. Training-set performance cannot distinguish learning from memorization.
 - ( ) The model has underfit.
 - ( ) The features must have been well chosen.
 
@@ -179,8 +240,22 @@ Which scenario describes data leakage?
 - ( ) Using 5-fold cross-validation.
 - ( ) One-hot encoding a color feature.
 
----
+**Discuss:** Compare your answers with your team and settle any disagreement.
+
+<details><summary>Speaker notes</summary>
+
+If a team splits on the leakage question, ask which of the four options would be unavailable at the moment the transaction happens. That is the test for leakage.
+
+</details>
 
 ## Discussion Prompt
 
-> Suppose you are building an admissions-support model for a college. Propose five candidate features; for each, state what it measures, what it might *proxy* for, and whether you would keep it. Where does feature engineering become a values decision?
+> Suppose you are building an admissions-support model for a college. Propose five candidate features. For each, state what it measures, what it might *proxy* for, and whether you would keep it. Where does feature engineering become a values decision?
+
+**Do:** Write your five features and your keep-or-drop decisions on the board.
+
+<details><summary>Speaker notes</summary>
+
+There is no single right list. I want to hear the reasoning, especially where a feature that seems neutral stands in for something you would not use directly.
+
+</details>
