@@ -45,7 +45,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-The conclusion is only as good as the rule. Keep that in your pocket for the last two slides.
+Give the Discuss a minute of open talk. Press on where rules come from in a real system. Ask what the agent would do with a wrong rule. We will return to this on the last two slides, so jot down their ideas.
 
 </details>
 
@@ -77,7 +77,7 @@ So $\alpha$ is guaranteed by what we know. No possible world consistent with the
 
 <details><summary>Speaker notes</summary>
 
-Students often fight the false-premise row. Say it as a promise: "if it rains, the grass is wet" is only broken when it rains and the grass stays dry. The two truth tables match, which is a useful identity.
+Students often fight the false-premise row, so let them argue it. If they stay stuck, ask them to imagine breaking a promise and name the exact conditions under which the promise is broken. Then have them compare their two truth tables row by row and say what they notice.
 
 </details>
 
@@ -106,7 +106,7 @@ Exactly one world satisfies the KB, and $W$ holds there, so $KB \models W$.
 
 <details><summary>Speaker notes</summary>
 
-With $\lnot W$ no row survives, and the KB is inconsistent. That is a good moment to say that an inconsistent KB entails everything, which is why we care about consistency. About a billion rows for 30 symbols, which is why SAT solvers matter.
+Ask for the row count in the Discuss before you reveal it, and let students compute it with a calculator if they need to. For the Do, let teams work the table and say out loud what they see. Listen for them to notice that something unusual happens to the rows where the KB is true. Use that to talk about consistency.
 
 </details>
 
@@ -145,7 +145,7 @@ print("Derived knowledge base:", sorted(facts))
 
 <details><summary>Speaker notes</summary>
 
-The set of known facts only grows and is bounded by the symbols, so the loop must stop. The loop is data-driven: each pass scans every rule and fires those whose premises are all known. This is the engine inside classic expert systems.
+Ask students to explain the stopping condition in their own words before you hint at it. Prompt them with what can change from pass to pass. For the Do, watch for students who expect the unknown-premise rule to fire. Ask them to trace one pass with the pencil.
 
 </details>
 
@@ -170,7 +170,7 @@ FOL powers Prolog, semantic-web ontologies and database queries. SQL's `WHERE` c
 
 <details><summary>Speaker notes</summary>
 
-The first uses an existential with a conjunction. The second uses a universal with an implication. A common slip is to write the universal with a conjunction, which says everything in the world is in this room.
+Let teams write both sentences, then compare them across teams. Look for the connective each team chose with each quantifier. Common slips are with the universal sentence, so ask teams to read their formula back in plain English and check that it says what they mean.
 
 </details>
 
@@ -194,7 +194,7 @@ Knowledge representation did not die. Today it often shows up as logical **const
 
 <details><summary>Speaker notes</summary>
 
-A learned model can be wrong in a way nobody predicted, and a hard rule gives a guarantee. Use the insulin example to make it concrete.
+Take a few answers to the Discuss. Prompt them to think about what a model cannot promise. Ask them to suggest cases from medicine, driving or finance for the Do. Use the insulin example if they are slow to start.
 
 </details>
 
