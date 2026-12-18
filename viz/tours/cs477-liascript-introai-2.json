@@ -1,5 +1,5 @@
 {
- "code": "import numpy as np\n\n# Move 1: make arrays\nx = np.array([1.0, 2.0, 3.0])\nw = np.array([0.5, -1.0, 2.0])\n\n# Move 2: elementwise math (no loops!)\nprint(\"x * w =\", x * w)\n\n# Move 3: the dot product — the single most important operation in ML\nprint(\"x . w =\", x @ w)   # 1*0.5 + 2*(-1) + 3*2 = 4.5",
+ "code": "import numpy as np\n\n# Move 1: make arrays\nx = np.array([1.0, 2.0, 3.0])\nw = np.array([0.5, -1.0, 2.0])\n\n# Move 2: elementwise math (no loops!)\nprint(\"x * w =\", x * w)\n\n# Move 3: the dot product, the single most important operation in ML\nprint(\"x . w =\", x @ w)   # 1*0.5 + 2*(-1) + 3*2 = 4.5",
  "description": "Compare elementwise multiplication (x * w) with the dot product (x @ w) on two 3-element NumPy arrays.",
  "example": "cs477-liascript-introai-2",
  "lang": "python",
