@@ -85,7 +85,7 @@ Total probability averages $A$ over every way the world could be. We will sum ov
 
 <details><summary>Speaker notes</summary>
 
-Both routes give 11/36. If teams disagree, have them list the 36 outcomes. The complement route is usually faster, and I want them to reach for it first when "at least one" shows up.
+Let teams work in their own way first. If two teams disagree, send them back to listing the outcomes. Listen for teams that reach for the complement on their own, and ask why they chose it. The goal is to build the habit of trying the complement whenever "at least one" appears.
 
 </details>
 
@@ -115,7 +115,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-That last one is zero, and it makes a good point: evidence can rule things out completely, not just nudge them. I also want them to see the shrinking universe, because that picture is what the formula says.
+Ask for the Discuss answer before the Do. For the Do, watch for students who divide by 36 instead of by the size of the shrunken universe. Have them sketch the six remaining worlds. Then ask what kind of evidence could change the answer by more than a nudge.
 
 </details>
 
@@ -131,7 +131,7 @@ $A$ and $B$ are **independent** when $P(A \cap B) = P(A)P(B)$, which is the same
 
 <details><summary>Speaker notes</summary>
 
-Symptoms share a cause. The cause is the thing we condition on. Naive Bayes assumes the class is that cause, which is a strong assumption and we will test it later.
+Let them argue the Discuss before you say anything. Push them to name what the symptoms have in common, then connect that to what we condition on. Mention that Naive Bayes makes a strong assumption of this kind, and tell them we will test it later.
 
 </details>
 
@@ -186,7 +186,7 @@ A disease affects 1% of people. A test has $P(+\mid D) = 0.9$ and $P(+\mid \lnot
 
 <details><summary>Speaker notes</summary>
 
-The crowd of healthy people is so large that even 5% of it outnumbers the sick. Ignoring the prior is the base-rate fallacy, and it matters for medicine, security screening and any classifier applied to rare events.
+Make teams commit to a number before they see the head-count. Most will guess near 90%. Let them find the gap themselves, then ask which group of people the positive tests mostly came from. The Do should take a minute. Listen for the phrase "base rate" and use it when it comes up. This pays off in medicine, security screening and any classifier applied to rare events.
 
 </details>
 
@@ -216,7 +216,7 @@ print(f"P(D | ++) = {sens * prior2 / evidence2:.4f}")   # ~0.7657
 
 <details><summary>Speaker notes</summary>
 
-Beliefs update sequentially. That loop, run once per sensor reading, is the Bayes filter we build for localization in the next module.
+Have students write down their prediction for the `prior = 0.2` run before they execute it. Ask what they would expect a third positive test to do. Tell them this loop, run once per sensor reading, is the Bayes filter we build for localization in the next module.
 
 </details>
 
