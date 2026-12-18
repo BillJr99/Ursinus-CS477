@@ -69,7 +69,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-This is a real assumption, not a fact of nature. Real weather remembers more than yesterday. We accept the simplification because it makes the math tractable, and it is often close enough. The answer to the Do is 0.1, the top-right entry. A row that sums to 0.9 has lost 10 percent of the probability somewhere, which is not a valid distribution.
+This is a real assumption, not a fact of nature. Real weather remembers more than yesterday. We accept the simplification because it makes the math tractable, and it is often close enough. For the Do, check that students read a row for today and a column for tomorrow, and not the other way around. For the Discuss, ask where the missing probability would have gone, and what tomorrow would look like in that case.
 
 </details>
 
@@ -91,7 +91,7 @@ So $\mathbf{x}_2 = [0.50,\ 0.36,\ 0.14]$.
 
 <details><summary>Speaker notes</summary>
 
-Each entry of the new vector is "the chance I was in state i, times the chance of moving from i to here," added over all i. That is a row vector times a matrix. If you flip the matrix so columns are today, you multiply on the right instead. Both are the same idea. Watch for arithmetic slips: the sum check catches most of them.
+Have students answer the Discuss by looking at what the rows and columns of $P$ mean. Listen for answers that talk about convention only, and ask what each entry of the new vector adds up. Mention that a matrix with columns as today would multiply on the other side, so both conventions are the same idea. For the Do, watch for arithmetic slips and point out that the sum check catches most of them.
 
 </details>
 
@@ -111,7 +111,7 @@ For a general chain with states $\{1,\dots,S\}$, $P_{ij}=p(X_{t+1}{=}j \mid X_t{
 
 <details><summary>Speaker notes</summary>
 
-For a regular chain it does not change. That is the surprising part: the chain forgets where it started. The steady state is the long-run fraction of days in each weather. Next slide we find it two ways, by brute force and by eigenvectors.
+Take a show of hands on both answers, then ask for a reason from each side. Ask what "long run" would mean for a chain that never mixes. Next slide we find the steady state two ways, by brute force and by eigenvectors.
 
 </details>
 
@@ -151,7 +151,7 @@ print("Steady state:", pi)
 
 <details><summary>Speaker notes</summary>
 
-After 10 days the two are already very close, so 10 steps is nearly enough. Changing the start barely matters, which is the forgetting we just discussed. The eigenvector line divides by its sum because an eigenvector has no fixed scale, and we need probabilities that add to 1.
+Collect predictions before anyone runs the cell. After the run, compare the two printed lines and ask how many digits agree. For the changed start, ask students to say what they expected and what they saw, and tie it to the previous slide. Ask why the eigenvector line divides by its sum.
 
 </details>
 
@@ -169,7 +169,7 @@ Pages the surfer visits more often in the long run rank higher. That is a Markov
 
 <details><summary>Speaker notes</summary>
 
-A page with no links is a dead end, and the surfer is stuck there forever. A chain that gets stuck has no useful steady state. The random jump fixes this, and we will see exactly how on the next slides.
+Have students try the surfer on a small graph with one dead-end page. Ask what each row of the matrix would look like for that page. Listen for students who say the page is just unimportant, and ask what happens to the surfer's long-run share. The random jump is the fix, and we see exactly how on the next slides.
 
 </details>
 
@@ -221,7 +221,7 @@ Teleportation makes the chain **irreducible** and **aperiodic**, so it has a uni
 
 <details><summary>Speaker notes</summary>
 
-If every entry is positive, you can get from any page to any other in one step, so the chain is regular and the steady state is unique. This is the theory from two slides ago paying off. Check the entries yourself: 0.85 times 1/2 is 0.425, plus 0.05 is 0.475.
+Ask students to connect this to the definition of a regular chain from the Steady State slide. Have them check one entry of $P$ by hand, such as the one for A to B. Point out that this is the theory from earlier paying off.
 
 </details>
 
@@ -263,7 +263,7 @@ print("PageRank:", pagerank(A))
 
 <details><summary>Speaker notes</summary>
 
-The ranks come out near (0.39, 0.21, 0.40): C is first, A is a close second, and B is last. C collects all of B's vote and half of A's, and C sends everything back to A, which is why A is close behind. Lowering d means more random jumping, so every page looks more alike.
+Collect written rankings before anyone runs the code. Have students follow the links on the slide to justify their ranking, then compare with the printed ranks. Ask why two pages might end up close and what B's links contribute. For the Do, ask what the damping factor controls and why the ranks move when it changes.
 
 </details>
 
@@ -289,7 +289,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-The weather is hidden and the umbrella is observed. Notice that you only see the umbrella, but what you want is the weather. That is the whole point of an HMM: work backward from what you see to what is most plausible behind it. The product formula says the probability of a whole story is the start, times each transition, times each emission.
+Take answers from the room and ask students to justify which is hidden and which is observed. Then ask what we actually want to know and why we cannot see it. Connect to the table of parts. Read the product formula aloud as a story: the start, times each transition, times each emission.
 
 </details>
 
@@ -307,7 +307,7 @@ Among all hidden stories that could have produced our clues, which single story 
 
 <details><summary>Speaker notes</summary>
 
-Each step's best state might not connect to the next step's best state, because a transition between them could be very unlikely. So we need the best path as a whole. That is why we need the transition probabilities in the score, not just the emissions.
+Ask students to invent a small case on paper with two time steps and a very unlikely transition. Listen for answers that ignore the transitions, and ask what the score would be missing. Connect the answer to why the path must be scored as a whole.
 
 </details>
 
@@ -321,7 +321,7 @@ Dynamic programming avoids this. Do not re-solve the same subproblem. Instead, a
 
 <details><summary>Speaker notes</summary>
 
-Three to the twentieth is about 3.5 billion. Dynamic programming needs about 3 squared times 20, or 180 operations. That gap is why this algorithm exists.
+Have students use the counting formula from the slide and compare answers. Watch for people who multiply instead of raise to a power. After the brute-force count, ask them to apply the cost formula for dynamic programming and compare the two. Close with why this algorithm exists.
 
 </details>
 
@@ -344,7 +344,7 @@ $\psi_t(j)$ is the **backpointer**: if the best story ends in $s_j$, which state
 
 <details><summary>Speaker notes</summary>
 
-Think of delta as a scoreboard with one entry per state per time step. Psi is the trail of breadcrumbs we leave so we can walk the winning path backward at the end. We never need the full list of paths, only these two tables.
+Have students answer in their own words before you read anything. Listen for answers that confuse "most likely state at time 2" with "best story ending in that state." Offer the scoreboard picture for delta and the breadcrumb trail for psi. Stress that we never need the full list of paths, only these two tables.
 
 </details>
 
@@ -361,7 +361,7 @@ At $t=1$ there is no past, so we use the start probability and the first emissio
 
 <details><summary>Speaker notes</summary>
 
-Only the recursion uses the transitions. Initialization uses the start distribution, termination just picks the winner, and the backtrace just follows the pointers. If you can say what each of the four lines does in a sentence, you understand Viterbi.
+Ask students to read the four lines silently and point to the symbols that matter. Take answers and ask each person to say what the other three steps use instead. The goal is that every student can say what each line does in a sentence.
 
 </details>
 
@@ -379,7 +379,7 @@ We see $O = (U,\ U,\ \bar U)$. What was the weather?
 
 <details><summary>Speaker notes</summary>
 
-Get a guess on the board first, because the numbers should match your intuition. Two umbrellas in a row suggest rain. The third day has no umbrella, so it could be a switch to sun. Let's see what Viterbi says. Notice that umbrellas are rare when sunny, 10 percent, and common when rainy, 80 percent.
+Get a guess on the board first, because the numbers should match intuition. Have students look at the emission probabilities and say how much each observation should move their guess. Ask them to say what they would do about the third day. Then see what Viterbi says, and compare it with the guesses.
 
 </details>
 
@@ -405,7 +405,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-After two umbrellas, the rainy story dominates by a factor of twelve. For the Do: delta 3 of S is the max of 0.016 times 0.7 and 0.192 times 0.4, which is 0.0768, times 0.9, which is about 0.069. Delta 3 of R is the max of 0.016 times 0.3 and 0.192 times 0.6, which is 0.1152, times 0.2, which is about 0.023. So the best ending is Sunny, coming from Rainy, giving Rainy, Rainy, Sunny. Check the code on the next slide agrees.
+Give teams several minutes. Have them build a small table of delta and backpointers for each day. Watch for forgetting the emission factor, and for taking the max over the wrong index. When they trace back, ask them to write the path one letter per day. Ask which story is ahead after the second umbrella and by roughly how much. Check that the code on the next slide agrees.
 
 </details>
 
@@ -466,7 +466,7 @@ print("Most likely state sequence indices:", path)
 
 <details><summary>Speaker notes</summary>
 
-The output is `[1 1 0]`, which means Rainy, Rainy, Sunny, matching our hand calculation. State index 0 is Sunny and 1 is Rainy. With no umbrellas at all, you should get all Sunny. In real code with long sequences, these products underflow, so we work in log space, which is next.
+For the Discuss, have students mark each of the four steps on the code with a pen. For the Do, collect written predictions before running. After the run, check that the output agrees with the hand calculation. Remind them that state index 0 is Sunny and 1 is Rainy. In real code with long sequences, these products underflow, so we work in log space, which is next.
 
 </details>
 
@@ -492,7 +492,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Viterbi asks for the single best story, so it takes a max. Forward asks for the total probability over all stories, so it adds them. Smoothing uses the future as well as the past, so it beats filtering when you can wait for more data. Filtering is what a robot needs in real time, and smoothing is what you do afterward.
+Ask students to compare the Forward and Viterbi recursions line by line and name the one operation that differs. Have them state the question each answers in a sentence. Then ask when you would use filtering and when smoothing, and what each is allowed to see.
 
 </details>
 
@@ -533,7 +533,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Subtracting the maximum keeps the largest term at exp of zero, which is 1, so nothing overflows or underflows. The result is the same because we add `m` back outside the log. Baum-Welch is only a sketch today. The idea is to guess the hidden states softly using the current model, then re-estimate the model from those guesses, and repeat.
+Have students try `np.exp(1000)` and `np.exp(-1000)` in a scratch cell and see what comes out. Then ask them to explain the subtraction in their own words, and why the answer does not change. Baum-Welch is only a sketch today. The idea is to guess the hidden states softly using the current model, then re-estimate the model from those guesses, and repeat.
 
 </details>
 
@@ -559,7 +559,7 @@ The optimal policy is **greedy** with respect to $V^*$.
 
 <details><summary>Speaker notes</summary>
 
-A small gamma makes the agent short-sighted: a reward ten steps away is worth gamma to the tenth, which is almost nothing. A gamma near 1 makes it patient. The Bellman equation says the value of a state is the best immediate reward plus the discounted value of where you land. It defines V star in terms of itself, which is why we solve it by iteration.
+Ask students to compute the worth of a reward ten steps away for two different values of gamma and compare. Listen for "discounting" used without meaning. Then walk through the Bellman equation in words: the best immediate reward plus the discounted value of where you land. It defines V star in terms of itself, which is why we solve it by iteration.
 
 </details>
 
@@ -602,7 +602,7 @@ print("V* ~", V)
 
 <details><summary>Speaker notes</summary>
 
-State 2 takes action 0 and collects the reward of 1, so its value is 1. State 1 is one step away, so it is worth gamma, 0.95. State 0 is two steps away, so gamma squared, about 0.9025. State 3 is a dead end with no reward, so 0. The values shrink with distance from the reward. That discounting is exactly what gamma does.
+Collect written predictions for all four states before anyone runs the cell. Have students use the transition table to trace which state leads where under each action. After the run, compare predictions with the printed values and ask about any that differ. Ask what the pattern of values says about distance from the reward and the role of gamma.
 
 </details>
 
@@ -620,7 +620,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-That is the whole bandit problem. If you always go to your favorite you may miss a better place. If you always try new places you waste dinners. Regret counts exactly how many dinners you wasted compared with always picking the best. The goal is regret that grows slowly.
+Take a few real answers from the room and ask what each person's rule would be. Name the two failure modes by asking what happens if you always go to the favorite and what happens if you always try something new. Then tie regret to the formula on the slide: it counts what you lost compared with always picking the best.
 
 </details>
 
@@ -634,7 +634,7 @@ That is the whole bandit problem. If you always go to your favorite you may miss
 
 <details><summary>Speaker notes</summary>
 
-The bonus term shrinks as the pull count grows, so well-explored arms are judged on their average alone, and rarely pulled arms get the benefit of the doubt. That is optimism in the face of uncertainty. Thompson sampling gets a similar effect from randomness: an uncertain arm has a wide posterior, so it sometimes draws a high number.
+Have students find the pull count in the formula and say what happens to the bonus as it grows. Ask what that does to an arm that has rarely been pulled. Name the principle as optimism in the face of uncertainty. Then ask how Thompson sampling could get a similar effect from randomness alone.
 
 </details>
 
@@ -666,7 +666,7 @@ print("Estimated means:", est, "Regret:", round(regret,2))
 
 <details><summary>Speaker notes</summary>
 
-Arm 2, with mean 0.6, should be pulled most. Arm 0 with mean 0.2 should be pulled least, but it still gets a few pulls early so we can tell it is bad. When the arms are close together, as in the second run, the estimated means stay muddled, because it takes many more pulls to tell the arms apart. Each wrong pull costs less, but there are more of them. The gap Delta is in the denominator of the regret bound for exactly this reason.
+Collect predictions for both questions before anyone runs the code. After the first run, compare the printed means with the true ones and ask about any arm that was pulled more or less than expected. For the second run, have students describe what changed and why, in terms of the gaps between arms. Connect to the gap in the regret bound.
 
 </details>
 
@@ -681,7 +681,7 @@ Arm 2, with mean 0.6, should be pulled most. Arm 0 with mean 0.2 should be pulle
 
 <details><summary>Speaker notes</summary>
 
-A bandit is an MDP with a single state. Every pull returns you to the same situation, so all that is left is the choice of action. That is the sense in which the three models nest: bandits are the simplest, MDPs add state, and POMDPs add hidden state. Next, we will use these ideas in reinforcement learning. The practice deck has the notebooks and exercises, and you should attempt them before the assignment.
+Ask students to compare the bandit setup with the MDP definition and say which parts are missing. Take two or three answers before moving on. Then review how the three models nest, from simplest to most general. Next, we will use these ideas in reinforcement learning. The practice deck has the notebooks and exercises, and students should attempt them before the assignment.
 
 </details>
 
