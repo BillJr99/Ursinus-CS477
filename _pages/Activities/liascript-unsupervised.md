@@ -59,7 +59,7 @@ Each term is how far a point sits from its cluster's mean.
 
 <details><summary>Speaker notes</summary>
 
-With K equal to n, every point is its own cluster and WCSS is zero. That is a perfect score and a useless answer. So K is something we must choose, and we come back to that at the end.
+Have students try the extreme case on a small example before anyone answers. Ask what the objective rewards and what it cannot see. Promise to return to choosing K at the end of the lesson.
 
 </details>
 
@@ -78,7 +78,7 @@ Each iteration lowers the objective, so the algorithm converges to a **local min
 
 <details><summary>Speaker notes</summary>
 
-Start: centroids 1 and 2. Assign: point 1 goes to centroid 1, and every other point goes to centroid 2. Update: the centroids become 1 and 7.6, which is the mean of 2, 3, 10, 11 and 12. Assign again: 1 and 2 go left, and 2 and 3 are closer to 1 than to 7.6, so the left cluster is 1, 2, 3 and the right is 10, 11, 12. Update gives 2 and 11, and the next pass changes nothing. Notice it found the obvious clusters from a bad start.
+Give teams about five minutes. Have them write the assignment and the new centroids after each pass in a small table. Watch for ties and for updating centroids before all points are assigned. Check each team's table against the stopping rule: ask how they know it is time to stop. Ask whether the starting centroids were a good choice, and what they say about the first assignment step.
 
 </details>
 
@@ -116,7 +116,7 @@ D = ((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
 
 <details><summary>Speaker notes</summary>
 
-Axis 1 is the centroid axis, so we would add up distances to different centroids, which means nothing. The sum has to run over the features, axis 2, because that is what the squared Euclidean distance adds up. The loop version and the one-liner give the same answer, and the one-liner runs in optimized C.
+Have students print `.shape` of each intermediate step to find which axis is which. Listen for answers that name the shape of the output instead of its meaning. Ask what each entry of the result would represent. Mention that the loop version and the one-liner give the same answer, and the one-liner runs in optimized C.
 
 </details>
 
@@ -159,7 +159,7 @@ print(D)
 
 <details><summary>Speaker notes</summary>
 
-Row 0 is point (1, 2). To centroid A at the origin it is 1 plus 4, which is 5. To centroid B at (1, 1) it is 0 plus 1, which is 1. So B is closer, and the same holds for every row. Check that the printed matrix has shape 3 by 2, one row per point and one column per centroid.
+Have students answer the Discuss by eye on the plotted points, then check with the code. Watch for students who compare coordinates instead of distances. When they check row 0, ask them to say which number is which squared difference. Make sure they can read the printed matrix as one row per point and one column per centroid.
 
 </details>
 
@@ -187,7 +187,7 @@ labels = np.argmin(D_id, axis=1)  # identity version
 
 <details><summary>Speaker notes</summary>
 
-It matches, up to tiny rounding differences. The trick trades one big three-dimensional array for a matrix multiply, which is very fast. For our small examples either form works, so use the clearer broadcasting version until memory becomes a problem.
+Let students run it and compare before you say anything. Ask them to check shapes, and how they would compare two float arrays (`np.allclose` rather than `==`). Then discuss the trade: one big three-dimensional array against a matrix multiply. For small examples either form works, so use the clearer broadcasting version until memory becomes a problem.
 
 </details>
 
@@ -220,7 +220,7 @@ def kmeans_from_scratch(X, K, n_iters=100):
 
 <details><summary>Speaker notes</summary>
 
-An empty cluster makes the mean of an empty array, which gives not-a-number values and a warning. Real implementations reseed an empty cluster. That is one reason to prefer the library version in practice. Each iteration lowers WCSS, which is why the loop can stop once the centroids stop moving.
+Have teams annotate the code with the four steps first. Then ask them to trace what the code does when one label never appears. Real implementations handle that case, which is one reason to prefer the library version in practice. Remind them that each iteration lowers WCSS, which is why the loop can stop once the centroids stop moving.
 
 </details>
 
@@ -243,7 +243,7 @@ centers = km.cluster_centers_
 
 <details><summary>Speaker notes</summary>
 
-Scale the features first, or the feature with the biggest units will dominate the distance. The clusters may roughly line up with the wine varieties, but K-Means only groups by feature similarity. It has no idea what a variety is. Wherever it matches the labels, that tells us the features really separate the classes.
+Remind students to scale the features first. Have them compare their plots with a neighbor's before discussing. Ask what K-Means can and cannot know about the labels, and what a match or a mismatch would tell them about the features. Listen for students who treat agreement as proof that the clusters are correct.
 
 </details>
 
@@ -285,7 +285,7 @@ In scikit-learn this is the default: `KMeans(init='k-means++', n_clusters=K, ran
 
 <details><summary>Speaker notes</summary>
 
-Squaring pushes the probability even harder toward distant points, so we spread out faster. Plain distance would work, but the squared version is the one with the log K guarantee. In practice k-means++ means fewer iterations and more repeatable clusters, and it makes empty clusters unlikely.
+Have students try two points, one near and one far, and compute the probability both ways before discussing. Ask what happens to the odds of picking the far point in each case. Mention that the squared version is the one with the log K guarantee. In practice k-means++ means fewer iterations and more repeatable clusters.
 
 </details>
 
@@ -305,7 +305,7 @@ It is simple, fast and easy to interpret. It works well when classes are compact
 
 <details><summary>Speaker notes</summary>
 
-The classic failure is a ring around a blob, or two crescents. Both classes can have the same centroid, or centroids that put the boundary in the wrong place. Nearest centroid draws a straight boundary halfway between centroids, so it cannot follow curved shapes.
+Have students draw first, then swap drawings and mark where the centroids would land. Ask where the boundary would fall and what shape it must have. Collect two or three different drawings on the board. Listen for drawings that fail only because of overlap, since those do not show a limit of the method.
 
 </details>
 
@@ -330,7 +330,7 @@ k-NN is **instance-based**: it keeps every training point, so its boundaries ben
 
 <details><summary>Speaker notes</summary>
 
-If one feature is measured in thousands and another in fractions, the big one decides every distance and the small one is ignored. Scale first. Irrelevant features hurt for the same reason: they add distance that carries no signal.
+Ask students to compute the distance between two points in which one feature is in thousands and one is in fractions, and see which one decides. Listen for answers that talk about accuracy instead of distance. Then ask about irrelevant features, which hurt for a related reason.
 
 </details>
 
@@ -349,7 +349,7 @@ If one feature is measured in thousands and another in fractions, the big one de
 
 <details><summary>Speaker notes</summary>
 
-The trade-off row is boundary and speed together: k-NN bends to the data but pays at prediction time, and the centroid methods are fast but straight-edged. Pick the simplest method that fits the data, and check it on held-out data.
+Have teams fill in a choice for each row and defend one of them. Ask which two rows pull in opposite directions. Close with the habit: pick the simplest method that fits the data, and check it on held-out data.
 
 </details>
 
