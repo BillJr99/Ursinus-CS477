@@ -632,7 +632,7 @@ Let teams argue the cost question, and press for who bears each kind of error. F
 
 **Discuss:** What stayed the same between the two halves of today? What changed?
 
-**Do:** For self-paced work, open the practice deck: [Linear and Logistic Regression: Practice (after class)](liascript-regression-practice.md). It holds the derivations, longer explanations, the House Price walkthrough with a quiz, F1 and ROC detail, regularization with `C`, multiclass, and exercises.
+**Do:** For self-paced work, open the practice deck: [Linear and Logistic Regression: Practice (after class)](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression-practice.md). It holds the derivations, longer explanations, the House Price walkthrough with a quiz, F1 and ROC detail, regularization with `C`, multiclass, and exercises.
 
 <details><summary>Speaker notes</summary>
 

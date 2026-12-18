@@ -25,7 +25,7 @@ Real data has many features, and many of them repeat each other or add noise. **
 - Choose the number of components $k$
 - Say when PCA helps a classifier, and avoid data leakage when you use it
 
-After class, the notebook, the Iris classification pipeline, the metrics and the exercises are in the [practice deck](liascript-pca-practice.md).
+After class, the notebook, the Iris classification pipeline, the metrics and the exercises are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-pca-practice.md).
 
 <details><summary>Speaker notes</summary>
 
@@ -398,7 +398,7 @@ Most real problems with PCA come from skipping scaling or leaking test data. If 
 - PCA and SVD are the same thing, and Eckart-Young says truncating the SVD is the best low-rank fit.
 - Fisher separability tells you when PCA helps discrimination.
 
-**Do:** Open the [practice deck](liascript-pca-practice.md). Run the PCA notebook, then work through the Iris pipeline and the exercises.
+**Do:** Open the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-pca-practice.md). Run the PCA notebook, then work through the Iris pipeline and the exercises.
 
 <details><summary>Speaker notes</summary>
 

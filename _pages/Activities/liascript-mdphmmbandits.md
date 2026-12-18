@@ -23,7 +23,7 @@ Three models, one theme: making good decisions when the world is uncertain. We s
 - Write the Bellman equation and run value iteration
 - Compare epsilon-greedy, UCB1 and Thompson sampling on a bandit
 
-After class, the Colab notebooks, quizzes and exercises are in the [practice deck](liascript-mdphmmbandits-practice.md).
+After class, the Colab notebooks, quizzes and exercises are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 <details><summary>Speaker notes</summary>
 
@@ -677,7 +677,7 @@ Collect predictions for both questions before anyone runs the code. After the fi
 
 **Discuss:** Is a bandit an MDP? What is its state?
 
-**Do:** Open the [practice deck](liascript-mdphmmbandits-practice.md). Run at least one HMM notebook and the bandit notebook, then try the exercises.
+**Do:** Open the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md). Run at least one HMM notebook and the bandit notebook, then try the exercises.
 
 <details><summary>Speaker notes</summary>
 

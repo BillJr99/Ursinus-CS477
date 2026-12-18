@@ -662,7 +662,7 @@ Ask for a diagnosis and a remedy before you give names. For the Do, have teams r
 ## Next Steps
 
 - Do the **Linear** and **MLP** parts of the lab: the `backward` methods are the formulas on these slides.
-- After class, work through the [practice deck](liascript-neuralnets-practice.md): the full back-substitution, the regularization gradients, by-hand training examples, the Colab notebooks, and the CNN and RNN notes.
+- After class, work through the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice.md): the full back-substitution, the regularization gradients, by-hand training examples, the Colab notebooks, and the CNN and RNN notes.
 - Watch Karpathy's micrograd lecture (linked in the practice deck) alongside the one-neuron slide.
 
 **Discuss:** What is the one idea from today you could explain to a classmate who missed it?

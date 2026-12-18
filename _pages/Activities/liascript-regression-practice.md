@@ -16,7 +16,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Linear and Logistic Regression: Practice
 
-This is the self-paced companion to the [Linear and Logistic Regression](liascript-regression.md) deck. It holds the full derivations, line-by-line code explanations, the House Price walkthrough with its quiz, F1 and ROC detail, regularization with `C`, multiclass logistic regression, the sums of squares, and the exercises. Use it after class.
+This is the self-paced companion to the [Linear and Logistic Regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression.md) deck. It holds the full derivations, line-by-line code explanations, the House Price walkthrough with its quiz, F1 and ROC detail, regularization with `C`, multiclass logistic regression, the sums of squares, and the exercises. Use it after class.
 
 ---
 ## Where Gradient Descent Comes From: micrograd

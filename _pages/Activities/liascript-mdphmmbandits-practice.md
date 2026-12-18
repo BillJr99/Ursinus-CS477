@@ -13,7 +13,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Markov Decision Processes, HMMs and Bandits: Practice and Going Further
 
-This deck goes with the in-class [MDP, HMM and bandit](liascript-mdphmmbandits.md) slides. Work through it after class, at your own pace: the Colab notebooks, the quiz questions and the exercises. Attempt them before the related assignments.
+This deck goes with the in-class [MDP, HMM and bandit](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits.md) slides. Work through it after class, at your own pace: the Colab notebooks, the quiz questions and the exercises. Attempt them before the related assignments.
 
 ---
 

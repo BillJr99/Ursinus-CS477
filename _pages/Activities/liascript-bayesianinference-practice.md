@@ -15,7 +15,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Bayesian Inference: Practice and Worked Programs
 
-This is the self-paced companion to the [Bayesian Inference deck](liascript-bayesianinference.md). Work through it after class: four complete programs (coin updating, coin inference, disease testing and the chase game), each with a walkthrough, and then the exercises.
+This is the self-paced companion to the [Bayesian Inference deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference.md). Work through it after class: four complete programs (coin updating, coin inference, disease testing and the chase game), each with a walkthrough, and then the exercises.
 
 ---
 

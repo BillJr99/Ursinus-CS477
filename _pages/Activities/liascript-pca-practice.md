@@ -15,7 +15,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Principal Component Analysis: Practice and Going Further
 
-This deck goes with the in-class [PCA](liascript-pca.md) slides. Work through it after class, at your own pace: the notebook, a step-by-step SVD, the Iris classification pipeline with its metrics, and the exercises. Attempt them before the PCA assignment.
+This deck goes with the in-class [PCA](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-pca.md) slides. Work through it after class, at your own pace: the notebook, a step-by-step SVD, the Iris classification pipeline with its metrics, and the exercises. Attempt them before the PCA assignment.
 
 ---
 

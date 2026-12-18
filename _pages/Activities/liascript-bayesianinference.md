@@ -736,7 +736,7 @@ If the robot's motion model becomes noisier (higher variance), what happens to t
 
 **Discuss:** How can Naive Bayes work well in practice even when independence is violated?
 
-**Do:** Work through the [practice deck](liascript-bayesianinference-practice.md): four complete programs (two coin examples, disease testing and the full chase game) with walkthroughs, and six exercises.
+**Do:** Work through the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md): four complete programs (two coin examples, disease testing and the full chase game) with walkthroughs, and six exercises.
 
 Further reading:
 

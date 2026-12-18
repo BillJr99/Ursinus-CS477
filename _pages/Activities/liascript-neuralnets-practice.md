@@ -14,7 +14,7 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Neural Networks: Practice and Going Further
 
-This deck goes with the in-class [Neural Networks](liascript-neuralnets.md) slides. Work through it after class, at your own pace: the full backpropagation derivation, the by-hand worked examples, the regularization gradients, the Colab notebooks, and the notes on CNNs and RNNs. Attempt the by-hand examples before the neural network lab.
+This deck goes with the in-class [Neural Networks](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets.md) slides. Work through it after class, at your own pace: the full backpropagation derivation, the by-hand worked examples, the regularization gradients, the Colab notebooks, and the notes on CNNs and RNNs. Attempt the by-hand examples before the neural network lab.
 
 ## Tensors
 
