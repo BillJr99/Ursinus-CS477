@@ -15,18 +15,24 @@ link:   https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/css
 
 # Model Evaluation for Linear & Logistic Regression (scikit-learn)
 
-- **Train/Test Splits & K-Fold Cross-Validation**
-- **Overfitting vs. Generalization**
-- **Linear Regression Metrics:** RMSE and $R^2$
-- **Logistic Regression Metrics:** Precision, Recall, F1
-- **Threshold Curves:** ROC & AUC
-- **Scikit-learn Recipes** to compute each
+A model that scores well on the data it trained on may still fail on new data. Today we measure how well a model generalizes, using held-out data, cross-validation and the standard metrics, and then apply the same ideas to support vector machines.
 
----
+**By the end of today you can:**
 
-## 0. Environment & Utilities
+- Split data and use K-fold cross-validation, and say why one split is not enough
+- Recognize overfitting from a gap between training and test scores
+- Compute and explain RMSE and $R^2$ for regression
+- Read a confusion matrix, and compute precision, recall, F1 and AUC
+- Choose a decision threshold for a given cost of mistakes
+- Explain what C and gamma do in an SVM and tune them with cross-validation
 
-We will use only built-in datasets or synthetic data (no internet needed).
+<details><summary>Speaker notes</summary>
+
+Almost every project in this course ends with the question "is it any good?" Today is how you answer it honestly. The code uses only built-in or synthetic data, so nothing needs an internet connection beyond the notebook itself. Run the setup cell first, because every later cell uses it.
+
+</details>
+
+## Setup
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-1 viz=plain -->
 ```python
@@ -56,13 +62,17 @@ print('Environment ready.')
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-1) <!-- code-viz link -->
 
----
+**Do:** Run the cell. It imports everything we use and fixes the random seed.
 
-# Part I — Splits, Cross-Validation, and Overfitting
+<details><summary>Speaker notes</summary>
 
-## 1. Train/Test Split
+Nothing to predict here. The seed keeps our numbers the same on every machine, so when your answer differs from your neighbor's, the difference is real.
 
-**Goal:** estimate generalization by holding out data the model has **never** seen.
+</details>
+
+## Train/Test Split
+
+Estimate generalization by holding out data the model has **never** seen. If you evaluate on the training data, you will overestimate performance.
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-2 viz=env setup=cs477-liascript-perceptronsmodelevaluation-1 -->
 ```python
@@ -85,20 +95,19 @@ print(f'Test RMSE: {rmse:.3f}, Test R^2: {r2:.3f}')
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-2) <!-- code-viz link -->
 
-### Why split?
+**Discuss:** Why scale the data inside a `Pipeline` instead of scaling before the split?
 
-- Mimics **future, unseen** data.
-- If you evaluate on training data, you will **overestimate** performance.
+**Do:** Change `test_size` to `0.5` and rerun. Which number moves, and which barely moves?
 
----
+<details><summary>Speaker notes</summary>
 
-## 2. K-Fold Cross-Validation (CV)
+If you scale first, the scaler has seen the test data, and information leaks into training. The pipeline fits the scaler on the training rows only. This is called leakage, and it is the most common way a good-looking result turns out to be wrong. A smaller training set usually makes RMSE a little worse.
 
-**Idea:** repeat the “train on a subset, test on the rest” process **K** times to reduce variance of a single split.
+</details>
 
-- Split data into $K$ equal folds.
-- For each fold $k$: train on the other $K-1$ folds and evaluate on fold $k$.
-- Report the **mean ± std** across folds.
+## K-Fold Cross-Validation
+
+One split is noisy. Instead, split the data into $K$ folds. For each fold, train on the other $K-1$ and test on that fold. Report the mean and standard deviation.
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-3 viz=env setup=cs477-liascript-perceptronsmodelevaluation-1,cs477-liascript-perceptronsmodelevaluation-2 -->
 ```python
@@ -111,76 +120,70 @@ print('CV RMSE (5-fold):  ', f'{scores_rmse.mean():.3f} ± {scores_rmse.std():.3
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-3) <!-- code-viz link -->
 
-> **When to use StratifiedKFold?** For **classification** to preserve label proportions in each fold.
+For classification, use `StratifiedKFold` so each fold keeps the label proportions.
 
-```python
-# Example (for later, classification):
-# skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-```
+**Discuss:** What does a large standard deviation across folds tell you?
 
----
+**Do:** Try `n_splits=3` and `n_splits=10`. How do the mean and the spread change?
 
-## 3. Overfitting vs. Generalization
+<details><summary>Speaker notes</summary>
 
-**Overfitting**: model learns **noise** in training data.
+A large spread says the score depends heavily on which rows landed in the test fold, so you should not trust a single number. More folds means each model trains on more data but you run more models. Five or ten is the usual compromise.
 
-- High training performance, **low test/CV** performance.
-- Typically caused by excessive **capacity/complexity** or data leakage.
+</details>
 
-**Bias–Variance perspective**
+## Overfitting and Generalization
 
-- **High variance** models: low bias (fit training data very well) but large changes across splits.
-- **High bias** models: underfit (both training and test errors are high).
+**Overfitting:** the model learns the noise in the training data. You see high training performance and low test or CV performance. It is usually caused by too much capacity, or by leakage.
 
-**How to detect/mitigate**
-
-- Compare **train vs. test/CV** metrics.
-- Use **regularization**, fewer features, or **more data**.
-- Tune hyperparameters using **CV**, not the test set.
+- **High variance:** fits training data very well, changes a lot across splits.
+- **High bias:** underfits, so both training and test errors are high.
+- **Detect it** by comparing train and test/CV metrics.
+- **Reduce it** with regularization, fewer features or more data. Tune hyperparameters with CV, never on the test set.
 
 [![Machine Learning Fundamentals: Bias and Variance (StatQuest)](https://img.youtube.com/vi/EuBBz3bI-aA/0.jpg)](https://www.youtube.com/watch?v=EuBBz3bI-aA)
 
 *Video summary (text equivalent):* StatQuest illustrates bias (a model too rigid to capture the true pattern) and variance (a model that changes wildly across training sets) with a simple curve-fitting example, and shows why the best test-set performance lives at the sweet spot between the two.
 
----
+**Discuss:** Your training accuracy is 99% and your test accuracy is 71%. What do you suspect, and what would you try first?
 
-# Part II — Linear Regression Metrics
+**Do:** Write the three numbers you would print to diagnose a model, in the order you would print them.
 
-## 4. RMSE (Root Mean Squared Error)
+<details><summary>Speaker notes</summary>
 
-Measures average magnitude of error (same units as $y$):
+I suspect overfitting, and I would check for leakage as well. The three numbers are training score, cross-validated score and the gap between them. Only touch the held-out test set at the very end, once, after you have picked your model with CV.
+
+</details>
+
+## Regression Metrics: RMSE and $R^2$
+
+**RMSE** is the typical size of an error, in the same units as $y$:
 
 $$
 \text{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^n (\hat y_i - y_i)^2}.
 $$
 
-```python
-print('RMSE (again):', math.sqrt(mean_squared_error(y_test, y_pred)))
-```
-
----
-
-## 5. Coefficient of Determination $R^2$
-
-Fraction of variance explained (with an intercept):
+**$R^2$** is the fraction of variance explained:
 
 $$
 R^2 = 1 - \frac{\sum_i (y_i - \hat y_i)^2}{\sum_i (y_i - \bar y)^2}.
 $$
 
-Properties:
-- $R^2 \in (-\infty,1]$; $1$ is perfect, $0$ equals predicting $\bar y$, negative = worse than mean.
-- For simple linear regression with intercept, $R^2 = \mathrm{corr}(y,\hat y)^2$.
+$R^2 \le 1$. A value of 1 is perfect, 0 means no better than predicting the mean $\bar y$, and a negative value is worse than predicting the mean. For simple linear regression with an intercept, $R^2 = \mathrm{corr}(y,\hat y)^2$.
 
-```python
-print('R^2 (again):', r2_score(y_test, y_pred))
-```
+**Discuss:** A model has $R^2 = 0.9$ but an RMSE of 500 dollars on house prices. Is it good?
 
----
+**Do:** Using the output from the split slide, say in one sentence what the RMSE means for this data.
 
-# Part III — Logistic Regression Metrics
+<details><summary>Speaker notes</summary>
 
-We now switch to a **binary** classification dataset.
+R squared is unitless, so it tells you how much of the pattern you captured. RMSE tells you whether the error is acceptable for the job. For houses, 500 dollars would be wonderful, and for a coffee it would be useless. You need both.
+
+</details>
+
+## Classification: A Logistic Regression Model
+
+Now a binary problem: the breast cancer dataset, where 0 is malignant and 1 is benign.
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-4 viz=env setup=cs477-liascript-perceptronsmodelevaluation-1 -->
 ```python
@@ -202,11 +205,24 @@ print(classification_report(yc_test, y_pred, target_names=data.target_names))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-4) <!-- code-viz link -->
 
----
+**Discuss:** Accuracy looks high here. Why might accuracy alone mislead on a different dataset?
 
-## 6. Confusion Matrix
+**Do:** Find the row for each class in the report and circle its recall.
 
-Counts of True/False Positives/Negatives at a fixed threshold (default 0.5).
+<details><summary>Speaker notes</summary>
+
+If 95 percent of the cases are benign, a model that always says benign gets 95 percent accuracy and finds no cancer at all. That is why we split the report by class. Keep the report on screen for the next slides, because they explain every column in it.
+
+</details>
+
+## Confusion Matrix
+
+Counts of correct and incorrect predictions at one threshold (0.5 by default). Let the positive class be **benign** ($y=1$):
+
+- **TP:** predicted 1, true 1
+- **FP:** predicted 1, true 0
+- **TN:** predicted 0, true 0
+- **FN:** predicted 0, true 1
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-5 viz=plain setup=cs477-liascript-perceptronsmodelevaluation-1,cs477-liascript-perceptronsmodelevaluation-4 -->
 ```python
@@ -218,39 +234,42 @@ plt.show()
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-5) <!-- code-viz link -->
 
-Let the positive class be **benign** ($y=1$). Then:
+**Discuss:** Which cell is the most costly mistake for a cancer screen: FP or FN? Why?
 
-- **TP**: predicted 1 & true 1
-- **FP**: predicted 1 but true 0
-- **TN**: predicted 0 & true 0
-- **FN**: predicted 0 but true 1
+**Do:** Label the four cells of the plot with TP, FP, TN and FN.
 
----
+<details><summary>Speaker notes</summary>
 
-## 7. Precision, Recall, F1
+Here the positive class is benign, so a false negative means we called a benign case malignant, and a false positive means we called a malignant case benign. Be careful about which class you named positive, because flipping it swaps the meaning of precision and recall. State it out loud every time.
 
-- **Precision** (positive predictive value): among predicted positives, **how many are correct?**  
-  $$ \text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}. $$
+</details>
 
-- **Recall** (sensitivity, TPR): among actual positives, **how many did we find?**  
-  $$ \text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}. $$
+## Precision, Recall and F1
 
-- **F1 score** (harmonic mean): balances precision and recall  
-  $$ \text{F1} = 2 \cdot \frac{\text{Precision}\cdot \text{Recall}}{\text{Precision}+\text{Recall}}. $$
+- **Precision:** of the cases we called positive, how many were right? $\text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}$
+- **Recall** (sensitivity): of the actual positives, how many did we find? $\text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}$
+- **F1:** the harmonic mean, which balances the two. $\text{F1} = 2 \cdot \frac{\text{Precision}\cdot \text{Recall}}{\text{Precision}+\text{Recall}}$
 
 ```python
 prec, rec, f1, _ = precision_recall_fscore_support(yc_test, y_pred, average='binary')
 print(f'Precision: {prec:.3f}, Recall: {rec:.3f}, F1: {f1:.3f}')
 ```
 
-> **Imbalanced data tip:** accuracy can mislead; prefer **precision/recall/F1** and **AUC**.
+With imbalanced classes, accuracy can mislead. Prefer precision, recall, F1 and AUC.
 
----
+**Discuss:** A spam filter marks a real message as spam. Which of the two metrics did that hurt?
 
-## 8. ROC Curve & AUC
+**Do:** Compute precision and recall by hand from your confusion matrix, then check them against the code.
 
-**ROC** plots Recall (TPR) vs. FPR as you vary the threshold on $p=\Pr(y=1\mid x)$.  
-**AUC** is the area under ROC: probability that a randomly chosen positive ranks above a randomly chosen negative.
+<details><summary>Speaker notes</summary>
+
+Precision is "when I raise my hand, am I right?" and recall is "of the real cases, how many did I raise my hand for?" The spam example hurts precision, since a real message was wrongly flagged. Use the harmonic mean for F1 because it punishes a model that is great at one and terrible at the other.
+
+</details>
+
+## ROC Curve and AUC
+
+The **ROC curve** plots recall (true positive rate) against false positive rate as you vary the threshold on $p=\Pr(y=1\mid x)$. **AUC** is the area under it, and equals the probability that a randomly chosen positive ranks above a randomly chosen negative.
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-6 viz=plain setup=cs477-liascript-perceptronsmodelevaluation-1,cs477-liascript-perceptronsmodelevaluation-4 -->
 ```python
@@ -263,17 +282,19 @@ plt.show()
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-6) <!-- code-viz link -->
 
-**Why AUC?**
+AUC does not depend on one threshold, it is more robust to class imbalance than accuracy, and it measures how well the scores rank the cases.
 
-- **Threshold‑independent** summary.
-- More **robust to class imbalance** than accuracy.
-- Measures **ranking quality** of the scores.
+**Discuss:** What would the ROC curve look like for a model that guesses at random? For a perfect model?
 
----
+**Do:** Sketch both curves next to the real one, and write down their AUC values.
 
-## 9. Cross‑Validation for Classification
+<details><summary>Speaker notes</summary>
 
-Use **StratifiedKFold** to preserve label ratios.
+A random guesser lies on the diagonal, with an AUC of one half. A perfect model goes straight up the left edge and then across the top, with an AUC of 1. The real curve sits between. Think of AUC as a ranking score: it does not care where you put the threshold.
+
+</details>
+
+## Cross-Validation for Classification
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-7 viz=env setup=cs477-liascript-perceptronsmodelevaluation-1,cs477-liascript-perceptronsmodelevaluation-4 -->
 ```python
@@ -288,11 +309,19 @@ print('CV F1  (5-fold): ', f'{f1_cv.mean():.3f} ± {f1_cv.std():.3f}')
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-7) <!-- code-viz link -->
 
----
+**Discuss:** Why report AUC and F1 together here?
 
-## 10. Threshold Tuning (Precision–Recall Tradeoff)
+**Do:** Compare the spread of the two metrics. Which is steadier across folds?
 
-Shifting the decision threshold changes precision & recall.
+<details><summary>Speaker notes</summary>
+
+AUC tells you how well the scores rank. F1 tells you how well the labels turned out at one threshold. They answer different questions, so they can disagree, and the disagreement is informative.
+
+</details>
+
+## Choosing a Threshold
+
+Moving the threshold trades precision for recall.
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-8 viz=plain setup=cs477-liascript-perceptronsmodelevaluation-1,cs477-liascript-perceptronsmodelevaluation-4 -->
 ```python
@@ -315,142 +344,118 @@ plt.show()
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-8) <!-- code-viz link -->
 
-> In safety‑critical tasks (e.g., medical screening), prefer **high recall** (few false negatives) even if precision drops; in filtering spam, you may prioritize **precision**.
+In safety-critical tasks such as medical screening, prefer **high recall** (few false negatives) even if precision drops. In spam filtering, you may prefer **precision**.
 
----
+**Discuss:** Name a task where you would raise the threshold, and one where you would lower it.
 
-# Part IV — Putting It All Together
+**Do:** Find a threshold where recall is at least 0.98, and report the precision you pay for it.
 
-## 11. Checklist: Linear vs Logistic Evaluation
+<details><summary>Speaker notes</summary>
 
-| Task | Typical Metric(s) | scikit‑learn function(s) |
+There is no single best threshold. It depends on what each kind of mistake costs, and that is a decision for people, not for the model. The code only prints the first five thresholds, so print more rows to find the one you want.
+
+</details>
+
+## Pitfalls Checklist
+
+| Task | Typical metric | scikit-learn |
 |---|---|---|
-| **Linear regression** | RMSE, $R^2$ | `mean_squared_error`, `r2_score` |
-| **Binary classification** | Precision, Recall, F1 | `precision_recall_fscore_support`, `classification_report` |
-| **Ranking/threshold‑free** | ROC AUC | `roc_curve`, `auc`, `RocCurveDisplay` |
-| **Model selection** | CV mean ± std | `KFold`, `StratifiedKFold`, `cross_val_score` |
-| **Diagnostics** | Confusion matrix | `confusion_matrix`, `ConfusionMatrixDisplay` |
+| Linear regression | RMSE, $R^2$ | `mean_squared_error`, `r2_score` |
+| Binary classification | Precision, recall, F1 | `precision_recall_fscore_support`, `classification_report` |
+| Threshold-free ranking | ROC AUC | `roc_curve`, `auc`, `RocCurveDisplay` |
+| Model selection | CV mean and std | `KFold`, `StratifiedKFold`, `cross_val_score` |
+| Diagnostics | Confusion matrix | `confusion_matrix`, `ConfusionMatrixDisplay` |
 
----
+- **Leakage:** fit scalers and transformers on training data only (use `Pipeline`).
+- **One split is noisy:** prefer K-fold CV for model selection.
+- **Imbalance:** do not rely on accuracy. Use AUC, F1 or `class_weight='balanced'`.
+- **Final test:** choose hyperparameters with CV, then evaluate **once** on the held-out test set.
 
-## 12. Common Pitfalls & Best Practices
+**Do:** Pick two of these and write a one-line example of each mistake in a project you have done.
 
-- **Leakage:** fit scalers/transformers **only on training** data (use `Pipeline`).
-- **One split is noisy:** prefer **K‑fold CV** for model selection.
-- **Imbalanced classes:** do not rely on accuracy; use **AUC**, **F1**, class weights (`class_weight='balanced'`).
-- **Overfitting symptoms:** training ≫ test; fix with **regularization**, simpler models, or more data.
-- **Final test:** after selecting hyperparameters via CV, evaluate **once** on the held‑out test set.
+<details><summary>Speaker notes</summary>
 
----
+If you remember one line from today, make it the last one. The test set is a single-use measurement. Once you tune against it, it stops telling you the truth.
 
-## 13. Exercises
+</details>
 
-1. **Vary CV folds:** Compare 3‑, 5‑, and 10‑fold CV for $R^2$ and AUC.
-2. **Imbalance stress test:** Drop 60% of benign samples and compare accuracy vs AUC vs F1.
-3. **Threshold policy:** Pick a threshold that achieves Recall ≥ 0.98, report resulting Precision and F1.
-4. **Polynomial features:** Add `PolynomialFeatures` to the regression pipeline and compare CV RMSE vs $R^2$ as degree grows (watch for overfitting).
-5. **Regularization sweep:** For logistic regression, vary `C` over `np.logspace(-3, 2, 10)` and plot AUC vs `C`.
+## Support Vector Machines: The Idea
 
----
+An SVM learns a **max-margin** boundary. With labels $y_i \in \{-1, +1\}$ the classifier is $\mathrm{sign}(\mathbf{w}^\top \mathbf{x} + b)$, the same decision rule as logistic regression. What differs is the training objective.
 
-## Appendix: Minimal APIs (Copy/Paste)
+- Logistic regression fits all points, so far-away points can still pull the line.
+- An SVM chooses the line using only the points nearest the boundary (the **support vectors**) and makes the margin as wide as possible.
+- Logistic loss decays smoothly and never reaches zero. **Hinge loss** is exactly zero beyond the margin, which is why distant points cannot move an SVM.
 
-```python
-# Split
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y)
-
-# CV
-from sklearn.model_selection import KFold, StratifiedKFold, cross_val_score
-kf  = KFold(n_splits=5, shuffle=True, random_state=42)
-skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-scores = cross_val_score(model, X, y, cv=kf, scoring='r2')  # or 'roc_auc', 'f1', ...
-
-# Linear metrics
-rmse = math.sqrt(mean_squared_error(y_test, y_pred))
-r2   = r2_score(y_test, y_pred)
-
-# Classification metrics
-prec, rec, f1, _ = precision_recall_fscore_support(y_test, y_pred, average='binary')
-
-# ROC/AUC
-fpr, tpr, _ = roc_curve(y_test, y_prob)
-roc_auc = auc(fpr, tpr)
-```
-
-# Support Vector Machines (SVM)
-
-## Open Colab: SVM From Scratch (Linear & Kernel)
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/SVM_From_Scratch_Linear_and_Kernel.ipynb)
-
-[Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-1) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-3) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-4) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-12) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-13) [cell 14](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-14) <!-- code-viz link -->
-
----
-
-## Warm-Up Demo: Logistic Regression as the SVM's Baseline
+Warm-up: rerun [the linear and logistic regression demo](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/linear_logistic_regression_demo.ipynb) and add noise to its data. Predict which model's boundary moves more.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/linear_logistic_regression_demo.ipynb)
 
-Before studying max-margin classifiers, re-run the linear/logistic regression demo notebook with SVM questions in mind:
+**Discuss:** On cleanly separated data, would you expect the two boundaries to differ? On noisy, overlapping data?
 
-- **Logistic-regression cells:** the fitted boundary is a straight line — but *which* straight line? Logistic regression places it to maximize the likelihood of *all* points, so it can be swayed by points far from the boundary.
-- **Boundary plots:** the SVM below chooses its line using **only the points nearest the boundary** (the support vectors) and pushes the margin as wide as possible. On well-separated data the two lines nearly coincide; on noisy, overlapping data they diverge — add noise in the demo's data cell and predict which model moves more.
-- **Loss connection:** logistic regression's log-loss decays smoothly and never quite reaches zero, while the SVM's **hinge loss** (Section 2 below) is exactly zero beyond the margin — this is *why* distant points cannot influence an SVM.
+**Do:** Draw two classes of points and a boundary. Circle the points that an SVM would use.
 
-**What to look for:** both models predict with $\mathrm{sign}(\mathbf{w}^\top \mathbf{x} + b)$. Everything that differs — margins, support vectors, kernels — comes from the *training objective*, not the decision rule.
+<details><summary>Speaker notes</summary>
 
----
+On clean data the two lines nearly coincide. On noisy, overlapping data they diverge, because logistic regression listens to every point and the SVM listens only to the ones near the line. Everything new about SVMs, meaning margins, support vectors and kernels, comes from the objective and not from the decision rule.
 
-## 1. Intuition & Goal
+</details>
 
-Support Vector Machines learn a **max-margin** decision boundary. For a binary task with labels $y_i \in \{-1, +1\}$ and feature vectors $\mathbf{x}_i$:
+## Hard and Soft Margins
 
-- The **linear** decision function is $f(\mathbf{x}) = \mathbf{w}^\top \mathbf{x} + b$ and the classifier is $\mathrm{sign}(f(\mathbf{x}))$.
-- The goal is to maximize the **geometric margin** subject to correct classification (hard-margin) or limited violations (soft-margin).
+**Hard margin** (separable data):
 
----
-
-## 2. Linear SVM: Hard-Margin and Soft-Margin
-
-**Hard-margin (separable):**
 $$
 \min_{\mathbf{w}, b} \ \frac{1}{2}\lVert \mathbf{w} \rVert^2
 \quad \text{s.t.} \quad y_i\,(\mathbf{w}^\top \mathbf{x}_i + b) \ge 1 \ \forall i.
 $$
 
-**Soft-margin (with slack $\xi_i \ge 0$ and penalty $C>0$):**
+**Soft margin**, with slack $\xi_i \ge 0$ and penalty $C>0$:
+
 $$
 \min_{\mathbf{w}, b, \{\xi_i\}} \ \frac{1}{2}\lVert \mathbf{w} \rVert^2 + C \sum_{i=1}^n \xi_i
 \quad \text{s.t.} \quad y_i\,(\mathbf{w}^\top \mathbf{x}_i + b) \ge 1 - \xi_i.
 $$
 
-Equivalent **regularized hinge-loss** form:
+Equivalently, minimize the regularized hinge loss:
+
 $$
 \min_{\mathbf{w}, b}\ \frac{1}{2}\lVert \mathbf{w} \rVert^2 + C\sum_{i=1}^n \max\!\big(0,\,1 - y_i(\mathbf{w}^\top \mathbf{x}_i + b)\big).
 $$
 
-- $C \uparrow$ $\Rightarrow$ **less** regularization (fit training errors more aggressively).
-- $C \downarrow$ $\Rightarrow$ **more** regularization (wider margin, tolerate more violations).
+- Larger $C$: less regularization, so the model fits training errors more aggressively.
+- Smaller $C$: more regularization, so a wider margin that tolerates more violations.
 
----
+**Discuss:** What does the hinge loss charge a point that is correctly classified and beyond the margin?
 
-## 3. Kernel SVM & Dual Formulation
+**Do:** Predict whether a very large $C$ moves a model toward overfitting or underfitting.
 
-The dual problem depends on inner products $\mathbf{x}_i^\top \mathbf{x}_j$. Replacing them with a **kernel** $K(\mathbf{x}_i,\mathbf{x}_j)$ maps implicitly to a high-dimensional feature space:
+<details><summary>Speaker notes</summary>
 
-- **RBF (Gaussian) kernel:** $K(\mathbf{x},\mathbf{x}') = \exp(-\gamma \lVert \mathbf{x} - \mathbf{x}' \rVert^2)$  
-  - $\gamma \uparrow$ $\Rightarrow$ narrower kernels (more complex boundaries).  
-  - $\gamma \downarrow$ $\Rightarrow$ smoother boundaries.
+A point beyond the margin on the correct side costs nothing, which is the whole story behind support vectors. A very large C punishes every violation heavily, so the model contorts to fit the training data and overfits. A very small C lets many points violate the margin, and it can underfit.
 
-- **Polynomial kernel:** $K(\mathbf{x},\mathbf{x}') = (\mathbf{x}^\top \mathbf{x}' + c)^d$
+</details>
 
-Support vectors are the training points with non-zero dual weights; they define the decision boundary.
+## Kernels
 
----
+The dual form of the SVM uses only inner products $\mathbf{x}_i^\top \mathbf{x}_j$. Swap them for a **kernel** $K(\mathbf{x}_i,\mathbf{x}_j)$ and the SVM works in a high-dimensional feature space without ever building it.
 
-## 4. scikit-learn Demo (Linear vs. RBF) — Classification Metrics
+- **RBF (Gaussian):** $K(\mathbf{x},\mathbf{x}') = \exp(-\gamma \lVert \mathbf{x} - \mathbf{x}' \rVert^2)$. Larger $\gamma$ gives narrower kernels and more complex boundaries. Smaller $\gamma$ gives smoother ones.
+- **Polynomial:** $K(\mathbf{x},\mathbf{x}') = (\mathbf{x}^\top \mathbf{x}' + c)^d$.
 
-We will compare **linear** and **RBF** SVMs on a non-linear toy dataset and report evaluation metrics consistent with earlier sections.
+Support vectors are the training points with nonzero dual weights, and they define the boundary.
+
+**Discuss:** Why can a linear SVM not separate two concentric circles, and what must a kernel do?
+
+**Do:** Predict which of linear and RBF will score a higher AUC on the circles data in the next cell.
+
+<details><summary>Speaker notes</summary>
+
+Concentric circles cannot be split by a line in two dimensions. The RBF kernel, in effect, adds distance from the center as a new direction, and then a flat boundary in that bigger space looks like a circle in ours. We never compute that space, which is the kernel trick.
+
+</details>
+
+## Linear vs. RBF in scikit-learn
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-9 viz=plain -->
 ```python
@@ -502,15 +507,21 @@ print("AUC:", auc(fpr, tpr))
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-9) <!-- code-viz link -->
 
-**Notes**
-- Always **scale features** for SVMs.  
-- For ROC/AUC with SVMs, use `probability=True` (Platt scaling) or `decision_function` scores.
+Always **scale features** for SVMs. For ROC and AUC, use `probability=True` (Platt scaling) or the `decision_function` scores.
 
----
+**Discuss:** Compare the two reports. Where does the linear model go wrong?
 
-## 5. From Scratch: Linear SVM via Hinge-Loss SGD (Didactic)
+**Do:** Open the Colab for SVM from scratch and look at the margin plot: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/SVM_From_Scratch_Linear_and_Kernel.ipynb) [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-1) [cell 3](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-3) [cell 4](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-4) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-9) [cell 10](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-10) [cell 11](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-11) [cell 12](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-12) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-13) [cell 14](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-svm-from-scratch-linear-and-kernel-14) <!-- code-viz link -->
 
-The following illustrates a **didactic** (not production-grade) linear SVM using subgradient updates on the hinge loss.
+<details><summary>Speaker notes</summary>
+
+The linear model should struggle, since no straight line separates the circles. Look at its recall and precision for each class, not only the overall accuracy. Scaling matters because the RBF kernel uses distances, so a feature measured in thousands would drown out a feature measured in tenths.
+
+</details>
+
+## From Scratch: Hinge-Loss SGD
+
+A didactic linear SVM using subgradient steps on the hinge loss. It is not production quality.
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-10 viz=env -->
 ```python
@@ -544,11 +555,17 @@ print("w:", w, "b:", b)
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-10) <!-- code-viz link -->
 
----
+**Discuss:** In the loop, what happens to a point with margin at least 1? Which line of the code shows it?
 
-## 6. Hyperparameter Tuning (C, $\gamma$) with Cross-Validation
+**Do:** Check that the printed `w` points from the negative cluster toward the positive one.
 
-Use **StratifiedKFold** and grid search to optimize generalization performance.
+<details><summary>Speaker notes</summary>
+
+When the margin is at least 1, the only update shrinks w, which is the regularization term. Only violators pull w toward themselves. That is the hinge loss written as code. For this separable toy set, w should have two positive entries, since both clusters lie along the diagonal.
+
+</details>
+
+## Tuning C and gamma
 
 <!-- run: id=cs477-liascript-perceptronsmodelevaluation-11 viz=env setup=cs477-liascript-perceptronsmodelevaluation-9,cs477-liascript-perceptronsmodelevaluation-10 -->
 ```python
@@ -572,25 +589,34 @@ print("Best params:", grid.best_params_)
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-perceptronsmodelevaluation-11) <!-- code-viz link -->
 
-**Interpretation**
-- $C$ controls the **margin–violation trade-off** (regularization strength).
-- $\gamma$ controls **kernel width**; too large can overfit (wiggly boundary), too small can underfit (overly smooth).
+- $C$ sets the margin-violation trade-off (regularization strength).
+- $\gamma$ sets the kernel width. Too large overfits with a wiggly boundary, and too small underfits with an overly smooth one.
 
----
+Use the same metrics as for logistic regression: precision, recall, F1 and AUC. For imbalanced data, prefer AUC and precision-recall curves over accuracy. Calibrate scores if you need probabilities for a downstream threshold.
 
-## 7. Connecting Back to Model Evaluation
+**Discuss:** Why do we pick C and gamma by cross-validation instead of by the test score?
 
-- Use the **same metrics** as logistic regression: precision, recall, F1, ROC AUC.  
-- For imbalanced data, prefer **AUC** and **PR curves** over accuracy.  
-- **Calibrate** scores if probability estimates are needed for downstream decision thresholds.
+**Do:** Read off the best parameters and say which corner of the grid they sit in. If they sit on an edge, what should you try next?
 
----
+<details><summary>Speaker notes</summary>
 
-## 8. Exercises
+If the best value sits on the edge of your grid, the true best may be outside it, so widen the grid and rerun. Choosing by test score would leak the test set into the model choice, which is the single-use rule again.
 
-1. Re-run the RBF SVM with $C \in \{0.1, 1, 10\}$ and $\gamma \in \{\text{"scale"}, 0.1, 0.01\}$; report ROC AUC via 5-fold CV.  
-2. Plot decision boundaries for linear vs. RBF SVM on `make_circles` and discuss **bias–variance** behavior.  
-3. Replace `make_circles` with `sklearn.datasets.load_breast_cancer` and compare logistic regression vs. RBF SVM AUC.  
-4. Extend the from-scratch SGD to include an **$L_1$ penalty** and examine sparsity in $\mathbf{w}$.
+</details>
 
----
+## Practice
+
+1. Compare 3-, 5- and 10-fold CV for $R^2$ and AUC.
+2. Drop 60% of the benign samples and compare accuracy, AUC and F1.
+3. Pick a threshold that achieves recall at least 0.98, and report the precision and F1 it gives.
+4. Add `PolynomialFeatures` to the regression pipeline and compare CV RMSE and $R^2$ as the degree grows. Watch for overfitting.
+5. For logistic regression, vary `C` over `np.logspace(-3, 2, 10)` and plot AUC against `C`.
+6. Plot the decision boundaries of linear and RBF SVMs on `make_circles`, and discuss bias and variance.
+7. Replace `make_circles` with `load_breast_cancer` and compare logistic regression and an RBF SVM by AUC.
+8. Add an $L_1$ penalty to the from-scratch SGD and look at the sparsity of $\mathbf{w}$.
+
+<details><summary>Speaker notes</summary>
+
+If you only do two, do number 2 and number 3. They show you why accuracy alone is not enough, and why a threshold is a decision about costs.
+
+</details>
