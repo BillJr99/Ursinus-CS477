@@ -94,7 +94,7 @@ Each step costs one evaluation per neighbor. The loop stops when no neighbor is 
 
 <details><summary>Speaker notes</summary>
 
-Foggy mountain is the right picture. You always step uphill, and you stop when every direction is down. That could be the summit, or it could be a small bump on the way to the real summit. Three hazards to draw: a local maximum, a plateau where all neighbors are equal, and a ridge where you must go sideways before you can go up.
+Give teams a minute to sketch before anyone speaks. Listen for whether they name more than one kind of stuck spot, and ask them to say what the climber sees at that spot. Draw two or three of the sketches on the board and let the class compare them. Do not name the hazards yourself until teams have offered theirs.
 
 </details>
 
@@ -132,7 +132,7 @@ print("Local optimum:", sol, "value:", f_int(sol))
 
 <details><summary>Speaker notes</summary>
 
-From 0 the climber walks up: at x equals 5 the bonus makes it a little higher, but 6 and 7 are still higher, so it keeps going and ends at 7. The bonus is too small to trap it. Try making the bump bigger and see what changes. A small bump is a local maximum only if it is bigger than the dip around it.
+Have teams commit to a prediction in writing before they run anything. After the run, ask each team to explain the result in terms of the numbers around the bonus, not just report it. Then have them predict from 13 and check. If a team wants to try a bigger bonus, encourage it. Listen for students who treat any bump as a trap.
 
 </details>
 
@@ -151,7 +151,7 @@ Plain hill climbing is not complete and not optimal. It uses constant extra spac
 
 <details><summary>Speaker notes</summary>
 
-Random restart is the simplest fix and often the best one, because it does not need you to understand the landscape. Annealing is the more principled idea: early on it explores, later it settles down. We meet it again in the optimization module.
+Let teams argue for their choices before you comment. Accept any remedy that comes with a reason tied to the shape of the landscape. Push back on answers that give no reason. Tell them annealing returns in the optimization module, so they need only a first impression today.
 
 </details>
 
@@ -191,7 +191,7 @@ print("RR-HC best:", best, "value:", f_int(best))
 
 <details><summary>Speaker notes</summary>
 
-On this easy landscape every restart succeeds, so you may not see a difference. That is useful to say out loud: restarts only help when there are several peaks. On a rugged landscape the formula one minus one minus p to the r tells you how many restarts you need.
+Ask teams to run each setting several times and write down what they see before they interpret it. Circulate and ask what they would need to change in the landscape to see a difference. Allow about five minutes. Some teams will report no change; ask them to say why before you tell them anything.
 
 </details>
 
@@ -211,7 +211,7 @@ with positive weights $\alpha, \beta, \gamma$. We maximize $h$, so closer food, 
 
 <details><summary>Speaker notes</summary>
 
-A classic trap: food is just past a ghost. The score says "ghost far away is good, food close is good," and those pull in opposite directions. The weights decide who wins. This is the first time you see that choosing the score is the real design work.
+Ask for concrete positions drawn on the board, with Pacman, ghost and food marked. Listen for students who reason about both terms of the score at once. If teams stall, ask what each term wants Pacman to do at that spot. Weight choices should come with a stated reason.
 
 </details>
 
@@ -228,7 +228,7 @@ Which variant is most likely to cross a broad plateau without evaluating every n
 
 <details><summary>Speaker notes</summary>
 
-The answer is first-choice. It samples neighbors and takes the first improvement, so it spends less on evaluation per step. A pure random walk crosses a plateau too, but it also wanders downhill, so it is not a good optimizer.
+Make teams write their reason before they look at the options again. Collect a few reasons aloud and ask the class to challenge them. Listen for reasons about evaluation cost per step, and for students who confuse crossing a plateau with optimizing well. Ask about any option a team ruled out and why.
 
 </details>
 
@@ -254,7 +254,7 @@ We assume both players play perfectly. On a tree with branching factor $b$ and d
 
 <details><summary>Speaker notes</summary>
 
-The value at the root is the best score MAX can guarantee against an opponent who plays perfectly. If MIN plays worse, MAX can do better, but never worse. That guarantee is why we assume the worst.
+Give students a minute to write their sentence, then read two or three aloud. Listen for answers that mention the opponent's behavior and for those that treat the root value as a prediction. Ask what changes if MIN plays badly. Keep the discussion on the guarantee, not on the arithmetic.
 
 </details>
 
@@ -278,7 +278,7 @@ We rarely reach the end of a game, so at the depth limit we call an **evaluation
 
 <details><summary>Speaker notes</summary>
 
-A biased evaluation makes MAX overconfident, so it walks into positions that look good and are not. Search depth and evaluation quality trade off: a deeper search can rescue a mediocre evaluation, and a great evaluation can save depth.
+Have teams discuss before you take answers. Listen for students who connect a biased evaluation to the moves MAX chooses. For the Do, ask a few teams to read their three features and defend the cheapest one. Come back to the trade between search depth and evaluation quality once they have said what they think.
 
 </details>
 
@@ -313,7 +313,7 @@ Pruning never changes the root's value, because a pruned branch cannot affect it
 
 <details><summary>Speaker notes</summary>
 
-Think of MAX at the root who already has a move worth 3. Anything MIN could do below another move that gives MAX 2 or less is irrelevant, because MAX will just take the 3. We stop looking the moment we see that. If we look at the best moves first, we find good bounds early and prune more.
+Ask a pair to act out the search on a tiny tree at the board before the class discusses. Have teams write both cutoff conditions in their own words and compare. Common mistake: swapping which bound goes with which player. Tie the discussion to the order they would examine moves, not to the code.
 
 </details>
 
@@ -390,7 +390,7 @@ print("AlphaBeta:", alphabeta(tree, depth=2, eval_fn=eval_leaf, max_turn=True))
 
 <details><summary>Speaker notes</summary>
 
-With 14 first, beta becomes 14, which is not below alpha of 3, so no cutoff yet. Then 2 arrives, beta drops to 2, and we are done anyway because there are no more leaves. So this ordering prunes nothing. The answer is the same either way, and only the work changes. That is the whole point of alpha-beta.
+Have teams predict before they run and write the prediction down. Then compare prune counts for both leaf orders. Listen for students who confuse the value changing with the work changing. Make sure each team can state what stays the same across orderings and what does not.
 
 </details>
 
@@ -407,7 +407,7 @@ With 14 first, beta becomes 14, which is not below alpha of 3, so no cutoff yet.
 
 <details><summary>Speaker notes</summary>
 
-Most of the nodes are at the deepest level, so redoing the shallow levels adds little. And the shallow results give a good first guess for ordering, which makes pruning better. That is why chess programs use iterative deepening even when they know the target depth.
+Give teams a minute with the hint about where nodes sit in a tree. Listen for answers that count nodes per level. For the Do, ask a few teams to describe their situation and say which technique they chose. Ask a follow-up about how the technique changes what is searched.
 
 </details>
 
@@ -461,7 +461,7 @@ Check for four in a row first and return $\pm\infty$ at a win or loss. Other ord
 
 <details><summary>Speaker notes</summary>
 
-Center-first works for two reasons. The center column sits on more possible fours, so good moves tend to be there, and good moves first means more cutoffs. When you report your counts, also compute the effective branching factor, the nth root of the node count for depth n. You should see it fall with good ordering.
+Circulate while teams run the counts. Check they use the same depth for both orderings. Ask teams to report speedups before you discuss why. Introduce the effective branching factor only if teams finish early. Common mistake: comparing runs at different depths.
 
 </details>
 
@@ -478,7 +478,7 @@ Which technique mainly **improves move ordering** for deeper alpha-beta searches
 
 <details><summary>Speaker notes</summary>
 
-Iterative deepening gives you the best line from the previous pass, which you try first in the next pass. Hill climbing fits a one-player problem where local improvements make sense and evaluations are cheap. Minimax fits turn-taking with an opponent and a clear end utility. Alpha-beta, ordering and quiescence let you search deeper.
+Let teams commit to an answer before you discuss it. For the Do, collect a few written reasons and ask the class to challenge them. Listen for reasons that name the problem's structure: one player or two, local improvement or an opponent. Keep this short, since it is the last slide.
 
 </details>
 
