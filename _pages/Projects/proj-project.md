@@ -138,7 +138,7 @@ info:
       progressing: "Cites specific numbers or plots from your run and explains the cause."
       proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
     - weight: 7
-      description: "10 minute presentation for a mixed technical and non-technical audience"
+      description: "10 minute presentation for a mixed technical and non-technical audience. If you present virtually, your overall project grade cannot exceed a B. If you do not present, it cannot exceed a C."
       preemerging: "No presentation, or it covers at most one of: the problem, your method, your results, and how you explain them."
       beginning: "It covers some of the four, but a non-technical listener could not follow it, or it runs well past 10 minutes."
       progressing: "It covers all four in about 10 minutes, but one part is unclear to a non-technical listener or has no plot, table or number from your run."
