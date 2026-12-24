@@ -84,10 +84,12 @@ jobs:
     permissions:
       contents: write
       actions: write
-    # Pin the commit that can run examples together. publish 0 keeps the live
-    # code-viz-build branch. Courses on @main stay one example at a time.
-    uses: BillJr99/Ursinus-Boilerplate-Code/.github/workflows/code-viz.yml@77b72b895760e10989ff8fac7d17000ed7f86822
+    # Pin the commit that can run examples together and can fetch that commit.
+    # 77b72b8 is not on the default branch, so a plain clone cannot check it out.
+    # publish 0 keeps the live code-viz-build branch. Courses on @main stay
+    # one example at a time.
+    uses: BillJr99/Ursinus-Boilerplate-Code/.github/workflows/code-viz.yml@2636ae2d885cf89724a44d9ac8691ecd3af064b5
     with:
       jobs: "4"
-      tool_sha: "77b72b895760e10989ff8fac7d17000ed7f86822"
+      tool_sha: "2636ae2d885cf89724a44d9ac8691ecd3af064b5"
       publish: "0"
