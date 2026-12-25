@@ -206,6 +206,7 @@ B = np.array([[0.9, 0.1],   # Sunny → NoUmbrella/Umbrella
 pi = np.array([0.6, 0.4])
 ```
 
+{:start="2"}
 2. Simulate 100 days, and plot the hidden and observed sequences.
 
 ```python

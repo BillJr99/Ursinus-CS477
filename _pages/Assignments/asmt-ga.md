@@ -231,6 +231,7 @@ def init_population(pop_size, n):
     return [init_individual(n) for _ in range(pop_size)]
 ```
 
+{:start="2"}
 2. Add tournament selection, one-point crossover, bit-flip mutation and elitism (the top $$k$$ of the old population survive). Test each operator on a small case: children keep length $$n$$, and elites survive.
 
 ```python
@@ -264,6 +265,7 @@ def elitism(pop, new_pop, k=2):
     return new_pop
 ```
 
+{:start="3"}
 3. Write the main loop, record best and mean fitness each generation, and plot them. Report the best solution's total weight, capacity and total value.
 
 ```python
@@ -370,6 +372,7 @@ def tour_length(perm):
     return sum(D[perm[i], perm[(i+1) % N]] for i in range(N))
 ```
 
+{:start="2"}
 2. Represent a tour as a permutation of `[0, 1, ..., N-1]`, and start from random permutations.
 
 ```python
@@ -382,6 +385,7 @@ def init_population_perm(pop_size):
     return [init_perm() for _ in range(pop_size)]
 ```
 
+{:start="3"}
 3. Tournament selection works unchanged. Crossover and mutation must keep every child a valid permutation. Complete **one** crossover, `pmx_crossover` or `ordered_crossover` (Cycle Crossover is also allowed), and at least one mutation. Swap, insert and scramble mutation are all fine. Check that every child has no duplicate and no missing city.
 
 ```python
@@ -430,6 +434,7 @@ def swap_mutation(p, p_m=0.2):
 # (Optional) insert_mutation / scramble_mutation can be added similarly
 ```
 
+{:start="4"}
 4. Finish the loop and plot the best and mean tour length.
 
 ```python
@@ -477,6 +482,7 @@ plt.plot(mean_hist_tsp, label="Mean tour length")
 plt.xlabel("Generation"); plt.ylabel("Tour length"); plt.legend(); plt.tight_layout(); plt.show()
 ```
 
+{:start="5"}
 5. Plot the best tour.
 
 ```python
@@ -492,6 +498,7 @@ def plot_tour(perm, title="GA TSP Tour"):
 plot_tour(best_perm, title=f"GA TSP Tour (L={tour_length(best_perm):.3f})")
 ```
 
+{:start="6"}
 6. Optional: build a DEAP permutation GA with `tools.cxOrdered` or `tools.cxPartialyMatched`, and `tools.mutShuffleIndexes`. Compare its convergence and final length to yours.
 
 **Discuss in your report:** Which crossover (OX or PMX) did better on your instance? How did $$p_c$$, $$p_m$$ and elitism change convergence and diversity? How does your best tour compare to a nearest-neighbor baseline?

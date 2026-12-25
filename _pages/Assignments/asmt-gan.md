@@ -201,6 +201,7 @@ def plot_samples(samples, title="Samples"):
     plt.title(title); plt.show()
 ```
 
+{:start="2"}
 2. Define a small fully connected generator and discriminator, and check that a forward pass gives the right shapes.
 
 ```python
@@ -226,6 +227,7 @@ class Discriminator(nn.Module):
     def forward(self, x): return self.net(x)
 ```
 
+{:start="3"}
 3. Train them. Each step updates $$D$$ on real and fake batches, then updates $$G$$ to fool $$D$$. Plot the generator's samples every few hundred epochs, next to the real data.
 
 ```python

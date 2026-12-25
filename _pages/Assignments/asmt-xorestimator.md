@@ -216,6 +216,7 @@ X_tt = np.array([
 Z_tt = np.array([0., 1., 1., 0.], dtype=np.float64)
 ```
 
+{:start="2"}
 2. Fit the model by gradient descent on the mean squared error, and run it.
 
 ```python
@@ -246,6 +247,7 @@ print({"w": w, "b": b, "loss": loss})
 print(f"Linear formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {b:.3f}")
 ```
 
+{:start="3"}
 3. **Checkpoint:** does the linear model reach zero error on the four points? Why or why not? How could you change the code to do better?
 4. Revise the model to use two layers and a ReLU activation. What happens?
 5. Compute two accuracies. The **generalization accuracy** uses new random test points. The **self-consistency accuracy** feeds the truth-table inputs through your own Playground network, so fill in the function with your weights from Stage 1.
@@ -281,6 +283,7 @@ for a1, a2, z in zip(X_tt[:,0], X_tt[:,1], Z_tt):
 # print("neural net accuracy on original truth-table inputs:", acc_neural_net_truth)
 ```
 
+{:start="6"}
 6. In your report, answer: why compute **both** accuracies? What could it mean if the linear model scores high on random points but your network scores low on the truth table, or the reverse? Think about overfitting, the 0.5 threshold, and numerical quirks. If the two models disagree, which do you trust for XOR, and why?
 
 ### Stage 4: Make a linear model work with a new feature
@@ -310,6 +313,7 @@ print("Augmented-linear accuracy on XOR truth table:", (pred == Z_tt).mean())
 print(f"Augmented formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {w[2]:.3f}*(A1*A2) + {b:.3f}")
 ```
 
+{:start="2"}
 2. The model has the form `b + w1 * x1 + w2 * x2 + w3 * x3`, where `x3 = x1 * x2`. What might `b` and each `wi` be? You may round to the nearest integer: values of 0.5 or above become 1, and smaller values become 0.
 3. **Reflection:** with the hand-made feature, XOR is linearly solvable, but only because we already knew which feature to add. A neural network builds its own features in its hidden layer. In Stage 1 the tanh neurons made new features out of <span>\\(A_1\\)</span> and <span>\\(A_2\\)</span>. What does this say about representation versus learning? How does the network learn features that make XOR linearly solvable at its output layer, and how does that differ from the features we give it?
 4. Submit a first draft by its due date and use its feedback in your final draft.

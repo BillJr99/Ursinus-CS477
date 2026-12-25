@@ -235,6 +235,7 @@ class Gridworld:
         return s2, r
 ```
 
+{:start="2"}
 2. Run value iteration, plot the largest change per sweep (`delta`), and draw the greedy policy as arrows. `delta` should fall, and the arrows should point toward the terminal states.
 
 ```python
@@ -309,6 +310,7 @@ print("Policy from Q-Learning (reshaped):\n", pi_q.reshape(env.H, env.W))
 plt.plot(ret, alpha=0.6); plt.title("Episode Return (Q-Learning)"); plt.xlabel("Episode"); plt.ylabel("Return"); plt.show()
 ```
 
+{:start="2"}
 2. Compare the learned policy to $$\pi^*$$. How many episodes does it take to reach near-optimal returns? Report that number.
 
 ### Stage 3: A library environment (FrozenLake-v1)
@@ -348,6 +350,7 @@ else:
     print("Gymnasium not available; skip this stage or replace with another local environment.")
 ```
 
+{:start="2"}
 2. Report the moving-average return. Change the exploration and learning rates, plot what happens, and say which setting is most stable.
 
 ### Stage 4: Creative mini-project, a warehouse robot
@@ -422,6 +425,7 @@ class Warehouse:
         return 6
 ```
 
+{:start="2"}
 2. Train the agent and plot its moving-average return.
 
 ```python
@@ -456,6 +460,7 @@ plt.title("Warehouse Navigator - Moving Avg Return")
 plt.xlabel("Episode"); plt.ylabel("Avg Return"); plt.show()
 ```
 
+{:start="3"}
 3. Do these tasks, and back every claim with a plot, table, or number from your run.
    1. **Shaping and hazards.** Change the rewards and the hazard motion to learn faster, without reward hacking (scoring points in a way you did not intend).
    2. **Exploration.** Compare \(\epsilon\)-greedy and softmax, with a state visitation heatmap for each.

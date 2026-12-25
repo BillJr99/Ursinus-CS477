@@ -257,6 +257,7 @@ plt.title("Linear SVM Decision Boundary (from scratch)")
 plt.show()
 ```
 
+{:start="2"}
 2. Try several values of $$C$$. What happens to the margin width and to the misclassified points?
 
 ### Stage 3: Kernels with scikit-learn
@@ -290,6 +291,7 @@ for name, model in models.items():
     plt.show()
 ```
 
+{:start="2"}
 2. Compare the three boundaries. Which kernel overfits, and which underfits?
 
 ### Stage 4: Handwritten digits
@@ -324,6 +326,7 @@ plt.title("SVM Digit Classification Confusion Matrix")
 plt.show()
 ```
 
+{:start="2"}
 2. Add a **linear** SVM on the same split and compare it with the RBF model.
 3. Report the per-class precision and recall (`classification_report` works), the best parameters, and the number of support vectors. Does class imbalance affect your results?
 4. Optional: add PCA before the SVM.
