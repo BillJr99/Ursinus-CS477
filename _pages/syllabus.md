@@ -92,9 +92,9 @@ textbooks:
   freelyavailable: "https://github.com/markhliu/ml_animated"
 - title: "Machine Learning for Engineers"
   authors: "Joaquin Vanschoren"
-  link: "https://web.archive.org/web/20250324110017/https://ml-course.github.io/master/intro.html"
+  link: "https://ml-course.github.io/master/"
   isrequired: true 
-  freelyavailable: "https://web.archive.org/web/20250324110017/https://ml-course.github.io/master/intro.html"
+  freelyavailable: "https://ml-course.github.io/master/"
 - title: "AI by Hand"
   author: "Tom Yeh"
   link: "https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1"
@@ -104,7 +104,7 @@ textbooks:
   authors: "Vijay Janapa Reddi"
   link: "https://mlsysbook.ai/"
   isrequired: false
-  freelyavailable: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+  freelyavailable: "https://mlsysbook.ai/vol1/"
 - title: "Ursinus CS 477 Course Materials, Fall 2025 (Additional Resource)"
   authors: "Christopher J. Tralie"
   link: "https://ursinusai.github.io/F2025/"
@@ -182,7 +182,7 @@ schedule:
       points: 10
     readings:
     - rtitle: "Reddi, Machine Learning Systems: introduction"
-      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://mlsysbook.ai/vol1/01_introduction/01_introduction.html"
     - rtitle: "Tralie, CS477 course materials"
       rlink: "https://ursinusai.github.io/F2025/"
     - rtitle: "Tralie, lecture video playlist"
@@ -262,9 +262,9 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Reddi, MLSys: AI workflow"
-      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://mlsysbook.ai/vol1/03_ml_lifecycle/03_ml_lifecycle.html"
     - rtitle: "Reddi, MLSys: data engineering"
-      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://mlsysbook.ai/vol1/04_data_engineering/04_data_engineering.html"
   - week: "6"
     date: "1"
     title: "Decision Trees: Entropy to Forests"
@@ -272,7 +272,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 4"
-      rlink: "https://web.archive.org/web/20250324110300/https://ml-course.github.io/master/notebooks/04%20-%20Ensemble%20Learning.html"
+      rlink: "https://ml-course.github.io/master/notebooks/ensemble-learning/"
   - week: "7"
     date: "1"
     title: "Linear Regression and Regularization"
@@ -290,7 +290,7 @@ schedule:
       rubricsection: first_draft
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 1"
-      rlink: "https://web.archive.org/web/20250324110207/https://ml-course.github.io/master/notebooks/01%20-%20Introduction.html"
+      rlink: "https://ml-course.github.io/master/notebooks/introduction/"
     - rtitle: "Liu, ml_animated ch. 1"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh01CreateAnimation.ipynb"
     - rtitle: "Liu, ml_animated ch. 2"
@@ -300,7 +300,7 @@ schedule:
     title: "Logistic Regression, Cross-Validation"
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 2"
-      rlink: "https://web.archive.org/web/20250324110123/https://ml-course.github.io/master/notebooks/02%20-%20Linear%20Models.html"
+      rlink: "https://ml-course.github.io/master/notebooks/linear-models/"
     - rtitle: "Liu, ml_animated ch. 5"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh05BinaryClassification.ipynb"    
     - rtitle: "Karpathy, Zero to Hero lecture 1: derivatives by hand"
@@ -317,7 +317,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 3"
-      rlink: "https://web.archive.org/web/20250324110115/https://ml-course.github.io/master/notebooks/03%20-%20Model%20Evaluation.html"
+      rlink: "https://ml-course.github.io/master/notebooks/model-evaluation/"
     deliverables:
     - dtitle: "Programming Assignment: Regression Due"
       dlink: "Assignments/Regression"
@@ -330,7 +330,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 6"
-      rlink: "https://web.archive.org/web/20250324110101/https://ml-course.github.io/master/notebooks/06%20-%20Neural%20Networks.html"
+      rlink: "https://ml-course.github.io/master/notebooks/neural-networks/"
     - rtitle: "Liu, ml_animated ch. 3"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh03IntroNN.ipynb"
     - rtitle: "Liu, ml_animated ch. 4"
@@ -432,7 +432,7 @@ schedule:
     - rtitle: "Tralie, lecture playlist: HMM"
       rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
     - rtitle: "Vanschoren, ML for Engineers ch. 7"
-      rlink: "https://web.archive.org/web/20250324110059/https://ml-course.github.io/master/notebooks/07%20-%20Convolutional%20Neural%20Networks.html"
+      rlink: "https://ml-course.github.io/master/notebooks/convolutional-neural-networks/"
     - rtitle: "Karpathy, Zero to Hero lecture 6: WaveNet (video)"
       rlink: "https://youtu.be/t3YJ5hKiMQ0"
     deliverables:
@@ -517,7 +517,7 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Reddi, MLSys: responsible AI"
-      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://mlsysbook.ai/vol1/15_responsible_engr/15_responsible_engr.html"
     deliverables:
     - dtitle: "Programming Assignment: CNNs and RNNs Due"
       dlink: "Assignments/CNN_RNN"
@@ -556,9 +556,9 @@ schedule:
     liapage: true
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 8"
-      rlink: "https://web.archive.org/web/20250324110049/https://ml-course.github.io/master/notebooks/08%20-%20Transformers.html"
+      rlink: "https://ml-course.github.io/master/notebooks/transformers/"
     - rtitle: "Reddi, MLSys: ML operations"
-      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+      rlink: "https://mlsysbook.ai/vol1/14_ml_ops/14_ml_ops.html"
     - rtitle: "Karpathy, Zero to Hero lecture 7: build GPT (video)"
       rlink: "https://www.youtube.com/watch?v=kCc8FmEb1nY"
     deliverables:
