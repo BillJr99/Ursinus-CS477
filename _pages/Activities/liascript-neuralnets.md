@@ -680,6 +680,7 @@ If you remember one thing: backpropagation is the chain rule, applied backward, 
 These are optional. Use them after class if you want more depth.
 
 - [Karpathy, Zero to Hero, Lecture 1 Notebook (first half): micrograd](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmicrograd%2Fmicrograd_lecture_first_half_roughly.ipynb)
+- [Machine Learning Systems: DL Primer](https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf)
 - [Karpathy, Zero to Hero, Lecture 1: The Spelled-Out Intro to Backpropagation, Building micrograd (Video)](https://www.youtube.com/watch?v=VMj-3S1tku0)
 - [Karpathy, Zero to Hero, Lecture 1 Notebook (second half): Building a Neural Net on micrograd](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmicrograd%2Fmicrograd_lecture_second_half_roughly.ipynb)
 - [Karpathy, Zero to Hero, Lecture 3: Building makemore Part 2, Multilayer Perceptron (Video)](https://youtu.be/TCH_1BHY58I)
