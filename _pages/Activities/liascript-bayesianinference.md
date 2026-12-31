@@ -1,4 +1,3 @@
-# Bayesian Inference and Probabilistic Reasoning
 <!--
 author:   William M. Mongan
 language: en

@@ -1,4 +1,3 @@
-# Thinking in Data and Features: A Machine Learning Overview
 <!--
 author:   William M. Mongan
 language: en

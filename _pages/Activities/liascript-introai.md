@@ -1,4 +1,3 @@
-# What Is Artificial Intelligence? Course Introduction and Tools
 <!--
 author:   William M. Mongan
 language: en

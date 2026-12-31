@@ -1,4 +1,3 @@
-# Decision Trees: Entropy, Information Gain, Pruning, and Random Forests
 <!--
 author:   William M. Mongan
 language: en

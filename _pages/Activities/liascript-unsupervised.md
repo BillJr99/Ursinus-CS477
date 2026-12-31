@@ -1,4 +1,3 @@
-# K-Means Clustering and Nearest Neighbors: From Scratch to scikit-learn
 <!--
 author:   William M. Mongan
 language: en

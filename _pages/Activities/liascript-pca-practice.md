@@ -1,4 +1,3 @@
-# Principal Component Analysis: Practice and Going Further
 <!--
 author:   William M. Mongan
 language: en

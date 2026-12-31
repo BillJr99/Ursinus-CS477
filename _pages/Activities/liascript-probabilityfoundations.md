@@ -1,4 +1,3 @@
-# Probability Foundations for AI: Uncertainty, Conditioning, and Bayes Intuition
 <!--
 author:   William M. Mongan
 language: en

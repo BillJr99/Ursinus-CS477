@@ -1,4 +1,3 @@
-# Bayesian Inference: Practice and Worked Programs
 <!--
 author:   William M. Mongan
 language: en

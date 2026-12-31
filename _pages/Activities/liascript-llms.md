@@ -1,4 +1,3 @@
-# From Sequence Models to Transformers, LLMs, and Retrieval-Augmented Generation
 <!--
 author:   William M. Mongan
 language: en

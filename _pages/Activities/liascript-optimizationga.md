@@ -1,4 +1,3 @@
-# Optimization and Local Search: From Hill Climbing to Genetic Algorithms
 <!--
 author:   William M. Mongan
 language: en

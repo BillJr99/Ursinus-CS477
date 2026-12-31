@@ -1,4 +1,3 @@
-# Linear and Logistic Regression 
 <!--
 author:   William M. Mongan
 language: en
