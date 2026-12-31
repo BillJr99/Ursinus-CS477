@@ -1,5 +1,6 @@
 ---
 layout: syllabus
+tags: [syllabus]
 permalink: /
 title: "CS477: Artificial Intelligence and Machine Learning"
 
@@ -9,13 +10,13 @@ info:
   - section: "A"
   course_title: "Artificial Intelligence and Machine Learning"
   credit_hours: "4 Semester Hours"
-  course_homepage: "https://www.billmongan.com/Ursinus-CS477-Fall2025/"
+  course_homepage: "https://www.billmongan.com/Ursinus-CS477/"
   class_notebook: https://ursinuscollege365-my.sharepoint.com/personal/wmongan_ursinus_edu/Documents/Class%20Notebooks/CS477%20Fall%202025
   teamshelproom: https://teams.microsoft.com/l/team/19%3AfpUR265Vrfzyz5o-Gs0ExDUi0RhM4ipEsnvMOzQiz2E1%40thread.tacv2/conversations?groupId=68f7b57a-1b95-402b-88b9-f2a63d9563c5&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe
   ical: files/CS477.ics
   course_prerequisites: "Prerequisites: Math 111 or equivalent and CS 274 or CS 275, or permission of instructor"
   course_start_date: "2025/08/25"
-  course_end_date: "2025/12/8"
+  course_end_date: "2025/12/08"
   course_description: "This course explores principles and methods for knowledge representation, reasoning, learning, problem solving, planning, heuristic search, and natural language processing. These principles are applied to problems which require building intelligent systems in a variety of domains. This course will satisfy the College requirement for a capstone experience in the major. Prerequisite: MATH-111 or equivalent; CS-271 or 274. Offered in fall of odd years. Three hours per week. Four semester hours. (O)"   
   welcome_message: "Welcome to CS477!"
   class_meets_days:
