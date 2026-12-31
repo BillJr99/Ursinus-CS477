@@ -84,9 +84,7 @@ jobs:
     permissions:
       contents: write
       actions: write
-    # Four examples run at once. tool_sha names the build tool that can do that, because the
-    # code submodule still points at an older one.
+    # Limit concurrent notebooks so each has time to finish on the hosted runner.
     uses: BillJr99/Ursinus-Boilerplate-Code/.github/workflows/code-viz.yml@main
     with:
-      jobs: "4"
-      tool_sha: "2636ae2d885cf89724a44d9ac8691ecd3af064b5"
+      jobs: "2"
