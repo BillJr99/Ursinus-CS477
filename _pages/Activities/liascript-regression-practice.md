@@ -127,7 +127,7 @@ The objective is $ J(θ₀, θ₁) = \frac{1}{n} \sum_i (θ₀ + θ₁ x_i - y_i
 
 Here, we estimate $\theta$ parameters that model an equation to fit a line to the data.
 
-### 3.1. **Goal**:
+### 3.1. Goal:
 
    We want to find the parameter vector
    $$
@@ -146,7 +146,7 @@ Here, we estimate $\theta$ parameters that model an equation to fit a line to th
    - $ \mathbf{y} $ is the column vector of targets.
    - $ \hat{y} = X \boldsymbol{\theta} $ are the model predictions.
 
-### 3.2 **Create an Augmented Design Matrix $ X $ with a leading column vector $ [ 1, ..., 1 ]^\top $ for the Intercept**:
+### 3.2 Create an Augmented Design Matrix $ X $ with a leading column vector $ [ 1, ..., 1 ]^\top $ for the Intercept:
 
 In simple linear regression, we write the model as
 
@@ -216,7 +216,7 @@ In other words, the un-augmented matrix `x[:, 0]` models the x coordinate slope,
    The intercept $\theta_0$ represents the **expected value of $y$ when all predictors are zero** (after any standardization or centering).
    Including the column of ones ensures this constant baseline is learned directly from the data.
 
-### 3.3. **Expand the cost function**:
+### 3.3. Expand the cost function:
    Writing it in vector form:
    $$
    J(\boldsymbol{\theta}) = \frac{1}{n}(X\boldsymbol{\theta} - \mathbf{y})^\top (X\boldsymbol{\theta} - \mathbf{y}).
@@ -230,7 +230,7 @@ In other words, the un-augmented matrix `x[:, 0]` models the x coordinate slope,
    \right).
    $$
 
-### 3.4. **Differentiate with respect to $ \boldsymbol{\theta} $**:
+### 3.4. Differentiate with respect to $ \boldsymbol{\theta} $:
 
 Here, we take the derivative of the error function $J$ with respect to $\theta$ so that we can minimize it.
 
@@ -319,14 +319,14 @@ $$
 
 This equation expresses the **gradient of the Mean Squared Error (MSE)** cost function in **matrix form**, derived using results from matrix calculus.
 
-### 3.5. **Set the gradient to zero** (first-order condition for a minimum):
+### 3.5. Set the gradient to zero (first-order condition for a minimum):
    $$
    X^\top (X\boldsymbol{\theta} - \mathbf{y}) = 0.
    $$
 
    Note that $\frac{2}{n}$ drops out as they are constant.
 
-### 3.6. **Solve for $ \boldsymbol{\theta} $**:
+### 3.6. Solve for $ \boldsymbol{\theta} $:
    $$
    X^\top X \boldsymbol{\theta} = X^\top \mathbf{y}.
    $$
@@ -366,7 +366,7 @@ This equation expresses the **gradient of the Mean Squared Error (MSE)** cost fu
     The term $X^\top X$ corrects for inter-feature correlations, while $X^\top \mathbf{y}$ captures the alignment between features and the target.
     Together, the expression $(X^\top X)^{-1} X^\top \mathbf{y}$ yields the parameter vector that produces the closest possible linear approximation to $\mathbf{y}$ within that subspace.
 
-### 3.7. **Closed Form Matrix Solution**:
+### 3.7. Closed Form Matrix Solution:
 
 For linear regression with an intercept, the OLS solution can be written as
 
@@ -1760,7 +1760,7 @@ print("\nEstimated logistic model on ORIGINAL features:\n", equation_orig)
 ---
 
 
-## 13. Regularization & the Role of **C**
+## 13. Regularization & the Role of C
 
 `LogisticRegression` uses L2 regularization by default. The parameter **`C`** is the **inverse** of regularization strength (larger `C` → less regularization). We sweep `C` to observe its effect.
 
