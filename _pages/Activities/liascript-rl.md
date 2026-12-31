@@ -1,4 +1,3 @@
-# Reinforcement Learning: Value Iteration, Q-Learning, and Genetic Algorithms
 <!--
 author:   William M. Mongan
 language: en

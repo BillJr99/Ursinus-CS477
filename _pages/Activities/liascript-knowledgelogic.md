@@ -1,4 +1,3 @@
-# Knowledge Representation and Logical Reasoning
 <!--
 author:   William M. Mongan
 language: en

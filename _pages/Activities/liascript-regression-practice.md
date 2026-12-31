@@ -1,4 +1,3 @@
-# Linear and Logistic Regression: Practice
 <!--
 author:   William M. Mongan
 language: en

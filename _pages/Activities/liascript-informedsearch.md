@@ -1,4 +1,3 @@
-# Informed Search: A* and Admissible Heuristics
 <!--
 author:   William M. Mongan
 language: en

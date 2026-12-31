@@ -1,4 +1,3 @@
-# Generative Adversarial Networks (GAN)
 <!--
 author:   William M. Mongan
 language: en

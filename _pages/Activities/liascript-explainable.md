@@ -1,4 +1,3 @@
-# Explainable and Responsible AI: Shapley Values, Fairness, and Governance
 <!--
 author:   William M. Mongan
 language: en

@@ -1,4 +1,3 @@
-# Heuristic Search: Hill Climbing and Minimax
 <!--
 author:   William M. Mongan
 language: en

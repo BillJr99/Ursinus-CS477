@@ -1,4 +1,3 @@
-# Model Evaluation for Linear & Logistic Regression (scikit-learn)
 <!--
 author:   William M. Mongan
 language: en

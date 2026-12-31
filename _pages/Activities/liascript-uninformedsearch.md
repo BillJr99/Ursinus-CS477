@@ -1,4 +1,3 @@
-# Intelligent Agents and Uninformed Search: BFS, DFS, and Uniform-Cost
 <!--
 author:   William M. Mongan
 language: en

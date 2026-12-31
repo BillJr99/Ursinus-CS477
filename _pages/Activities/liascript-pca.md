@@ -1,4 +1,3 @@
-# Principal Component Analysis from Scratch, Fisher Separability, and Singular Value Decomposition
 <!--
 author:   William M. Mongan
 language: en
