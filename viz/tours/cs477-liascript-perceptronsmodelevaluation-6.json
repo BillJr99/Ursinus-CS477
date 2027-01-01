@@ -1,5 +1,5 @@
 {
- "code": "fpr, tpr, thr = roc_curve(yc_test, y_prob)\nroc_auc = auc(fpr, tpr)\n\nRocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=roc_auc, estimator_name='LogisticRegression').plot()\nplt.title(f'ROC Curve (AUC = {roc_auc:.3f})')\nplt.show()",
+ "code": "fpr, tpr, thr = roc_curve(yc_test, y_prob)\nroc_auc = auc(fpr, tpr)\n\nRocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=roc_auc).plot(name='LogisticRegression')\nplt.title(f'ROC Curve (AUC = {roc_auc:.3f})')\nplt.show()",
  "description": "Sweep decision thresholds over y_prob with roc_curve(yc_test, y_prob), integrate the area under the curve with auc(fpr, tpr), and plot the ROC curve.",
  "example": "cs477-liascript-perceptronsmodelevaluation-6",
  "lang": "python",
