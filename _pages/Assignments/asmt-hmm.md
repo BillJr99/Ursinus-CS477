@@ -239,7 +239,7 @@ P(O | \lambda) = \sum_i \alpha_T(i), \qquad
 \alpha_t(j) = \left( \sum_i \alpha_{t-1}(i) a_{ij} \right) b_j(O_t),
 $$
 
-where $$\alpha_t(i) = P(O_1, \dots, O_t, X_t = i | \lambda)$$. Run it on your simulated sequence.
+where $$\alpha_t(i) = P(O_1, \dots, O_t, X_t = i \mid \lambda)$$. Run it on your simulated sequence.
 
 ```python
 def forward_algorithm(A, B, pi, O):
