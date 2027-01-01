@@ -275,7 +275,7 @@ The **ROC curve** plots recall (true positive rate) against false positive rate 
 fpr, tpr, thr = roc_curve(yc_test, y_prob)
 roc_auc = auc(fpr, tpr)
 
-RocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=roc_auc, estimator_name='LogisticRegression').plot()
+RocCurveDisplay(fpr=fpr, tpr=tpr, roc_auc=roc_auc).plot(name='LogisticRegression')
 plt.title(f'ROC Curve (AUC = {roc_auc:.3f})')
 plt.show()
 ```
