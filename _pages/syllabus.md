@@ -221,11 +221,6 @@ schedule:
       dlink: "Assignments/GeneticAlgorithm"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-ga.md"
-    - dtitle: "Programming Assignment: Genetic Algorithms First Draft Due"
-      dlink: "Assignments/GeneticAlgorithm"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-ga.md"
-      rubricsection: first_draft
   - week: "3"
     date: "1"
     title: "Genetic Algorithms: Encoding to Mutation"
@@ -236,6 +231,12 @@ schedule:
     title: "Propositional Logic: Entailment, Checking"
     link: "Activities/liascript-knowledgelogic.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Genetic Algorithms First Draft Due"
+      dlink: "Assignments/GeneticAlgorithm"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-ga.md"
+      rubricsection: first_draft
   - week: "4"
     date: "1"
     title: "First-Order Logic, Chaining, Experts"
@@ -284,11 +285,6 @@ schedule:
       dlink: "Assignments/Regression"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-regression.md"
-    - dtitle: "Programming Assignment: Regression First Draft Due"
-      dlink: "Assignments/Regression"
-      points: 9
-      rubricpath: "_pages/Assignments/asmt-regression.md"
-      rubricsection: first_draft
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 1"
       rlink: "https://ml-course.github.io/master/notebooks/introduction/"
@@ -311,6 +307,12 @@ schedule:
     title: "Unsupervised Learning: Clustering"
     link: "Activities/liascript-unsupervised.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Regression First Draft Due"
+      dlink: "Assignments/Regression"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-regression.md"
+      rubricsection: first_draft
   - week: "9"
     date: "0"
     title: "Perceptrons, Evaluation, SVMs"
