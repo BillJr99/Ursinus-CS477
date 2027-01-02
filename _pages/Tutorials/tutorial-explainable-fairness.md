@@ -23,7 +23,7 @@ $$
 f(x_1, x_2, x_3) = 2x_1 - x_2 + 0.5x_3 + 0.5x_1x_2,
 $$
 
-with each feature either present ($$1$$) or absent ($$0$$). The interaction term $$0.5x_1x_2$$ makes the features matter together, which is where Shapley values earn their keep.
+with each feature either present ($$1$$) or absent ($$0$$). The interaction term $$0.5x_1x_2$$ adds output only when features 1 and 2 are both present, so the credit for it has to be shared between them.
 
 ## 1. Exact Shapley for Three Features
 
@@ -197,14 +197,14 @@ seed 4: max |delta phi| = 0.014226
 worst: 0.052179
 ```
 
-The worst single attribution moves by about $$0.05$$ on an output scale of $$2$$. A change that large near the interaction term is worth a look: it may mean the explanation is sensitive where the two features meet, which is exactly where a user would ask a follow-up question.
+The worst single attribution moves by about $$0.05$$ on an output scale of $$2$$. It comes from seed 3, whose noise is the largest: feature 1 starts at about $$0.02$$ instead of $$0$$. Its attribution is about $$2.25$$ times the distance from its starting value to $$1$$, so it shrinks by about $$0.05$$. The explanation moves in proportion to the input, so this function passes the check. A change much larger than the noise could explain would be a warning.
 
 **Exercise.** Run the loop with `rng.normal(0, 0.001, size=3)` instead of `0.01`. Roughly how much smaller is the worst change?
 
 <details markdown="1">
 <summary>Answer</summary>
 
-About ten times smaller, since the perturbation is ten times smaller and this $$f$$ is smooth. Report the printed number from your run; the point is that the instability scales with the noise, not randomly.
+About ten times smaller: $$0.00523$$ instead of $$0.052179$$. The same seeds draw the same noise, scaled by a tenth, and this $$f$$ is close to linear near the baseline.
 </details>
 
 ## 5. Model Card Outline
@@ -229,5 +229,5 @@ Take the sampled Shapley from Section 2 and rerun it with `seed=2` and `M=1000`.
 <details markdown="1">
 <summary>Answer</summary>
 
-Both seeds land close to $$[2.25, -0.75, 0.5]$$. Feature 2 has the largest sampling error because its contribution depends most on whether feature 1 arrived first, through the $$x_1x_2$$ interaction. That is the general pattern: features involved in interactions are the slowest to estimate by permutation sampling.
+Both seeds land close to $$[2.25, -0.75, 0.5]$$: the largest error is $$0.0135$$ for seed 1 and $$0.0115$$ for seed 2. Features 1 and 2 are equally hard. Whichever of them joins second receives the interaction's $$0.5$$, so their errors have the same size and opposite signs. Feature 3 has no error at all, because its contribution is $$0.5$$ in every order.
 </details>

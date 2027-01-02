@@ -12,7 +12,7 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 This is the self-paced companion to the [From Sequence Models to Transformers, LLMs, and Retrieval-Augmented Generation deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-llms.md). Work through it after class, at your own pace: the optional GPT and tokenizer build, with its videos, walkthrough and questions.
 
-**Worked walkthrough.** The new [Attention by Hand, a Ten-Line Tokenizer, and Nearest-Chunk Retrieval](https://www.billmongan.com/Ursinus-CS477/Tutorials/LlmsRag) tutorial does the attention cell, the tokenizer and the retrieval step with the same numbers you will see below, then adds a small change to try at each stop. Start there if you want the slow version.
+**Worked walkthrough.** The [Attention by Hand, a Ten-Line Tokenizer, and Nearest-Chunk Retrieval](https://www.billmongan.com/Ursinus-CS477/Tutorials/LlmsRag) tutorial does the attention cell, the tokenizer and the retrieval step with the same numbers you will see below, then adds a small change to try at each stop. Start there if you want the slow version.
 
 ## Try It: Attention and Tokens
 
@@ -43,12 +43,12 @@ Which token receives the largest attention weight?
 
 **Tokenizer exercise.** Train the tiny byte-pair tokenizer in the tutorial on `["low", "lower", "lowest"]`. Which adjacent pair merges first?
 
-[( )] `("o", "w")`
+[( )] `("s", "t")`
 [(X)] `("l", "o")`
 [( )] `("w", "e")`
 [( )] `("e", "r")`
 
-**You've succeeded when:** the printed weights sum to 1.0, the largest one sits on `cat`, and you can say why `lo` appears three times in the corpus and therefore merges first.
+**You've succeeded when:** the printed weights sum to 1.0, the largest one sits on `cat`, and you can say how often `lo` appears in the corpus and which other pair ties with it.
 
 ---
 

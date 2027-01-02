@@ -100,7 +100,7 @@ The printed weights match the hand calculation to four decimals.
 <details markdown="1">
 <summary>Answer</summary>
 
-The first coordinate now dominates every dot product, so all three scores are close and the weights spread out. Token 1 ("the") wins narrowly because its key shares the first coordinate, but no single token gets most of the mass. Run it to see the printed values; the point is that attention follows the query, not the values.
+The dot products are 1.1, 0.2 and 0.2, and the weights are about 0.44, 0.28 and 0.28. "the" now receives the most weight, because its key is the only one with a 1 in the first coordinate. It gets less than half of the total: the gap between the scaled scores is 0.45 here, and it was 0.9 before. The keys and values did not change, only the query did.
 </details>
 
 ## 2. A Tokenizer You Can Build in Ten Lines
@@ -150,14 +150,14 @@ lower -> ['lower']
 lowest -> ['lowe', 's', 't']
 ```
 
-The first merge is `('l', 'o')` because `lo` appears in all three words. After four merges, "lowest" splits as `lowe s t`. The merge table *is* the vocabulary: at inference you replay the same merges longest-first on new text.
+The pairs `lo` and `ow` both appear three times. The code takes the pair it counted first, so the first merge is `('l', 'o')`. After four merges, "lowest" splits as `lowe s t`. The vocabulary is the starting characters plus one new token for each merge. To tokenize new text, split it into characters and replay the merges in the order they were learned.
 
 **Exercise.** Add `"lowercase"` to the corpus before the loop and report how it splits after the same four merges.
 
 <details markdown="1">
 <summary>Answer</summary>
 
-With the original four merges applied, `"lowercase"` becomes `['lowe', 'r', 'c', 'a', 's', 'e']`: the learned pairs `lo`, `low`, `lowe` and `lower` replay in order, so `lowe` and the `r` from `lower` both fire, leaving `case` as single characters. This is why a fixed merge table can leave rare words fragmented.
+`"lowercase"` becomes `['lower', 'c', 'a', 's', 'e']`. The four merges are the same as before, because the new word adds to the counts of pairs that were already the most frequent. No merge covers `case`, so it stays as single characters. A word with rare parts costs more tokens than a common word of the same length.
 </details>
 
 ## 3. Nearest Chunk Retrieval in NumPy
@@ -209,19 +209,19 @@ warranty       cosine=0.000000
 nearest chunk: refund window
 ```
 
-The refund chunk shares `days`, `return` and `item` with the question, so its cosine is highest. The shipping chunk shares only `days`, and the warranty chunk shares nothing in this vocabulary.
+The refund chunk shares `day`, `have`, `return` and `item` with the question, so its cosine is highest. The shipping chunk shares only `day`, and the warranty chunk shares nothing in this vocabulary.
 
 **Exercise.** Add a fourth chunk, `"returns by mail: You can mail a return within 14 days."`, and rerun. Which chunk is nearest now?
 
 <details markdown="1">
 <summary>Answer</summary>
 
-The new chunk shares `days` and `return` (after the same plural stemming), so its cosine with the question rises above the original refund chunk. Because the question says "return an item" and the new chunk says "mail a return", a real learned embedding might rank either first depending on its training data. That ambiguity is a good reason to retrieve more than one chunk and let the generator see both.
+The refund chunk is still nearest, at 0.447. The new chunk scores about 0.294. It contains `return` twice and `day` once, but it has neither `have` nor `item`, and its repeated `mail` makes its vector longer without matching the question. Both chunks are about returns and they give different numbers of days, so a system that retrieves only the nearest one would never see the 14-day rule. That is a reason to retrieve more than one chunk.
 </details>
 
 ## 4. Assembling the Prompt
 
-Retrieval is only half of RAG. The retrieved chunk goes into a prompt, and the model answers from it. Here is the smallest honest assembly:
+Retrieval is only half of RAG. The retrieved chunk goes into a prompt, and the model answers from it. Here is a minimal version:
 
 ```python
 question = "How many days do I have to return an item?"
@@ -242,14 +242,14 @@ Question: How many days do I have to return an item?
 Answer:
 ```
 
-Read the prompt as a contract. The instruction says to use only the context; the context carries the fact; the question names what to extract. When a RAG answer is wrong, check the pipeline in order: was the right chunk retrieved, did the prompt include it, did the model follow the instruction, and was the source itself correct?
+The instruction limits the model to the context, the context carries the fact, and the question names what to extract. When a RAG answer is wrong, check the pipeline in order: was the right chunk retrieved, did the prompt include it, did the model follow the instruction, and was the source itself correct?
 
 ## Try One More Thing
 
-Replace the bag-of-words embedding with a random unit vector per term, seeded with `np.random.default_rng(0)`, and rerun Section 3. What happens to the ranking? Why does retrieval need *learned* embeddings rather than arbitrary ones?
+Give each term in `vocab` its own random unit vector with 512 numbers, seeded with `np.random.default_rng(0)`. Embed a text as the normalized sum of its terms' vectors, and rerun Section 3. Does the ranking survive? What can a *learned* embedding do that these random ones cannot?
 
 <details markdown="1">
 <summary>Answer</summary>
 
-With random vectors the cosine scores become near zero and effectively random, so the nearest chunk carries no relation to the question. Learned embeddings place texts with similar meaning close together, which is what makes the nearest-neighbor step meaningful. The toy bag-of-words worked only because it shared actual words with the question.
+The ranking survives. Two random vectors with 512 numbers are nearly perpendicular, so each term still has almost its own direction, and two texts score high when they share words. With only 8 numbers per term the directions overlap, and the ranking can change. In both cases, different words never match: "How long can I keep a purchase before sending it back?" shares no useful word with the refund chunk. A learned embedding places texts with similar meaning close together even when they share no words.
 </details>
