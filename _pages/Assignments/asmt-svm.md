@@ -29,6 +29,8 @@ tags:
 
 > **Optional practice.** This page is optional: it is not graded and not handed in. Work it to check your own understanding.
 
+> **Workload:** about 10 to 14 hours. The scratch SVM and the digits grid search take the longest.
+
 ## What to Do
 
 Work in one notebook and run the stages in order. A support vector machine (SVM) separates two classes with the widest possible **margin**. You will build a linear SVM yourself, use kernels from a library, and then try SVMs on two new problems. Fix your random seeds and list your library versions in the first cell.
@@ -43,6 +45,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay
 np.random.seed(42)
 ```
+
+*You should see:* the setup cell runs, and the seed is fixed.
 
 ### Stage 1: Theory
 
@@ -69,6 +73,8 @@ $$
 $$
 
 1. In your report, explain each step from the hard-margin form to the hinge-loss form in your own words. What do the margin and $$C$$ control?
+
+*You should see:* the hard-margin and soft-margin objectives written out, and a sentence on what $C$ controls.
 
 ### Stage 2: A linear SVM from scratch
 
@@ -124,6 +130,8 @@ plt.show()
 {:start="2"}
 2. Try several values of $$C$$. What happens to the margin width and to the misclassified points?
 
+*You should see:* the scratch SVM trains on the toy data and prints a training accuracy near 1.0 with a sensible boundary.
+
 ### Stage 3: Kernels with scikit-learn
 
 1. Run the three kernels on the moons data.
@@ -157,6 +165,8 @@ for name, model in models.items():
 
 {:start="2"}
 2. Compare the three boundaries. Which kernel overfits, and which underfits?
+
+*You should see:* three decision boundaries, with the RBF one wrapping the moons and the linear one missing them.
 
 ### Stage 4: Handwritten digits
 
@@ -195,6 +205,8 @@ plt.show()
 3. Report the per-class precision and recall (`classification_report` works), the best parameters, and the number of support vectors. Does class imbalance affect your results?
 4. Optional: add PCA before the SVM.
 
+*You should see:* a confusion matrix, per-class precision and recall, the best grid parameters and a support-vector count.
+
 ### Stage 5: Detecting faulty sensors
 
 Use a simulated temperature and humidity dataset. Label 0 is normal and label 1 is faulty.
@@ -220,6 +232,8 @@ plt.show()
 5. Propose one **additional feature** (derived or nonlinear) that could make the classes easier to separate, and say why.
 6. **Stretch (optional):** add Gaussian noise or shift the sensor distributions, and test how robust each model is.
 
+*You should see:* the scratch and RBF boundaries on the sensor data, the support vectors marked, and a margin width you can defend.
+
 ### Report
 
 Write a short report (2 to 3 pages) with your derivation, the effects of the parameters, and what you learned about generalization.
@@ -229,4 +243,4 @@ Write a short report (2 to 3 pages) with your derivation, the effects of the par
 - [ ] You explained each step of the derivation, and what $$C$$ controls.
 - [ ] Your scratch SVM and the library SVM give similar boundaries on the sensor data.
 - [ ] Every plot has axis labels, and your report refers to it.
-- [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
+- [ ] The notebook runs top to bottom, and your work is together and easy to read.

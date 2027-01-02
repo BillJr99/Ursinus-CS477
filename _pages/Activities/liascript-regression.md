@@ -25,6 +25,16 @@ Linear regression predicts a number. Logistic regression predicts a probability.
 - Turn a linear score into a probability with the sigmoid, and say why we use cross-entropy loss
 - Read a confusion matrix, F1 and an ROC curve for a logistic model
 
+**Roles:** one driver runs the notebook, one recorder writes down each loss, one checker recomputes one number on paper, and one reporter shares one disagreement. Rotate every section.
+
+**Today's Plan**
+
+1. The linear model and the mean squared error.
+2. Two fits: the closed form and gradient descent.
+3. Scaling, polynomial features, RMSE and $R^2$.
+4. Ridge and lasso, and the residual plot.
+5. The sigmoid, cross-entropy, and the classification metrics.
+
 <details><summary>Speaker notes</summary>
 
 Last time we saw that learning means choosing weights. Today we find out how. The first half is a line through points. The second half bends that line into a probability so we can classify. Derivations, extra theory and the longer explanations are in the practice deck linked on the last slide, so we can spend class time running things.
@@ -41,9 +51,9 @@ Last time we saw that learning means choosing weights. Today we find out how. Th
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/linear_logistic_regression_demo.ipynb)
 
-The first is the regression tutorial. The second builds house price regression from scratch. The third is a compact demo of both models: data generation, line fitting and loss, gradient descent, then sigmoid and classification. Its cells follow the order of today's slides.
+The first is the regression tutorial. The second builds house price regression from the UCI Real Estate Valuation data. The third applies linear and logistic regression to the Diabetes and Breast Cancer datasets, then compares them with support vector regression, gradient boosting and naive Bayes.
 
-**Discuss:** The demo says the same `X @ w + b` serves both models. What do you expect to change between them?
+**Discuss:** The demo fits a regression model and a classification model on real data. What do you expect to change between them?
 
 **Do:** Open the demo in Colab and skim its headings. Keep it open for the rest of class.
 
@@ -622,6 +632,76 @@ plt.show()
 Let teams argue the cost question, and press for who bears each kind of error. For the AUC sentence, collect two or three and ask what accuracy would miss if one class were rare. Watch for students who treat 0.5 as fixed. The practice deck goes deeper on F1 and support, ROC reading, the effect of C, and multiclass logistic regression with softmax on the iris data.
 
 </details>
+
+## Check Yourself
+
+The closed-form OLS solution is:
+
+[( )] $(X^\top X)^{-1}X^\top \mathbf{y}$, with no column of ones.
+[(X)] $(X^\top X)^{-1}X^\top \mathbf{y}$, with a column of ones in $X$.
+[( )] $X^\top(X X^\top)^{-1}\mathbf{y}$.
+[( )] $(X^\top X)X^\top \mathbf{y}$.
+
+Gradient descent moves the weights:
+
+[( )] along the gradient.
+[(X)] against the gradient.
+[( )] by a fixed amount each step.
+[( )] only when the loss is zero.
+
+A test $R^2$ of $-0.3$ means:
+
+[( )] the model explains 30% of the variance.
+[( )] the model is perfect.
+[(X)] the model is worse than predicting the test mean.
+[( )] the features are scaled wrong.
+
+Ridge differs from lasso because ridge:
+
+[( )] can zero out coefficients.
+[(X)] shrinks coefficients but keeps them nonzero.
+[( )] has no closed form.
+[( )] uses the $L_1$ norm.
+
+The sigmoid maps a score $z$ to:
+
+[( )] a value in $(-\infty, \infty)$.
+[(X)] a probability in $(0, 1)$.
+[( )] a class label.
+[( )] a negative loss.
+
+<details><summary>Speaker notes</summary>
+
+Collect answers before confirming. For the $R^2$ question, have them say what the mean predictor scores. For ridge and lasso, have them sketch the two constraint shapes.
+
+</details>
+
+## Exercises
+
+1. Refit the synthetic line with a learning rate of 0.01 and 0.5 and compare the loss curves.
+   *You've succeeded when:* both curves fall, and you can say which rate overshoots or crawls.
+2. Change the polynomial degree from 3 to 1, 2, 5 and 10 and record train and test RMSE.
+   *You've succeeded when:* train RMSE falls as the degree grows while test RMSE turns, and you name the turning degree.
+3. Fit ridge and lasso at $\alpha = 0.01, 0.1, 1, 10$ and record which coefficients reach exactly zero.
+   *You've succeeded when:* lasso zeros at least one coefficient and ridge does not, and you can say why.
+4. Move the classification threshold from 0.5 to 0.3 and read the new precision and recall.
+   *You've succeeded when:* recall rises and precision falls, and you can say which mistakes each number counts.
+
+<details><summary>Speaker notes</summary>
+
+If you only do one, do number 2. It shows the bias-variance turn with the numbers in front of them.
+
+</details>
+
+A numerical gradient check and an elastic net that mixes ridge and lasso are worked in [Gradient Check and Elastic Net](https://www.billmongan.com/Ursinus-CS477/Tutorials/GradientCheckElasticNet).
+
+## Reflection
+
+**Personal:** A time a model looked better on training data than on new data. What would you check first now?
+
+**Technical:** When is a high $R^2$ or a high AUC still not enough to trust a model, and what would you report beside it?
+
+**Societal:** A regression model used to set prices or screen applicants. Who is harmed when the training data carries the past?
 
 ## Summary and What Comes Next
 

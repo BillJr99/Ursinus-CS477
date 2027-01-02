@@ -20,6 +20,15 @@ A **decision tree** learns by asking the most informative question first, like a
 - Explain why a fully grown tree overfits, and two ways to prune
 - Explain what a random forest averages, and why it restricts features at each split
 
+**Roles:** one driver runs the notebook, one recorder writes each split, one checker recomputes one entropy, and one reporter shares one disagreement. Rotate every section.
+
+**Today's Plan**
+
+1. Entropy and Gini impurity.
+2. One split by hand: information gain on the tennis data.
+3. Overfitting, pruning, and the random forest.
+4. Running a tree against a forest in code.
+
 <details><summary>Speaker notes</summary>
 
 We have built several machine learning models already. Earlier we learned the vocabulary: examples, features, labels, and the split between training and test data. Today we use all of it in a tree. The idea is simple, and the arithmetic is the part to practice, so we will do one split completely by hand.
@@ -230,6 +239,23 @@ There is no dedicated tree notebook in the course collection yet, so the code on
 
 </details>
 
+## Exercises
+
+1. Compute the entropy of a 2 yes / 6 no node and compare it with the 6 yes / 2 no node in the table.
+   *You've succeeded when:* both entropies are 0.811 bits, and you can say why the result does not depend on which class is the majority.
+2. Split the tennis data on Outlook and compute its information gain by hand.
+   *You've succeeded when:* you get about 0.247 bits, and you can say why the learner picks Outlook over Humidity.
+3. Grow a tree on `make_moons` at `max_depth` 1, 3 and `None` and record train and test accuracy.
+   *You've succeeded when:* train accuracy rises to 1.00 while test accuracy turns, and you name the depth where it turns.
+4. Compare the depth-`None` tree with a 200-tree random forest on the same split.
+   *You've succeeded when:* the forest test accuracy is at least as high and you can say what the forest averaged away.
+
+<details><summary>Speaker notes</summary>
+
+If you only do one, do number 3. It shows the overfitting turn with the printed numbers from the cell.
+
+</details>
+
 ## Check Yourself
 
 A node holds 4 positive and 4 negative examples. Its entropy is:
@@ -272,3 +298,13 @@ If teams split on a question, ask each side to point at the exact word or line i
 There is no single right answer. Listen for reasoning about cost of error, who is affected, and whether the forest can be audited another way, for example through feature importances and tests on held-out groups.
 
 </details>
+
+A full worked tutorial, with the same Outlook split and a pruning curve, is at [Decision Trees](https://www.billmongan.com/Ursinus-CS477/Tutorials/DecisionTrees).
+
+## Reflection
+
+**Personal:** A decision you had to defend in words, not with a number. What made it convincing?
+
+**Technical:** When a printed tree is easier to defend than a 200-tree forest, and what evidence would let you accept the forest instead?
+
+**Societal:** A lender or a clinician who uses a tree. Who is harmed when the tree's one deep path encodes an old bias?
