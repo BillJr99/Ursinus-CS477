@@ -26,7 +26,7 @@ This deck is part 1 of 3: tensors, the full backpropagation derivation, and the 
 
 ## Build It Yourself: *Neural Networks: Zero to Hero*
 
-The videos below are from Andrej Karpathy's [*Neural Networks: Zero to Hero*](https://github.com/karpathy/nn-zero-to-hero) series (MIT licensed), vendored into this repository at `files/nn-zero-to-hero`. Where the sections above *derive* backpropagation, these *build* it  -  every line typed out, no framework magic. Lecture 1 is the single best companion to this module; watch it alongside Section 5 (Backpropagation) and the XOR estimator assignment.
+The videos below are from Andrej Karpathy's [*Neural Networks: Zero to Hero*](https://github.com/karpathy/nn-zero-to-hero) series (MIT licensed), vendored into this repository at `files/nn-zero-to-hero`. Where the sections above *derive* backpropagation, these *build* it  -  every line typed out, no framework magic. Lecture 1 is the single best companion to this module; watch it alongside the Backprop Equations collected below and the XOR estimator assignment.
 
 [![The spelled-out intro to neural networks and backpropagation: building micrograd (Andrej Karpathy)](https://img.youtube.com/vi/VMj-3S1tku0/0.jpg)](https://www.youtube.com/watch?v=VMj-3S1tku0)
 
@@ -42,7 +42,7 @@ The videos below are from Andrej Karpathy's [*Neural Networks: Zero to Hero*](ht
 
 [![Building makemore Part 4: Becoming a Backprop Ninja (Andrej Karpathy)](https://img.youtube.com/vi/q8SA3rM6ckI/0.jpg)](https://youtu.be/q8SA3rM6ckI)
 
-*Video summary (text equivalent):* Deletes `loss.backward()` and backpropagates the entire two-layer MLP by hand  -  through cross-entropy, batch normalization, the matrix multiplies, `tanh`, and the embedding lookup  -  checking each hand-derived gradient against the framework's. This is the same exercise as the shape-matching derivations in Section 5, done end-to-end on a real network, and it is the fastest way to make the $(B, k)$ bookkeeping stop feeling arbitrary.
+*Video summary (text equivalent):* Deletes `loss.backward()` and backpropagates the entire two-layer MLP by hand  -  through cross-entropy, batch normalization, the matrix multiplies, `tanh`, and the embedding lookup  -  checking each hand-derived gradient against the framework's. This is the same exercise as the shape-matching derivations below, done end-to-end on a real network, and it is the fastest way to make the $(B, k)$ bookkeeping stop feeling arbitrary.
 
 ---
 

@@ -205,7 +205,7 @@ print(f"P(D | +)  = {posterior:.4f}")             # ~0.1538
 # Evidence compounds: a SECOND independent positive test?
 prior2 = posterior
 evidence2  = sens * prior2 + fpr * (1 - prior2)
-print(f"P(D | ++) = {sens * prior2 / evidence2:.4f}")   # ~0.7657
+print(f"P(D | ++) = {sens * prior2 / evidence2:.4f}")   # ~0.7660
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-probabilityfoundations-1) <!-- code-viz link -->
 

@@ -513,7 +513,7 @@ class Layer:
 
 - Each instantiation of `Layer` has its own parameters.  
 - This allows us to build multiple layers, each with its own weights and biases.
-- The `Layer` class will hvave `forward` and `backward` functions.
+- The `Layer` class will have `forward` and `backward` functions.
 
 ---
 
