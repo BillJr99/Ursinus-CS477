@@ -41,9 +41,9 @@ info:
         two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
       - description: "Submitted on time"
-        one: "Submitted more than 2 days after the first-draft due date, or not at all."
-        two: "Submitted 1 to 2 days after the first-draft due date."
-        three: "Submitted by the first-draft due date."
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
       - description: "Documentation"
         one: "No comments or notes on what runs."
         two: "Some comments or notes, but a reader cannot tell how to run the draft."
@@ -111,18 +111,18 @@ info:
       beginning: "One or two of the three parts (three decoded examples, noise check, library versus scratch) are missing, or they have no plots or numbers."
       progressing: "All three parts are shown with plots or numbers, with one gap in the discussion."
       proficient: "All three parts are shown with plots or numbers, and the discussion explains the changes in state assignments and why EM may reach different local optima."
-    - weight: 10
+    - weight: 8
       description: "Technical completeness and insight (the add-on)"
       preemerging: "Data handling, training, decoding and metrics are mostly missing or wrong, and the discussion does not say what the states mean or how well the model fits."
       beginning: "Data handling, training, decoding and metrics are present but have errors or gaps, and the discussion names states and K without justifying them."
       progressing: "Data handling, training, decoding and metrics are correct with one small gap, and the discussion gives clear state meanings and a reasoned K."
       proficient: "Data handling, training, decoding and metrics are correct and complete, and the discussion gives clear state meanings, a thoughtful K, and an honest account of how well the model fits the data."
-    - weight: 3
-      description: "On time"
-      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before the assignment locks."
-      progressing: "Submitted up to one day late."
-      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."

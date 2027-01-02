@@ -35,9 +35,9 @@ info:
         two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
       - description: "Submitted on time"
-        one: "Submitted more than 2 days after the first-draft due date, or not at all."
-        two: "Submitted 1 to 2 days after the first-draft due date."
-        three: "Submitted by the first-draft due date."
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
       - description: "Documentation"
         one: "No comments or notes on what runs."
         two: "Some comments or notes, but a reader cannot tell how to run the draft."
@@ -129,12 +129,12 @@ info:
       beginning: "Your reflection on computational trade-offs and ethics, with scaling to real systems, resource use and sustainability, describes your results but does not tie them to a plot, table or number from your run."
       progressing: "Your reflection on computational trade-offs and ethics, with scaling to real systems, resource use and sustainability, cites specific numbers or plots from your run and explains the cause."
       proficient: "Your reflection on computational trade-offs and ethics, with scaling to real systems, resource use and sustainability, cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 3
-      description: "On time"
-      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before the assignment locks."
-      progressing: "Submitted up to one day late."
-      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."
@@ -171,7 +171,7 @@ info:
       beginning: "Some names are clear, but others are generic, or the naming style changes from file to file."
       progressing: "Names say whose work it is, which assignment and which problem, and follow one convention, with one exception."
       proficient: "Every file name says whose work it is and which assignment (and which problem, for scans and code), and follows the same convention as your other files for the course. No particular convention is required."
-    - weight: 10
+    - weight: 8
       description: "Use of the feedback on your first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
       beginning: "The feedback is mentioned, but the revision changes little."

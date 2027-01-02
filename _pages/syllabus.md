@@ -234,7 +234,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Genetic Algorithms First Draft Due"
       dlink: "Assignments/GeneticAlgorithm"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-ga.md"
       rubricsection: first_draft
   - week: "4"
@@ -310,7 +310,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Regression First Draft Due"
       dlink: "Assignments/Regression"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-regression.md"
       rubricsection: first_draft
   - week: "9"
@@ -359,7 +359,7 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-aibyhand1.md"         
     - dtitle: "Programming Assignment: XOR Estimator First Draft Due"
       dlink: "Assignments/XOREstimator"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-xorestimator.md"
       rubricsection: first_draft
     readings:
@@ -385,12 +385,12 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-xorestimator.md"
     - dtitle: "Programming Assignment: Neural Network First Draft Due"
       dlink: "Assignments/NeuralNet"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-neuralnet.md"
       rubricsection: first_draft
     - dtitle: "Programming Assignment: AI by Hand 1 First Draft Due"
       dlink: "Assignments/AIByHand1"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-aibyhand1.md"
       rubricsection: first_draft
   - week: "11"
@@ -423,7 +423,7 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-svm.md"        
     - dtitle: "Written Assignment: AI by Hand 2 First Draft Due"
       dlink: "Assignments/AIByHand2"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-aibyhand2.md"
       rubricsection: first_draft
   - week: "12"
@@ -453,12 +453,12 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-cnnrnn.md"     
     - dtitle: "Final Project: First Draft Due"
       dlink: "Projects/Project"
-      points: 9
+      points: 21
       rubricpath: "_pages/Projects/proj-project.md"
       rubricsection: first_draft
     - dtitle: "Programming Assignment: SVMs First Draft Due"
       dlink: "Assignments/SupportVectorMachines"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-svm.md"
       rubricsection: first_draft
   - week: "12"
@@ -477,12 +477,12 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-gan.md"         
     - dtitle: "Programming Assignment: Bayesian Inference First Draft Due"
       dlink: "Assignments/BayesianInference"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-bayesian.md"
       rubricsection: first_draft
     - dtitle: "Programming Assignment: CNNs and RNNs First Draft Due"
       dlink: "Assignments/CNN_RNN"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
       rubricsection: first_draft
   - week: "13"
@@ -510,7 +510,7 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-rl.md"         
     - dtitle: "Programming Assignment: GANs First Draft Due"
       dlink: "Assignments/GAN"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-gan.md"
       rubricsection: first_draft
   - week: "14"
@@ -532,12 +532,12 @@ schedule:
       rubricpath: "_pages/Assignments/asmt-gan.md"     
     - dtitle: "Programming Assignment: HMMs First Draft Due"
       dlink: "Assignments/HMMModeling"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-hmm.md"
       rubricsection: first_draft
     - dtitle: "Programming Assignment: RL First Draft Due"
       dlink: "Assignments/ReinforcementLearning"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-rl.md"
       rubricsection: first_draft
   - week: "14"
