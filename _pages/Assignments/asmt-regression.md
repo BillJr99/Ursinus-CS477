@@ -178,12 +178,16 @@ tags:
   - regression
 ---
 
+> **Workload:** about 10 to 12 hours. The two from-scratch fits and the regularization grid take the longest.
+
 ## What to Do
 
 Work in one or two Jupyter notebooks (one for regression, one for classification, or both in one). Fix every random seed and write down your library versions as you go, so a reader can rerun everything.
 
 1. Pick two datasets: one regression (a continuous target) and one classification (binary preferred, multiclass allowed). Each needs at least 100 samples and at least 2 features, and neither may be a class case study. Good sources: the [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/index.php), [OpenML](https://www.openml.org/), [Kaggle Datasets](https://www.kaggle.com/datasets), or [`sklearn.datasets`](https://scikit-learn.org/stable/datasets/toy_dataset.html). Try [California Housing](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html), [Auto MPG](https://archive.ics.uci.edu/ml/datasets/auto+mpg), or [Wine Quality](https://archive.ics.uci.edu/ml/datasets/wine+quality) for regression, and [Breast Cancer Wisconsin](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html), [Pima Indians Diabetes](https://archive.ics.uci.edu/dataset/53/pima+indians+diabetes+database), [Titanic Survival](https://www.kaggle.com/c/titanic/data), or [Iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) (two classes only) for classification. A small synthetic set you make yourself works too.
+   *You should see:* two datasets with at least 100 rows each, and a one-line reason each one fits its task.
 2. Describe each dataset: its source, what each feature means, and what the target is. Then build the design matrix `X` and the target vector `y` as clean NumPy arrays, and split them into distinct train and test sets (for example `train_test_split(X, y, test_size=0.2, random_state=7)`). Check that no test row is used in training, and say how you verified it. Do not train on the testing set.
+   *You should see:* `X` and `y` with matching row counts, and a check that no test row appears in the training split.
 3. Fit linear regression from scratch. Use the closed form with a column of ones, with no polynomial or scaled features:
 
    $$
@@ -191,8 +195,11 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    $$
 
    where $$\tilde{X} = [\mathbf{1}\;X]$$. Check your coefficients against the library's. Then fit the same model by gradient descent, plot the MSE versus iteration loss curve, and report which learning rate gave the best curve. Try several.
+   *You should see:* your closed-form coefficients within a small tolerance of `LinearRegression`, and a loss curve that falls and then levels off.
 4. Fit the library version (`LinearRegression`), adding scaled polynomial terms only if your data is nonlinear, with a switch to turn scaling on or off. Then fit Ridge and Lasso over $$\lambda \in \{10^{-3}, 10^{-2}, 10^{-1}, 1, 10\}$$. Compare coefficients, predictions, and train and test RMSE for every configuration, and say why you used polynomial terms or why you did not.
+   *You should see:* a table of train and test RMSE for each lambda, with the coefficients printed beside it.
 5. Report train and test RMSE and R-squared, and plot residuals versus fitted values. Comment on any structure you see: a pattern in the residuals tells you what the model is missing.
+   *You should see:* two RMSE numbers and an R-squared for train and test, and a residual plot with the points scattered around zero.
 6. Fit logistic regression from scratch with the sigmoid and binary cross-entropy loss:
 
    $$
@@ -206,10 +213,15 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    $$
 
    Optimize by gradient descent and check your gradient numerically. Watch the loss fall each iteration.
+   *You should see:* a loss curve that falls every iteration, and a numerical gradient check that agrees with the analytic gradient to about 1e-6.
 7. Fit the library version (`LogisticRegression` in a `Pipeline` with scaling and optional polynomial features, each with a switch). Tune the inverse regularization strength `C` over a logarithmic grid, trying L1 and L2 separately and together. Standardize your features first: scaling keeps the optimization stable and the coefficients comparable.
+   *You should see:* AUC and F1 for each C, and a coefficient vector whose L1 fit has some exact zeros when you ask for them.
 8. Report Accuracy, Precision, Recall, F1, and ROC AUC on train and test, with and without scaling. Plot the confusion matrix and the ROC curve, and for two features, the decision regions. Scaling usually helps gradient methods a lot: your numbers should show it.
+   *You should see:* four metrics for train and test with and without scaling, a confusion matrix, an ROC curve and, for two features, shaded decision regions.
 9. Write the analysis the last two rubric rows ask for. For Ridge and Lasso, plot train and test RMSE versus lambda and track what happens to the coefficients: which ones shrink, which ones go to zero, and what the train and test gap says about bias and variance. Then reflect on your whole run: where it overfits or underfits, what regularization and normalization changed, and what you would try next. Tie every claim to a plot, table, or number from your run.
+   *You should see:* a lambda-versus-RMSE plot, and a sentence naming where the test error turns.
 10. Submit a first draft by its due date, use the feedback in the final draft (the rubric's last row scores this), and turn in the report below. A roughly two page report holds the dataset rationale, the modeling choices, the evaluation results, and the key insights.
+   *You should see:* a first draft with the two datasets, the two from-scratch fits and a question, and a report whose every claim points at a plot or number.
 
 ## What to Turn In
 

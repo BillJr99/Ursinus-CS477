@@ -24,6 +24,16 @@ We find structure in unlabeled data with **K-Means**, then classify labeled data
 - Classify with nearest centroid and k-NN
 - Choose $K$ and $k$ with the elbow method, the silhouette score and cross-validation
 
+**Roles:** one driver runs the notebook, one recorder keeps the cluster table, one checker recomputes one distance on paper, and one reporter shares one disagreement. Rotate every section.
+
+**Today's Plan**
+
+1. K-Means: the objective and Lloyd's algorithm.
+2. All point-to-centroid distances without a Python loop.
+3. K-Means from scratch, then scikit-learn.
+4. k-means++ and the nearest-centroid classifier.
+5. k-NN, then choosing $K$ and $k$.
+
 <details><summary>Speaker notes</summary>
 
 Three methods today, one thread: closeness. K-Means groups points that are close. Nearest centroid and k-NN label a new point by what it is close to. The code is short, but the skill we are really building is thinking in arrays instead of loops, which is the NumPy broadcasting slide.
@@ -226,12 +236,20 @@ Have teams annotate the code with the four steps first. Then ask them to trace w
 ## K-Means in scikit-learn
 
 ```python
+import numpy as np
 from sklearn.cluster import KMeans
+from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+
+wine = load_wine()
+X_wine = StandardScaler().fit_transform(wine.data[:, :2])  # alcohol, malic acid
 
 km = KMeans(n_clusters=3, n_init=10, max_iter=300, tol=1e-4, random_state=42)
-km.fit(X)
+km.fit(X_wine)
 labels = km.labels_
 centers = km.cluster_centers_
+print("cluster sizes:", np.bincount(labels))
+print("centers (scaled):", centers)
 ```
 
 - `n_init=10` runs 10 random starts and keeps the one with the lowest WCSS.
@@ -383,13 +401,62 @@ WCSS always decreases as K goes up, so we look for where the improvement slows, 
 **Do:**
 
 1. Implement K-Means with your own convergence criterion.
+   *You've succeeded when:* your loop stops without a fixed iteration count and the centroids stop moving.
 2. Compare K-Means clusters with the true labels on Iris or Wine.
+   *You've succeeded when:* you print the cluster sizes beside the true class counts and can say where they agree and where they do not.
 3. Compare nearest centroid with k-NN and plot the decision boundaries.
+   *You've succeeded when:* the nearest-centroid boundary is straight and the k-NN boundary bends, and you can say why.
 4. Try feature scaling and other distance metrics, such as Manhattan.
+   *You've succeeded when:* scaling changes the cluster memberships and you can say which feature drove the change.
 5. Implement weighted k-NN, weighting by inverse distance.
+   *You've succeeded when:* a close neighbour counts for more than a far one and the accuracy changes on your data.
 
 <details><summary>Speaker notes</summary>
 
 Pick at least exercises 2 and 3 before the next class. Comparing against the true labels is the quickest way to find out whether the clusters mean anything. If you get stuck, bring your plot and we will look at it together.
 
 </details>
+
+## Check Yourself
+
+K-Means minimizes:
+
+[( )] the distance between clusters.
+[(X)] the within-cluster sum of squared distances.
+[( )] the number of clusters.
+[( )] the silhouette score.
+
+The one-line broadcasting distance `((X[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)` returns an array of shape:
+
+[( )] `(n, f)`
+[(X)] `(n, k)`
+[( )] `(k, f)`
+[( )] `(n, k, f)`
+
+k-means++ helps because:
+
+[( )] it never starts two centroids near each other.
+[(X)] it spreads the starting centroids so the run is less likely to hit a bad local minimum.
+[( )] it removes the need for scaling.
+[( )] it changes the distance metric.
+
+k-NN is instance-based, which means:
+
+[( )] it stores only the class means.
+[(X)] it keeps every training point and predicts from the nearest ones.
+[( )] it trains a decision tree first.
+[( )] it needs no distance metric.
+
+<details><summary>Speaker notes</summary>
+
+For the shape question, have them print `.shape` on each intermediate array. For the k-NN question, ask what k-NN would need to store.
+
+</details>
+
+## Reflection
+
+**Personal:** A time your eye grouped a scatter plot into clusters. What made one grouping look obvious and another not?
+
+**Technical:** K-Means never sees the labels. When is agreement with the true labels evidence of a good feature set, and when is it a coincidence?
+
+**Societal:** Customer or student data clustered into groups. Who can be harmed when a cluster is treated as a fixed type of person?

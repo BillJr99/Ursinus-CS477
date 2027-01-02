@@ -25,6 +25,16 @@ A model that scores well on the data it trained on may still fail on new data. T
 - Choose a decision threshold for a given cost of mistakes
 - Explain what C and gamma do in an SVM and tune them with cross-validation
 
+**Roles:** one driver, one recorder, one checker of the printed numbers, one reporter. Rotate every section.
+
+**Today's Plan**
+
+1. The perceptron: a single linear classifier, and the data it cannot separate.
+2. Train/test split and K-fold cross-validation.
+3. Regression metrics: RMSE and $R^2$.
+4. Classification metrics: confusion matrix, precision, recall, F1 and ROC/AUC.
+5. Threshold choice, then SVMs: $C$ and $\gamma$.
+
 <details><summary>Speaker notes</summary>
 
 Almost every project in this course ends with the question "is it any good?" Today is how you answer it honestly. The code uses only built-in or synthetic data, so nothing needs an internet connection beyond the notebook itself. Run the setup cell first, because every later cell uses it.
@@ -66,6 +76,64 @@ print('Environment ready.')
 <details><summary>Speaker notes</summary>
 
 Nothing to predict here. The seed keeps our numbers the same on every machine, so when your answer differs from your neighbor's, the difference is real.
+
+</details>
+
+## The Perceptron: A Single Linear Classifier
+
+A **perceptron** is the smallest linear classifier. It computes a score
+$z = \mathbf{w}^\top \mathbf{x} + b$, predicts 1 when $z \ge 0$ and 0 otherwise,
+and updates its weights on a mistake:
+
+$$
+\mathbf{w} \leftarrow \mathbf{w} + \eta\,(y - \hat{y})\,\mathbf{x},
+\qquad
+b \leftarrow b + \eta\,(y - \hat{y}).
+$$
+
+It converges on linearly separable data, but it has no margin and no probability:
+far-away points keep pulling the boundary, and it cannot represent a boundary that
+is not a single line. The XOR pattern is the classic counterexample, where the two
+classes are not linearly separable. The SVM below keeps the same linear score but
+chooses the widest margin, so a far-away point cannot move it.
+
+```python
+import numpy as np
+
+def perceptron(X, y, lr=0.1, epochs=100):
+    w = np.zeros(X.shape[1]); b = 0.0
+    for _ in range(epochs):
+        for i in range(len(y)):
+            y_hat = 1 if X[i] @ w + b >= 0 else 0
+            err = y[i] - y_hat
+            w += lr * err * X[i]
+            b += lr * err
+    return w, b
+
+rng = np.random.default_rng(0)
+Xa = rng.normal(loc=[2, 2], scale=0.5, size=(50, 2))
+Xb = rng.normal(loc=[-2, -2], scale=0.5, size=(50, 2))
+X = np.vstack([Xa, Xb]); y = np.r_[np.ones(50), np.zeros(50)]
+w, b = perceptron(X, y)
+print("accuracy on separable data:", ((X @ w + b >= 0).astype(int) == y).mean())
+```
+
+On the separable clusters the accuracy is 1.0. On XOR the same loop never reaches
+1.0, because no straight line separates the two diagonal classes.
+
+**Discuss:** What does the perceptron update do on a correctly classified point?
+What does it do on a mistake?
+
+**Do:** Run the cell. Then replace the two clusters with the XOR pattern
+`X = np.array([[0,0],[0,1],[1,0],[1,1]])` and `y = np.array([0,1,1,0])` and run it
+again. What accuracy do you get?
+
+A full worked tutorial, with the same loop and the XOR failure in more detail, is at [Perceptron](https://www.billmongan.com/Ursinus-CS477/Tutorials/Perceptron).
+
+<details><summary>Speaker notes</summary>
+
+Let teams predict the XOR accuracy before they run it. The point is the reason:
+the update can only move a line, and no line separates the diagonal classes.
 
 </details>
 
@@ -339,7 +407,7 @@ for thr, p, r, f1 in pairs[:5]:
 
 # Simple PR visualization
 pr = np.array(pairs)
-plt.plot(pr[:,1], pr[:,2], marker='o')  # Recall (x) vs Precision (y)
+plt.plot(pr[:,1], pr[:,2], marker='o')  # Precision (x) vs Recall (y)
 plt.xlabel('Precision'); plt.ylabel('Recall'); plt.title('Precision–Recall tradeoff (varying threshold)')
 plt.show()
 ```
@@ -384,7 +452,7 @@ If you remember one line from today, make it the last one. The test set is a sin
 
 A **support vector machine** picks the boundary with the widest margin between the classes. $C$ sets how much a margin violation costs: a large $C$ fits the training points more tightly. With an RBF kernel, $\gamma$ sets how far each training point's influence reaches: a large $\gamma$ gives a more wiggly boundary.
 
-The full max-margin idea, hard and soft margins, hinge loss and kernels, with the derivations and questions, are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-perceptronsmodelevaluation-practice.md). We tune $C$ and $\gamma$ with cross-validation below.
+The full max-margin idea, hard and soft margins, hinge loss and kernels, with the derivations and questions, are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-perceptronsmodelevaluation-practice.md). We tune $C$ and $\gamma$ with cross-validation below. A full worked tutorial with the boundary, the support vectors and the grid search is at [SVMs in Practice](https://www.billmongan.com/Ursinus-CS477/Tutorials/SvmInPractice).
 
 ## Linear vs. RBF in scikit-learn
 
@@ -535,19 +603,78 @@ Have teams answer the Discuss with the test-set rule from earlier in mind. For t
 
 </details>
 
+## Check Yourself
+
+A model with 99% training accuracy and 71% test accuracy is most likely:
+
+[( )] underfitting.
+[(X)] overfitting.
+[( )] perfectly generalized.
+[( )] suffering from high bias.
+
+One split is noisy because:
+
+[( )] the test set is always too small.
+[(X)] a different split can rank two models differently.
+[( )] cross-validation is slower.
+[( )] the training set changes.
+
+For a cancer screen, a false negative is usually worse than a false positive, so you move the threshold to:
+
+[( )] raise it, to increase precision.
+[(X)] lower it, to increase recall.
+[( )] keep it at 0.5.
+[( )] set it to the AUC.
+
+A large $C$ in an SVM makes the boundary:
+
+[( )] wider and more regularized.
+[(X)] tighter on the training points.
+[( )] smoother and more underfit.
+[( )] independent of the margin.
+
+A perceptron cannot learn XOR because:
+
+[( )] its learning rate is too small.
+[( )] it needs more epochs.
+[(X)] no straight line separates the two diagonal classes.
+[( )] it has no bias term.
+
+<details><summary>Speaker notes</summary>
+
+Collect answers before you confirm any of them. For the threshold question, insist on the cost of each mistake. For the perceptron question, have them draw the XOR pattern and try a line.
+
+</details>
+
 ## Practice
 
 1. Compare 3-, 5- and 10-fold CV for $R^2$ and AUC.
+   *You've succeeded when:* you have three means and three spreads for each metric, and you can say which fold count is steadiest on your data.
 2. Drop 60% of the benign samples and compare accuracy, AUC and F1.
+   *You've succeeded when:* accuracy moves more than AUC, and you can say why the ranking metric survives the imbalance.
 3. Pick a threshold that achieves recall at least 0.98, and report the precision and F1 it gives.
+   *You've succeeded when:* you report the threshold, the precision it costs and the F1, all from your own curve.
 4. Add `PolynomialFeatures` to the regression pipeline and compare CV RMSE and $R^2$ as the degree grows. Watch for overfitting.
+   *You've succeeded when:* your CV error falls then rises, and you name the degree where it turns.
 5. For logistic regression, vary `C` over `np.logspace(-3, 2, 10)` and plot AUC against `C`.
+   *You've succeeded when:* your curve shows the over-regularized and under-regularized ends, with the best $C$ marked.
 6. Plot the decision boundaries of linear and RBF SVMs on `make_circles`, and discuss bias and variance.
+   *You've succeeded when:* the linear boundary misses the circles and the RBF boundary wraps them, and you tie each to bias or variance.
 7. Replace `make_circles` with `load_breast_cancer` and compare logistic regression and an RBF SVM by AUC.
+   *You've succeeded when:* both AUCs are above 0.9 and you say what the difference means for this data.
 8. Add an $L_1$ penalty to the from-scratch SGD and look at the sparsity of $\mathbf{w}$.
+   *You've succeeded when:* some weights are exactly zero and you can say which features the model dropped.
 
 <details><summary>Speaker notes</summary>
 
 If you only do two, do number 2 and number 3. They show you why accuracy alone is not enough, and why a threshold is a decision about costs.
 
 </details>
+
+## Reflection
+
+**Personal:** A time a single split or a single accuracy number misled you. What would you check now?
+
+**Technical:** When does a high AUC hide a bad threshold, and what would you report beside it?
+
+**Societal:** A model used at one fixed threshold. Who is harmed when the threshold fits the average case?
