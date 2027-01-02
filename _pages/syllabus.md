@@ -135,11 +135,11 @@ goals:
 
 grade_breakdown:  
 - category: "Final project"
-  weight: "15%"
+  weight: "25%"
 - category: "Assignments"
   weight: "55%"
-- category: "Reading and Discussion Presentation"
-  weight: "20%"
+- category: "Reading and Discussion"
+  weight: "10%"
 - category: "On-Time Submissions"
   weight: "10%"
 
@@ -172,9 +172,10 @@ letter_grades:
   range: "0-59.49"  
 
 schedule:
-  - week: "1"
+schedule:
+  - week: "0"
     date: "0"
-    title: "What Is AI? History, Paradigms, Roadmap"
+    title: "What Is AI?"
     link: "Activities/liascript-introai.md"
     liapage: true
     deliverables:
@@ -183,37 +184,67 @@ schedule:
       points: 10
     readings:
     - rtitle: "Reddi, Machine Learning Systems: introduction"
-      rlink: "https://mlsysbook.ai/vol1/01_introduction/01_introduction.html"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Tralie, CS477 course materials"
       rlink: "https://ursinusai.github.io/F2025/"
     - rtitle: "Tralie, lecture video playlist"
       rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
-  - week: "1"
+  - week: "0"
     date: "1"
-    title: "Tools: Python, NumPy, Jupyter, Colab; Agents"
+    title: "Tools: Python, NumPy, Jupyter, Colab"
     link: "Activities/liascript-introai.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Participation: Discussion Board: What Counts as Intelligence Handed Out"
+      dlink: "Participation/Discussions/Intelligence"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/intelligence.md"
+      rubricpath: "_pages/Participation/Discussions/intelligence.md"
+    - dtitle: "Participation: Reading Group Handed Out"
+      dlink: "Assignments/ReadingGroup"
+      points: "20"
+      rubricpath: "_pages/Assignments/asmt-readinggroup.md"
+  - week: "1"
+    date: "0"
+    title: "Agents and State-Space Formulation"
+    link: "Activities/liascript-uninformedsearch.md"
     liapage: true
     deliverables:
     - dtitle: "Programming Assignment: Warmup Due"
       dlink: "Assignments/Warmup"
       points: 10
       rubricpath: "_pages/Assignments/asmt-warmup.md"
-  - week: "2"
-    date: "0"
-    title: "Agents and State-Space Formulation"
-    link: "Activities/liascript-uninformedsearch.md"
-    liapage: true
-  - week: "2"
+  - week: "1"
     date: "1"
-    title: "Uninformed Search: BFS, DFS, Deepening, UCS"
+    title: "Uninformed Search"
     link: "Activities/liascript-uninformedsearch.md"
     liapage: true
+    deliverables:
+    - dtitle: "Participation: Discussion Board: What Counts as Intelligence Due"
+      dlink: "Participation/Discussions/Intelligence"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/intelligence.md"
+      rubricpath: "_pages/Participation/Discussions/intelligence.md"
     readings:
     - rtitle: "Tralie, lecture playlist: search"
       rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
-  - week: "3"
+  - week: "2"
     date: "0"
     title: "Optimization: Landscapes, Hill Climbing"
+    link: "Activities/liascript-optimizationga.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Participation: Discussion Board: Search and Optimization in the World Handed Out"
+      dlink: "Participation/Discussions/SearchOptimization"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/searchoptimization.md"
+      rubricpath: "_pages/Participation/Discussions/searchoptimization.md"
+  - week: "2"
+    date: "1"
+    title: "Genetic Algorithms"
     link: "Activities/liascript-optimizationga.md"
     liapage: true
     deliverables:
@@ -222,297 +253,338 @@ schedule:
       points: "100"
       rubricpath: "_pages/Assignments/asmt-ga.md"
   - week: "3"
-    date: "1"
-    title: "Genetic Algorithms: Encoding to Mutation"
-    link: "Activities/liascript-optimizationga.md"
-    liapage: true
-  - week: "4"
     date: "0"
-    title: "Propositional Logic: Entailment, Checking"
-    link: "Activities/liascript-knowledgelogic.md"
+    title: "Informed Search: A*"
+    link: "Activities/liascript-informedsearch.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Participation: Discussion Board: Search and Optimization in the World Due"
+      dlink: "Participation/Discussions/SearchOptimization"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/searchoptimization.md"
+      rubricpath: "_pages/Participation/Discussions/searchoptimization.md"
+    - dtitle: "Participation: Discussion Board: Base Rates and Medical Tests Handed Out"
+      dlink: "Participation/Discussions/BaseRates"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/baserates.md"
+      rubricpath: "_pages/Participation/Discussions/baserates.md"
+  - week: "3"
+    date: "1"
+    title: "Heuristic Search and Minimax"
+    link: "Activities/liascript-heuristicsearch.md"
     liapage: true
     deliverables:
     - dtitle: "Programming Assignment: Genetic Algorithms First Draft Due"
       dlink: "Assignments/GeneticAlgorithm"
-      points: 21
+      points: 9
       rubricpath: "_pages/Assignments/asmt-ga.md"
       rubricsection: first_draft
   - week: "4"
+    date: "0"
+    title: "Probability"
+    link: "Activities/liascript-probabilityfoundations.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Participation: Discussion Board: Base Rates and Medical Tests Due"
+      dlink: "Participation/Discussions/BaseRates"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/baserates.md"
+      rubricpath: "_pages/Participation/Discussions/baserates.md"
+    - dtitle: "Participation: Discussion Board: Belief Updating and Spam Filters Handed Out"
+      dlink: "Participation/Discussions/BeliefUpdating"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/beliefupdating.md"
+      rubricpath: "_pages/Participation/Discussions/beliefupdating.md"
+  - week: "4"
     date: "1"
-    title: "First-Order Logic, Chaining, Experts"
-    link: "Activities/liascript-knowledgelogic.md"
+    title: "Bayes' Rule"
+    link: "Activities/liascript-probabilityfoundations.md"
     liapage: true
     deliverables:
     - dtitle: "Programming Assignment: Genetic Algorithms Due"
       dlink: "Assignments/GeneticAlgorithm"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-ga.md"
+    - dtitle: "Programming Assignment: Bayesian Inference Handed Out"
+      dlink: "Assignments/BayesianInference"
+      points: "100"
+      rubricpath: "_pages/Assignments/asmt-bayesian.md"
+    readings:
+    - rtitle: "Optional practice: AI by Hand 1"
+      rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/AIByHand1"
   - week: "5"
     date: "0"
-    title: "Probability: Axioms, Conditioning"
-    link: "Activities/liascript-probabilityfoundations.md"
+    title: "Bayesian Inference, Kalman Filtering"
+    link: "Activities/liascript-bayesianinference.md"
     liapage: true
+    deliverables:
+    - dtitle: "Participation: Discussion Board: Belief Updating and Spam Filters Due"
+      dlink: "Participation/Discussions/BeliefUpdating"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/beliefupdating.md"
+      rubricpath: "_pages/Participation/Discussions/beliefupdating.md"
+    - dtitle: "Participation: Discussion Board: Rewards That Go Wrong Handed Out"
+      dlink: "Participation/Discussions/Rewards"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/rewards.md"
+      rubricpath: "_pages/Participation/Discussions/rewards.md"
   - week: "5"
     date: "1"
-    title: "Bayes' Rule: Priors to Posteriors"
-    link: "Activities/liascript-probabilityfoundations.md"
+    title: "MDPs, HMMs, and Bandits"
+    link: "Activities/liascript-mdphmmbandits.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Bayesian Inference First Draft Due"
+      dlink: "Assignments/BayesianInference"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-bayesian.md"
+      rubricsection: first_draft
+    readings:
+    - rtitle: "Tralie, lecture playlist: HMM"
+      rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
   - week: "6"
     date: "0"
-    title: "Data and Features: Generalization"
+    title: "Reinforcement Learning"
+    link: "Activities/liascript-rl.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: HMMs Handed Out"
+      dlink: "Assignments/HMMModeling"
+      points: "100"
+      rubricpath: "_pages/Assignments/asmt-hmm.md"
+    - dtitle: "Final Project: Handed Out"
+      dlink: "Projects/Project"
+      points: "100"
+      rubricpath: "_pages/Projects/proj-project.md"
+    - dtitle: "Participation: Discussion Board: Rewards That Go Wrong Due"
+      dlink: "Participation/Discussions/Rewards"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/rewards.md"
+      rubricpath: "_pages/Participation/Discussions/rewards.md"
+    readings:
+    - rtitle: "Liu, ml_animated ch. 13"
+      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh13IntroRL.ipynb"
+    - rtitle: "Liu, ml_animated ch. 15"
+      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh15DeepQLearning.ipynb"
+  - week: "6"
+    date: "1"
+    title: "Data and Features"
     link: "Activities/liascript-datafeatures.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Bayesian Inference Due"
+      dlink: "Assignments/BayesianInference"
+      points: "100"
+      rubricpath: "_pages/Assignments/asmt-bayesian.md"
     readings:
     - rtitle: "Reddi, MLSys: AI workflow"
-      rlink: "https://mlsysbook.ai/vol1/03_ml_lifecycle/03_ml_lifecycle.html"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Reddi, MLSys: data engineering"
-      rlink: "https://mlsysbook.ai/vol1/04_data_engineering/04_data_engineering.html"
-  - week: "6"
-    date: "1"
-    title: "Decision Trees: Entropy to Forests"
-    link: "Activities/liascript-trees.md"
-    liapage: true
-    readings:
-    - rtitle: "Vanschoren, ML for Engineers ch. 4"
-      rlink: "https://ml-course.github.io/master/notebooks/ensemble-learning/"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
   - week: "7"
     date: "1"
-    title: "Linear Regression and Regularization"
+    title: "Linear Regression"
     link: "Activities/liascript-regression.md"
     liapage: true
     deliverables:
-    - dtitle: "Programming Assignment: Regression Handed Out"
-      dlink: "Assignments/Regression"
+    - dtitle: "Programming Assignment: HMMs First Draft Due"
+      dlink: "Assignments/HMMModeling"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-hmm.md"
+      rubricsection: first_draft
+    - dtitle: "Programming Assignment: Reinforcement Learning Handed Out"
+      dlink: "Assignments/ReinforcementLearning"
       points: "100"
-      rubricpath: "_pages/Assignments/asmt-regression.md"
+      rubricpath: "_pages/Assignments/asmt-rl.md"
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 1"
-      rlink: "https://ml-course.github.io/master/notebooks/introduction/"
+      rlink: "https://web.archive.org/web/20250324110207/https://ml-course.github.io/master/notebooks/01%20-%20Introduction.html"
     - rtitle: "Liu, ml_animated ch. 1"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh01CreateAnimation.ipynb"
     - rtitle: "Liu, ml_animated ch. 2"
-      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh02GradientDescent.ipynb"       
+      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh02GradientDescent.ipynb"
   - week: "8"
     date: "0"
     title: "Logistic Regression, Cross-Validation"
     link: "Activities/liascript-regression.md"
     liapage: true
+    deliverables:
+    - dtitle: "Final Project: First Draft Due"
+      dlink: "Projects/Project"
+      points: 9
+      rubricpath: "_pages/Projects/proj-project.md"
+      rubricsection: first_draft
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 2"
-      rlink: "https://ml-course.github.io/master/notebooks/linear-models/"
+      rlink: "https://web.archive.org/web/20250324110123/https://ml-course.github.io/master/notebooks/02%20-%20Linear%20Models.html"
     - rtitle: "Liu, ml_animated ch. 5"
-      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh05BinaryClassification.ipynb"    
+      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh05BinaryClassification.ipynb"
     - rtitle: "Karpathy, Zero to Hero lecture 1: derivatives by hand"
       rlink: "https://www.youtube.com/watch?v=VMj-3S1tku0"
   - week: "8"
     date: "1"
-    title: "Unsupervised Learning: Clustering"
-    link: "Activities/liascript-unsupervised.md"
-    liapage: true
-    deliverables:
-    - dtitle: "Programming Assignment: Regression First Draft Due"
-      dlink: "Assignments/Regression"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-regression.md"
-      rubricsection: first_draft
-  - week: "9"
-    date: "0"
     title: "Perceptrons, Evaluation, SVMs"
     link: "Activities/liascript-perceptronsmodelevaluation.md"
     liapage: true
-    readings:
-    - rtitle: "Vanschoren, ML for Engineers ch. 3"
-      rlink: "https://ml-course.github.io/master/notebooks/model-evaluation/"
     deliverables:
-    - dtitle: "Programming Assignment: Regression Due"
+    - dtitle: "Programming Assignment: HMMs Due"
+      dlink: "Assignments/HMMModeling"
+      points: "100"
+      rubricpath: "_pages/Assignments/asmt-hmm.md"
+    - dtitle: "Programming Assignment: Regression Handed Out"
       dlink: "Assignments/Regression"
       points: "100"
-      rubricpath: "_pages/Assignments/asmt-regression.md"    
+      rubricpath: "_pages/Assignments/asmt-regression.md"
+    readings:
+    - rtitle: "Vanschoren, ML for Engineers ch. 3"
+      rlink: "https://web.archive.org/web/20250324110115/https://ml-course.github.io/master/notebooks/03%20-%20Model%20Evaluation.html"
+    - rtitle: "Optional practice: SVMs"
+      rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/SupportVectorMachines"
   - week: "9"
-    date: "1"
+    date: "0"
     title: "Neural Nets: MLPs, Backpropagation"
     link: "Activities/liascript-neuralnets.md"
     liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Reinforcement Learning First Draft Due"
+      dlink: "Assignments/ReinforcementLearning"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-rl.md"
+      rubricsection: first_draft
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 6"
-      rlink: "https://ml-course.github.io/master/notebooks/neural-networks/"
+      rlink: "https://web.archive.org/web/20250324110101/https://ml-course.github.io/master/notebooks/06%20-%20Neural%20Networks.html"
     - rtitle: "Liu, ml_animated ch. 3"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh03IntroNN.ipynb"
     - rtitle: "Liu, ml_animated ch. 4"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh04ActivationFunctions.ipynb"
-    deliverables:
-    - dtitle: "Programming Assignment: XOR Estimator Handed Out"
-      dlink: "Assignments/XOREstimator"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-xorestimator.md"
-  - week: "10"
-    date: "0"
-    title: "PCA and Latent Representations"
-    link: "Activities/liascript-pca.md"
-    liapage: true
-    deliverables: 
-    - dtitle: "Programming Assignment: Neural Network Handed Out"
-      dlink: "Assignments/NeuralNet"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-neuralnet.md"  
-    - dtitle: "Written Assignment: AI by Hand 1 Handed Out"
-      dlink: "Assignments/AIByHand1"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-aibyhand1.md"         
-    - dtitle: "Programming Assignment: XOR Estimator First Draft Due"
-      dlink: "Assignments/XOREstimator"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-xorestimator.md"
-      rubricsection: first_draft
-    readings:
     - rtitle: "Karpathy, Zero to Hero lecture 4: activations (video)"
       rlink: "https://youtu.be/P6sfmUTpUmc"
     - rtitle: "Karpathy, Zero to Hero lecture 5: backprop (video)"
       rlink: "https://youtu.be/q8SA3rM6ckI"
     - rtitle: "Karpathy, Zero to Hero lecture 5 exercise (Colab)"
       rlink: "https://colab.research.google.com/drive/1WV2oi2fh9XXyldh02wupFQX0wh5ZC-z-?usp=sharing"
+    - rtitle: "Optional practice: XOR Estimator"
+      rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/XOREstimator"
+  - week: "9"
+    date: "1"
+    title: "CNNs and RNNs"
+    link: "Activities/liascript-cnnrnn.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Regression First Draft Due"
+      dlink: "Assignments/Regression"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-regression.md"
+      rubricsection: first_draft
+    readings:
+    - rtitle: "Vanschoren, ML for Engineers ch. 7"
+      rlink: "https://web.archive.org/web/20250324110059/https://ml-course.github.io/master/notebooks/07%20-%20Convolutional%20Neural%20Networks.html"
+    - rtitle: "Karpathy, Zero to Hero lecture 6: WaveNet (video)"
+      rlink: "https://youtu.be/t3YJ5hKiMQ0"
+  - week: "10"
+    date: "0"
+    title: "Generative Adversarial Networks"
+    link: "Activities/liascript-gan.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: Reinforcement Learning Due"
+      dlink: "Assignments/ReinforcementLearning"
+      points: "100"
+      rubricpath: "_pages/Assignments/asmt-rl.md"
+    - dtitle: "Programming Assignment: Neural Network Handed Out"
+      dlink: "Assignments/NeuralNet"
+      points: "100"
+      rubricpath: "_pages/Assignments/asmt-neuralnet.md"
   - week: "10"
     date: "1"
-    title: "Heuristic Search: Hill Climbing and Minimax"
-    link: "Activities/liascript-heuristicsearch.md"
+    title: "Decision Trees"
+    link: "Activities/liascript-trees.md"
     liapage: true
     deliverables:
-    - dtitle: "Final Project: Handed Out"
-      dlink: "Projects/Project"
+    - dtitle: "Programming Assignment: Regression Due"
+      dlink: "Assignments/Regression"
       points: "100"
-      rubricpath: "_pages/Projects/proj-project.md"
-    - dtitle: "Programming Assignment: XOR Estimator Due"
-      dlink: "Assignments/XOREstimator"
+      rubricpath: "_pages/Assignments/asmt-regression.md"
+    - dtitle: "Programming Assignment: CNNs and RNNs Handed Out"
+      dlink: "Assignments/CNN_RNN"
       points: "100"
-      rubricpath: "_pages/Assignments/asmt-xorestimator.md"
-    - dtitle: "Programming Assignment: Neural Network First Draft Due"
-      dlink: "Assignments/NeuralNet"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-neuralnet.md"
-      rubricsection: first_draft
-    - dtitle: "Written Assignment: AI by Hand 1 First Draft Due"
-      dlink: "Assignments/AIByHand1"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-aibyhand1.md"
-      rubricsection: first_draft
+      rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
+    readings:
+    - rtitle: "Vanschoren, ML for Engineers ch. 4"
+      rlink: "https://web.archive.org/web/20250324110300/https://ml-course.github.io/master/notebooks/04%20-%20Ensemble%20Learning.html"
   - week: "11"
     date: "0"
-    title: "Informed Search: A* and Admissible Heuristics"
-    link: "Activities/liascript-informedsearch.md"
+    title: "Clustering"
+    link: "Activities/liascript-unsupervised.md"
     liapage: true
     deliverables:
-    - dtitle: "Written Assignment: AI by Hand 1 Due"
-      dlink: "Assignments/AIByHand1"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-aibyhand1.md"
-    - dtitle: "Written Assignment: AI by Hand 2 Handed Out"
-      dlink: "Assignments/AIByHand2"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-aibyhand2.md"
+    - dtitle: "Programming Assignment: Neural Network First Draft Due"
+      dlink: "Assignments/NeuralNet"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-neuralnet.md"
+      rubricsection: first_draft
   - week: "11"
     date: "1"
-    title: "Bayesian Inference, Kalman Filtering"
-    link: "Activities/liascript-bayesianinference.md"
+    title: "PCA and Latent Representations"
+    link: "Activities/liascript-pca.md"
     liapage: true
-    deliverables: 
+    deliverables:
+    - dtitle: "Programming Assignment: CNNs and RNNs First Draft Due"
+      dlink: "Assignments/CNN_RNN"
+      points: 9
+      rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
+      rubricsection: first_draft
+    readings:
+    - rtitle: "Optional practice: AI by Hand 2"
+      rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/AIByHand2"
+  - week: "12"
+    date: "0"
+    title: "Transformers, LLMs, RAG"
+    link: "Activities/liascript-llms.md"
+    liapage: true
+    deliverables:
     - dtitle: "Programming Assignment: Neural Network Due"
       dlink: "Assignments/NeuralNet"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-neuralnet.md"
-    - dtitle: "Programming Assignment: SVMs Handed Out"
-      dlink: "Assignments/SupportVectorMachines"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-svm.md"        
-    - dtitle: "Written Assignment: AI by Hand 2 First Draft Due"
-      dlink: "Assignments/AIByHand2"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-aibyhand2.md"
-      rubricsection: first_draft
-  - week: "12"
-    date: "0"
-    title: "MDPs, HMMs, and Bandits"
-    link: "Activities/liascript-mdphmmbandits.md"
-    liapage: true
-    readings:
-    - rtitle: "Tralie, lecture playlist: HMM"
-      rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
-    - rtitle: "Vanschoren, ML for Engineers ch. 7"
-      rlink: "https://ml-course.github.io/master/notebooks/convolutional-neural-networks/"
-    - rtitle: "Karpathy, Zero to Hero lecture 6: WaveNet (video)"
-      rlink: "https://youtu.be/t3YJ5hKiMQ0"
-    deliverables:
-    - dtitle: "Programming Assignment: Bayesian Inference Handed Out"
-      dlink: "Assignments/BayesianInference"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-bayesian.md"
-    - dtitle: "Written Assignment: AI by Hand 2 Due"
-      dlink: "Assignments/AIByHand2"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-aibyhand2.md"
-    - dtitle: "Programming Assignment: CNNs and RNNs Handed Out"
-      dlink: "Assignments/CNN_RNN"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-cnnrnn.md"     
-    - dtitle: "Final Project: First Draft Due"
-      dlink: "Projects/Project"
-      points: 21
-      rubricpath: "_pages/Projects/proj-project.md"
-      rubricsection: first_draft
-    - dtitle: "Programming Assignment: SVMs First Draft Due"
-      dlink: "Assignments/SupportVectorMachines"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-svm.md"
-      rubricsection: first_draft
-  - week: "12"
-    date: "1"
-    title: "Generative Adversarial Networks (GAN)"
-    link: "Activities/liascript-gan.md"
-    liapage: true
-    deliverables:
-    - dtitle: "Programming Assignment: SVMs Due"
-      dlink: "Assignments/SupportVectorMachines"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-svm.md"
     - dtitle: "Programming Assignment: GANs Handed Out"
       dlink: "Assignments/GAN"
       points: "100"
-      rubricpath: "_pages/Assignments/asmt-gan.md"         
-    - dtitle: "Programming Assignment: Bayesian Inference First Draft Due"
-      dlink: "Assignments/BayesianInference"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-bayesian.md"
-      rubricsection: first_draft
-    - dtitle: "Programming Assignment: CNNs and RNNs First Draft Due"
+      rubricpath: "_pages/Assignments/asmt-gan.md"
+    readings:
+    - rtitle: "Vanschoren, ML for Engineers ch. 8"
+      rlink: "https://web.archive.org/web/20250324110049/https://ml-course.github.io/master/notebooks/08%20-%20Transformers.html"
+    - rtitle: "Reddi, MLSys: ML operations"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+    - rtitle: "Karpathy, Zero to Hero lecture 7: build GPT (video)"
+      rlink: "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+  - week: "12"
+    date: "1"
+    title: "Propositional Logic"
+    link: "Activities/liascript-knowledgelogic.md"
+    liapage: true
+    deliverables:
+    - dtitle: "Programming Assignment: CNNs and RNNs Due"
       dlink: "Assignments/CNN_RNN"
-      points: 21
+      points: "100"
       rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
-      rubricsection: first_draft
   - week: "13"
     date: "0"
-    title: "Reinforcement Learning: Q-Learning"
-    link: "Activities/liascript-rl.md"
+    title: "First-Order Logic, Chaining, Experts"
+    link: "Activities/liascript-knowledgelogic.md"
     liapage: true
-    readings:
-    - rtitle: "Liu, ml_animated ch. 13"
-      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh13IntroRL.ipynb"
-    - rtitle: "Liu, ml_animated ch. 15"
-      rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh15DeepQLearning.ipynb"
     deliverables:
-    - dtitle: "Programming Assignment: Bayesian Inference Due"
-      dlink: "Assignments/BayesianInference"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-bayesian.md"     
-    - dtitle: "Programming Assignment: HMMs Handed Out"
-      dlink: "Assignments/HMMModeling"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-hmm.md"
-    - dtitle: "Programming Assignment: RL Handed Out"
-      dlink: "Assignments/ReinforcementLearning"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-rl.md"         
     - dtitle: "Programming Assignment: GANs First Draft Due"
       dlink: "Assignments/GAN"
-      points: 21
+      points: 9
       rubricpath: "_pages/Assignments/asmt-gan.md"
       rubricsection: first_draft
   - week: "14"
@@ -520,58 +592,43 @@ schedule:
     title: "Explainable and Responsible AI"
     link: "Activities/liascript-explainable.md"
     liapage: true
-    readings:
-    - rtitle: "Reddi, MLSys: responsible AI"
-      rlink: "https://mlsysbook.ai/vol1/15_responsible_engr/15_responsible_engr.html"
     deliverables:
-    - dtitle: "Programming Assignment: CNNs and RNNs Due"
-      dlink: "Assignments/CNN_RNN"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
     - dtitle: "Programming Assignment: GANs Due"
       dlink: "Assignments/GAN"
       points: "100"
-      rubricpath: "_pages/Assignments/asmt-gan.md"     
-    - dtitle: "Programming Assignment: HMMs First Draft Due"
-      dlink: "Assignments/HMMModeling"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-hmm.md"
-      rubricsection: first_draft
-    - dtitle: "Programming Assignment: RL First Draft Due"
-      dlink: "Assignments/ReinforcementLearning"
-      points: 21
-      rubricpath: "_pages/Assignments/asmt-rl.md"
-      rubricsection: first_draft
+      rubricpath: "_pages/Assignments/asmt-gan.md"
+    - dtitle: "Participation: Discussion Board: Explanations and Responsibility Handed Out"
+      dlink: "Participation/Discussions/Explanations"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/explanations.md"
+      rubricpath: "_pages/Participation/Discussions/explanations.md"
+    readings:
+    - rtitle: "Reddi, MLSys: responsible AI"
+      rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
   - week: "14"
     date: "1"
     title: "Review"
+    deliverables:
+    - dtitle: "Participation: Discussion Board: Explanations and Responsibility Due"
+      dlink: "Participation/Discussions/Explanations"
+      points: "10"
+      discussionboard: true
+      discussionpath: "_pages/Participation/Discussions/explanations.md"
+      rubricpath: "_pages/Participation/Discussions/explanations.md"
+    - dtitle: "Participation: Reading Group Due"
+      dlink: "Assignments/ReadingGroup"
+      points: "20"
+      rubricpath: "_pages/Assignments/asmt-readinggroup.md"
+  - week: "15"
+    date: "0"
+    title: "Wrap-Up and Project Presentations"
     deliverables:
     - dtitle: "Final Project: Due"
       dlink: "Projects/Project"
       points: "100"
       rubricpath: "_pages/Projects/proj-project.md"
-    - dtitle: "Programming Assignment: HMMs Due"
-      dlink: "Assignments/HMMModeling"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-hmm.md"               
-  - week: "15"
-    date: "0"
-    title: "Wrap-Up: Transformers, LLMs, RAG"
-    link: "Activities/liascript-llms.md"
-    liapage: true
-    readings:
-    - rtitle: "Vanschoren, ML for Engineers ch. 8"
-      rlink: "https://ml-course.github.io/master/notebooks/transformers/"
-    - rtitle: "Reddi, MLSys: ML operations"
-      rlink: "https://mlsysbook.ai/vol1/14_ml_ops/14_ml_ops.html"
-    - rtitle: "Karpathy, Zero to Hero lecture 7: build GPT (video)"
-      rlink: "https://www.youtube.com/watch?v=kCc8FmEb1nY"
-    deliverables:
-    - dtitle: "Programming Assignment: RL Due"
-      dlink: "Assignments/ReinforcementLearning"
-      points: "100"
-      rubricpath: "_pages/Assignments/asmt-rl.md"
-      
+
 university:
   semester: "Fall"
   academicyear: "2025-26"
@@ -662,4 +719,4 @@ Welcome to CS477!
 
 ## Ways to Learn and to Show What You Know
 
-Each topic comes in more than one form. The in-class decks carry the ideas and link [Colab notebooks](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/A_star_step_by_step.ipynb) you can run yourself; several topics add a self-paced practice deck, such as [the neural networks practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice.md); and the [AI by Hand](https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1) assignments ask you to work the mathematics on paper before you code it. The [lecture video playlist](https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_) revisits the same material. For help, there is [office hours](https://cal.com/billmongan/10min) and the course [Teams room](https://teams.microsoft.com/l/team/19%3AfpUR265Vrfzyz5o-Gs0ExDUi0RhM4ipEsnvMOzQiz2E1%40thread.tacv2/conversations?groupId=68f7b57a-1b95-402b-88b9-f2a63d9563c5&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe).
+Each topic comes in more than one form. The in-class decks carry the ideas and link [Colab notebooks](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/A_star_step_by_step.ipynb) you can run yourself; several topics add a self-paced practice deck, such as [the neural networks practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice.md); and the optional [AI by Hand](https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1) practice asks you to work the mathematics on paper before you code it. The [lecture video playlist](https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_) revisits the same material. The Reading and Discussion category holds the graded [discussion boards](./Participation/Discussions/Intelligence) and the student-led [Reading Group](./Assignments/ReadingGroup). For help, there is [office hours](https://cal.com/billmongan/10min) and the course [Teams room](https://teams.microsoft.com/l/team/19%3AfpUR265Vrfzyz5o-Gs0ExDUi0RhM4ipEsnvMOzQiz2E1%40thread.tacv2/conversations?groupId=68f7b57a-1b95-402b-88b9-f2a63d9563c5&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe).
