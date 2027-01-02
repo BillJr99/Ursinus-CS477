@@ -936,3 +936,147 @@ if __name__ == "__main__":
      providing a rich, hands-on example of probabilistic reasoning over time.
 
 ---
+
+---
+
+# Part X - In-Class Notes and Derivations
+
+## Gaussian Mean With Known Variance
+
+Say $\sigma^2$ is known and $\mu \sim \mathcal{N}(\mu_0, \tau_0^2)$. Then the posterior is Gaussian:
+
+$$
+\mu \mid \mathcal{D} \sim \mathcal{N}\!\left(\frac{\mu_0/\tau_0^2 + n\bar{x}/\sigma^2}{1/\tau_0^2 + n/\sigma^2}, \; \frac{1}{1/\tau_0^2 + n/\sigma^2}\right).
+$$
+
+The mean is a **precision-weighted average** of $\mu_0$ and $\bar{x}$, where precision is one over variance. If the variance is also unknown, the conjugate prior is Normal-Inverse-Gamma. As $n$ grows, the data gets more weight than the prior. We will see the same weighting again in the Kalman gain.
+
+---
+
+## Loss, Risk and Bayes Estimators
+
+Given a loss $L(\theta, a)$ and a posterior $p(\theta \mid \mathcal{D})$, the **Bayes action** minimizes the posterior risk:
+
+$$
+a^* \in \arg\min_a \int L(\theta, a)\, p(\theta \mid \mathcal{D})\, d\theta.
+$$
+
+| Loss | Bayes estimator |
+|---|---|
+| Squared error $(\theta-a)^2$ | Posterior mean |
+| Absolute error | Posterior median |
+| 0-1 loss | MAP |
+
+The estimator should match the cost, not the habit. A belief with two separate peaks is the case where the posterior mean is a bad place to walk to.
+
+---
+
+## Naive Bayes vs. Logistic Regression
+
+The two models answer one question from opposite directions.
+
+- **Naive Bayes is generative.** It models how a class produces features, $p(\mathbf{x} \mid y)\,p(y)$, and inverts with Bayes' rule.
+- **Logistic regression is discriminative.** It models $p(y \mid \mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b)$ directly.
+
+In the notebook, look for these:
+
+- Gaussian Naive Bayes with shared variances gives exactly a sigmoid posterior, so both can draw the same boundary.
+- With few training points the generative model's assumptions act like a prior and help. With plenty, the discriminative model wins. Shrink the training set and look for the crossover.
+- Naive Bayes tends to push probabilities toward 0 or 1, so compare probabilities and not only labels.
+
+If two features are almost copies of each other, Naive Bayes counts the same evidence twice.
+
+---
+
+## Bayesian Networks
+
+A **Bayesian network** is a directed acyclic graph with a variable at each node. The joint distribution factorizes as
+
+$$
+p(x_1,\dots,x_n) = \prod_{i=1}^n p(x_i \mid \text{Pa}(X_i)).
+$$
+
+Read conditional independence from the graph with **d-separation**. Exact inference uses variable elimination, and approximate inference uses sampling such as Gibbs. Naive Bayes is a network with one parent and many children; bigger graphs let us keep some dependencies and still compute.
+
+---
+
+## Kalman Filtering
+
+When dynamics and observations are linear and the noise is Gaussian, the Bayes filter has a closed form:
+
+$$
+x_t = A x_{t-1} + B u_t + w_t, \quad w_t \sim \mathcal{N}(0, Q), \qquad z_t = H x_t + v_t, \quad v_t \sim \mathcal{N}(0, R).
+$$
+
+**Predict:** $\hat{x}_{t\mid t-1} = A \hat{x}_{t-1\mid t-1} + B u_t$, and $P_{t\mid t-1} = A P_{t-1\mid t-1} A^\top + Q$.
+
+**Update:**
+$$
+K_t = P_{t\mid t-1} H^\top (H P_{t\mid t-1} H^\top + R)^{-1},
+$$
+$$
+\hat{x}_{t\mid t} = \hat{x}_{t\mid t-1} + K_t \big(z_t - H \hat{x}_{t\mid t-1}\big), \qquad P_{t\mid t} = (I - K_t H) P_{t\mid t-1}.
+$$
+
+The update comes from multiplying a Gaussian prior by a Gaussian likelihood. Increasing the measurement noise $R$ makes the gain $K_t$ smaller, so the filter trusts the prediction more. Compare $K$ with the precision-weighted average on the Gaussian slide.
+
+---
+
+## Kalman and Bayes Filters
+
+- The Kalman filter is the Bayes filter when beliefs stay Gaussian under linear dynamics and observations.
+- An HMM with Gaussian emissions and linear-Gaussian transitions is a **linear dynamical system**, and filtering it is the Kalman recursion.
+- The **Extended Kalman Filter** linearizes nonlinear $f$ and $g$ about the current estimate. The **Unscented Kalman Filter** pushes a set of sigma points through the nonlinearity.
+
+The maze notebook designs $A, H, Q, R$ for a grid, draws $\hat{x}_{t\mid t}$ and $P_{t\mid t}$ as heatmaps next to a discrete Bayes filter, and compares sensor noise ($R$) with process noise ($Q$). To tune, start $R$ from the sensor specification and $Q$ from motion variance. The innovation $z_t - H\hat{x}_{t\mid t-1}$ should be zero-mean with covariance $S_t$.
+
+---
+
+## Likelihood Ratios and Log-Odds
+
+The **likelihood ratio** is $\Lambda(x) = p(x \mid H{=}1) / p(x \mid H{=}0)$. Odds update by multiplication:
+
+$$
+\frac{p(H{=}1 \mid x)}{p(H{=}0 \mid x)} = \Lambda(x) \cdot \frac{p(H{=}1)}{p(H{=}0)}.
+$$
+
+Taking logs turns the product into a sum: $\log \text{odds} = \log \Lambda(x) + \log \frac{\pi}{1-\pi}$. Independent evidence just adds up, which is why systems add in log space.
+
+---
+
+## Checking and Reporting a Model
+
+**Posterior predictive:** $p(x_{\text{new}} \mid \mathcal{D}) = \int p(x_{\text{new}} \mid \theta)\, p(\theta \mid \mathcal{D})\, d\theta$. Simulate new data from it and compare to what you observed. A systematic gap means the model is overconfident or wrong.
+
+**Credible interval:** $p(a \le \theta \le b \mid \mathcal{D}) = 1-\alpha$. This is a probability statement about $\theta$ given the data. A frequentist confidence interval is a statement about a procedure over repeated samples.
+
+**Workflow:**
+
+1. Specify the likelihood and prior.
+2. Update with Bayes' rule.
+3. Decide with a loss, or predict with the posterior predictive.
+4. Diagnose with checks, and vary the prior. If conclusions hold under several plausible priors they are robust. If not, report the dependence.
+
+---
+
+## Naive Bayes Formulas
+
+For a class $Y$ and features $X_1,\dots,X_d$, assume the features are independent given the class:
+
+$$
+\hat{y} = \arg\max_y \; p(y) \prod_{j=1}^d p(x_j \mid y).
+$$
+
+- **Bernoulli:** binary features.
+- **Multinomial:** word counts, with $p(\boldsymbol{x} \mid y) \propto \prod_j \phi_{jy}^{\,x_j}$.
+- **Gaussian:** real features, with $X_j \mid Y=y \sim \mathcal{N}(\mu_{jy}, \sigma_{jy}^2)$.
+
+**Smoothing.** A Dirichlet prior on $\boldsymbol{\phi}_y$ gives add-$\alpha$ estimates (Laplace smoothing at $\alpha = 1$):
+
+$$
+\hat{\phi}_{jy} = \frac{N_{jy} + \alpha_j}{\sum_{k=1}^d (N_{ky} + \alpha_k)}.
+$$
+
+**Log space.** To avoid underflow, add logs: $\log p(y \mid \boldsymbol{x}) \propto \log p(y) + \sum_j x_j \log \phi_{jy}$.
+
+**Calibration.** Naive Bayes scores can be overconfident. For costs $C_{\text{FN}}, C_{\text{FP}}$, predict class 1 when $p(Y{=}1 \mid \boldsymbol{x}) \ge C_{\text{FP}} / (C_{\text{FP}} + C_{\text{FN}})$.
