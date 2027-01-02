@@ -210,8 +210,8 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    \nabla J = \frac{1}{n}X^\top(\hat{\mathbf{p}} - \mathbf{y}),
    $$
 
-   Optimize by gradient descent and check your gradient numerically. Watch the loss fall each iteration.
-   *You should see:* a loss curve that falls every iteration, and a numerical gradient check that agrees with the analytic gradient to about 1e-6. With the starter defaults the agreement is about 1e-9 or smaller.
+   Optimize by gradient descent and check your gradient numerically. Run it on the unscaled features with a small learning rate and on standardized features with a larger one.
+   *You should see:* both loss curves fall every iteration, and the standardized run gets low in far fewer iterations (about 70 to reach 0.1; the unscaled run at lr=1e-3 is still about 0.17 after 5000). The numerical gradient check agrees with the analytic gradient to about 1e-9 or smaller. Explain why the feature scales change the rate you can use.
 7. Fit the library version (`LogisticRegression` in a `Pipeline` with scaling and optional polynomial features, each with a switch). Tune the inverse regularization strength `C` over a logarithmic grid, trying L1 and L2 separately and together. Standardize your features first: scaling keeps the optimization stable and the coefficients comparable.
    *You should see:* AUC and F1 for each C, and a coefficient vector whose L1 fit has some exact zeros when you ask for them.
 8. Report Accuracy, Precision, Recall, F1, and ROC AUC on train and test, with and without scaling. Plot the confusion matrix and the ROC curve, and for two features, the decision regions. Scaling changes how fast the solver converges; your numbers should show it.
