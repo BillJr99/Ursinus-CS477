@@ -72,13 +72,13 @@ info:
       beginning: "They run, but a check that no test rows are used in training fails, or the answer is hardcoded."
       progressing: "They run and the no-leak check passes, with one small defect or missing check."
       proficient: "They run, the no-leak check passes, and your submission shows how you verified it."
-    - weight: 7
+    - weight: 8
       description: "Part 1: linear regression from scratch (closed-form or lstsq, QR or SVD, with a column of ones; no polynomial or scaled features)"
       preemerging: "Incomplete or does not run."
       beginning: "Runs, but the coefficients do not match the library's, or the answer is hardcoded."
       progressing: "Runs and matches the library's coefficients, with one small defect or missing check."
       proficient: "Runs, matches the library's coefficients, and your submission shows how you verified it."
-    - weight: 6
+    - weight: 7
       description: "Part 1: gradient descent loss curve and best learning rate"
       preemerging: "The MSE versus iteration curve is missing, or has no axis labels or legend."
       beginning: "Labeled, but it does not show convergence with the iteration count and the learning rate that gave the best curve."
@@ -96,34 +96,28 @@ info:
       beginning: "Labeled with numbers reported, but it shows no residual structure that you comment on."
       progressing: "Labeled, shows residual structure that you comment on, with one unclear part."
       proficient: "Labeled, shows residual structure that you comment on, and your discussion refers to it."
-    - weight: 7
+    - weight: 8
       description: "Part 2: logistic regression from scratch (sigmoid, binary cross-entropy, gradient descent, loss tracked each iteration)"
       preemerging: "Incomplete or does not run."
       beginning: "Runs, but the loss curve does not fall, or the answer is hardcoded."
       progressing: "Runs with a falling loss curve, with one small defect or missing check."
       proficient: "Runs with a falling loss curve, and your submission shows how you verified it."
-    - weight: 5
+    - weight: 6
       description: "Part 2: library logistic regression with a Pipeline (scaling and optional polynomial features with switches, L1 and L2 options)"
       preemerging: "Incomplete or does not run."
       beginning: "Runs, but the configurations disagree with the results you report for each, or the answer is hardcoded."
       progressing: "Runs and matches the reported results for each configuration, with one small defect."
       proficient: "Runs, matches the reported results for each configuration, and your submission shows how you verified it."
-    - weight: 6
+    - weight: 7
       description: "Part 2: classification metrics, confusion matrix, ROC curve and the effect of scaling"
       preemerging: "The confusion matrix and ROC curve (plus decision regions for two features) are missing, or have no axis labels or legend."
       beginning: "Labeled, but train and test F1 and ROC AUC with and without scaling are missing."
       progressing: "Labeled with F1 and ROC AUC with and without scaling, with one unclear part."
       proficient: "Labeled with F1 and ROC AUC with and without scaling, and your discussion refers to them."
-    - weight: 7
+    - weight: 9
       description: "Regularization analysis (Ridge and Lasso: train and test RMSE versus lambda, and coefficient changes)"
       preemerging: "A sentence or two with no evidence from your own results."
       beginning: "Describes the analysis but ties it to no plot, table or number from your run."
-      progressing: "Cites specific numbers or plots from your run and explains the cause."
-      proficient: "Cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 7
-      description: "Reflection on generalization (overfitting and underfitting, the train and test gap, the effect of regularization and normalization)"
-      preemerging: "A sentence or two with no evidence from your own results."
-      beginning: "Describes the reflection but ties it to no plot, table or number from your run."
       progressing: "Cites specific numbers or plots from your run and explains the cause."
       proficient: "Cites specific results, explains the cause, and says what you would change or test next."
     - weight: 5
@@ -178,7 +172,11 @@ tags:
   - regression
 ---
 
-> **Workload:** about 10 to 12 hours. The two from-scratch fits and the regularization grid take the longest.
+> **Workload:** about 9 hours. The two from-scratch fits and the regularization grid take the longest.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Regression_From_Scratch_and_Sklearn.ipynb)
+
+Start from the [starter notebook](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Regression_From_Scratch_and_Sklearn.ipynb): every provided block runs, and each graded step is a TODO cell.
 
 ## What to Do
 
@@ -187,7 +185,7 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
 1. Pick two datasets: one regression (a continuous target) and one classification (binary preferred, multiclass allowed). Each needs at least 100 samples and at least 2 features, and neither may be a class case study. Good sources: the [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/index.php), [OpenML](https://www.openml.org/), [Kaggle Datasets](https://www.kaggle.com/datasets), or [`sklearn.datasets`](https://scikit-learn.org/stable/datasets/toy_dataset.html). Try [California Housing](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_california_housing.html), [Auto MPG](https://archive.ics.uci.edu/ml/datasets/auto+mpg), or [Wine Quality](https://archive.ics.uci.edu/ml/datasets/wine+quality) for regression, and [Breast Cancer Wisconsin](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_breast_cancer.html), [Pima Indians Diabetes](https://archive.ics.uci.edu/dataset/53/pima+indians+diabetes+database), [Titanic Survival](https://www.kaggle.com/c/titanic/data), or [Iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) (two classes only) for classification. A small synthetic set you make yourself works too.
    *You should see:* two datasets with at least 100 rows each, and a one-line reason each one fits its task.
 2. Describe each dataset: its source, what each feature means, and what the target is. Then build the design matrix `X` and the target vector `y` as clean NumPy arrays, and split them into distinct train and test sets (for example `train_test_split(X, y, test_size=0.2, random_state=7)`). Check that no test row is used in training, and say how you verified it. Do not train on the testing set.
-   *You should see:* `X` and `y` with matching row counts, and a check that no test row appears in the training split.
+   *You should see:* `X` and `y` with matching row counts, and a check that no test row appears in the training split. With the starter defaults: 240 train rows, 60 test rows, 0 overlap.
 3. Fit linear regression from scratch. Use the closed form with a column of ones, with no polynomial or scaled features:
 
    $$
@@ -195,11 +193,11 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    $$
 
    where $$\tilde{X} = [\mathbf{1}\;X]$$. Check your coefficients against the library's. Then fit the same model by gradient descent, plot the MSE versus iteration loss curve, and report which learning rate gave the best curve. Try several.
-   *You should see:* your closed-form coefficients within a small tolerance of `LinearRegression`, and a loss curve that falls and then levels off.
+   *You should see:* your closed-form coefficients within a small tolerance of `LinearRegression`, and a loss curve that falls and then levels off. With the starter defaults: the coefficients match to 3.6e-14 and the best learning rate is 0.1.
 4. Fit the library version (`LinearRegression`), adding scaled polynomial terms only if your data is nonlinear, with a switch to turn scaling on or off. Then fit Ridge and Lasso over $$\lambda \in \{10^{-3}, 10^{-2}, 10^{-1}, 1, 10\}$$. Compare coefficients, predictions, and train and test RMSE for every configuration, and say why you used polynomial terms or why you did not.
    *You should see:* a table of train and test RMSE for each lambda, with the coefficients printed beside it.
 5. Report train and test RMSE and R-squared, and plot residuals versus fitted values. Comment on any structure you see: a pattern in the residuals tells you what the model is missing.
-   *You should see:* two RMSE numbers and an R-squared for train and test, and a residual plot with the points scattered around zero.
+   *You should see:* two RMSE numbers and an R-squared for train and test, and a residual plot with the points scattered around zero. With the starter defaults: train RMSE 20.20, test RMSE 19.56, train R-squared 0.920, test R-squared 0.928.
 6. Fit logistic regression from scratch with the sigmoid and binary cross-entropy loss:
 
    $$
@@ -213,13 +211,13 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    $$
 
    Optimize by gradient descent and check your gradient numerically. Watch the loss fall each iteration.
-   *You should see:* a loss curve that falls every iteration, and a numerical gradient check that agrees with the analytic gradient to about 1e-6.
+   *You should see:* a loss curve that falls every iteration, and a numerical gradient check that agrees with the analytic gradient to about 1e-6. With the starter defaults the agreement is 5.7e-11.
 7. Fit the library version (`LogisticRegression` in a `Pipeline` with scaling and optional polynomial features, each with a switch). Tune the inverse regularization strength `C` over a logarithmic grid, trying L1 and L2 separately and together. Standardize your features first: scaling keeps the optimization stable and the coefficients comparable.
-   *You should see:* AUC and F1 for each C, and a coefficient vector whose L1 fit has some exact zeros when you ask for them.
+   *You should see:* AUC and F1 for each C, and a coefficient vector whose L1 fit has some exact zeros when you ask for them. With the starter defaults: test AUC 1.000 and F1 1.000 from C=0.1 up, and the L1 fit at C=0.01 is too strong (AUC 0.500).
 8. Report Accuracy, Precision, Recall, F1, and ROC AUC on train and test, with and without scaling. Plot the confusion matrix and the ROC curve, and for two features, the decision regions. Scaling usually helps gradient methods a lot: your numbers should show it.
-   *You should see:* four metrics for train and test with and without scaling, a confusion matrix, an ROC curve and, for two features, shaded decision regions.
-9. Write the analysis the last two rubric rows ask for. For Ridge and Lasso, plot train and test RMSE versus lambda and track what happens to the coefficients: which ones shrink, which ones go to zero, and what the train and test gap says about bias and variance. Then reflect on your whole run: where it overfits or underfits, what regularization and normalization changed, and what you would try next. Tie every claim to a plot, table, or number from your run.
-   *You should see:* a lambda-versus-RMSE plot, and a sentence naming where the test error turns.
+   *You should see:* four metrics for train and test with and without scaling, a confusion matrix, an ROC curve and, for two features, shaded decision regions. With the starter defaults: test accuracy 1.000 and ROC AUC 1.000 with scaling, and the same on the unscaled features.
+9. Write the analysis the regularization rubric row asks for. For Ridge and Lasso, plot train and test RMSE versus lambda and track what happens to the coefficients: which ones shrink, which ones go to zero, and what the train and test gap says about bias and variance. Tie every claim to a plot, table, or number from your run.
+   *You should see:* a lambda-versus-RMSE plot, and a sentence naming where the test error turns. With the starter defaults the test RMSE is lowest at lambda=0.001 (19.56) and rises to 26.25 at lambda=10 for Lasso.
 10. Submit a first draft by its due date, use the feedback in the final draft (the rubric's last row scores this), and turn in the report below. A roughly two page report holds the dataset rationale, the modeling choices, the evaluation results, and the key insights.
    *You should see:* a first draft with the two datasets, the two from-scratch fits and a question, and a report whose every claim points at a plot or number.
 
@@ -243,6 +241,6 @@ The rubric below lists every item. The content rows score the fits, the plots, a
 - [ ] Every plot is labeled, and the write-up refers to it.
 - [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
 
-## Reflection
+## Reflection (optional practice)
 
-In your report, answer: where did your models overfit or underfit, what did regularization and normalization change, and what would you try next? Point at your own plots and numbers.
+Reflect on your whole run in [the optional reflection practice](https://www.billmongan.com/Ursinus-CS477/Assignments/RegressionReflection): where did your models overfit or underfit, what did regularization and normalization change, and what would you try next? Point at your own plots and numbers.
