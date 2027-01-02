@@ -40,9 +40,9 @@ info:
         two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
       - description: "Submitted on time"
-        one: "Submitted more than 2 days after the first-draft due date, or not at all."
-        two: "Submitted 1 to 2 days after the first-draft due date."
-        three: "Submitted by the first-draft due date."
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
       - description: "Documentation"
         one: "No comments or notes on what runs."
         two: "Some comments or notes, but a reader cannot tell how to run the draft."
@@ -62,7 +62,7 @@ info:
       beginning: "The three objectives are given, but the steps between them are missing or wrong."
       progressing: "Each step from hard-margin to slack to hinge loss is explained, with one small gap."
       proficient: "Each step from hard-margin to slack to hinge loss is explained, and you say in words what the margin and C control."
-    - weight: 10
+    - weight: 8
       description: "Stage 2: linear SVM from scratch by gradient descent on the hinge loss"
       preemerging: "Incomplete or does not run."
       beginning: "Runs, but fails the toy-data check (a sensible boundary, with training accuracy reported), or is hardcoded."
@@ -110,12 +110,12 @@ info:
       beginning: "A feature is named with no reason."
       progressing: "A feature is named with a reason it could improve separability."
       proficient: "A feature is named with a reason it could improve separability, and, if you attempted the optional robustness test, you report what happened."
-    - weight: 3
-      description: "On time"
-      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before the assignment locks."
-      progressing: "Submitted up to one day late."
-      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Wrong place or format, or split across several submissions."

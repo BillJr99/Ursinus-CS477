@@ -36,9 +36,9 @@ info:
         two: "A question or blocker is described, but not what you tried."
         three: "Specific questions about what is hard, with what you already tried."
       - description: "Submitted on time"
-        one: "Submitted more than 2 days after the first-draft due date, or not at all."
-        two: "Submitted 1 to 2 days after the first-draft due date."
-        three: "Submitted by the first-draft due date."
+        one: "Submitted two or more days late, or not at all."
+        two: "Submitted up to one day late."
+        three: "Submitted on or before the due date and time."
       - description: "Documentation"
         one: "No comments or notes on what runs."
         two: "Some comments or notes, but a reader cannot tell how to run the draft."
@@ -64,7 +64,7 @@ info:
       beginning: "Both run, but a forward pass gives the wrong input or output shapes, or the answer is hardcoded."
       progressing: "Both run and a forward pass gives the right shapes, with one small defect or missing check."
       proficient: "Both run, a forward pass gives the right input and output shapes, and your submission shows the check."
-    - weight: 10
+    - weight: 8
       description: "Stage 1.3: adversarial training loop and the generator's distribution over training"
       preemerging: "The figure of the generator's output against the real data at several points in training is missing, or has no axis labels or legend."
       beginning: "The figure is labeled, but it does not show movement from noise toward the bimodal target."
@@ -106,12 +106,12 @@ info:
       beginning: "The reflection describes your results but ties no plot, table or number to them."
       progressing: "The reflection cites numbers or plots, explains the cause, and names what you tried."
       proficient: "The reflection cites numbers or plots, explains the cause, names what you tried and what it changed, and says what you would try next."
-    - weight: 3
-      description: "On time"
-      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before the assignment locks."
-      progressing: "Submitted up to one day late."
-      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date."
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
     - weight: 3
       description: "Submission logistics"
       preemerging: "Submitted in the wrong place or format, or split across several submissions, so the grader has to ask for it."

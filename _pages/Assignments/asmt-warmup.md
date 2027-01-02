@@ -44,7 +44,7 @@ info:
       beginning: "Only one of the two answered."
       progressing: "Both answered, one with little detail."
       proficient: "Both answered with enough detail for me to learn something about you."
-    - weight: 9
+    - weight: 12
       description: "Syllabus Quiz 1: the late penalty per day"
       preemerging: "The question is unanswered in Canvas."
       beginning: "Answered incorrectly."
@@ -68,12 +68,12 @@ info:
       beginning: "Answered incorrectly."
       progressing: "Answered correctly after a retake."
       proficient: "Answered correctly (nothing is accepted then, even with a late penalty or an accommodation) on the first attempt."
-    - weight: 8
-      description: "On time"
-      preemerging: "Not submitted before the assignment locks (10 days after the due date)."
-      beginning: "Submitted two or more days late, before the assignment locks."
-      progressing: "Submitted up to one day late."
-      proficient: "Submitted on Canvas by 11:59 PM Eastern on the due date. (The 10% per day late penalty applies separately.)"
+    - weight: 5
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "Submitted on or before the due date and time."
     - weight: 4
       description: "Documented"
       preemerging: "No name on the answers."
