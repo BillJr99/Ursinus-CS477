@@ -174,7 +174,7 @@ tags:
 
 ## What to Do
 
-Work in one notebook and run the stages in order. In RL, an **agent** acts in an **environment** (an MDP) and learns a policy that maximizes its expected return. Set a random seed (for example `np.random.seed(0)`) and list your library versions in the first cell.
+Work in one notebook and run the stages in order. In RL, an **agent** acts in an **environment** (an MDP) and learns a policy that maximizes its expected return. Set a random seed (for example `np.random.seed(0)`) and list your library versions in the first cell. The [Reinforcement Learning tutorial]({{ site.baseurl }}/Tutorials/ReinforcementLearning) works value iteration and Q-learning by hand and then in Gymnasium.
 
 ### Stage 0: Setup
 
@@ -184,6 +184,7 @@ Paste this into your first cell. Gymnasium (`pip install gymnasium`) is only for
 import numpy as np
 import matplotlib.pyplot as plt
 from dataclasses import dataclass
+np.random.seed(0)                  # the page asks for a seed; this makes Stages 2 and 3 reproducible
 np.set_printoptions(precision=4, suppress=True)
 ```
 

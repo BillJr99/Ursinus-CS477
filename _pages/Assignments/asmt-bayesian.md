@@ -186,7 +186,7 @@ tags:
 
 ## What to Do
 
-We will do two Bayesian updates, test a model against its own predictions, build Naïve Bayes twice (from scratch and with scikit-learn), and then design a small Bayesian problem of your own. Use one notebook, fix every random seed, and note your library versions. Answer each checkpoint in your report.
+We will do two Bayesian updates, test a model against its own predictions, build Naïve Bayes twice (from scratch and with scikit-learn), and then design a small Bayesian problem of your own. Use one notebook, fix every random seed, and note your library versions. Answer each checkpoint in your report. The [Bayesian updates tutorial]({{ site.baseurl }}/Tutorials/BayesianUpdates) works the Beta and Gaussian updates by hand before you code them.
 
 ### Stage 0: Set up
 
@@ -501,9 +501,11 @@ import numpy as np
 def log_marginal_mean_known_var(x, mu0, tau0_sq, sigma_sq):
     n = len(x); xbar = x.mean()
     prec0 = 1.0/tau0_sq; prec = 1.0/sigma_sq
-    post_var = 1.0 / (prec0 + n*prec)
-    # log evidence up to additive constants:
-    return -0.5*np.log(prec0 + n*prec) - 0.5*prec*n*(xbar - mu0)**2 + 0.5*(mu0**2*prec0 + n*prec*xbar**2)*post_var
+    A = prec0 + n*prec
+    B = n*xbar*prec + mu0*prec0
+    # log evidence, up to constants that do not depend on the segment
+    return (-0.5*n*np.log(2*np.pi*sigma_sq) - 0.5*np.log(A)
+            + 0.5*B*B/A - 0.5*(x*x).sum()*prec)
 
 def posterior_tau(x, mu0=0.0, tau0_sq=10.0, sigma_sq=1.0):
     T = len(x)
@@ -563,10 +565,25 @@ $$
 Use a validation set, calibrate the scores (for example isotonic regression), and report cost-sensitive metrics.
 
 ```python
+import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import confusion_matrix
 
-# suppose y_score are uncalibrated NB scores for class 1
+# Base-rate data from Stage 4.2b: 1 = malignant.
+data = load_breast_cancer()
+X, y = data.data, 1 - data.target
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.4, random_state=0, stratify=y)
+Xval, Xtest, yval, ytest = train_test_split(Xte, yte, test_size=0.5, random_state=0, stratify=yte)
+
+gnb = GaussianNB().fit(Xtr, ytr)
+y_score_val = gnb.predict_proba(Xval)[:, 1]
+y_val = yval
+y_score_test = gnb.predict_proba(Xtest)[:, 1]
+y_test = ytest
+
 iso = IsotonicRegression(out_of_bounds="clip")
 iso.fit(y_score_val, y_val)       # fit on validation
 y_score_cal = iso.transform(y_score_test)
@@ -576,8 +593,9 @@ tau = C_FP / (C_FP + C_FN)
 y_pred = (y_score_cal >= tau).astype(int)
 
 cm = confusion_matrix(y_test, y_pred)
-print("Threshold tau*", round(tau,3), "Confusion:\n", cm)
-# Compute expected cost = C_FP * FP + C_FN * FN
+print("Threshold tau*", round(tau, 3), "Confusion:\n", cm)
+tn, fp, fn, tp = cm.ravel()
+print("Expected cost:", C_FP * fp + C_FN * fn)
 ```
 
 Answer: (1) How does calibration change your expected cost? (2) Sweep <span>\\(\tau\\)</span> for a decision curve: where is your operating point?
