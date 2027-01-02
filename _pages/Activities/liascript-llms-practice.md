@@ -43,3 +43,11 @@ The finished tokenizer is available as [karpathy/minbpe](https://github.com/karp
 This is for the curious. The tokenizer lecture is a good one even if you skip the GPT build, because it explains a surprising number of the odd things chatbots do.
 
 </details>
+
+---
+
+## Reflection
+
+- **Personal:** Have you asked a chatbot something and could not tell where the answer came from?
+- **Technical:** Which step of the pipeline (tokenize, embed, attend, retrieve, generate) would you instrument first?
+- **Societal:** Who is accountable when a grounded model still answers wrongly from the retrieved text?

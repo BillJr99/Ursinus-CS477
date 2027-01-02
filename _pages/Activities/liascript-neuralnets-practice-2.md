@@ -673,3 +673,11 @@ The full training process:
 - What patterns from this example are mirrored in large frameworks like **PyTorch** or **TensorFlow**?  
 
 ---
+
+---
+
+## Reflection
+
+- **Personal:** Which step of the hand computation took you the longest, and what does that tell you about your own checking habits?
+- **Technical:** What is the smallest finite-difference check you could run on a network this size?
+- **Societal:** When a network's decision can be traced line by line, who should be able to do the tracing?
