@@ -1,1 +1,5 @@
 gen   0  best fitness = 14/20
+gen  10  best fitness = 20/20
+gen  20  best fitness = 20/20
+gen  30  best fitness = 20/20
+final best: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] fitness 20

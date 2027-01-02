@@ -172,7 +172,7 @@ tags:
 
 ## What to Do
 
-A Hidden Markov Model (HMM) explains a sequence of observations through hidden states that follow a Markov chain. You build one from scratch on a toy weather example, check your code against `hmmlearn`, apply it to real data, then design your own HMM problem.
+A Hidden Markov Model (HMM) explains a sequence of observations through hidden states that follow a Markov chain. You build one from scratch on a toy weather example, check your code against `hmmlearn`, apply it to real data, then design your own HMM problem. The [Hidden Markov Models tutorial]({{ site.baseurl }}/Tutorials/HiddenMarkovModels) works the Viterbi recursion and forward-backward by hand before you code them.
 
 ### Stage 0: Set up
 
@@ -281,20 +281,30 @@ def viterbi_decode(A, B, pi, O):
 
 ### Stage 4: `hmmlearn` on real data
 
-Fit a model from `hmmlearn` to a real sequence, such as weather from a UCI dataset, or the one below.
+Fit a model from `hmmlearn` to a sequence. The starter below generates a small synthetic temperature
+series, so it runs anywhere and has no licence restriction; swap in a licensed real dataset (for example
+a UCI weather series) if you prefer, and name whatever source you use.
 
 ```python
-from sklearn.datasets import fetch_openml
-data = fetch_openml(name="daily-temperatures", version=1, as_frame=True)
-temps = data.data['Temp'].values
-obs_disc = np.digitize(temps, bins=np.percentile(temps, [33,66]))
-obs_disc = obs_disc.reshape(-1,1)
+import numpy as np
 
-model = hmm.MultinomialHMM(n_components=3, n_iter=50, random_state=42)
+# Synthetic daily temperature series generated for this assignment.
+# Source: numpy default_rng(477); no external data, no licence restriction.
+rng = np.random.default_rng(477)
+n_days = 240
+regime = np.zeros(n_days, dtype=int)
+for t in range(1, n_days):
+    regime[t] = regime[t-1] + rng.choice([-1, 0, 1], p=[0.15, 0.7, 0.15])
+    regime[t] = int(np.clip(regime[t], 0, 2))
+temps = np.array([12.0, 19.0, 27.0])[regime] + rng.normal(0.0, 1.5, n_days)
+
+obs_disc = np.digitize(temps, bins=np.percentile(temps, [33, 66])).reshape(-1, 1)
+
+model = hmm.CategoricalHMM(n_components=3, n_iter=50, random_state=42)
 model.fit(obs_disc)
 hidden_states = model.predict(obs_disc)
 
-plt.figure(figsize=(10,3))
+plt.figure(figsize=(10, 3))
 plt.plot(temps[:200], label="Temperature")
 plt.plot(hidden_states[:200], label="HMM states")
 plt.legend(); plt.show()
@@ -336,7 +346,7 @@ y_lbls = digits.target
 def row_series(img):
     # length-8 sequence: mean intensity per row (normalize to [0,1])
     v = img.mean(axis=1)
-    v = (v - v.min()) / (v.ptp() + 1e-8)
+    v = (v - v.min()) / (np.ptp(v) + 1e-8)
     return v
 
 seqs = [row_series(img) for img in X_imgs]

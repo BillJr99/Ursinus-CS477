@@ -170,7 +170,7 @@ tags:
 
 ## What to Do
 
-You build a genetic algorithm (GA) for the knapsack problem, check it against DEAP, extend it to the traveling salesman problem (TSP), and study how its settings matter. Work in one notebook, one section per stage. Fix the random seeds and note your library versions so a reader can rerun it.
+You build a genetic algorithm (GA) for the knapsack problem, check it against DEAP, extend it to the traveling salesman problem (TSP), and study how its settings matter. Work in one notebook, one section per stage. Fix the random seeds and note your library versions so a reader can rerun it. The [Genetic Algorithms tutorial]({{ site.baseurl }}/Tutorials/GeneticAlgorithms) works hill climbing, one generation, PMX and OX, and DEAP.
 
 Knapsack: choose items with values $$v_i$$ and weights $$w_i$$ to maximize total value within capacity $$W$$. The decision vector is $$x \in \{0,1\}^n$$. We allow overweight solutions but penalize them:
 
