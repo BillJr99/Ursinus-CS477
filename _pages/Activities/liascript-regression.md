@@ -49,7 +49,7 @@ The first is the regression tutorial. The second builds house price regression f
 
 <details><summary>Speaker notes</summary>
 
-Collect guesses on the board without confirming any of them. The later slides settle the question, so come back to the guesses after the loss slide and again after the sigmoid slide. This demo returns in the SVM, trees and Bayesian inference modules as a common baseline for comparing classifiers.
+Collect guesses on the board without confirming them. The later slides settle the question, so return to the guesses after the loss and sigmoid slides. This demo returns in the SVM, trees and Bayesian inference modules as a baseline.
 
 </details>
 
@@ -291,7 +291,7 @@ Two numbers summarize held-out error:
 
 <details><summary>Speaker notes</summary>
 
-Before anyone answers, ask what the number should be compared against, and push for a reference point. Watch for students who evaluate on training data. The scaler sits inside the pipeline so it is fit on training data only; point at that line if leakage comes up. When they change the degree, ask them to report what they see in the test numbers, not just the training fit. The longer treatment of RMSE and R squared is in the practice deck.
+Ask what the test number should be compared against, and watch for students who evaluate on training data. The scaler sits inside the pipeline, so it is fit on training data only. The longer treatment of RMSE and R squared is in the practice deck.
 
 </details>
 
@@ -368,7 +368,7 @@ plt.show()
 
 <details><summary>Speaker notes</summary>
 
-Have teams sketch the shapes they would expect to see before they run the cell. When they let the noise grow with x, ask them to predict the new plot first, then check. Listen for "looks random" with no explanation of what random would mean, and ask what pattern would count as not random. Follow up by asking what they would try next for each shape. The House Price notebook walks through this on messy data.
+Have teams sketch the shapes before they run the cell, and predict the new plot before the noise grows with x. Ask what pattern would count as not random and what they would try next. The House Price notebook walks through this on messy data.
 
 </details>
 

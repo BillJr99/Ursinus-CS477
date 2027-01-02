@@ -26,7 +26,7 @@ Bayes' rule is one line of algebra, and it is how an agent changes its mind. We 
 
 <details><summary>Speaker notes</summary>
 
-Last time we built the probability toolkit. Today we use it. The whole class is one idea, prior times likelihood, normalized, and we will apply it five times so that it stops feeling like a formula and starts feeling like a habit. Keep the notebooks open in a tab. We will run code on most slides.
+The whole class is one idea, prior times likelihood, normalized, applied five times. Keep the notebooks open.
 
 </details>
 
@@ -64,7 +64,7 @@ Each notebook has a visualizer. Open the one that matches the slide we are on.
 
 <details><summary>Speaker notes</summary>
 
-I will point back to these as we go. The visualizer links let you step through the cells without running anything yourself, which helps when a cell is slow on a laptop.
+The visualizer links step through the cells without running anything.
 
 </details>
 
@@ -91,7 +91,7 @@ print("NumPy ready for small demonstrations.")
 
 <details><summary>Speaker notes</summary>
 
-Mixing up these two conditionals is the most common error in this unit, so listen for it in the Discuss answers. Have students say each quantity as a question in plain English. If they get stuck, ask which one an agent needs to act on.
+Mixing up the two conditionals is the most common error here.
 
 </details>
 
@@ -103,7 +103,7 @@ $$
 p(A \mid B) = \frac{p(B \mid A)\, p(A)}{p(B)}, \qquad p(B) = \sum_i p(B \mid A_i)\, p(A_i).
 $$
 
-For parameters and data, $p(\theta \mid \mathcal{D}) \propto p(\mathcal{D} \mid \theta)\, p(\theta)$, with the evidence $p(\mathcal{D}) = \int p(\mathcal{D} \mid \theta)\, p(\theta)\, d\theta$ as the normalizer.
+For parameters and data, $p(\theta \mid \mathcal{D}) \propto p(\mathcal{D} \mid \theta)\, p(\theta)$.
 
 A test has **sensitivity** $\text{Se}=p(T{=}+ \mid H{=}1)$ and **specificity** $\text{Sp}=p(T{=}- \mid H{=}0)$. With prior $\pi = p(H{=}1)$, a positive result gives
 
@@ -122,7 +122,7 @@ print(f"Posterior probability given positive test: {post:.3f}")
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-bayesianinference-8) <!-- code-viz link -->
 
-Now vary the prior. PPV is the posterior after a positive test, and NPV is the posterior that the condition is absent after a negative one.
+PPV is the posterior after a positive test; NPV is the posterior after a negative one.
 
 <!-- run: id=cs477-liascript-bayesianinference-2 viz=env -->
 ```python
@@ -145,7 +145,7 @@ for p0 in priors:
 
 <details><summary>Speaker notes</summary>
 
-Have teams predict what will happen to PPV before they rerun. Wait for them to explain it in their own words before you add anything. If they get stuck, ask them to imagine 1,000 people and count who is in each group, as we did last time. Listen for the phrase "base rate".
+Have teams predict PPV before they rerun. If they stall, have them imagine 1,000 people and count each group. Listen for "base rate".
 
 </details>
 
@@ -185,19 +185,13 @@ print("Posterior predictive mean for next trial:", posterior_predictive(a_post, 
 
 <details><summary>Speaker notes</summary>
 
-Ask students to write their prediction on paper before they run the cell, so they can check it. After the Do, compare how far the posterior moved with the two priors, and connect it to regularization in regression. Ask what a prior of 20 and 20 says about how much they already believe.
+Have students write their prediction first. After the Do, connect the movement to regularization.
 
 </details>
 
 ## Gaussian Mean With Known Variance
 
-Say $\sigma^2$ is known and $\mu \sim \mathcal{N}(\mu_0, \tau_0^2)$. Then the posterior is Gaussian:
-
-$$
-\mu \mid \mathcal{D} \sim \mathcal{N}\!\left(\frac{\mu_0/\tau_0^2 + n\bar{x}/\sigma^2}{1/\tau_0^2 + n/\sigma^2}, \; \frac{1}{1/\tau_0^2 + n/\sigma^2}\right).
-$$
-
-The mean is a **precision-weighted average** of $\mu_0$ and $\bar{x}$, where precision is one over variance. If the variance is also unknown, the conjugate prior is Normal-Inverse-Gamma.
+With known $\sigma^2$ and a Gaussian prior on $\mu$, the posterior is Gaussian, and its mean is a precision-weighted average of the prior mean and the data mean. The formula and the hand calculation are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Discuss:** Who gets more weight, the prior or the data, as $n$ grows?
 
@@ -205,21 +199,13 @@ The mean is a **precision-weighted average** of $\mu_0$ and $\bar{x}$, where pre
 
 <details><summary>Speaker notes</summary>
 
-Let teams do the hand calculation and compare answers. Ask them to say in words which source gets more weight and why. Then ask what changes as n grows. We will see the same weighting again in the Kalman gain, so tell them to remember it.
+The derivation is in the practice deck. Have teams do the calculation.
 
 </details>
 
 ## The Chase Game: A Bayes Filter You Can Play
 
-[`bayesian_chase.py`](https://github.com/BillJr99/Ursinus-CS477/blob/gh-pages/files/bayesian_chase.py) is a terminal stealth game. You move with WASD, and the enemy's whole "mind" is a Bayes filter. Download it and run `python3 bayesian_chase.py` locally, since it uses `curses` and will not run in Colab.
-
-On a $10 \times 10$ grid the enemy keeps a **belief** for every cell:
-
-$$
-\texttt{belief[r][c]} = P(\text{player at } (r,c)), \qquad \sum_{r,c} \texttt{belief[r][c]} = 1.
-$$
-
-Each tick runs one full cycle: prior, then prediction through the motion model, then posterior through the sound likelihood. The screen draws the belief as a heatmap, so you can watch a posterior change as you play.
+[`bayesian_chase.py`](https://github.com/BillJr99/Ursinus-CS477/blob/gh-pages/files/bayesian_chase.py) is a terminal stealth game. You move with WASD, and the enemy's whole "mind" is a Bayes filter. Run `python3 bayesian_chase.py` locally, since it uses `curses`. On a $10 \times 10$ grid the enemy keeps a **belief** for every cell, drawn as a heatmap. The full walkthrough is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Discuss:** The enemy starts with no information. What should the belief look like?
 
@@ -227,15 +213,13 @@ Each tick runs one full cycle: prior, then prediction through the motion model, 
 
 <details><summary>Speaker notes</summary>
 
-Let them play first. The game is the point of this unit. After this slide we take the game apart one step at a time, and every step is one of the formulas they already used on the coin and the test.
+Let them play first. Every step below is a formula they already used.
 
 </details>
 
 ## Steps 1 and 2: Prior and Prediction
 
-At the start every one of the 100 cells gets $1/100 = 0.01$, a **uniform prior**. It is nonnegative and sums to 1, so it obeys the axioms.
-
-You might move, so the belief must blur. From any cell you stay or step N, S, E or W, each equally likely, and walls remove options:
+At the start every cell gets $1/100 = 0.01$, a **uniform prior**: nonnegative and summing to 1. To blur it for motion, each cell splits its mass equally among itself and its in-bounds neighbors:
 
 ```pseudocode
 def motion_update(belief):
@@ -248,9 +232,7 @@ def motion_update(belief):
     return new_belief
 ```
 
-This is total probability as code: $P(x_t) = \sum_{x'} P(x_t \mid x')\, P(x')$.
-
-On a $1 \times 3$ corridor with belief $[1, 0, 0]$, cell 0 has two destinations, so each gets $1/2$. The belief becomes $[0.5, 0.5, 0]$, and one more step gives $[0.375, 0.4375, 0.1875]$. Prediction alone only spreads belief out.
+This is total probability as code: $P(x_t) = \sum_{x'} P(x_t \mid x')\, P(x')$. On a $1 \times 3$ corridor with belief $[1, 0, 0]$, the belief becomes $[0.5, 0.5, 0]$, then $[0.375, 0.4375, 0.1875]$. Prediction alone only spreads belief out.
 
 **Discuss:** Without any observation, where does the belief end up after many ticks?
 
@@ -258,7 +240,7 @@ On a $1 \times 3$ corridor with belief $[1, 0, 0]$, cell 0 has two destinations,
 
 <details><summary>Speaker notes</summary>
 
-Ask for a sketch of the belief after many ticks before anyone runs anything. For the Do, check that students apply the motion model to every cell and not only the most likely one. Ask what an observation would do to this picture. That is the next slide.
+Ask for a sketch after many ticks. For the Do, check they apply the motion model to every cell.
 
 </details>
 
@@ -274,7 +256,7 @@ P(d_{\text{obs}} \mid \text{player at } x) =
 \end{cases}
 $$
 
-The observation is fixed ("I heard East") and the hypotheses vary (which cell?). So a likelihood is a function of the hypothesis, not a distribution over observations.
+The observation is fixed and the hypotheses vary, so a likelihood is a function of the hypothesis.
 
 ```pseudocode
 def sound_update(belief, enemy_pos, observed_dir):
@@ -301,15 +283,13 @@ The evidence is $0.2292$, so the posterior is $0,\ 0.818,\ 0.091,\ 0.091$. One n
 
 <details><summary>Speaker notes</summary>
 
-This is the same arithmetic as the diagnostic test: multiply prior by likelihood, then divide by the total. If vision is available, the likelihood is 1 on your true cell and 0 everywhere else, so the belief collapses to one cell. If an unlikely sound drives the total to zero, the code resets to uniform, which is an honest admission that the model was wrong.
+Same arithmetic as the diagnostic test: multiply prior by likelihood, then divide by the total. With vision, the belief collapses to your cell.
 
 </details>
 
 ## Step 5: Acting on the Posterior
 
-The enemy chases the **MAP estimate**, the peak of the belief (`find_belief_peak`), stepping to reduce Manhattan distance, with a little randomness from `RANDOM_MOVE_PROB`. We infer first, then act.
-
-Edit the parameters, and predict before you run:
+The enemy chases the **MAP estimate**, the peak of the belief, stepping to reduce Manhattan distance with a little randomness. We infer first, then act. Edit the parameters and predict before you run:
 
 1. `P_CORRECT_DIR = 0.25`: pure noise, since one in four directions is right by chance.
 2. `P_CORRECT_DIR = 1.0`: perfect sound.
@@ -321,17 +301,13 @@ Edit the parameters, and predict before you run:
 
 <details><summary>Speaker notes</summary>
 
-Have teams write down all three predictions before they touch the game, and then compare. Ask each team which prediction surprised them. Listen for explanations that mention both the prediction step and the update step, and push on any that mention only one.
+Have teams write all three predictions first. Push for explanations that mention both the prediction and update steps.
 
 </details>
 
 ## Loss, Risk and Bayes Estimators
 
-Given a loss $L(\theta, a)$ and a posterior $p(\theta \mid \mathcal{D})$, the **Bayes action** minimizes the posterior risk:
-
-$$
-a^* \in \arg\min_a \int L(\theta, a)\, p(\theta \mid \mathcal{D})\, d\theta.
-$$
+The **Bayes action** minimizes posterior risk, and the right estimator depends on the loss. The derivation is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 | Loss | Bayes estimator |
 |---|---|
@@ -345,31 +321,13 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Ask for a sketch before any discussion. Have a team draw their two-peaked belief on the board and mark all three estimators. Then ask what cost of being wrong each one matches. The goal is for them to see that the estimator should match the cost, not the habit.
+Ask for a sketch, then what cost each matches.
 
 </details>
 
 ## Naive Bayes
 
-For a class $Y$ and features $X_1,\dots,X_d$, assume the features are independent given the class:
-
-$$
-\hat{y} = \arg\max_y \; p(y) \prod_{j=1}^d p(x_j \mid y).
-$$
-
-- **Bernoulli:** binary features.
-- **Multinomial:** word counts, with $p(\boldsymbol{x} \mid y) \propto \prod_j \phi_{jy}^{\,x_j}$.
-- **Gaussian:** real features, with $X_j \mid Y=y \sim \mathcal{N}(\mu_{jy}, \sigma_{jy}^2)$.
-
-**Smoothing.** A Dirichlet prior on $\boldsymbol{\phi}_y$ gives add-$\alpha$ estimates (Laplace smoothing at $\alpha = 1$):
-
-$$
-\hat{\phi}_{jy} = \frac{N_{jy} + \alpha_j}{\sum_{k=1}^d (N_{ky} + \alpha_k)}.
-$$
-
-**Log space.** To avoid underflow, add logs: $\log p(y \mid \boldsymbol{x}) \propto \log p(y) + \sum_j x_j \log \phi_{jy}$.
-
-**Calibration.** Naive Bayes scores can be overconfident. For costs $C_{\text{FN}}, C_{\text{FP}}$, predict class 1 when $p(Y{=}1 \mid \boldsymbol{x}) \ge C_{\text{FP}} / (C_{\text{FP}} + C_{\text{FN}})$.
+For a class $Y$ and features $X_1,\dots,X_d$, Naive Bayes assumes the features are independent given the class and picks the class with the highest posterior. The formula, the Bernoulli, Multinomial and Gaussian variants, smoothing, log space and calibration are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Discuss:** What goes wrong if a word never appears in the training data for one class and we do not smooth?
 
@@ -377,7 +335,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Give teams a minute with the Discuss and ask them to describe what happens to the product. Then ask what we could do about it, and what that choice says about our beliefs before seeing data. Connect it to the prior from earlier today. For the Do, ask them to say what the cell is computing.
+The formulas are in the practice deck. Ask what happens to the product and connect it to the prior. For the Do, ask what the cell computes.
 
 </details>
 
@@ -448,7 +406,7 @@ print(nb.predict(vec.transform(["goal win team"])))
 
 <details><summary>Speaker notes</summary>
 
-Let students compare the two programs for a minute and say how each works. Ask what each one hides and what each one shows. Check that after adding documents, they say why the prediction did or did not change.
+Have students compare the two programs and say what each hides and shows.
 
 </details>
 
@@ -458,16 +416,7 @@ Let students compare the two programs for a minute and say how each works. Ask w
 
 [Visualize this notebook's examples](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-1): [cell 1](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-1) [cell 2](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-2) [cell 5](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-5) [cell 6](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-6) [cell 7](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-7) [cell 8](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-8) [cell 9](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-9) [cell 13](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-13) [cell 14](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-14) [cell 15](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-15) [cell 17](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-nb-linear-logistic-regression-demo-17) <!-- code-viz link -->
 
-The two models answer one question from opposite directions.
-
-- **Naive Bayes is generative.** It models how a class produces features, $p(\mathbf{x} \mid y)\,p(y)$, and inverts with Bayes' rule.
-- **Logistic regression is discriminative.** It models $p(y \mid \mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b)$ directly.
-
-In the notebook, look for these:
-
-- Gaussian Naive Bayes with shared variances gives exactly a sigmoid posterior, so both can draw the same boundary.
-- With few training points the generative model's assumptions act like a prior and help. With plenty, the discriminative model wins. Shrink the training set and look for the crossover.
-- Naive Bayes tends to push probabilities toward 0 or 1, so compare probabilities and not only labels.
+Naive Bayes is generative and logistic regression is discriminative. The comparison, the crossover experiment and the calibration note are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Discuss:** If two features are almost copies of each other, what does Naive Bayes do with the evidence?
 
@@ -475,19 +424,13 @@ In the notebook, look for these:
 
 <details><summary>Speaker notes</summary>
 
-Ask for an answer to the Discuss before the Do. Prompt them to think about what happens when the same evidence arrives twice. After the experiment, ask which model wins with little data and which with more, and whether the results match what they predicted.
+Ask the Discuss first, then which model wins with little data.
 
 </details>
 
 ## Bayesian Networks
 
-A **Bayesian network** is a directed acyclic graph with a variable at each node. The joint distribution factorizes as
-
-$$
-p(x_1,\dots,x_n) = \prod_{i=1}^n p(x_i \mid \text{Pa}(X_i)).
-$$
-
-Read conditional independence from the graph with **d-separation**. Exact inference uses variable elimination, and approximate inference uses sampling such as Gibbs.
+A **Bayesian network** is a directed acyclic graph, and the joint distribution factorizes into one conditional per node. The factorization, d-separation and inference are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Discuss:** Naive Bayes is a network with one parent and many children. Draw it.
 
@@ -495,7 +438,7 @@ Read conditional independence from the graph with **d-separation**. Exact infere
 
 <details><summary>Speaker notes</summary>
 
-This is a short taste. The point is that Naive Bayes is a special graph, and that bigger graphs let us keep some dependencies and still compute.
+The factorization is in the practice deck. Naive Bayes is a special graph; bigger graphs keep some dependencies.
 
 </details>
 
@@ -513,7 +456,7 @@ $$
 b_t(x) = \frac{p(z_t \mid x)\, \tilde{b}_t(x)}{\sum_{x''} p(z_t \mid x'')\, \tilde{b}_t(x'')}.
 $$
 
-This is what the chase enemy does, and what the robot localization notebook draws as heatmaps. Here it is on a ring of 10 cells:
+This is what the chase enemy does. Here it is on a ring of 10 cells:
 
 <!-- run: id=cs477-liascript-bayesianinference-5 viz=env setup=cs477-liascript-bayesianinference-1 -->
 ```python
@@ -567,29 +510,13 @@ print("Most probable location:", np.argmax(belief))
 
 <details><summary>Speaker notes</summary>
 
-Ask students to sketch the belief before and after a noisier motion model. For the Do, ask them to describe which step widens the belief and which narrows it. Then ask why we cannot stop correcting after the first good reading.
+Ask for a sketch before and after a noisier motion model.
 
 </details>
 
 ## Kalman Filtering
 
-When dynamics and observations are linear and the noise is Gaussian, the Bayes filter has a closed form:
-
-$$
-x_t = A x_{t-1} + B u_t + w_t, \quad w_t \sim \mathcal{N}(0, Q), \qquad z_t = H x_t + v_t, \quad v_t \sim \mathcal{N}(0, R).
-$$
-
-**Predict:** $\hat{x}_{t\mid t-1} = A \hat{x}_{t-1\mid t-1} + B u_t$, and $P_{t\mid t-1} = A P_{t-1\mid t-1} A^\top + Q$.
-
-**Update:**
-$$
-K_t = P_{t\mid t-1} H^\top (H P_{t\mid t-1} H^\top + R)^{-1},
-$$
-$$
-\hat{x}_{t\mid t} = \hat{x}_{t\mid t-1} + K_t \big(z_t - H \hat{x}_{t\mid t-1}\big), \qquad P_{t\mid t} = (I - K_t H) P_{t\mid t-1}.
-$$
-
-The update comes from multiplying a Gaussian prior by a Gaussian likelihood.
+When dynamics and observations are linear and the noise is Gaussian, the Bayes filter has a closed form. The predict and update equations are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 <!-- run: id=cs477-liascript-bayesianinference-6 viz=env -->
 ```python
@@ -626,19 +553,13 @@ Increasing the **measurement noise** $R$ will generally make the Kalman gain $K_
 
 <details><summary>Speaker notes</summary>
 
-Give teams a minute to put the two formulas side by side. Ask them to say what each term plays the role of. For the Do, ask them to predict which setting follows the measurements faster before they run it. Then ask what K does in each case.
+Have teams put the two formulas side by side, in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md). For the Do, ask which follows faster.
 
 </details>
 
 ## Kalman and Bayes Filters
 
-- The Kalman filter is the Bayes filter when beliefs stay Gaussian under linear dynamics and observations.
-- An HMM with Gaussian emissions and linear-Gaussian transitions is a **linear dynamical system**, and filtering it is the Kalman recursion.
-- The **Extended Kalman Filter** linearizes nonlinear $f$ and $g$ about the current estimate. The **Unscented Kalman Filter** pushes a set of sigma points through the nonlinearity.
-
-The maze notebook designs $A, H, Q, R$ for a grid, draws $\hat{x}_{t\mid t}$ and $P_{t\mid t}$ as heatmaps next to a discrete Bayes filter, and compares sensor noise ($R$) with process noise ($Q$).
-
-To tune, start $R$ from the sensor specification and $Q$ from motion variance. The innovation $z_t - H\hat{x}_{t\mid t-1}$ should be zero-mean with covariance $S_t$.
+The Kalman filter is the Bayes filter for linear-Gaussian models; the Extended and Unscented Kalman Filters extend it to nonlinear ones. The details, the maze notebook notes and the tuning rules are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Discuss:** How would you adapt the EKF or UKF to a range-bearing sensor?
 
@@ -646,19 +567,13 @@ To tune, start $R$ from the sensor specification and $Q$ from motion variance. T
 
 <details><summary>Speaker notes</summary>
 
-Give the Discuss a short open try, and ask what is different about the sensor. If no one connects it, ask what we assumed about the measurement in the plain Kalman filter. For the Do, ask teams to explain what in the map or the sensor made the uncertainty grow or shrink.
+Give the Discuss a short open try. For the Do, ask what made the uncertainty grow or shrink.
 
 </details>
 
 ## Likelihood Ratios and Log-Odds
 
-The **likelihood ratio** is $\Lambda(x) = p(x \mid H{=}1) / p(x \mid H{=}0)$. Odds update by multiplication:
-
-$$
-\frac{p(H{=}1 \mid x)}{p(H{=}0 \mid x)} = \Lambda(x) \cdot \frac{p(H{=}1)}{p(H{=}0)}.
-$$
-
-Taking logs turns the product into a sum: $\log \text{odds} = \log \Lambda(x) + \log \frac{\pi}{1-\pi}$. Independent evidence just adds up.
+The likelihood ratio updates odds by multiplication, and logs turn the product into a sum. The derivation is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 <!-- run: id=cs477-liascript-bayesianinference-7 viz=env setup=cs477-liascript-bayesianinference-4 -->
 ```python
@@ -683,15 +598,13 @@ print("Posterior probability:", round(post,4))
 
 <details><summary>Speaker notes</summary>
 
-Ask each team for a guess on the Discuss and a way to check it. After the Do, ask which quantities changed and which stayed the same, and why. Connect it to why systems add in log space.
+Ask for a guess and a way to check it. After the Do, ask which quantities changed.
 
 </details>
 
 ## Checking and Reporting a Model
 
-**Posterior predictive:** $p(x_{\text{new}} \mid \mathcal{D}) = \int p(x_{\text{new}} \mid \theta)\, p(\theta \mid \mathcal{D})\, d\theta$. Simulate new data from it and compare to what you observed. A systematic gap means the model is overconfident or wrong.
-
-**Credible interval:** $p(a \le \theta \le b \mid \mathcal{D}) = 1-\alpha$. This is a probability statement about $\theta$ given the data. A frequentist confidence interval is a statement about a procedure over repeated samples.
+The posterior predictive and the credible interval, with the workflow, are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
 
 **Workflow:**
 
@@ -706,7 +619,7 @@ Ask each team for a guess on the Discuss and a way to check it. After the Do, as
 
 <details><summary>Speaker notes</summary>
 
-Let teams write one sentence for each interval. Most will write the same sentence for both, and that is the point to surface. Ask them to say which statement is a claim about the parameter and which is a claim about the procedure. Keep the discussion short.
+Let teams write one sentence for each interval, then ask which claims about the parameter and which about the procedure.
 
 </details>
 
@@ -746,6 +659,6 @@ Further reading:
 
 <details><summary>Speaker notes</summary>
 
-If you only remember one thing, remember that every slide today was prior times likelihood, then normalize. The practice deck repeats it on coins, tests and the full game, and the exercises ask you to extend it to 2D localization.
+If you only remember one thing: every slide was prior times likelihood, normalized.
 
 </details>

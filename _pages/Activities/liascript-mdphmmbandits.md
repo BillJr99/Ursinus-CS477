@@ -27,7 +27,7 @@ After class, the Colab notebooks, quizzes and exercises are in the [practice dec
 
 <details><summary>Speaker notes</summary>
 
-Each of the three models answers a different question. A Markov chain asks where the system goes next. A hidden Markov model asks what is really going on behind what we can see. A bandit asks which option to try when we do not know the payoffs. The same idea sits under all three: the next step depends on a small, well-defined piece of the past. Keep that in mind and the rest is bookkeeping.
+A Markov chain asks where the system goes next, an HMM asks what is really going on behind what we see, and a bandit asks which option to try. The same idea sits under all three: the next step depends on a small, well-defined piece of the past.
 
 </details>
 
@@ -45,7 +45,7 @@ print("Utilities ready.")
 
 <details><summary>Speaker notes</summary>
 
-Run this first. Later cells use `np` without importing it again, so if one of them fails with a NameError, this is the cell you skipped.
+Run this first. Later cells use `np` without importing it again, so a NameError means this cell was skipped.
 
 </details>
 
@@ -69,7 +69,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-This is a real assumption, not a fact of nature. Real weather remembers more than yesterday. We accept the simplification because it makes the math tractable, and it is often close enough. For the Do, check that students read a row for today and a column for tomorrow, and not the other way around. For the Discuss, ask where the missing probability would have gone, and what tomorrow would look like in that case.
+This is a real assumption, not a fact of nature. For the Do, check they read a row for today and a column for tomorrow. For the Discuss, ask where the missing probability went.
 
 </details>
 
@@ -91,7 +91,7 @@ So $\mathbf{x}_2 = [0.50,\ 0.36,\ 0.14]$.
 
 <details><summary>Speaker notes</summary>
 
-Have students answer the Discuss by looking at what the rows and columns of $P$ mean. Listen for answers that talk about convention only, and ask what each entry of the new vector adds up. Mention that a matrix with columns as today would multiply on the other side, so both conventions are the same idea. For the Do, watch for arithmetic slips and point out that the sum check catches most of them.
+Have students answer from the rows and columns of $P$. For the Do, watch for arithmetic slips; the sum check catches most of them.
 
 </details>
 
@@ -111,7 +111,7 @@ For a general chain with states $\{1,\dots,S\}$, $P_{ij}=p(X_{t+1}{=}j \mid X_t{
 
 <details><summary>Speaker notes</summary>
 
-Take a show of hands on both answers, then ask for a reason from each side. Ask what "long run" would mean for a chain that never mixes. Next slide we find the steady state two ways, by brute force and by eigenvectors.
+Take a show of hands on both answers, then ask for a reason. Ask what "long run" means for a chain that never mixes.
 
 </details>
 
@@ -151,7 +151,7 @@ print("Steady state:", pi)
 
 <details><summary>Speaker notes</summary>
 
-Collect predictions before anyone runs the cell. After the run, compare the two printed lines and ask how many digits agree. For the changed start, ask students to say what they expected and what they saw, and tie it to the previous slide. Ask why the eigenvector line divides by its sum.
+Collect predictions before anyone runs the cell. Afterward ask why the eigenvector line divides by its sum.
 
 </details>
 
@@ -169,7 +169,7 @@ Pages the surfer visits more often in the long run rank higher. That is a Markov
 
 <details><summary>Speaker notes</summary>
 
-Have students try the surfer on a small graph with one dead-end page. Ask what each row of the matrix would look like for that page. Listen for students who say the page is just unimportant, and ask what happens to the surfer's long-run share. The random jump is the fix, and we see exactly how on the next slides.
+Have students try the surfer on a small graph with one dead-end page. The random jump is the fix.
 
 </details>
 
@@ -192,7 +192,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-This matrix is just the link graph written as probabilities. Row A says: from A, half the time go to B and half to C. The sanity check, rows summing to 1, is the same one we used for the weather.
+This matrix is the link graph written as probabilities. Rows sum to 1, the same check as the weather.
 
 </details>
 
@@ -221,7 +221,7 @@ Teleportation makes the chain **irreducible** and **aperiodic**, so it has a uni
 
 <details><summary>Speaker notes</summary>
 
-Ask students to connect this to the definition of a regular chain from the Steady State slide. Have them check one entry of $P$ by hand, such as the one for A to B. Point out that this is the theory from earlier paying off.
+Ask students to connect this to the regular-chain definition. Have them check one entry of $P$ by hand.
 
 </details>
 
@@ -263,7 +263,7 @@ print("PageRank:", pagerank(A))
 
 <details><summary>Speaker notes</summary>
 
-Collect written rankings before anyone runs the code. Have students follow the links on the slide to justify their ranking, then compare with the printed ranks. Ask why two pages might end up close and what B's links contribute. For the Do, ask what the damping factor controls and why the ranks move when it changes.
+Collect written rankings before anyone runs the code. Ask what the damping factor controls and why the ranks move.
 
 </details>
 
@@ -289,62 +289,43 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Take answers from the room and ask students to justify which is hidden and which is observed. Then ask what we actually want to know and why we cannot see it. Connect to the table of parts. Read the product formula aloud as a story: the start, times each transition, times each emission.
+Ask which is hidden and which is observed, and why we cannot see it. Read the product formula aloud as a story.
 
 </details>
 
 ## Viterbi: The Question
 
-Viterbi finds
-
-$$
-\arg\max_{q_1,\ldots,q_T} \Pr(q_1,\ldots,q_T,\ O_1,\ldots,O_T).
-$$
-
-Among all hidden stories that could have produced our clues, which single story is most plausible? We want the best overall path, not the best guess at each time step separately.
+Viterbi finds the single most plausible hidden path, not the best guess at each step separately. The objective is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 **Discuss:** Why might picking the best state at each time step separately give a bad path?
 
 <details><summary>Speaker notes</summary>
 
-Ask students to invent a small case on paper with two time steps and a very unlikely transition. Listen for answers that ignore the transitions, and ask what the score would be missing. Connect the answer to why the path must be scored as a whole.
+Ask students to invent a small case with a very unlikely transition, and what the score would be missing.
 
 </details>
 
 ## Viterbi: Why Dynamic Programming
 
-Trying every path means $N^T$ sequences for $N$ states and $T$ steps. That is exponential.
-
-Dynamic programming avoids this. Do not re-solve the same subproblem. Instead, at each time $t$, store the best way to have arrived at each state, and extend those step by step. The cost drops to $O(N^2 T)$.
+Brute force checks $N^T$ paths. Dynamic programming stores the best way to reach each state at each time, which drops the cost to $O(N^2 T)$. The counting is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 **Discuss:** With 3 states and 20 time steps, how many paths would brute force check?
 
 <details><summary>Speaker notes</summary>
 
-Have students use the counting formula from the slide and compare answers. Watch for people who multiply instead of raise to a power. After the brute-force count, ask them to apply the cost formula for dynamic programming and compare the two. Close with why this algorithm exists.
+Have students use the counting formula and compare. Watch for multiplying instead of raising to a power.
 
 </details>
 
 ## Viterbi: Two Tables
 
-$$
-\delta_t(j) = \max_{q_1,\dots,q_{t-1}}
-\Pr(q_1,\dots,q_t=s_j,\ O_1,\dots,O_t)
-$$
-
-$\delta_t(j)$ is the score of the best story so far that ends in state $s_j$ at time $t$ and fits the first $t$ observations.
-
-$$
-\psi_t(j) = \arg\max_i \ \delta_{t-1}(i)\, a_{ij}
-$$
-
-$\psi_t(j)$ is the **backpointer**: if the best story ends in $s_j$, which state did it come from?
+The two tables are $\delta_t(j)$, the score of the best story ending in state $s_j$ at time $t$, and $\psi_t(j)$, its backpointer. Both formulas are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 **Do:** Say in your own words what $\delta_2(\text{Rainy})$ means.
 
 <details><summary>Speaker notes</summary>
 
-Have students answer in their own words before you read anything. Listen for answers that confuse "most likely state at time 2" with "best story ending in that state." Offer the scoreboard picture for delta and the breadcrumb trail for psi. Stress that we never need the full list of paths, only these two tables.
+Have students answer in their own words. The scoreboard is delta, the breadcrumb trail is psi.
 
 </details>
 
@@ -355,57 +336,43 @@ Have students answer in their own words before you read anything. Listen for ans
 - **Terminate:** $q_T^* = \arg\max_j \delta_T(j)$
 - **Backtrace:** $q_t^* = \psi_{t+1}(q_{t+1}^*)$ for $t=T-1,\dots,1$
 
-At $t=1$ there is no past, so we use the start probability and the first emission. After that, each state picks its best predecessor and then multiplies by its emission.
+At $t=1$ we use the start probability and the first emission; after that, each state picks its best predecessor and multiplies by its emission.
 
 **Discuss:** Which step uses the transition probabilities $a_{ij}$?
 
 <details><summary>Speaker notes</summary>
 
-Ask students to read the four lines silently and point to the symbols that matter. Take answers and ask each person to say what the other three steps use instead. The goal is that every student can say what each line does in a sentence.
+Ask students to read the four lines and point to the symbols that matter.
 
 </details>
 
 ## Umbrella World: The Model
 
-Two states, Sunny (S) and Rainy (R). We observe Umbrella ($U$) or No Umbrella ($\bar U$).
+Two states, Sunny (S) and Rainy (R); observations Umbrella ($U$) or No Umbrella ($\bar U$).
 
 - Start: $\pi_S = \pi_R = 0.5$
 - Transitions: $a_{SS} = 0.7$, $a_{SR} = 0.3$, $a_{RS} = 0.4$, $a_{RR} = 0.6$
 - Emissions: $b_S(U) = 0.1$, $b_S(\bar U) = 0.9$, $b_R(U) = 0.8$, $b_R(\bar U) = 0.2$
 
-We see $O = (U,\ U,\ \bar U)$. What was the weather?
+We see $O = (U,\ U,\ \bar U)$.
 
 **Discuss:** Before computing anything, guess the weather on each day.
 
 <details><summary>Speaker notes</summary>
 
-Get a guess on the board first, because the numbers should match intuition. Have students look at the emission probabilities and say how much each observation should move their guess. Ask them to say what they would do about the third day. Then see what Viterbi says, and compare it with the guesses.
+Get a guess on the board first. Have students say how much each observation should move it.
 
 </details>
 
 ## Umbrella World: First Two Steps
 
-**Step 1.** Observation $O_1 = U$:
-
-$$
-\delta_1(S) = 0.5 \cdot 0.1 = 0.05, \qquad \delta_1(R) = 0.5 \cdot 0.8 = 0.40
-$$
-
-**Step 2.** Observation $O_2 = U$:
-
-$$
-\delta_2(S) = \max\{0.05\cdot 0.7,\ 0.40\cdot 0.4\} \cdot 0.1 = 0.16 \cdot 0.1 = 0.016 \quad(\text{backpointer } R)
-$$
-
-$$
-\delta_2(R) = \max\{0.05\cdot 0.3,\ 0.40\cdot 0.6\} \cdot 0.8 = 0.24 \cdot 0.8 = 0.192 \quad(\text{backpointer } R)
-$$
+The first two delta values, with their backpointers, are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 **Do:** Compute $\delta_3(S)$ and $\delta_3(R)$ for $O_3 = \bar U$. Then trace back the full path.
 
 <details><summary>Speaker notes</summary>
 
-Give teams several minutes. Have them build a small table of delta and backpointers for each day. Watch for forgetting the emission factor, and for taking the max over the wrong index. When they trace back, ask them to write the path one letter per day. Ask which story is ahead after the second umbrella and by roughly how much. Check that the code on the next slide agrees.
+Have teams build a table of delta and backpointers. Watch for forgetting the emission factor.
 
 </details>
 
@@ -466,39 +433,25 @@ print("Most likely state sequence indices:", path)
 
 <details><summary>Speaker notes</summary>
 
-For the Discuss, have students mark each of the four steps on the code with a pen. For the Do, collect written predictions before running. After the run, check that the output agrees with the hand calculation. Remind them that state index 0 is Sunny and 1 is Rainy. In real code with long sequences, these products underflow, so we work in log space, which is next.
+Have students mark the four steps on the code. Remind them index 0 is Sunny and 1 is Rainy.
 
 </details>
 
 ## HMM Inference: Forward and Backward
 
-Viterbi finds one best path. Two other questions come up. How likely is the whole observation sequence? What is the state at time $t$, given all the data?
-
-**Forward** (filtering): $\alpha_t(k) = p(X_{1:t}, Z_t{=}k)$ with
-
-$$
-\alpha_{t+1}(j) = \Big[ \sum_i \alpha_t(i) A_{ij} \Big] \, b_j(X_{t+1}).
-$$
-
-**Backward:** $\beta_t(i) = p(X_{t+1:T} \mid Z_t{=}i)$ with
-
-$$
-\beta_t(i) = \sum_j A_{ij} \, b_j(X_{t+1}) \, \beta_{t+1}(j).
-$$
-
-**Smoothing:** $p(Z_t=k \mid X_{1:T}) \propto \alpha_t(k)\,\beta_t(k)$.
+Viterbi finds one best path. Forward filtering gives $p(X_{1:t}, Z_t{=}k)$, backward gives $p(X_{t+1:T} \mid Z_t{=}i)$, and smoothing combines them as $p(Z_t=k \mid X_{1:T}) \propto \alpha_t(k)\,\beta_t(k)$. The recursions are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 **Discuss:** Forward replaces Viterbi's max with a sum. What question does each answer?
 
 <details><summary>Speaker notes</summary>
 
-Ask students to compare the Forward and Viterbi recursions line by line and name the one operation that differs. Have them state the question each answers in a sentence. Then ask when you would use filtering and when smoothing, and what each is allowed to see.
+Ask students to compare Forward and Viterbi line by line and name the one operation that differs.
 
 </details>
 
 ## Log Space and Learning
 
-Long products of small probabilities underflow to zero. Work in **log space**, and replace the sum with `logsumexp`:
+Long products of small probabilities underflow; work in **log space** with `logsumexp`. Baum-Welch learns the parameters with EM, and the update formulas are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 ```python
 def logsumexp(arr):
@@ -522,56 +475,31 @@ alpha = forward_log(pi, A, logB)
 print("log p(x):", logsumexp(alpha[:,-1]))
 ```
 
-To **learn** the parameters, Baum-Welch runs EM. The E-step computes $\gamma_t(k)=p(Z_t{=}k\mid X)$ and $\xi_t(i,j)$ with forward-backward. The M-step re-estimates
 
-$$
-\hat{\pi}_k = \gamma_1(k), \quad
-\hat{A}_{ij} = \frac{\sum_{t=1}^{T-1} \xi_t(i,j)}{\sum_{t=1}^{T-1} \gamma_t(i)}.
-$$
 
 **Do:** Run the cell. Why do we subtract `m` before taking `exp`?
 
 <details><summary>Speaker notes</summary>
 
-Have students try `np.exp(1000)` and `np.exp(-1000)` in a scratch cell and see what comes out. Then ask them to explain the subtraction in their own words, and why the answer does not change. Baum-Welch is only a sketch today. The idea is to guess the hidden states softly using the current model, then re-estimate the model from those guesses, and repeat.
+Have students try `np.exp(1000)` and `np.exp(-1000)`, then explain the subtraction in their own words.
 
 </details>
 
 ## Markov Decision Processes
 
-An MDP adds **actions** and **rewards** to a Markov chain: $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ with discount $\gamma \in [0,1)$.
-
-For a policy $\pi(a\mid s)$, the **value function** is
-
-$$
-V^{\pi}(s) = \mathbb{E}_{\pi} \Bigg[ \sum_{t=0}^{\infty} \gamma^t R(S_t, A_t) \;\Big|\; S_0=s \Bigg].
-$$
-
-The **Bellman optimality equation** is
-
-$$
-V^*(s) = \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V^*(s') \Big].
-$$
-
-The optimal policy is **greedy** with respect to $V^*$.
+An MDP adds **actions** and **rewards** to a Markov chain: $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ with discount $\gamma$. The value function and the Bellman optimality equation are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md). The optimal policy is **greedy** with respect to $V^*$.
 
 **Discuss:** What does a small $\gamma$ say about how the agent values the future?
 
 <details><summary>Speaker notes</summary>
 
-Ask students to compute the worth of a reward ten steps away for two different values of gamma and compare. Listen for "discounting" used without meaning. Then walk through the Bellman equation in words: the best immediate reward plus the discounted value of where you land. It defines V star in terms of itself, which is why we solve it by iteration.
+Ask students to compute a reward ten steps away for two values of gamma. Walk through the Bellman equation in words.
 
 </details>
 
 ## Value Iteration and Policy Iteration
 
-**Value iteration** applies the Bellman update until the values settle:
-
-$$
-V_{k+1}(s) \leftarrow \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V_k(s') \Big].
-$$
-
-**Policy iteration** alternates two steps: evaluate $V^{\pi}$ for the current policy, then improve $\pi \leftarrow \text{Greedy}(V^{\pi})$. It converges in finitely many steps for a finite MDP.
+**Value iteration** applies the Bellman update until the values settle; **policy iteration** alternates evaluating $V^{\pi}$ and improving $\pi \leftarrow \text{Greedy}(V^{\pi})$. The update rule is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 ```python
 S, A = 4, [0,1]  # toy; two actions
@@ -602,25 +530,19 @@ print("V* ~", V)
 
 <details><summary>Speaker notes</summary>
 
-Collect written predictions for all four states before anyone runs the cell. Have students use the transition table to trace which state leads where under each action. After the run, compare predictions with the printed values and ask about any that differ. Ask what the pattern of values says about distance from the reward and the role of gamma.
+Collect written predictions for all four states. Ask what the pattern says about distance from the reward.
 
 </details>
 
 ## Multi‑Armed Bandits
 
-$K$ arms have unknown reward distributions. At time $t$ you choose an arm $A_t$ and see a reward $R_t \sim \nu_{A_t}$. There is no state, only the **exploration-exploitation** trade-off.
-
-**Cumulative regret** measures what you lost by not always pulling the best arm:
-
-$$
-\mathcal{R}_T = T \mu^* - \sum_{t=1}^T \mathbb{E}[R_t], \qquad \mu^* = \max_a \mu_a.
-$$
+$K$ arms have unknown reward distributions; there is no state, only the **exploration-exploitation** trade-off. **Cumulative regret** measures what you lost by not always pulling the best arm. The regret formula is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 **Discuss:** You have a favorite restaurant and a new one just opened. When do you try it?
 
 <details><summary>Speaker notes</summary>
 
-Take a few real answers from the room and ask what each person's rule would be. Name the two failure modes by asking what happens if you always go to the favorite and what happens if you always try something new. Then tie regret to the formula on the slide: it counts what you lost compared with always picking the best.
+Take a few real answers and name the two failure modes. Tie regret to the formula in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 </details>
 
@@ -634,7 +556,7 @@ Take a few real answers from the room and ask what each person's rule would be. 
 
 <details><summary>Speaker notes</summary>
 
-Have students find the pull count in the formula and say what happens to the bonus as it grows. Ask what that does to an arm that has rarely been pulled. Name the principle as optimism in the face of uncertainty. Then ask how Thompson sampling could get a similar effect from randomness alone.
+Have students find the pull count and say what happens to the bonus as it grows.
 
 </details>
 
@@ -666,7 +588,7 @@ print("Estimated means:", est, "Regret:", round(regret,2))
 
 <details><summary>Speaker notes</summary>
 
-Collect predictions for both questions before anyone runs the code. After the first run, compare the printed means with the true ones and ask about any arm that was pulled more or less than expected. For the second run, have students describe what changed and why, in terms of the gaps between arms. Connect to the gap in the regret bound.
+Collect predictions before running. For the second run, ask what changed in terms of the gaps between arms.
 
 </details>
 
@@ -681,7 +603,7 @@ Collect predictions for both questions before anyone runs the code. After the fi
 
 <details><summary>Speaker notes</summary>
 
-Ask students to compare the bandit setup with the MDP definition and say which parts are missing. Take two or three answers before moving on. Then review how the three models nest, from simplest to most general. Next, we will use these ideas in reinforcement learning. The practice deck has the notebooks and exercises, and students should attempt them before the assignment.
+Ask which parts of the MDP definition a bandit is missing. Review how the three models nest, simplest to most general.
 
 </details>
 

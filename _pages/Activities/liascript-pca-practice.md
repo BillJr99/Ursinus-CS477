@@ -134,6 +134,57 @@ Perfect reconstruction!
 
 ---
 
+## Worked Example: Two Directions of Variance
+
+Now use six centered points:
+
+$$
+\tilde{X} =
+\begin{bmatrix}
+2 & 0 \\
+0 & 2 \\
+1 & 1 \\
+-1 & -1 \\
+-2 & 0 \\
+0 & -2
+\end{bmatrix}
+$$
+
+With $n-1 = 5$,
+
+$$
+C = \frac{1}{5}\tilde{X}^\top\tilde{X} =
+\begin{bmatrix}
+2 & 0.4 \\
+0.4 & 2
+\end{bmatrix}
+\Rightarrow
+\lambda_1 = 2.4,\ \lambda_2 = 1.6,\
+v_1 = \tfrac{(1, 1)}{\sqrt{2}},\ v_2 = \tfrac{(1, -1)}{\sqrt{2}}.
+$$
+
+PC1 is the diagonal, with more variance. PC2 is the anti-diagonal, with less. PCA *rotates* the axes to match. Check $C_{11}$ by adding the squares of the first column and dividing by 5.
+
+---
+
+## Lagrange Multiplier Derivation
+
+We maximize $w^\top C w$ subject to $\|w\|=1$. Set up
+
+$$
+\mathcal{L}(w,\alpha)=w^\top C w-\alpha(w^\top w-1).
+$$
+
+Setting the gradient to zero gives
+
+$$
+\nabla_w\mathcal{L}=2Cw-2\alpha w=0 \Rightarrow Cw=\alpha w.
+$$
+
+So $w$ must be an **eigenvector** of $C$, and the multiplier $\alpha$ is the eigenvalue, the variance along $w$. The largest eigenvalue gives PC1. Each next PC is the next eigenvector, orthogonal to the earlier ones.
+
+---
+
 ---
 
 ## Eckart-Young Theorem Detailed
