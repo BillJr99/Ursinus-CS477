@@ -230,6 +230,8 @@ schedule:
     readings:
     - rtitle: "Tralie, lecture playlist: search"
       rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
+    - rtitle: "Optional reading: Search on Graphs, from BFS to A*"
+      rlink: "Tutorials/SearchOnGraphs"
   - week: "2"
     date: "0"
     title: "Optimization: Landscapes, Hill Climbing"
@@ -252,6 +254,9 @@ schedule:
       dlink: "Assignments/GeneticAlgorithm"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-ga.md"
+    readings:
+    - rtitle: "Optional reading: Genetic Algorithms, from Hill Climbing to Permutation Crossover and DEAP"
+      rlink: "Tutorials/GeneticAlgorithms"
   - week: "3"
     date: "0"
     title: "Informed Search: A*"
@@ -281,6 +286,9 @@ schedule:
       points: 21
       rubricpath: "_pages/Assignments/asmt-ga.md"
       rubricsection: first_draft
+    readings:
+    - rtitle: "Optional reading: Minimax and Alpha-Beta Pruning by Hand"
+      rlink: "Tutorials/MinimaxAlphaBeta"
   - week: "4"
     date: "0"
     title: "Probability"
@@ -316,6 +324,8 @@ schedule:
     readings:
     - rtitle: "Optional practice: AI by Hand 1"
       rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/AIByHand1"
+    - rtitle: "Optional reading: Probability and Bayes' Rule by Hand"
+      rlink: "Tutorials/ProbabilityAndBayes"
   - week: "5"
     date: "0"
     title: "Bayesian Inference, Kalman Filtering"
@@ -334,6 +344,11 @@ schedule:
       discussionboard: true
       discussionpath: "_pages/Participation/Discussions/rewards.md"
       rubricpath: "_pages/Participation/Discussions/rewards.md"
+    readings:
+    - rtitle: "Optional reading: Bayesian Updates with the Beta and Gaussian"
+      rlink: "Tutorials/BayesianUpdates"
+    - rtitle: "Optional reading: Bayes Estimators, Likelihood Ratios and the Kalman Filter"
+      rlink: "Tutorials/BayesEstimators"
   - week: "5"
     date: "1"
     title: "MDPs, HMMs, and Bandits"
@@ -348,6 +363,10 @@ schedule:
     readings:
     - rtitle: "Tralie, lecture playlist: HMM"
       rlink: "https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_"
+    - rtitle: "Optional reading: Hidden Markov Models by Hand and with hmmlearn"
+      rlink: "Tutorials/HiddenMarkovModels"
+    - rtitle: "Optional reading: MDPs and Bandits, Value Iteration and UCB1 by Hand"
+      rlink: "Tutorials/MDPsAndBandits"
   - week: "6"
     date: "0"
     title: "Reinforcement Learning"
@@ -373,6 +392,8 @@ schedule:
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh13IntroRL.ipynb"
     - rtitle: "Liu, ml_animated ch. 15"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh15DeepQLearning.ipynb"
+    - rtitle: "Optional reading: Reinforcement Learning with Value Iteration, Q-Learning and Gymnasium"
+      rlink: "Tutorials/ReinforcementLearning"
   - week: "6"
     date: "1"
     title: "Data and Features"
@@ -388,6 +409,8 @@ schedule:
       rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Reddi, MLSys: data engineering"
       rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+    - rtitle: "Optional reading: Data and Features, a Small Worked Workflow"
+      rlink: "Tutorials/DataAndFeatures"
   - week: "7"
     date: "1"
     title: "Linear Regression"
@@ -410,6 +433,8 @@ schedule:
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh01CreateAnimation.ipynb"
     - rtitle: "Liu, ml_animated ch. 2"
       rlink: "https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarkhliu%2Fml_animated%2Frefs%2Fheads%2Fmain%2FCh02GradientDescent.ipynb"
+    - rtitle: "Optional reading: Gradient Checking and Elastic Net"
+      rlink: "Tutorials/GradientCheckElasticNet"
   - week: "8"
     date: "0"
     title: "Logistic Regression, Cross-Validation"
@@ -447,6 +472,10 @@ schedule:
       rlink: "https://web.archive.org/web/20250324110115/https://ml-course.github.io/master/notebooks/03%20-%20Model%20Evaluation.html"
     - rtitle: "Optional practice: SVMs"
       rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/SupportVectorMachines"
+    - rtitle: "Optional reading: The Perceptron"
+      rlink: "Tutorials/Perceptron"
+    - rtitle: "Optional reading: SVMs in Practice"
+      rlink: "Tutorials/SvmInPractice"
   - week: "9"
     date: "0"
     title: "Neural Nets: MLPs, Backpropagation"
@@ -473,6 +502,8 @@ schedule:
       rlink: "https://colab.research.google.com/drive/1WV2oi2fh9XXyldh02wupFQX0wh5ZC-z-?usp=sharing"
     - rtitle: "Optional practice: XOR Estimator"
       rlink: "https://www.billmongan.com/Ursinus-CS477/Assignments/XOREstimator"
+    - rtitle: "Optional reading: Backpropagation By Hand and in Code"
+      rlink: "Tutorials/NeuralNetworks"
   - week: "9"
     date: "1"
     title: "CNNs and RNNs"
@@ -489,6 +520,8 @@ schedule:
       rlink: "https://web.archive.org/web/20250324110059/https://ml-course.github.io/master/notebooks/07%20-%20Convolutional%20Neural%20Networks.html"
     - rtitle: "Karpathy, Zero to Hero lecture 6: WaveNet (video)"
       rlink: "https://youtu.be/t3YJ5hKiMQ0"
+    - rtitle: "Optional reading: One Convolution and One Recurrent Step"
+      rlink: "Tutorials/CnnRnn"
   - week: "10"
     date: "0"
     title: "Generative Adversarial Networks"
@@ -503,6 +536,9 @@ schedule:
       dlink: "Assignments/NeuralNet"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-neuralnet.md"
+    readings:
+    - rtitle: "Optional reading: A GAN From First Principles"
+      rlink: "Tutorials/Gan"
   - week: "10"
     date: "1"
     title: "Decision Trees"
@@ -520,6 +556,8 @@ schedule:
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 4"
       rlink: "https://web.archive.org/web/20250324110300/https://ml-course.github.io/master/notebooks/04%20-%20Ensemble%20Learning.html"
+    - rtitle: "Optional reading: Decision Trees, Entropy and Information Gain"
+      rlink: "Tutorials/DecisionTrees"
   - week: "11"
     date: "0"
     title: "Clustering"
@@ -566,6 +604,8 @@ schedule:
       rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
     - rtitle: "Karpathy, Zero to Hero lecture 7: build GPT (video)"
       rlink: "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+    - rtitle: "Optional reading: Attention by Hand, a Ten-Line Tokenizer, and Nearest-Chunk Retrieval"
+      rlink: "Tutorials/LlmsRag"
   - week: "12"
     date: "1"
     title: "Propositional Logic"
@@ -587,6 +627,9 @@ schedule:
       points: 21
       rubricpath: "_pages/Assignments/asmt-gan.md"
       rubricsection: first_draft
+    readings:
+    - rtitle: "Optional reading: Logic and Forward Chaining by Hand"
+      rlink: "Tutorials/LogicAndForwardChaining"
   - week: "14"
     date: "0"
     title: "Explainable and Responsible AI"
@@ -606,6 +649,8 @@ schedule:
     readings:
     - rtitle: "Reddi, MLSys: responsible AI"
       rlink: "https://web.archive.org/web/20250826223440/https://www.mlsysbook.ai/assets/downloads/Machine-Learning-Systems.pdf"
+    - rtitle: "Optional reading: Exact and Sampled Shapley Values, Demographic Parity, and a Stability Check"
+      rlink: "Tutorials/ExplainableFairness"
   - week: "14"
     date: "1"
     title: "Review"
