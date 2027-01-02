@@ -150,7 +150,7 @@ The rhythm is affine, activation, affine, activation.
 
 Let's code a network with one hidden layer of two sigmoid units:
 
-<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-xor-points.png" alt="The four XOR input points plotted in the plane, marked as class 0 and class 1." /> />
+<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-xor-points.png" alt="The four XOR input points plotted in the plane, marked as class 0 and class 1." />
 
 Run it to see the linear inseparability and the network that fixes it.
 
@@ -302,7 +302,7 @@ Have teams explain the second run in terms of step size.
 
 The boundary starts nearly flat and bends to separate the classes as epochs pass.
 
-<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif1.gif" alt="Animation of the learned decision boundary over the training epochs." /> alt="Decision boundary over training" width="520">
+<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif1.gif" alt="Animation of the learned decision boundary over the training epochs." width="520" />
 
 **Discuss:** Where in the snapshots does the network first get all four points right?
 
@@ -318,13 +318,13 @@ Have students say what the gradient must be doing when the boundary stops moving
 
 The heatmap shows $W_1$ and $W_2$; the $W_1$ weights come in pairs, one per input feature.
 
-<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif2.gif" alt="Heatmaps of the first- and second-layer weights as training proceeds." /> alt="Weights heatmap over training" width="720">
+<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif2.gif" alt="Heatmaps of the first- and second-layer weights as training proceeds." width="720" />
 
 The per-sample views show each input's prediction early in training and late in training.
 
-<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif3.gif" alt="Per-sample predictions early in training, one panel per XOR input." /> alt="Epoch 1 per-sample contributions" width="520">
+<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif3.gif" alt="Per-sample predictions early in training, one panel per XOR input." width="520" />
 
-<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif4.gif" alt="Per-sample predictions late in training, one panel per XOR input." /> alt="Epoch 120 per-sample contributions" width="520">
+<img src="https://www.billmongan.com/Ursinus-CS477/files/activities/neuralnets-gif4.gif" alt="Per-sample predictions late in training, one panel per XOR input." width="520" />
 
 **Discuss:** Which hidden unit has a large weight on both inputs? What might it be detecting?
 
@@ -707,8 +707,8 @@ Without a nonlinearity between affine layers, a deep network is:
 
 For $L=\tfrac12(y-\hat y)^2$ and $\hat y = v h + c$, the derivative $\partial L/\partial v$ is:
 
-[( )] $(y-\hat y)$
-[(X)] $(y-\hat y)h$
+[( )] $(y-\hat y)h$
+[(X)] $(\hat y-y)h$
 [( )] $(\hat y-y)c$
 [( )] $v(y-\hat y)$
 

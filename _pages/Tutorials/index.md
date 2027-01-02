@@ -35,7 +35,7 @@ ones they build on.
 - [SVMs in Practice](SvmInPractice): one margin by hand, support vectors, and a grid search.
 - [Neural Networks](NeuralNetworks): one gradient by hand, a finite-difference check, and the OR function.
 - [Convolution and Recurrence](CnnRnn): one filter and three recurrent steps by hand.
-- [Generative Adversarial Networks](Gan): both losses by hand and a two-mode toy problem.
+- [Generative Adversarial Networks](Gan): both losses by hand and two blobs of toy data.
 - [Transformers, LLMs and RAG](LlmsRag): attention by hand, a small tokenizer, and nearest-chunk retrieval.
 - [Explainable and Responsible AI](ExplainableFairness): Shapley values, demographic parity, and a stability check.
 

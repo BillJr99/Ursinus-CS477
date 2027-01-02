@@ -167,7 +167,7 @@ tags:
 
 ## What to Do
 
-**Workload:** about 12 to 16 hours (estimate; four implementations plus MNIST training and the hybrid). Hand-checked convolution and recurrent steps with real output are in [the CNN-RNN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/CnnRnn).
+**Workload:** about 12 to 16 hours (estimate; four implementations plus MNIST training and the hybrid). Hand-checked convolution and recurrent steps with real output are in [the CNN-RNN tutorial]({{ site.baseurl }}/Tutorials/CnnRnn).
 
 CNNs find patterns in space, and RNNs carry memory through time. We build each from scratch, train library versions, and then combine them. Use one notebook, keep the Stage 0 seed, and note your model sizes and library versions.
 
@@ -189,7 +189,7 @@ torch.manual_seed(42)
 2. Run the 2D convolution forward pass on a small image and a known filter, and check it against a result you compute on paper.
 3. **Checkpoint:** show activation maps for several random filters beside the input image.
 
-**You should see:** `make_toy_images` returns `(N, 1, size, size)` float images and `(N,)` labels, and your manual convolution matches a known filter on a small patch.
+   **You should see:** `make_toy_images` returns `(N, 1, size, size)` float images and `(N,)` labels, and your manual convolution matches a known filter on a small patch.
 
 ```python
 def make_toy_images(n=100, size=8):
@@ -283,6 +283,7 @@ print(f"Test accuracy: {correct/total:.4f}")
 ```
 
 **You should see:** three decreasing losses and a test accuracy near 0.98 or better.
+
 ### Stage 3: An RNN cell from scratch
 
 The cell keeps a hidden state <span>\\(h_t = \tanh(x_t W_x + h_{t-1} W_h + b)\\)</span>. Run it on the sine wave, add a next-value prediction on top of the hidden state, and check one step by hand. **Checkpoint:** swap in another periodic pattern and plot the hidden units again. How do the dynamics change?
@@ -375,7 +376,6 @@ def make_motion_dataset(n=200, T=5, size=16):
 
 X, y = make_motion_dataset()
 size = X.shape[-1]   # 16 for this dataset
-model = CNN_RNN(size)
 ```
 
 Pass the frame size into the model so the LSTM input width is computed from the data.
@@ -397,6 +397,8 @@ class CNN_RNN(nn.Module):
         feat = self.cnn(x).view(B, T, -1)
         out, _ = self.rnn(feat)
         return self.fc(out[:,-1,:])
+
+model = CNN_RNN(size)
 ```
 
 **You should see:** `make_motion_dataset` returns `(N, T, 1, size, size)` sequences, and `CNN_RNN(size)` outputs `(N, 2)` logits.
