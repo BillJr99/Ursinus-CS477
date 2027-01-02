@@ -33,7 +33,7 @@ Work it again with the leaves `3`, `5`, `12`, `8` replaced by `3`, `9`, `12`, `8
 
 ## Alpha-Beta Pruning
 
-Keep two bounds while searching: $\alpha$, the best value MAX can already get on this path, and $\beta$, the best MIN can already get. If a node cannot change the choice above it, skip its remaining children.
+Keep two bounds while searching: $$\alpha$$, the best value MAX can already get on this path, and $$\beta$$, the best MIN can already get. If a node cannot change the choice above it, skip its remaining children.
 
 ```text
 function ALPHABETA(s, depth, eval, alpha=-inf, beta=+inf):
@@ -54,7 +54,7 @@ function ALPHABETA(s, depth, eval, alpha=-inf, beta=+inf):
         return value
 ```
 
-Pruning never changes the root's value, because a pruned branch cannot affect it. With perfect move ordering the time drops from $O(b^d)$ to $O(b^{d/2})$. Space stays $O(d)$. With bad ordering, you get plain minimax.
+Pruning never changes the root's value, because a pruned branch cannot affect it. With perfect move ordering the time drops from $$O(b^d)$$ to $$O(b^{d/2})$$. Space stays $$O(d)$$. With bad ordering, you get plain minimax.
 
 **Do:** Write the two cutoff conditions in your own words. Then trace the pseudocode on the tree above and mark the leaf it never visits.
 
@@ -97,7 +97,7 @@ $$
 \text{eval}(s)=w_1\,\Phi_\text{two}(s)+w_2\,\Phi_\text{three}(s)+w_3\,\Phi_\text{center}(s)-w_4\,\Phi_\text{oppThreat}(s).
 $$
 
-Check for four in a row first and return $\pm\infty$ at a win or loss. Other orderings to try first: immediate threats and forced wins.
+Check for four in a row first and return $$\pm\infty$$ at a win or loss. Other orderings to try first: immediate threats and forced wins.
 
 **Do:** Count the leaves the code scores with center-first ordering and with random ordering at the same depth. Report the speedup.
 
