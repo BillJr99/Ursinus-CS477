@@ -260,7 +260,7 @@ The CNN does space, the RNN does time. Video captioning, gesture recognition and
 
 <details><summary>Speaker notes</summary>
 
-The exercises are the bridge to the assignment. The assignment asks for a manual convolution, a library CNN on MNIST, a manual RNN cell, a character RNN, and a CNN-RNN hybrid; none of those solutions are on this page.
+The exercises are the bridge to the assignment. The assignment asks for a manual convolution, a library CNN on MNIST, a manual RNN cell, and a character RNN; the CNN-RNN hybrid is optional practice. None of those solutions are on this page.
 
 </details>
 

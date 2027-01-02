@@ -1,7 +1,7 @@
 ---
 layout: assignment
 permalink: Assignments/CNN_RNN
-title: "Assignment: Convolutional and Recurrent Neural Networks - From Scratch, with Libraries, and a Creative Challenge"
+title: "Assignment: Convolutional and Recurrent Neural Networks - From Scratch and with Libraries"
 
 info:
   points: 100
@@ -9,10 +9,10 @@ info:
     - Understand the mathematical and computational foundations of CNNs and RNNs.
     - Implement basic convolutional and recurrent networks from scratch using PyTorch or NumPy.
     - Train CNNs and RNNs using library APIs on real-world datasets.
-    - Solve a creative problem requiring temporal or spatial modeling with deep networks.
-  purpose: "To see how CNNs pick out spatial patterns and RNNs carry state through a sequence, by coding the core pieces yourself, training library models, and combining the two on a problem of your own."
+    - Explain how a CNN and an RNN differ, and when each fits a problem.
+  purpose: "To see how CNNs pick out spatial patterns and RNNs carry state through a sequence, by coding the core pieces yourself and training library models."
   tilt:
-    task: "Code a convolution layer and an RNN cell from scratch, train a CNN and a character RNN with PyTorch, then build a CNN-RNN hybrid on a moving-dot dataset."
+    task: "Code a convolution layer and an RNN cell from scratch, then train a CNN and a character RNN with PyTorch."
     criteria: "I look for code that runs and matches what you checked by hand, figures you explain in words, and a discussion that ties your design choices to the loss curves you saw."
   concepts:
     - Convolution operations, padding, and receptive fields
@@ -22,7 +22,7 @@ info:
   tasks:
     - Implement a CNN and RNN from scratch on toy datasets.
     - Use PyTorch or TensorFlow to train deep CNNs and RNNs on real data.
-    - Complete a scaffolded creative problem integrating spatial and/or temporal learning.
+    - Train a CNN and a character RNN on real data, and explain the design choices.
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
@@ -55,7 +55,7 @@ info:
         two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
         three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
-    - weight: 8
+    - weight: 11
       description: "Stages 1.1 and 1.2: synthetic image dataset and manual convolution layer (forward pass)"
       preemerging: "Your synthetic dataset and manual 2D convolution forward pass is incomplete or does not run."
       beginning: "Your synthetic dataset and manual 2D convolution forward pass runs but its results do not agree with a known filter applied to a small image, computed by hand, or the answer is hardcoded."
@@ -67,13 +67,13 @@ info:
       beginning: "The figure of activation maps for several random filters is labeled but does not show the filters and the input image."
       progressing: "The figure of activation maps for several random filters is labeled and shows the filters and the input image, with one unclear part."
       proficient: "The figure of activation maps for several random filters is labeled, shows the filters and the input image, and your write-up refers to it."
-    - weight: 9
+    - weight: 12
       description: "Stage 2: PyTorch CNN trained on MNIST with test accuracy"
       preemerging: "Your PyTorch CNN training loop and test evaluation is incomplete or does not run."
       beginning: "Your PyTorch CNN training loop and test evaluation runs but its results do not agree with a reported test accuracy and a training loss curve, or the answer is hardcoded."
       progressing: "Your PyTorch CNN training loop and test evaluation runs and its results agree with a reported test accuracy and a training loss curve, with one small defect or missing check."
       proficient: "Your PyTorch CNN training loop and test evaluation runs, its results agree with a reported test accuracy and a training loss curve, and your submission shows how you verified it."
-    - weight: 10
+    - weight: 13
       description: "Stage 3: RNN cell from scratch for sequence prediction"
       preemerging: "Your vanilla RNN cell and next-value prediction on the sine sequence is incomplete or does not run."
       beginning: "Your vanilla RNN cell and next-value prediction on the sine sequence runs but its results do not agree with a forward pass on a small case that you checked by hand, or the answer is hardcoded."
@@ -85,25 +85,13 @@ info:
       beginning: "The figure of hidden state trajectories for a second periodic pattern is labeled but does not show how the hidden dynamics change from the sine input."
       progressing: "The figure of hidden state trajectories for a second periodic pattern is labeled and shows how the hidden dynamics change from the sine input, with one unclear part."
       proficient: "The figure of hidden state trajectories for a second periodic pattern is labeled, shows how the hidden dynamics change from the sine input, and your write-up refers to it."
-    - weight: 9
+    - weight: 12
       description: "Stage 4: character-level RNN or LSTM and generated text"
       preemerging: "Your nn.RNN or nn.LSTM text model and its recursive generation is incomplete or does not run."
       beginning: "Your nn.RNN or nn.LSTM text model and its recursive generation runs but its results do not agree with generated text samples and a training loss curve, or the answer is hardcoded."
       progressing: "Your nn.RNN or nn.LSTM text model and its recursive generation runs and its results agree with generated text samples and a training loss curve, with one small defect or missing check."
       proficient: "Your nn.RNN or nn.LSTM text model and its recursive generation runs, its results agree with generated text samples and a training loss curve, and your submission shows how you verified it."
-    - weight: 9
-      description: "Stage 5: CNN-RNN hybrid on the motion dataset"
-      preemerging: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs is incomplete or does not run."
-      beginning: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs runs but its results do not agree with training loss and accuracy plots, or the answer is hardcoded."
-      progressing: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs runs and its results agree with training loss and accuracy plots, with one small defect or missing check."
-      proficient: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs runs, its results agree with training loss and accuracy plots, and your submission shows how you verified it."
-    - weight: 6
-      description: "Stage 5: learned filters or hidden trajectories, and the effect of sequence length T"
-      preemerging: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) cites specific results, explains the cause, and says what you would change or test next."
-    - weight: 5
+    - weight: 8
       description: "Discussion of architectural choices, convergence and challenges"
       preemerging: "Your discussion of your architecture choices, convergence behavior and challenges is a sentence or two with no evidence from your own results."
       beginning: "Your discussion of your architecture choices, convergence behavior and challenges describes your results but does not tie them to a plot, table or number from your run."
@@ -132,7 +120,7 @@ info:
       preemerging: "More than half of the items in What to Turn In are missing."
       beginning: "One or two required items are missing, empty, or will not open."
       progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook or scripts (CNN from scratch and with a library, RNN from scratch and with a library, and the hybrid model), the training plots, the written discussion, and your seed and model size notes."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook or scripts (CNN from scratch and with a library, RNN from scratch and with a library), the training plots, the written discussion, and your seed and model size notes."
     - weight: 3
       description: "Nothing extraneous"
       preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
@@ -167,9 +155,9 @@ tags:
 
 ## What to Do
 
-**Workload:** about 12 to 16 hours (estimate; four implementations plus MNIST training and the hybrid). Hand-checked convolution and recurrent steps with real output are in [the CNN-RNN tutorial]({{ site.baseurl }}/Tutorials/CnnRnn).
+**Workload:** about 9 hours (estimate; four implementations plus MNIST training). Hand-checked convolution and recurrent steps with real output are in [the CNN-RNN tutorial]({{ site.baseurl }}/Tutorials/CnnRnn). The starter notebook [`CNN_RNN_Assignment_Starter.ipynb`](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/CNN_RNN_Assignment_Starter.ipynb) carries Stages 0-4 with the graded cells left as TODOs. The optional CNN-RNN hybrid is [practice]({{ site.baseurl }}/Assignments/CNNRNNHybridPractice), 0 points and no due date.
 
-CNNs find patterns in space, and RNNs carry memory through time. We build each from scratch, train library versions, and then combine them. Use one notebook, keep the Stage 0 seed, and note your model sizes and library versions.
+CNNs find patterns in space, and RNNs carry memory through time. We build each from scratch, train library versions, and then combine them in optional practice. Use one notebook, keep the Stage 0 seed, and note your model sizes and library versions.
 
 ### Stage 0: Set up
 
@@ -189,7 +177,7 @@ torch.manual_seed(42)
 2. Run the 2D convolution forward pass on a small image and a known filter, and check it against a result you compute on paper.
 3. **Checkpoint:** show activation maps for several random filters beside the input image.
 
-   **You should see:** `make_toy_images` returns `(N, 1, size, size)` float images and `(N,)` labels, and your manual convolution matches a known filter on a small patch.
+   **You should see:** `make_toy_images` returns `(N, 1, size, size)` float images and `(N,)` labels, and the hand-check cell prints `matches: True`.
 
 ```python
 def make_toy_images(n=100, size=8):
@@ -282,13 +270,13 @@ with torch.no_grad():
 print(f"Test accuracy: {correct/total:.4f}")
 ```
 
-**You should see:** three decreasing losses and a test accuracy near 0.98 or better.
+**You should see:** three decreasing losses (0.1032, 0.0760, 0.0087 in the starter run) and a test accuracy of 0.9847.
 
 ### Stage 3: An RNN cell from scratch
 
 The cell keeps a hidden state <span>\\(h_t = \tanh(x_t W_x + h_{t-1} W_h + b)\\)</span>. Run it on the sine wave, add a next-value prediction on top of the hidden state, and check one step by hand. **Checkpoint:** swap in another periodic pattern and plot the hidden units again. How do the dynamics change?
 
-**You should see:** one hidden unit trace per step, with the state settling into a repeating pattern when the input is periodic.
+**You should see:** the hand-check cell prints `matches: True`, the readout MSE is below 0.02, and one hidden unit trace per step settles into a repeating pattern when the input is periodic.
 
 ```python
 def rnn_step(x_t, h_prev, Wx, Wh, b):
@@ -311,7 +299,7 @@ plt.plot([h[0,0] for h in hs]); plt.title("Hidden Unit Activation Over Time"); p
 
 Train the model below, or swap in `nn.LSTM`. **Checkpoint:** generate text by feeding each predicted character back in, and show samples with your loss curve.
 
-**You should see:** the loss falling over epochs and generated strings that start to resemble the training text.
+**You should see:** the loss falls from 2.932 to below 0.2 over 50 epochs (0.175 at epoch 10, 0.117 at epoch 20 in the starter run) and the generated strings start to resemble the training text.
 
 ```python
 text = "hello world from cnn and rnn assignment"
@@ -354,69 +342,18 @@ for epoch in range(50):
         print(f"Epoch {epoch}, Loss={loss.item():.3f}")
 ```
 
-### Stage 5: A CNN-RNN hybrid for action recognition
+### Stage 5: CNN-RNN hybrid (optional practice)
 
-The CNN reads each frame of a short clip, and the LSTM reads the sequence of CNN features. In the data, a dot moves along a row or a column.
-
-```python
-def make_motion_dataset(n=200, T=5, size=16):
-    X, y = [], []
-    for i in range(n):
-        cls = np.random.randint(0, 2)
-        seq = np.zeros((T, 1, size, size))
-        pos = np.random.randint(2, size-2)
-        for t in range(T):
-            if cls == 0:
-                seq[t, 0, pos, 2+t] = 1.0
-            else:
-                seq[t, 0, 2+t, pos] = 1.0
-        X.append(seq + 0.05*np.random.randn(*seq.shape))
-        y.append(cls)
-    return torch.tensor(np.array(X), dtype=torch.float32), torch.tensor(y)
-
-X, y = make_motion_dataset()
-size = X.shape[-1]   # 16 for this dataset
-```
-
-Pass the frame size into the model so the LSTM input width is computed from the data.
-
-```python
-class CNN_RNN(nn.Module):
-    def __init__(self, size):
-        super().__init__()
-        self.cnn = nn.Sequential(
-            nn.Conv2d(1, 8, 3, padding=1), nn.ReLU(),
-            nn.MaxPool2d(2)
-        )
-        self.rnn = nn.LSTM(8*(size//2)*(size//2), 32, batch_first=True)
-        self.fc = nn.Linear(32, 2)
-
-    def forward(self, x):
-        B, T, C, H, W = x.shape
-        x = x.view(B*T, C, H, W)
-        feat = self.cnn(x).view(B, T, -1)
-        out, _ = self.rnn(feat)
-        return self.fc(out[:,-1,:])
-
-model = CNN_RNN(size)
-```
-
-**You should see:** `make_motion_dataset` returns `(N, T, 1, size, size)` sequences, and `CNN_RNN(size)` outputs `(N, 2)` logits.
-
-1. Train the hybrid for 10 to 20 epochs and plot the training loss and accuracy.
-2. Visualize the learned filters or the hidden trajectories.
-3. Change the sequence length <span>\\(T\\)</span> and discuss the trade-offs.
-4. Stretch (optional): add attention or temporal pooling.
-5. Discuss your architecture choices, how training converged, and what went wrong.
+The CNN-RNN hybrid on the moving-dot dataset is optional practice: 0 points and no due date. The full stage, with
+its starter code and its "you should see" line, is on the [CNN-RNN hybrid practice page]({{ site.baseurl }}/Assignments/CNNRNNHybridPractice).
 
 ## What to Turn In
 
 Submit one ZIP file per student on Canvas. Name files so they say whose work they are and which assignment they belong to, using your usual convention. This page requires no particular names.
 
 1. Code and results for the CNN (from scratch and with a library) and the RNN (from scratch and with a library).
-2. For the hybrid: the dataset code, the training plots, and your analysis of what it learned about time.
-3. Your discussion of architecture choices, convergence and challenges.
-4. Your random seeds, model sizes and a note on run time.
+2. Your discussion of architecture choices, convergence and challenges.
+3. Your random seeds, model sizes and a note on run time.
 
 Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`).
 
@@ -429,5 +366,4 @@ The rubric has a row for each stage, one for the discussion, and rows for timing
 - [ ] My convolution matches a case I computed by hand.
 - [ ] I reported a test accuracy and a loss curve for the CNN.
 - [ ] I generated text from the character RNN.
-- [ ] The hybrid trains for 10 to 20 epochs, with plots.
 - [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
