@@ -161,8 +161,10 @@ Let teams argue for their choices before you comment. Accept any remedy that com
 def first_choice_hc(s0, f, neighbors, max_checks=1000):
     s = s0
     for _ in range(max_checks):
-        # sample neighbors lazily; accept first improvement
-        for s2 in neighbors(s):
+        # sample neighbors in random order; accept the first improvement
+        candidates = list(neighbors(s))
+        random.shuffle(candidates)
+        for s2 in candidates:
             if f(s2) > f(s):
                 s = s2
                 break
@@ -285,24 +287,9 @@ Have teams discuss before you take answers. Listen for students who connect a bi
 
 Keep two bounds while searching: $\alpha$, the best value MAX can already get on this path, and $\beta$, the best MIN can already get. If a node cannot change the choice above it, skip its remaining children.
 
-```text
-function ALPHABETA(s, depth, eval, alpha=-inf, beta=+inf):
-    if TERMINAL(s) or depth = 0: return eval(s)
-    if P(s) = MAX:
-        value := -inf
-        for a in ORDERED(A(s)):
-            value := max(value, ALPHABETA(T(s,a), depth-1, eval, alpha, beta))
-            alpha := max(alpha, value)
-            if alpha >= beta: break      # beta cutoff
-        return value
-    else:
-        value := +inf
-        for a in ORDERED(A(s)):
-            value := min(value, ALPHABETA(T(s,a), depth-1, eval, alpha, beta))
-            beta := min(beta, value)
-            if alpha >= beta: break      # alpha cutoff
-        return value
-```
+The pseudocode, a hand trace and the code are in the tutorial [Minimax and Alpha-Beta Pruning](https://www.billmongan.com/Ursinus-CS477/Tutorials/Minimax).
+
+Pruning never changes the root's value, because a pruned branch cannot affect it. With perfect move ordering the time drops from $O(b^d)$ to $O(b^{d/2})$. Space stays $O(d)$. With bad ordering, you get plain minimax.
 
 Pruning never changes the root's value, because a pruned branch cannot affect it. With perfect move ordering the time drops from $O(b^d)$ to $O(b^{d/2})$. Space stays $O(d)$. With bad ordering, you get plain minimax.
 
@@ -446,14 +433,7 @@ def alphabeta_connect4(state, depth, alpha, beta, maximizing):
         return value, best_move
 ```
 
-A fast linear evaluation, using counts of open twos and threes, center control and the opponent's threats:
-
-$$
-\text{eval}(s)=w_1\,\Phi_\text{two}(s)+w_2\,\Phi_\text{three}(s)+w_3\,\Phi_\text{center}(s)-w_4\,\Phi_\text{oppThreat}(s).
-$$
-
-Check for four in a row first and return $\pm\infty$ at a win or loss. Other orderings to try first: immediate threats and forced wins.
-
+The linear evaluation, its features and the ordering experiment are in the tutorial [Minimax and Alpha-Beta Pruning](https://www.billmongan.com/Ursinus-CS477/Tutorials/Minimax).
 **Discuss:** Why is center control worth so much, both for search speed and for evaluation accuracy?
 
 **Do:** In the Colab, count nodes and prunes with center-first ordering and with random ordering at the same depth. Report the speedup.
@@ -474,6 +454,8 @@ Which technique mainly **improves move ordering** for deeper alpha-beta searches
 [( )] Aspiration windows
 
 **Do:** Choose which of the two (hill climbing, minimax) you would try first on a new problem, and write your reason.
+
+**You've succeeded when** your reason names the shape of the problem, not just which method you prefer.
 
 <details><summary>Speaker notes</summary>
 
@@ -499,5 +481,21 @@ Try these after class:
 <details><summary>Speaker notes</summary>
 
 If you only do two, do the plateau exercise and the node-count comparison. They are the two that show you something you cannot get by reading.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a game or puzzle you play?
+- **Technical.** What is one question you still have about pruning and move ordering?
+- **Societal.** Who benefits and who is affected by a game-playing or bidding system?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

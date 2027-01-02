@@ -333,7 +333,9 @@ Take Manhattan distance and lower it by 2 at one state. It is still admissible, 
 
 **Discuss:** Why does lowering $h$ at one state break the consistency inequality for the edges into it?
 
-**Do:** Use the counter above to measure re-expansions on a maze. Then build a case where Euclidean distance is *inadmissible* because diagonal moves cost more than $\sqrt{2}$.
+**Do:** Use the counter above to measure re-expansions on a maze. Then build a case where Euclidean distance is *inadmissible* because diagonal moves cost less than $\sqrt{2}$.
+
+**You've succeeded when** your two counts differ and you can say which heuristic caused the re-expansions.
 
 <details><summary>Speaker notes</summary>
 
@@ -358,5 +360,21 @@ Give teams a few minutes to try an edge by hand before you discuss. Listen for s
 <details><summary>Speaker notes</summary>
 
 If you only do two, do the weighted A star plot and the inconsistency count. Each one shows you a trade-off that you cannot see from the theory alone.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a search you use every day?
+- **Technical.** What is one question you still have about admissibility and consistency?
+- **Societal.** Who benefits and who is affected by a system that routes or schedules people?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

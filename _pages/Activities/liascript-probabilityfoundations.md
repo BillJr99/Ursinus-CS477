@@ -26,6 +26,23 @@ An AI agent keeps numbers about everything it cannot see directly, and updates t
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| Calibrated belief | Give one probability and defend it |
+| The axioms | Check a claim against each axiom |
+| Conditional probability | Compute one update from a table |
+| Bayes' Rule | Run the diagnostic test by hand |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's running counts for the test.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## Notebooks
 
 **Diagnostic testing and belief updating**
@@ -159,6 +176,12 @@ Maximizing expected utility is the formal core of "rational agent". Expectation 
 
 </details>
 
+---
+
+**Day 1 ends here.** You have the axioms, conditioning, and expectation. Day 2 turns them into Bayes' rule and the code that updates a belief.
+
+---
+
 ## Bayes' Rule
 
 Flip the product rule:
@@ -247,8 +270,26 @@ $P(A \mid B) = P(A)$ tells us that...
 
 **Do:** Write your answer in three sentences and trade with another team.
 
+**You've succeeded when** your three sentences show the prior, the likelihood, and the updated belief.
+
 <details><summary>Speaker notes</summary>
 
 This is the question I want them to keep. The math is the easy half. The harder half is who pays when the false alarms are people.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a probability you use every day?
+- **Technical.** What is one question you still have about conditioning and Bayes' rule?
+- **Societal.** Who benefits and who is affected by a medical or insurance decision that turns on a base rate?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>
