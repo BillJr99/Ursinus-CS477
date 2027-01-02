@@ -541,11 +541,11 @@ for z in zs:
 ```
 [Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-bayesianinference-6) <!-- code-viz link -->
 
-[[MC]]
 Increasing the **measurement noise** $R$ will generally make the Kalman gain $K_t$:
-- ( ) Larger, trusting the measurement more.
-- (x) Smaller, trusting the prediction more.
-- ( ) Unchanged.
+
+[( )] Larger, trusting the measurement more.
+[(X)] Smaller, trusting the prediction more.
+[( )] Unchanged.
 
 **Discuss:** Compare the $K$ formula to the precision-weighted average on the Gaussian slide.
 
@@ -625,26 +625,26 @@ Let teams write one sentence for each interval, then ask which claims about the 
 
 ## Wrap-Up
 
-[[MC]]
 What happens to the posterior probability if prevalence ($\pi$) decreases?
-- ( ) It increases.
-- (x) It decreases, even with the same sensitivity and specificity.
-- ( ) It remains constant.
-- ( ) It becomes 0.5.
 
-[[MC]]
+[( )] It increases.
+[(X)] It decreases, even with the same sensitivity and specificity.
+[( )] It remains constant.
+[( )] It becomes 0.5.
+
 Which assumption enables Naive Bayes to simplify the joint likelihood?
-- (x) Conditional independence given the class.
-- ( ) Mutual exclusivity of features.
-- ( ) Equal feature variances.
-- ( ) Perfect correlation.
 
-[[MC]]
+[(X)] Conditional independence given the class.
+[( )] Mutual exclusivity of features.
+[( )] Equal feature variances.
+[( )] Perfect correlation.
+
 If the robot's motion model becomes noisier (higher variance), what happens to the belief distribution?
-- (x) It becomes wider and more uncertain.
-- ( ) It collapses to a single point.
-- ( ) It stays the same.
-- ( ) It becomes uniform instantly.
+
+[(X)] It becomes wider and more uncertain.
+[( )] It collapses to a single point.
+[( )] It stays the same.
+[( )] It becomes uniform instantly.
 
 **Discuss:** How can Naive Bayes work well in practice even when independence is violated?
 

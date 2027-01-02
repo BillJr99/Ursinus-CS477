@@ -22,7 +22,7 @@ Search finds answers by *trying things*. A **knowledge-based agent** finds them 
 
 <details><summary>Speaker notes</summary>
 
-Logic gives us certainty, and that is both its strength and the reason it fails on real data. We will build the engine today and break it on the last slide, which sets up the probability and learning that come next.
+Logic gives us certainty, and that is both its strength and the reason it fails on real data. We will build the engine today and break it on the last slide, and then contrast it with the probability and learning we have already built.
 
 </details>
 
@@ -179,7 +179,7 @@ In the 1970s and 80s, **expert systems** such as MYCIN (infections), DENDRAL (ch
 
 They faded for reasons that shape the rest of this course:
 
-| Weakness | The fix, later in this course |
+| Weakness | The fix, earlier in this course |
 |---|---|
 | Rules need certainty, and real evidence is noisy | Probability and Bayesian inference |
 | Experts must write the rules by hand | Learning rules and models from data |
@@ -204,19 +204,19 @@ A rule base is a frozen point of view. MYCIN encoded 1970s Stanford treatment no
 1. **Provenance:** who wrote the rules (or labeled the data), and what did they not know?
 2. **Contestability:** an `IF-THEN` rule can be inspected and appealed. We will want to recover that property when we reach neural networks and explainable AI.
 
-[[MC]]
 $KB \models \alpha$ means:
-- ( ) $\alpha$ can be proven in fewer than $2^n$ steps.
-- (x) every possible world satisfying the KB also satisfies $\alpha$.
-- ( ) $\alpha$ is true in at least one world satisfying the KB.
-- ( ) the KB contains $\alpha$ verbatim.
 
-[[MC]]
+[( )] $\alpha$ can be proven in fewer than $2^n$ steps.
+[(X)] every possible world satisfying the KB also satisfies $\alpha$.
+[( )] $\alpha$ is true in at least one world satisfying the KB.
+[( )] the KB contains $\alpha$ verbatim.
+
 In the forward-chaining example, why can the algorithm safely stop when a full pass fires no new rules?
-- (x) The known-fact set only grows, so a pass with no additions means a fixpoint: no future pass can differ.
-- ( ) All queries have been answered.
-- ( ) Horn clauses expire after one use.
-- ( ) The rules are removed as they fire.
+
+[(X)] The known-fact set only grows, so a pass with no additions means a fixpoint: no future pass can differ.
+[( )] All queries have been answered.
+[( )] Horn clauses expire after one use.
+[( )] The rules are removed as they fire.
 
 **Discuss:** Choose a policy you know well, such as a syllabus rule, a return policy or a dorm policy. Write it as 3 to 5 formal rules, then find an edge case where the rules and the *intent* disagree. What does that teach you about deploying rule-based AI?
 

@@ -22,7 +22,7 @@ An agent acts, sees what happens, and learns what to do next. Today we compare t
 
 <details><summary>Speaker notes</summary>
 
-This is the third time we have asked a program to improve by itself, after regression and neural networks. The difference here is that no one hands the agent a label. It only gets a reward, and often a late one. Keep that in mind and the three methods will feel like three answers to one question.
+We have already asked a program to improve by itself, in genetic algorithms and bandits. The difference here is that no one hands the agent a label. It only gets a reward, and often a late one. Keep that in mind and the three methods will feel like three answers to one question.
 
 </details>
 
@@ -203,11 +203,11 @@ Ask students to compare the loops in the two methods before you say anything. Fo
 
 The Q-learning vs. value iteration notebook runs both on the same gridworld and plots convergence. Watch how Q-learning slowly approximates the $Q^*$ that value iteration computes exactly.
 
-[[MC]]
 Which statement is **true** about Q-learning?
-- (x) It does not require knowledge of transition probabilities.
-- ( ) It requires a known reward model.
-- ( ) It computes exact expectations instead of samples.
+
+[(X)] It does not require knowledge of transition probabilities.
+[( )] It requires a known reward model.
+[( )] It computes exact expectations instead of samples.
 
 **Discuss:** When would you choose value iteration anyway?
 
@@ -237,7 +237,7 @@ Two deeper dives, if you want them:
 
 [![Reinforcement Learning with Neural Networks: Mathematical Details (StatQuest)](https://img.youtube.com/vi/DVGmsnxB2UQ/0.jpg)](https://www.youtube.com/watch?v=DVGmsnxB2UQ)
 
-*Video summary (text equivalent):* the companion video works one weight update end to end. It backpropagates through the policy network exactly as in our Neural Networks module, but with the reward signal standing in for a supervised label. Watch it after the Essential Concepts video.
+*Video summary (text equivalent):* the companion video works one weight update end to end. It backpropagates through the policy network exactly as you will see in the neural networks module, but with the reward signal standing in for a supervised label. Watch it after the Essential Concepts video.
 
 **Discuss:** Why would a Q-table be a problem for a game with a screen full of pixels?
 
@@ -298,11 +298,11 @@ Ask teams to match each piece of the GA to a piece of Q-learning for the Discuss
 
 ## Putting Them Together
 
-[[MC]]
 What is the **primary difference** between Q-learning and Genetic Algorithms?
-- (x) Q-learning updates values using temporal differences; GAs evolve populations of policies.
-- ( ) Both rely on explicit model gradients.
-- ( ) GAs require exact transition probabilities.
+
+[(X)] Q-learning updates values using temporal differences; GAs evolve populations of policies.
+[( )] Both rely on explicit model gradients.
+[( )] GAs require exact transition probabilities.
 
 | Method | Type | Exploration | Model-free | Key advantage |
 |--------|------|-------------|------------|---------------|

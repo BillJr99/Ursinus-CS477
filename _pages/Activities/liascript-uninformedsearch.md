@@ -272,21 +272,21 @@ Ask teams to state their memory-constrained choice and a reason before you discu
 
 ## Check Yourself
 
-[[MC]]
 You are searching a space where every action costs 1 and memory is your binding constraint. Which algorithm gives an optimal solution with the least memory?
-- ( ) Breadth-first search.
-- ( ) Depth-first search without a depth limit.
-- (x) Iterative deepening search.
-- ( ) Uniform-cost search.
 
-[[MC]]
+[( )] Breadth-first search.
+[( )] Depth-first search without a depth limit.
+[(X)] Iterative deepening search.
+[( )] Uniform-cost search.
+
 In the UCS worked example, why is the goal test applied when a node is *expanded* rather than when it is *generated*?
-- (x) A goal generated early may still be reachable by a cheaper path not yet discovered.
-- ( ) It makes the algorithm run faster.
-- ( ) Generated nodes have no path cost yet.
-- ( ) It is a historical convention with no correctness consequence.
 
-**Looking ahead:** order the frontier by $g(n) + h(n)$ and you get **A\*** (the *Informed Search* module). Replace "reach a goal" with "outsmart an opponent" and you get **minimax** (the *Heuristic Search* module). Replace "find a path" with "find a good configuration" and you get **local search and genetic algorithms** (the next module).
+[(X)] A goal generated early may still be reachable by a cheaper path not yet discovered.
+[( )] It makes the algorithm run faster.
+[( )] Generated nodes have no path cost yet.
+[( )] It is a historical convention with no correctness consequence.
+
+**Looking ahead:** replace "find a path" with "find a good configuration" and you get **local search and genetic algorithms**, which is the next module. Later, order the frontier by $g(n) + h(n)$ and you get **A\*** (the *Informed Search* module), and replace "reach a goal" with "outsmart an opponent" and you get **minimax** (the *Heuristic Search* module).
 
 > Web crawlers, "friend of a friend" features and puzzle solvers use variants of these searches. Pick one and identify its states and actions, and say why its designers might choose BFS-like or DFS-like exploration.
 

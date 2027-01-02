@@ -216,12 +216,12 @@ Ask for concrete positions drawn on the board, with Pacman, ghost and food marke
 
 ## Check: Hill-Climbing Choices
 
-[[MC]]
 Which variant takes an uphill step without evaluating every neighbor?
-- (x) First-Choice
-- ( ) Steepest-Ascent
-- ( ) Pure Random Walk
-- ( ) Deterministic Gradient with $k=0$
+
+[(X)] First-Choice
+[( )] Steepest-Ascent
+[( )] Pure Random Walk
+[( )] Deterministic Gradient with $k=0$
 
 **Do:** With your team, write the one-line reason for your answer before you look at the options again.
 
@@ -466,12 +466,12 @@ Circulate while teams run the counts. Check they use the same depth for both ord
 
 ## Check: Move Ordering
 
-[[MC]]
 Which technique mainly **improves move ordering** for deeper alpha-beta searches?
-- ( ) Quiescence
-- (x) Iterative deepening with principal-variation reordering
-- ( ) Transposition tables
-- ( ) Aspiration windows
+
+[( )] Quiescence
+[(X)] Iterative deepening with principal-variation reordering
+[( )] Transposition tables
+[( )] Aspiration windows
 
 **Do:** Choose which of the two (hill climbing, minimax) you would try first on a new problem, and write your reason.
 

@@ -387,11 +387,11 @@ The **House Price Regression** example concretely connects theory to practice:
 - Illustrates the **bias-variance trade-off** beyond synthetic examples.  
 - Bridges academic linear models with applied data science pipelines.
 
-[[MC]]
 In a regularized regression model (like Ridge) on this dataset, increasing the parameter `alpha` will generally:
-- ( ) Increase variance and decrease bias.
-- (x) Decrease variance and increase bias.
-- ( ) Leave both variance and bias unchanged.
+
+[( )] Increase variance and decrease bias.
+[(X)] Decrease variance and increase bias.
+[( )] Leave both variance and bias unchanged.
 
 
 ---

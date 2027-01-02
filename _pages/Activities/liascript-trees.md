@@ -22,7 +22,7 @@ A **decision tree** learns by asking the most informative question first, like a
 
 <details><summary>Speaker notes</summary>
 
-This is our first full machine learning model. Last time we learned the vocabulary: examples, features, labels, and the split between training and test data. Today we use all of it. The idea is simple, and the arithmetic is the part to practice, so we will do one split completely by hand.
+We have built several machine learning models already. Earlier we learned the vocabulary: examples, features, labels, and the split between training and test data. Today we use all of it in a tree. The idea is simple, and the arithmetic is the part to practice, so we will do one split completely by hand.
 
 </details>
 
@@ -207,7 +207,7 @@ Collect written predictions for the three depths before anyone runs the cell, th
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/linear_logistic_regression_demo.ipynb)
 
-This demo builds linear and logistic regression step by step on 2D data. Run it before week 7, with your tree goggles on:
+This demo builds linear and logistic regression step by step on 2D data. Run it after the regression module, with your tree goggles on:
 
 - **Line-fitting cells:** a linear model draws one straight boundary. Where would a depth-1 tree (a *stump*) put its single axis-aligned split on the same data?
 - **Logistic cells:** the probability changes smoothly across space. A tree gives a constant probability in each leaf, a staircase instead of a ramp.
@@ -232,26 +232,26 @@ There is no dedicated tree notebook in the course collection yet, so the code on
 
 ## Check Yourself
 
-[[MC]]
 A node holds 4 positive and 4 negative examples. Its entropy is:
-- ( ) 0 bits.
-- ( ) 0.5 bits.
-- (x) 1 bit.
-- ( ) 2 bits.
 
-[[MC]]
+[( )] 0 bits.
+[( )] 0.5 bits.
+[(X)] 1 bit.
+[( )] 2 bits.
+
 In the worked split, Humidity earned $IG = 0.151$ bits while Outlook earns $\approx 0.247$ bits on the same data. The learner should:
-- (x) split on Outlook first, because greedy selection takes the largest information gain.
-- ( ) split on Humidity first because its children are balanced in size.
-- ( ) split on both simultaneously.
-- ( ) always prefer binary features.
 
-[[MC]]
+[(X)] split on Outlook first, because greedy selection takes the largest information gain.
+[( )] split on Humidity first because its children are balanced in size.
+[( )] split on both simultaneously.
+[( )] always prefer binary features.
+
 Why do random forests randomly restrict the features available at each split?
-- ( ) To make each tree train faster, nothing more.
-- (x) To decorrelate the trees so their errors cancel when averaged.
-- ( ) To guarantee each tree is unbiased.
-- ( ) To prevent any feature from ever dominating predictions.
+
+[( )] To make each tree train faster, nothing more.
+[(X)] To decorrelate the trees so their errors cancel when averaged.
+[( )] To guarantee each tree is unbiased.
+[( )] To prevent any feature from ever dominating predictions.
 
 **Discuss:** Explain your answer to the third question to a teammate in one sentence.
 

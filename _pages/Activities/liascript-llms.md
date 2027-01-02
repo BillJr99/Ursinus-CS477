@@ -31,7 +31,7 @@ Today connects what you have built (dot products, gradients, backpropagation, so
 
 <details><summary>Speaker notes</summary>
 
-This is our last module, so the main job is to show you that nothing here is magic. Every step reuses an idea from earlier in the term. As we climb, point to where you have seen each piece. At the end there is a table that maps each part of an LLM to the week where you learned its idea.
+This is the last of the big learning ideas, so the main job is to show you that nothing here is magic. Every step reuses an idea from earlier in the term. As we climb, point to where you have seen each piece. At the end there is a table that maps each part of an LLM to the week where you learned its idea.
 
 </details>
 
@@ -168,7 +168,7 @@ print("context vector:", np.round(weights @ V, 2))
 
 <details><summary>Speaker notes</summary>
 
-Collect written guesses before anyone runs the cell, then compare them with the printed weights. Ask students who guessed low or high what they assumed about softmax. Remind them that nothing has been learned here, since this is pure geometry, and that training shapes the queries and keys. For the Do, ask what changed in `q` and why. Point out the three operations: a dot product from week one, a softmax from logistic regression, and a weighted average, which is an expectation from the probability module.
+Collect written guesses before anyone runs the cell, then compare them with the printed weights. Ask students who guessed low or high what they assumed about softmax. Remind them that nothing has been learned here, since this is pure geometry, and that training shapes the queries and keys. For the Do, ask what changed in `q` and why. Point out the three operations: a dot product from the intro, a softmax from logistic regression, and a weighted average, which is an expectation from the probability module.
 
 </details>
 
@@ -293,26 +293,26 @@ If you came in thinking LLMs were a different kind of thing from everything else
 
 ## Check Yourself and Where Next
 
-[[MC]]
 Why did attention displace the seq2seq bottleneck design?
-- ( ) Attention has fewer parameters.
-- (x) It lets each output step draw on *all* encoder positions via learned softmax weights, instead of one fixed-size summary vector.
-- ( ) It removes the need for word embeddings.
-- ( ) It guarantees factual outputs.
 
-[[MC]]
+[( )] Attention has fewer parameters.
+[(X)] It lets each output step draw on *all* encoder positions via learned softmax weights, instead of one fixed-size summary vector.
+[( )] It removes the need for word embeddings.
+[( )] It guarantees factual outputs.
+
 In RLHF, the "reward" that fine-tunes the LLM comes from:
-- ( ) the cross-entropy loss on next-token prediction.
-- ( ) a rule-based grammar checker.
-- (x) a learned model trained on human preference rankings of candidate responses.
-- ( ) the vector database's similarity scores.
 
-[[MC]]
+[( )] the cross-entropy loss on next-token prediction.
+[( )] a rule-based grammar checker.
+[(X)] a learned model trained on human preference rankings of candidate responses.
+[( )] the vector database's similarity scores.
+
 A RAG system answers your question incorrectly, citing a retrieved chunk that is off-topic. Which staircase step failed?
-- ( ) Step 1: the embeddings do not exist.
-- (x) Step 6b's retrieval: the question and the relevant chunk were not near neighbors in embedding space.
-- ( ) Step 4: softmax normalization.
-- ( ) Step 6a: the reward model.
+
+[( )] Step 1: the embeddings do not exist.
+[(X)] Step 6b's retrieval: the question and the relevant chunk were not near neighbors in embedding space.
+[( )] Step 4: softmax normalization.
+[( )] Step 6a: the reward model.
 
 **Where to go next:**
 

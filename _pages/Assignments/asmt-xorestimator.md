@@ -1,18 +1,14 @@
 ---
-layout: assignment
+layout: textbook
 permalink: Assignments/XOREstimator
 title: "Assignment: XOR Formula Estimator (Step-by-Step Tutorial)"
 
 info:
-  points: 100
   goals:
     - Understand why XOR is not linearly separable and how a small neural net solves it.
     - Read weights/biases from an interactive model (TensorFlow Playground) to derive an explicit formula.
     - Fit a linear estimator to XOR, evaluate failure modes, and reason about feature engineering.
   purpose: "To see why a linear model cannot learn XOR, how a small neural network does, and how adding one nonlinear feature lets a linear model solve it."
-  tilt:
-    task: "Read the weights of a tiny neural network on XOR, write them as a formula, fit a linear model, and fix it with a new feature."
-    criteria: "I look for numbers you recorded yourself, calculations that match the network, and explanations in your own words."
   concepts:
     - "Neural networks work by applying linear perceptrons in series, with a nonlinear activation function."
     - "Nonlinear relationships cannot be modeled by linear perceptrons alone."
@@ -22,149 +18,11 @@ info:
     - "Interpret the neural network weights as a closed-form equation relating the inputs to the outputs via the computed weights and biases."
     - "Attempt to train a linear classifier on the XOR dataset (which is not possible), and add a nonlinear activation function to improve classification."
     - "Create a higher-dimension feature and use that to classify the data using linear classifiers only."
-  first_draft:
-    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
-    rubric:
-      - description: "Playground weights recorded"
-        one: "No weights recorded."
-        two: "Some hidden weights recorded, but not the output weights or biases."
-        three: "All hidden and output weights and biases recorded from a trained network."
-      - description: "Stage 2 formula and truth-table check"
-        one: "No formula yet."
-        two: "A formula is written, but fewer than four inputs are evaluated."
-        three: "The formula and all four truth-table evaluations are shown."
-      - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
-      - description: "Submitted on time"
-        one: "Submitted two or more days late, or not at all."
-        two: "Submitted up to one day late."
-        three: "Submitted on or before the due date and time."
-      - description: "Documentation"
-        one: "No comments or notes on what runs."
-        two: "Some comments or notes, but a reader cannot tell how to run the draft."
-        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
-      - description: "Files and organization"
-        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
-        two: "The draft files are there but loose, out of order, or with a few stray files."
-        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
-      - description: "Naming"
-        one: "Draft files have default names (Untitled.ipynb, IMG_0042.jpg), and the file or function names the assignment specifies are not used."
-        two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
-        three: "The names the assignment specifies are followed (for example A1, A2, Z, w, b and v), and any other names are clear and use one convention throughout."
-  rubric:
-    - weight: 8
-      description: "Stage 1: Playground weights and biases recorded"
-      preemerging: "Fewer than half of the weights and biases are recorded."
-      beginning: "Most are recorded, but several are missing or not labeled by neuron."
-      progressing: "All are recorded, with one missing label or mistake."
-      proficient: "Every hidden-neuron weight and bias, and the output weights and bias, are recorded and labeled."
-    - weight: 8
-      description: "Stage 1: numeric formula, decision regions and the two-hyperplane explanation"
-      preemerging: "A formula or sketch only, with no explanation."
-      beginning: "A numeric formula and a sketch, but the explanation of how two hidden hyperplanes make XOR possible is missing or wrong."
-      progressing: "Formula, sketch and explanation, with one gap."
-      proficient: "A formula with your numbers, a labeled decision-region sketch, and an explanation in your own words of how two hidden hyperplanes make XOR possible."
-    - weight: 8
-      description: "Stage 2: hidden activations for the four truth-table inputs"
-      preemerging: "Fewer than two of the four inputs are computed."
-      beginning: "All four are attempted, but more than one has an arithmetic error."
-      progressing: "All four are computed, with one arithmetic slip."
-      proficient: "All four sets of hidden activations are computed correctly and shown in a table."
-    - weight: 7
-      description: "Stage 2: output for all four inputs, threshold at 0.5, and the formula and table"
-      preemerging: "Outputs for fewer than all four inputs."
-      beginning: "All four outputs, but the threshold or the comparison with XOR is wrong."
-      progressing: "All four outputs are thresholded at 0.5 and compared with XOR, with one slip."
-      proficient: "All four outputs are thresholded at 0.5 and compared with XOR, with the formula filled in with your numbers and a table of the four evaluations."
-    - weight: 8
-      description: "Stage 3: linear estimator fit to the XOR truth table, and the checkpoint answer"
-      preemerging: "The linear fit is incomplete or does not run."
-      beginning: "It runs, but the checkpoint answer (zero error or not, and why) is missing or wrong."
-      progressing: "It runs and the checkpoint answer is correct, with one gap in the reason."
-      proficient: "It runs, reports the loss and the fitted formula, and the checkpoint answer is correct with a reason."
-    - weight: 6
-      description: "Stage 3: revised model with two layers and a ReLU activation"
-      preemerging: "Not attempted."
-      beginning: "The code is changed, but it does not run, or you do not say what happened."
-      progressing: "It runs and you say what happened, with one gap."
-      proficient: "It runs on the truth table, and you explain what happened and why."
-    - weight: 8
-      description: "Stage 3.3: generalization accuracy and self-consistency accuracy"
-      preemerging: "Only one accuracy is computed."
-      beginning: "Both are computed, but the function still has TODOs or the test points are wrong."
-      progressing: "Both are computed correctly, with one slip."
-      proficient: "Both are computed correctly and printed, and the function uses your recorded weights."
-    - weight: 5
-      description: "Stage 3.3: why compute both accuracies, and which model to trust"
-      preemerging: "A sentence or two with no evidence from your results."
-      beginning: "Describes your results but names no plot, table or number from your run."
-      progressing: "Cites specific numbers or plots from your run and explains the cause."
-      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
-    - weight: 6
-      description: "Stage 4: interaction feature A1*A2 makes the linear model solve XOR"
-      preemerging: "The feature is not added, or the code does not run."
-      beginning: "The feature is added and the code runs, but the augmented model still misclassifies a truth-table point."
-      progressing: "The augmented model classifies all four points, but the formula is missing or one weight is misread."
-      proficient: "The augmented model classifies all four points, and you give its formula and explain the weights."
-    - weight: 4
-      description: "Stage 4: representation versus learning reflection"
-      preemerging: "A sentence or two with no evidence from your results."
-      beginning: "Describes your results but names no plot, table or number from your run."
-      progressing: "Cites specific numbers or plots from your run and explains the cause."
-      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
-    - weight: 5
-      description: "Submitted on time"
-      preemerging: "Not submitted before it closes, 10 days after the due date."
-      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
-      progressing: "Submitted up to one day late. The 10% late penalty also applies."
-      proficient: "Submitted on or before the due date and time."
-    - weight: 3
-      description: "Submission logistics"
-      preemerging: "Wrong place or format, or split across several submissions."
-      beginning: "Right place, but a wrong file type, several submissions, or links that do not open."
-      progressing: "One submission with the right file types, with one broken link."
-      proficient: "One submission on Canvas, right file types, every link opens."
-    - weight: 4
-      description: "Documented"
-      preemerging: "Almost no comments or notes."
-      beginning: "Some comments, but a reader cannot tell how to run it."
-      progressing: "Notes and code comments explain each stage, with one gap."
-      proficient: "Notes and code comments explain each stage, and a reader can follow your calculations from the notes alone."
-    - weight: 3
-      description: "All required files included"
-      preemerging: "More than half of the items are missing."
-      beginning: "One or two items are missing, empty, or will not open."
-      progressing: "Every item is present, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: your notes with the Playground weights, formula and truth-table evaluation, the code for Stages 3 and 4, and the 1 to 2 page report."
-    - weight: 3
-      description: "Nothing extraneous"
-      preemerging: "Build output, a virtual environment, large data files, a secret, or several old copies."
-      beginning: "Several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, old versions)."
-      progressing: "One or two stray files that do not affect the work."
-      proficient: "Only the required items, with no checkpoints, caches, environments, data dumps, old copies or secrets."
-    - weight: 3
-      description: "Well organized"
-      preemerging: "Notes, code and report are in no clear order."
-      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
-      progressing: "A clear structure with one inconsistency."
-      proficient: "Notes, code and report follow the stage order with a heading per stage, and the code runs top to bottom without edits."
-    - weight: 3
-      description: "Properly named"
-      preemerging: "Default or unclear names (Untitled.ipynb, final2.py, x1), and the specified names are not used."
-      beginning: "Some names are clear, but others are generic or the style changes from file to file."
-      progressing: "Files say whose work they are and which assignment, in the same convention as your other course files, and names in code are clear and consistent. One exception."
-      proficient: "Files say whose work they are and which assignment, in the same convention as your other course files, and names in code are clear and consistent."
-    - weight: 8
-      description: "Use of first-draft feedback"
-      preemerging: "No sign the feedback was read."
-      beginning: "The feedback is mentioned, but little changes."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
 ---
+
+> **Optional practice.** This page is optional: it is not graded and not handed in. Work it to check your own understanding.
 
 ## What to Do
 
@@ -316,22 +174,6 @@ print(f"Augmented formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {w[2]:.3f}*(A
 {:start="2"}
 2. The model has the form `b + w1 * x1 + w2 * x2 + w3 * x3`, where `x3 = x1 * x2`. What might `b` and each `wi` be? You may round to the nearest integer: values of 0.5 or above become 1, and smaller values become 0.
 3. **Reflection:** with the hand-made feature, XOR is linearly solvable, but only because we already knew which feature to add. A neural network builds its own features in its hidden layer. In Stage 1 the tanh neurons made new features out of <span>\\(A_1\\)</span> and <span>\\(A_2\\)</span>. What does this say about representation versus learning? How does the network learn features that make XOR linearly solvable at its output layer, and how does that differ from the features we give it?
-4. Submit a first draft by its due date and use its feedback in your final draft.
-
-## What to Turn In
-
-Submit one ZIP on Canvas per student. Name files so they say whose work they are and which assignment, in the same convention as your other course files. It holds:
-
-1. **Notes** with your Playground weights, explicit formula, and truth-table evaluation.
-2. **Code** for Stages 3 and 4.
-3. A short **report** (1 to 2 pages) with your answers to the checkpoint questions and your discussion of the accuracies.
-
-Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). In a Git repository, add a `.gitignore` for them.
-
-## How It Is Graded
-
-The rubric has a row for each stage, then rows for timing, files, and use of the first-draft feedback.
-
 ## Self-Check
 
 - [ ] Your recorded weights reproduce the network's output for all four inputs.

@@ -145,11 +145,11 @@ print("Approx stationary:", pi/pi.sum())
 - Motion and observation models on grids; visualize belief $b_t(x)$.
 - Effects of sensor noise vs. motion noise on convergence.
 
-[[MC]]
 If observation reliability increases while motion is unchanged, the steady‑state belief tends to:
-- (x) Concentrate more sharply around the true state.
-- ( ) Spread out.
-- ( ) Remain unchanged.
+
+[(X)] Concentrate more sharply around the true state.
+[( )] Spread out.
+[( )] Remain unchanged.
 
 ### Speech Commands (Tiny/Fast)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HMM_Speech_Commands_Tiny_Fast.ipynb)
@@ -182,11 +182,11 @@ If observation reliability increases while motion is unchanged, the steady‑sta
 - Compare $\varepsilon$‑greedy, UCB1, and Thompson.  
 - Plot cumulative regret and arm‑pull counts; discuss exploration budgets.
 
-[[MC]]
 UCB1 balances exploration and exploitation by:
-- (x) Adding a confidence bonus that shrinks with $N_a(t)$ and grows with $\ln t$.
-- ( ) Sampling from posterior Beta distributions.
-- ( ) Cycling arms uniformly.
+
+[(X)] Adding a confidence bonus that shrinks with $N_a(t)$ and grows with $\ln t$.
+[( )] Sampling from posterior Beta distributions.
+[( )] Cycling arms uniformly.
 
 ---
 

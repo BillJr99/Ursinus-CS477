@@ -458,6 +458,8 @@ There is also a [companion exercise notebook for Lecture 5](https://colab.resear
 
 ## Convolutional Neural Networks (CNNs)
 
+A shorter class deck on these two architectures, with the in-class checks, is [CNNs and RNNs](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-cnnrnn.md). This page keeps the longer treatment.
+
 ---
 
 ### Open Colab: CNN Tutorial
