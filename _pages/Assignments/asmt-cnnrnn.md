@@ -137,8 +137,8 @@ info:
       description: "Properly named"
       preemerging: "Files and code have default or unclear names (Untitled.ipynb, final2.py, x1), and the names the starter code uses are not kept."
       beginning: "Some names are clear or follow the starter code, but others are generic, or the naming style is inconsistent."
-      progressing: "The names in the starter code are kept (for example conv2d_manual, rnn_step, SimpleCNN, CharRNN, CNN_RNN and make_motion_dataset), and any other names are clear and use one convention throughout, with one exception."
-      proficient: "The names in the starter code are kept (for example conv2d_manual, rnn_step, SimpleCNN, CharRNN, CNN_RNN and make_motion_dataset), and any other names are clear and use one convention throughout. No particular convention is required for your files."
+      progressing: "The names in the starter code are kept (for example conv2d_manual, rnn_step, SimpleCNN, CharRNN and CNN_RNN), and any other names are clear and use one convention throughout, with one exception."
+      proficient: "The names in the starter code are kept (for example conv2d_manual, rnn_step, SimpleCNN, CharRNN and CNN_RNN), and any other names are clear and use one convention throughout. No particular convention is required for your files."
     - weight: 10
       description: "Use of the feedback on your first draft"
       preemerging: "No sign that the first-draft feedback was read, and the revision does not mention it."
@@ -169,6 +169,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader, TensorDataset
 torch.manual_seed(42)
+np.random.seed(42)
 ```
 
 ### Stage 1: A convolution layer from scratch
@@ -270,11 +271,11 @@ with torch.no_grad():
 print(f"Test accuracy: {correct/total:.4f}")
 ```
 
-**You should see:** three decreasing losses (0.1032, 0.0760, 0.0087 in the starter run) and a test accuracy of 0.9847.
+**You should see:** three decreasing losses (about 0.1032, 0.0760 and 0.0087 in the starter run) and a test accuracy of about 0.9847.
 
 ### Stage 3: An RNN cell from scratch
 
-The cell keeps a hidden state <span>\\(h_t = \tanh(x_t W_x + h_{t-1} W_h + b)\\)</span>. Run it on the sine wave, add a next-value prediction on top of the hidden state, and check one step by hand. **Checkpoint:** swap in another periodic pattern and plot the hidden units again. How do the dynamics change?
+The cell keeps a hidden state <span>\\(h_t = \tanh(x_t W_x + h_{t-1} W_h + b)\\)</span>. Run it on the sine wave, add a next-value prediction on top of the hidden state, and check one step by hand. A least-squares readout fits the next value as a weighted sum of the hidden units plus an intercept by minimizing the squared error; solve it with `np.linalg.lstsq` on the hidden states with a column of ones appended for the intercept, as in [the Data and Features tutorial]({{ site.baseurl }}/Tutorials/DataAndFeatures). **Checkpoint:** swap in another periodic pattern and plot the hidden units again. How do the dynamics change?
 
 **You should see:** the hand-check cell prints `matches: True`, the readout MSE is below 0.02, and one hidden unit trace per step settles into a repeating pattern when the input is periodic.
 
@@ -297,9 +298,9 @@ plt.plot([h[0,0] for h in hs]); plt.title("Hidden Unit Activation Over Time"); p
 
 ### Stage 4: A character-level RNN with a library
 
-Train the model below, or swap in `nn.LSTM`. **Checkpoint:** generate text by feeding each predicted character back in, and show samples with your loss curve.
+Train the model below, or swap in `nn.LSTM`. **Checkpoint:** generate text by feeding each predicted character back in, and show samples with your loss curve. Each step's predicted character becomes the next input, and the hidden state carries the context forward, so the model writes one character at a time.
 
-**You should see:** the loss falls from 2.932 to below 0.2 over 50 epochs (0.175 at epoch 10, 0.117 at epoch 20 in the starter run) and the generated strings start to resemble the training text.
+**You should see:** the loss falls from about 2.932 to below 0.2 over 50 epochs (about 0.175 at epoch 10, about 0.117 at epoch 20 in the starter run) and the generated strings start to resemble the training text.
 
 ```python
 text = "hello world from cnn and rnn assignment"
