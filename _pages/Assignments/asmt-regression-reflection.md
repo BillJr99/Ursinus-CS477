@@ -21,7 +21,7 @@ tags:
 
 This practice goes with the regression assignment. Have your notebook and report open, and answer the reflection prompt against your own plots and numbers.
 
-In your report, answer: where did your models overfit or underfit, what did regularization and normalization change, and what would you try next? Point at your own plots and numbers.
+Answer in a paragraph or two: where did your models overfit or underfit, what did regularization and normalization change, and what would you try next? Point at your own plots and numbers.
 
 *You should see:* a sentence naming where the test error turns, and a next experiment with a reason.
 
@@ -33,7 +33,3 @@ In your report, answer: where did your models overfit or underfit, what did regu
 4. Compare the scaled and unscaled logistic fits. Say what scaling changed in the metrics and the coefficients.
 5. Write one paragraph that answers the prompt with your numbers, and one more that proposes the next thing you would try.
 
-<details><summary>Speaker notes</summary>
-
-The point is the habit of reading a result, not a particular answer. Accept any claim that points at the student's own plot or number. Push back when a student says "it overfit" without naming the gap or the lambda where the test error turns.
-</details>

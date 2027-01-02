@@ -193,7 +193,7 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    $$
 
    where $$\tilde{X} = [\mathbf{1}\;X]$$. Check your coefficients against the library's. Then fit the same model by gradient descent, plot the MSE versus iteration loss curve, and report which learning rate gave the best curve. Try several.
-   *You should see:* your closed-form coefficients within a small tolerance of `LinearRegression`, and a loss curve that falls and then levels off. With the starter defaults: the coefficients match to 3.6e-14 and the best learning rate is 0.1.
+   *You should see:* your closed-form coefficients within a small tolerance of `LinearRegression`, and a loss curve that falls and then levels off. With the starter defaults the coefficients match to about 1e-13 or smaller.
 4. Fit the library version (`LinearRegression`), adding scaled polynomial terms only if your data is nonlinear, with a switch to turn scaling on or off. Then fit Ridge and Lasso over $$\lambda \in \{10^{-3}, 10^{-2}, 10^{-1}, 1, 10\}$$. Compare coefficients, predictions, and train and test RMSE for every configuration, and say why you used polynomial terms or why you did not.
    *You should see:* a table of train and test RMSE for each lambda, with the coefficients printed beside it.
 5. Report train and test RMSE and R-squared, and plot residuals versus fitted values. Comment on any structure you see: a pattern in the residuals tells you what the model is missing.
@@ -211,13 +211,13 @@ Work in one or two Jupyter notebooks (one for regression, one for classification
    $$
 
    Optimize by gradient descent and check your gradient numerically. Watch the loss fall each iteration.
-   *You should see:* a loss curve that falls every iteration, and a numerical gradient check that agrees with the analytic gradient to about 1e-6. With the starter defaults the agreement is 5.7e-11.
+   *You should see:* a loss curve that falls every iteration, and a numerical gradient check that agrees with the analytic gradient to about 1e-6. With the starter defaults the agreement is about 1e-9 or smaller.
 7. Fit the library version (`LogisticRegression` in a `Pipeline` with scaling and optional polynomial features, each with a switch). Tune the inverse regularization strength `C` over a logarithmic grid, trying L1 and L2 separately and together. Standardize your features first: scaling keeps the optimization stable and the coefficients comparable.
-   *You should see:* AUC and F1 for each C, and a coefficient vector whose L1 fit has some exact zeros when you ask for them. With the starter defaults: test AUC 1.000 and F1 1.000 from C=0.1 up, and the L1 fit at C=0.01 is too strong (AUC 0.500).
-8. Report Accuracy, Precision, Recall, F1, and ROC AUC on train and test, with and without scaling. Plot the confusion matrix and the ROC curve, and for two features, the decision regions. Scaling usually helps gradient methods a lot: your numbers should show it.
-   *You should see:* four metrics for train and test with and without scaling, a confusion matrix, an ROC curve and, for two features, shaded decision regions. With the starter defaults: test accuracy 1.000 and ROC AUC 1.000 with scaling, and the same on the unscaled features.
+   *You should see:* AUC and F1 for each C, and a coefficient vector whose L1 fit has some exact zeros when you ask for them.
+8. Report Accuracy, Precision, Recall, F1, and ROC AUC on train and test, with and without scaling. Plot the confusion matrix and the ROC curve, and for two features, the decision regions. Scaling changes how fast the solver converges; your numbers should show it.
+   *You should see:* four metrics for train and test with and without scaling, a confusion matrix, an ROC curve and, for two features, shaded decision regions. With the starter defaults: unscaled test accuracy 0.967 and F1 0.967 in 44 iterations; scaled test accuracy 0.950 and F1 0.951 in 8 iterations; ROC AUC 0.942 both ways.
 9. Write the analysis the regularization rubric row asks for. For Ridge and Lasso, plot train and test RMSE versus lambda and track what happens to the coefficients: which ones shrink, which ones go to zero, and what the train and test gap says about bias and variance. Tie every claim to a plot, table, or number from your run.
-   *You should see:* a lambda-versus-RMSE plot, and a sentence naming where the test error turns. With the starter defaults the test RMSE is lowest at lambda=0.001 (19.56) and rises to 26.25 at lambda=10 for Lasso.
+   *You should see:* a lambda-versus-RMSE plot, and a sentence naming where the test error turns.
 10. Submit a first draft by its due date, use the feedback in the final draft (the rubric's last row scores this), and turn in the report below. A roughly two page report holds the dataset rationale, the modeling choices, the evaluation results, and the key insights.
    *You should see:* a first draft with the two datasets, the two from-scratch fits and a question, and a report whose every claim points at a plot or number.
 
