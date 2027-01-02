@@ -196,3 +196,149 @@ UCB1 balances exploration and exploitation by:
 2. **HMM smoothing:** implement forward-backward and verify that smoothed marginals dominate filtered ones in information (entropy reduction).  
 3. **Bandit comparison:** simulate Bernoulli arms with gaps $\Delta \in \{0.05,0.1,0.2\}$; compare regret of $\varepsilon$‑decreasing, UCB1, and Thompson.  
 4. **POMDP bridge:** implement a tiny POMDP as an HMM with actions by augmenting the transition matrix per action and performing belief updates.
+
+---
+
+# Part II - In-Class Derivations
+
+## Viterbi: The Question
+
+Viterbi finds
+
+$$
+\arg\max_{q_1,\ldots,q_T} \Pr(q_1,\ldots,q_T,\ O_1,\ldots,O_T).
+$$
+
+Among all hidden stories that could have produced our clues, which single story is most plausible? We want the best overall path, not the best guess at each time step separately.
+
+## Viterbi: Why Dynamic Programming
+
+Trying every path means $N^T$ sequences for $N$ states and $T$ steps. That is exponential. Dynamic programming avoids this: at each time $t$, store the best way to have arrived at each state, and extend those step by step. The cost drops to $O(N^2 T)$.
+
+## Viterbi: Two Tables
+
+$$
+\delta_t(j) = \max_{q_1,\dots,q_{t-1}}
+\Pr(q_1,\dots,q_t=s_j,\ O_1,\dots,O_t)
+$$
+
+$\delta_t(j)$ is the score of the best story so far that ends in state $s_j$ at time $t$ and fits the first $t$ observations.
+
+$$
+\psi_t(j) = \arg\max_i \ \delta_{t-1}(i)\, a_{ij}
+$$
+
+$\psi_t(j)$ is the **backpointer**: if the best story ends in $s_j$, which state did it come from?
+
+## Viterbi: Four Steps
+
+- **Initialize:** $\delta_1(j) = \pi_j \, b_j(O_1)$
+- **Recurse:** $\delta_t(j) = \Big( \max_i \delta_{t-1}(i)\, a_{ij} \Big) b_j(O_t)$
+- **Terminate:** $q_T^* = \arg\max_j \delta_T(j)$
+- **Backtrace:** $q_t^* = \psi_{t+1}(q_{t+1}^*)$ for $t=T-1,\dots,1$
+
+At $t=1$ there is no past, so we use the start probability and the first emission. After that, each state picks its best predecessor and then multiplies by its emission.
+
+## Umbrella World: The Model
+
+Two states, Sunny (S) and Rainy (R). We observe Umbrella ($U$) or No Umbrella ($\bar U$).
+
+- Start: $\pi_S = \pi_R = 0.5$
+- Transitions: $a_{SS} = 0.7$, $a_{SR} = 0.3$, $a_{RS} = 0.4$, $a_{RR} = 0.6$
+- Emissions: $b_S(U) = 0.1$, $b_S(\bar U) = 0.9$, $b_R(U) = 0.8$, $b_R(\bar U) = 0.2$
+
+We see $O = (U,\ U,\ \bar U)$. What was the weather?
+
+## Umbrella World: First Two Steps
+
+**Step 1.** Observation $O_1 = U$:
+
+$$
+\delta_1(S) = 0.5 \cdot 0.1 = 0.05, \qquad \delta_1(R) = 0.5 \cdot 0.8 = 0.40
+$$
+
+**Step 2.** Observation $O_2 = U$:
+
+$$
+\delta_2(S) = \max\{0.05\cdot 0.7,\ 0.40\cdot 0.4\} \cdot 0.1 = 0.16 \cdot 0.1 = 0.016 \quad(\text{backpointer } R)
+$$
+
+$$
+\delta_2(R) = \max\{0.05\cdot 0.3,\ 0.40\cdot 0.6\} \cdot 0.8 = 0.24 \cdot 0.8 = 0.192 \quad(\text{backpointer } R)
+$$
+
+## HMM Inference: Forward and Backward
+
+Viterbi finds one best path. Two other questions come up. How likely is the whole observation sequence? What is the state at time $t$, given all the data?
+
+**Forward** (filtering): $\alpha_t(k) = p(X_{1:t}, Z_t{=}k)$ with
+
+$$
+\alpha_{t+1}(j) = \Big[ \sum_i \alpha_t(i) A_{ij} \Big] \, b_j(X_{t+1}).
+$$
+
+**Backward:** $\beta_t(i) = p(X_{t+1:T} \mid Z_t{=}i)$ with
+
+$$
+\beta_t(i) = \sum_j A_{ij} \, b_j(X_{t+1}) \, \beta_{t+1}(j).
+$$
+
+**Smoothing:** $p(Z_t=k \mid X_{1:T}) \propto \alpha_t(k)\,\beta_t(k)$. Forward replaces Viterbi's max with a sum.
+
+## Log Space and Learning
+
+Long products of small probabilities underflow to zero. Work in **log space**, and replace the sum with `logsumexp`. To **learn** the parameters, Baum-Welch runs EM. The E-step computes $\gamma_t(k)=p(Z_t{=}k\mid X)$ and $\xi_t(i,j)$ with forward-backward. The M-step re-estimates
+
+$$
+\hat{\pi}_k = \gamma_1(k), \quad
+\hat{A}_{ij} = \frac{\sum_{t=1}^{T-1} \xi_t(i,j)}{\sum_{t=1}^{T-1} \gamma_t(i)}.
+$$
+
+## Markov Decision Processes
+
+An MDP adds **actions** and **rewards** to a Markov chain: $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ with discount $\gamma \in [0,1)$.
+
+For a policy $\pi(a\mid s)$, the **value function** is
+
+$$
+V^{\pi}(s) = \mathbb{E}_{\pi} \Bigg[ \sum_{t=0}^{\infty} \gamma^t R(S_t, A_t) \;\Big|\; S_0=s \Bigg].
+$$
+
+The **Bellman optimality equation** is
+
+$$
+V^*(s) = \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V^*(s') \Big].
+$$
+
+The optimal policy is **greedy** with respect to $V^*$.
+
+## Value Iteration and Policy Iteration
+
+**Value iteration** applies the Bellman update until the values settle:
+
+$$
+V_{k+1}(s) \leftarrow \max_a \Big[ R(s,a) + \gamma \sum_{s'} P(s'\mid s,a) V_k(s') \Big].
+$$
+
+**Policy iteration** alternates two steps: evaluate $V^{\pi}$ for the current policy, then improve $\pi \leftarrow \text{Greedy}(V^{\pi})$. It converges in finitely many steps for a finite MDP.
+
+## Multi-Armed Bandits
+
+$K$ arms have unknown reward distributions. At time $t$ you choose an arm $A_t$ and see a reward $R_t \sim \nu_{A_t}$. There is no state, only the **exploration-exploitation** trade-off.
+
+**Cumulative regret** measures what you lost by not always pulling the best arm:
+
+$$
+\mathcal{R}_T = T \mu^* - \sum_{t=1}^T \mathbb{E}[R_t], \qquad \mu^* = \max_a \mu_a.
+$$
+
+## Three Strategies
+
+- **$\varepsilon$‑greedy:** with probability $\varepsilon_t$ explore, otherwise pull the empirical best arm. A typical choice is $\varepsilon_t = c/t$.
+- **UCB1:** pull $a_t = \arg\max_a \Big[ \hat{\mu}_a + \sqrt{\tfrac{2\ln t}{N_a(t)}} \Big]$. Its regret is $O(\sum_{a:\Delta_a>0} \tfrac{\ln T}{\Delta_a})$ with gaps $\Delta_a=\mu^*-\mu_a$.
+- **Thompson sampling:** draw $\theta_a \sim \text{Beta}(\alpha_a,\beta_a)$ for each arm and pull the arm with the largest draw.
+
+## Putting It Together
+
+- An **HMM** is an MDP with hidden state and no actions. A **POMDP** adds actions and an observation model $O(o\mid s,a)$, and plans in **belief space** with $b'(s') = \eta \, O(o\mid s',a) \sum_s P(s'\mid s,a) b(s)$.
+- Bandits minimize **regret**. MDPs maximize **discounted return**. In continuing tasks you may use **average reward** instead.
