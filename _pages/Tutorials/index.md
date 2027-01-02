@@ -1,8 +1,12 @@
 ---
-layout: default-standard
+layout: textbook
 tags: [tutorials]
 permalink: /Tutorials/
 title: "CS477: Tutorials Shelf"
+
+info:
+  numbering: false
+  contents: false
 ---
 
 These tutorials are the worked companions to the class decks and the assignments. Each one carries a by-hand
