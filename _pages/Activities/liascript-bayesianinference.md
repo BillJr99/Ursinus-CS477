@@ -91,7 +91,7 @@ print("NumPy ready for small demonstrations.")
 
 <details><summary>Speaker notes</summary>
 
-Mixing up the two conditionals is the most common error.
+Mixing up the two conditionals is the most common error here.
 
 </details>
 
@@ -145,7 +145,7 @@ for p0 in priors:
 
 <details><summary>Speaker notes</summary>
 
-Have teams predict PPV before they rerun. If they stall, imagine 1,000 people and count each group. Listen for "base rate".
+Have teams predict PPV before they rerun. If they stall, have them imagine 1,000 people and count each group. Listen for "base rate".
 
 </details>
 
@@ -283,7 +283,7 @@ The evidence is $0.2292$, so the posterior is $0,\ 0.818,\ 0.091,\ 0.091$. One n
 
 <details><summary>Speaker notes</summary>
 
-Same arithmetic as the diagnostic test: multiply prior by likelihood, then divide by the total. With vision, the belief collapses.
+Same arithmetic as the diagnostic test: multiply prior by likelihood, then divide by the total. With vision, the belief collapses to your cell.
 
 </details>
 
