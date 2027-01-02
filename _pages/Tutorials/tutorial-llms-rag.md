@@ -24,7 +24,7 @@ The running example is a three-word encoder output for "the black cat" and a dec
 
 ## 1. Attention by Hand
 
-Attention compares a **query** vector $q$ (what the decoder wants) with each **key** $k_i$ (what each encoder position offers), turns the comparisons into weights with a softmax, and takes a weighted average of the **values** $v_i$.
+Attention compares a **query** vector $$q$$ (what the decoder wants) with each **key** $$k_i$$ (what each encoder position offers), turns the comparisons into weights with a softmax, and takes a weighted average of the **values** $$v_i$$.
 
 Take these keys and values in four dimensions:
 
@@ -42,17 +42,17 @@ $$q \cdot k_1 = 0.1(1) + 0.2(0) + 2.0(0) + 1.0(1) = 1.1$$
 $$q \cdot k_2 = 0.1(0) + 0.2(1) + 2.0(0) + 1.0(1) = 1.2$$
 $$q \cdot k_3 = 0.1(0) + 0.2(0) + 2.0(1) + 1.0(1) = 3.0$$
 
-**Step 2: scale by $\sqrt{d_k} = \sqrt{4} = 2$.**
+**Step 2: scale by $$\sqrt{d_k} = \sqrt{4} = 2$$.**
 
 $$s = [0.55,\ 0.60,\ 1.50]$$
 
-**Step 3: softmax.** With $e^{0.55} = 1.733$, $e^{0.60} = 1.822$, $e^{1.50} = 4.482$, the sum is $8.037$:
+**Step 3: softmax.** With $$e^{0.55} = 1.733$$, $$e^{0.60} = 1.822$$, $$e^{1.50} = 4.482$$, the sum is $$8.037$$:
 
 $$\alpha = \left[\tfrac{1.733}{8.037},\ \tfrac{1.822}{8.037},\ \tfrac{4.482}{8.037}\right] \approx [0.2157,\ 0.2267,\ 0.5576].$$
 
 The weights are positive and sum to 1. About 56% of the context comes from "cat".
 
-**Step 4: blend the values.** Since $V$ equals $K$ here:
+**Step 4: blend the values.** Since $$V$$ equals $$K$$ here:
 
 $$
 \text{context} \approx 0.2157\,k_1 + 0.2267\,k_2 + 0.5576\,k_3
