@@ -278,7 +278,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Genetic Algorithms First Draft Due"
       dlink: "Assignments/GeneticAlgorithm"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-ga.md"
       rubricsection: first_draft
   - week: "4"
@@ -342,7 +342,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Bayesian Inference First Draft Due"
       dlink: "Assignments/BayesianInference"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-bayesian.md"
       rubricsection: first_draft
     readings:
@@ -396,7 +396,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: HMMs First Draft Due"
       dlink: "Assignments/HMMModeling"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-hmm.md"
       rubricsection: first_draft
     - dtitle: "Programming Assignment: Reinforcement Learning Handed Out"
@@ -418,7 +418,7 @@ schedule:
     deliverables:
     - dtitle: "Final Project: First Draft Due"
       dlink: "Projects/Project"
-      points: 9
+      points: 21
       rubricpath: "_pages/Projects/proj-project.md"
       rubricsection: first_draft
     readings:
@@ -455,7 +455,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Reinforcement Learning First Draft Due"
       dlink: "Assignments/ReinforcementLearning"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-rl.md"
       rubricsection: first_draft
     readings:
@@ -481,7 +481,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Regression First Draft Due"
       dlink: "Assignments/Regression"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-regression.md"
       rubricsection: first_draft
     readings:
@@ -528,7 +528,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: Neural Network First Draft Due"
       dlink: "Assignments/NeuralNet"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-neuralnet.md"
       rubricsection: first_draft
   - week: "11"
@@ -539,7 +539,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: CNNs and RNNs First Draft Due"
       dlink: "Assignments/CNN_RNN"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-cnnrnn.md"
       rubricsection: first_draft
     readings:
@@ -584,7 +584,7 @@ schedule:
     deliverables:
     - dtitle: "Programming Assignment: GANs First Draft Due"
       dlink: "Assignments/GAN"
-      points: 9
+      points: 21
       rubricpath: "_pages/Assignments/asmt-gan.md"
       rubricsection: first_draft
   - week: "14"

@@ -292,11 +292,11 @@ Ask for predictions about the loss curves before showing them. In the interpolat
 - **StyleGAN:** progressive growing, adaptive instance normalization.
 - **Diffusion models:** a modern successor that uses denoising score matching.
 
-[[MC]]
 Which of the following best describes the goal of the generator in a GAN?
-- (x) Produce samples that the discriminator classifies as real.
-- ( ) Estimate the posterior $p(y \mid x)$.
-- ( ) Directly compute the likelihood $p(x)$.
+
+[(X)] Produce samples that the discriminator classifies as real.
+[( )] Estimate the posterior $p(y \mid x)$.
+[( )] Directly compute the likelihood $p(x)$.
 
 **Exercises:**
 

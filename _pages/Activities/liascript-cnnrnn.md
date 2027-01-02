@@ -122,19 +122,19 @@ The answer is 28 by 28, then 14 by 14, then 14 by 14, then 7 by 7, with 32 chann
 
 ## Check: Convolution Choices
 
-[[MC]]
 What does weight sharing buy a CNN?
-- (x) The same pattern is detected at every position, with far fewer parameters.
-- ( ) It lets the network train without a nonlinearity.
-- ( ) It removes the need for pooling.
-- ( ) It makes the filter the same size as the input.
 
-[[MC]]
+[(X)] The same pattern is detected at every position, with far fewer parameters.
+[( )] It lets the network train without a nonlinearity.
+[( )] It removes the need for pooling.
+[( )] It makes the filter the same size as the input.
+
 Pooling mainly helps a CNN by:
-- ( ) adding parameters
-- (x) summarizing small regions so small shifts matter less
-- ( ) removing the need for a dense layer
-- ( ) making the filters larger
+
+[( )] adding parameters
+[(X)] summarizing small regions so small shifts matter less
+[( )] removing the need for a dense layer
+[( )] making the filters larger
 
 **Do:** Compare your answers with your team and name one case where pooling would hurt.
 
@@ -150,13 +150,13 @@ A CNN reads space. An RNN reads **order**: text, speech, a stock price, a sensor
 
 An RNN carries a **hidden state** `h` forward through time. At each step it reads the new input and the previous state, and writes a new state:
 
-<img alt="h_t = tanh(x_t W_x + h_{t-1} W_h + b)" src="https://render.githubusercontent.com/render/math/math?math=h_t%20%3D%20%5Ctanh(x_t%20W_x%20%2B%20h_{t-1}%20W_h%20%2B%20b)" width="320">
+$h_t = \tanh(x_t W_x + h_{t-1} W_h + b)$
 
 Unrolled over a sequence, the same weights are reused at every step. That is the parallel with the CNN filter.
 
 **Discuss:** What does the hidden state "remember" if the input at each step is a single character?
 
-**Do:** Write the update for a 2 by 2 hidden state and one scalar input, and compute the first step from `h_0 = 0` by hand.
+**Do:** Write the update for a hidden state with two values and one scalar input, and compute the first step from `h_0 = 0` by hand.
 
 <details><summary>Speaker notes</summary>
 
@@ -191,7 +191,11 @@ A **long short-term memory** cell keeps two state vectors: a cell state `c` that
 - **Input gate `i`.** How much of a new candidate value to write.
 - **Output gate `o`.** How much of the cell state to expose as the hidden state.
 
-<img alt="c_t = f_t c_{t-1} + i_t c~_t ; h_t = o_t tanh(c_t)" src="https://render.githubusercontent.com/render/math/math?math=c_t%20%3D%20f_t%20c_%7Bt-1%7D%20%2B%20i_t%20%5Ctilde%7Bc%7D_t%20%3B%20%5Ch%20h_t%20%3D%20o_t%20%5Ctanh(c_t)" width="380">
+- **Forget gate:** $f_t = \sigma(W_f [h_{t-1}, x_t] + b_f)$
+- **Input gate:** $i_t = \sigma(W_i [h_{t-1}, x_t] + b_i)$
+- **Output gate:** $o_t = \sigma(W_o [h_{t-1}, x_t] + b_o)$
+- **Cell state:** $c_t = f_t\, c_{t-1} + i_t\, \tilde{c}_t$
+- **Hidden state:** $h_t = o_t\, \tanh(c_t)$
 
 Because the cell state is added to, not only multiplied, a gradient can flow back through many steps without shrinking. That is the point of the design.
 
@@ -201,25 +205,25 @@ Because the cell state is added to, not only multiplied, a gradient can flow bac
 
 <details><summary>Speaker notes</summary>
 
-The forget gate lets the cell drop a detail that stopped mattering. Without it, every old value is multiplied again and again, which is the vanishing problem.
+The forget gate lets the cell drop a detail that stopped mattering. Without it the cell can only add, so old values never leave.
 
 </details>
 
 ## Check: RNN Choices
 
-[[MC]]
 Why does a plain RNN struggle to learn a dependency 30 steps back?
-- (x) The gradient is a long product of derivatives that shrinks or grows.
-- ( ) The hidden state is reset at every step.
-- ( ) The input at step 30 is too small.
-- ( ) The learning rate is always zero.
 
-[[MC]]
+[(X)] The gradient is a long product of derivatives that shrinks or grows.
+[( )] The hidden state is reset at every step.
+[( )] The input at step 30 is too small.
+[( )] The learning rate is always zero.
+
 What does the LSTM cell state make possible?
-- ( ) A gradient path that can cross many steps without only being multiplied.
-- ( ) A filter that slides across the sequence.
-- ( ) A smaller input at every step.
-- ( ) A way to remove the hidden state.
+
+[(X)] A gradient path that can cross many steps without only being multiplied.
+[( )] A filter that slides across the sequence.
+[( )] A smaller input at every step.
+[( )] A way to remove the hidden state.
 
 **Do:** Compare answers, then name one task where a CNN would be the wrong tool and an RNN the right one.
 

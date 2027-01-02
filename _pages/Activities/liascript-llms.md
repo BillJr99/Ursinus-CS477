@@ -293,26 +293,26 @@ If you came in thinking LLMs were a different kind of thing from everything else
 
 ## Check Yourself and Where Next
 
-[[MC]]
 Why did attention displace the seq2seq bottleneck design?
-- ( ) Attention has fewer parameters.
-- (x) It lets each output step draw on *all* encoder positions via learned softmax weights, instead of one fixed-size summary vector.
-- ( ) It removes the need for word embeddings.
-- ( ) It guarantees factual outputs.
 
-[[MC]]
+[( )] Attention has fewer parameters.
+[(X)] It lets each output step draw on *all* encoder positions via learned softmax weights, instead of one fixed-size summary vector.
+[( )] It removes the need for word embeddings.
+[( )] It guarantees factual outputs.
+
 In RLHF, the "reward" that fine-tunes the LLM comes from:
-- ( ) the cross-entropy loss on next-token prediction.
-- ( ) a rule-based grammar checker.
-- (x) a learned model trained on human preference rankings of candidate responses.
-- ( ) the vector database's similarity scores.
 
-[[MC]]
+[( )] the cross-entropy loss on next-token prediction.
+[( )] a rule-based grammar checker.
+[(X)] a learned model trained on human preference rankings of candidate responses.
+[( )] the vector database's similarity scores.
+
 A RAG system answers your question incorrectly, citing a retrieved chunk that is off-topic. Which staircase step failed?
-- ( ) Step 1: the embeddings do not exist.
-- (x) Step 6b's retrieval: the question and the relevant chunk were not near neighbors in embedding space.
-- ( ) Step 4: softmax normalization.
-- ( ) Step 6a: the reward model.
+
+[( )] Step 1: the embeddings do not exist.
+[(X)] Step 6b's retrieval: the question and the relevant chunk were not near neighbors in embedding space.
+[( )] Step 4: softmax normalization.
+[( )] Step 6a: the reward model.
 
 **Where to go next:**
 

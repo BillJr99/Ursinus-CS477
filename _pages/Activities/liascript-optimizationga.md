@@ -243,19 +243,19 @@ A GA is a flexible tool, not a first resort. If you can compute a gradient or ru
 
 ## Check Your Understanding
 
-[[MC]]
 In the worked example, crossover of `01101` and `11000` produced `11001` with fitness 625, exceeding both parents (169, 576). Which GA principle does this illustrate?
-- ( ) Mutation reintroduces lost genetic material.
-- (x) Crossover can combine complementary building blocks from two parents.
-- ( ) Elitism guarantees monotone improvement.
-- ( ) Roulette-wheel selection is unbiased.
 
-[[MC]]
+[( )] Mutation reintroduces lost genetic material.
+[(X)] Crossover can combine complementary building blocks from two parents.
+[( )] Elitism guarantees monotone improvement.
+[( )] Roulette-wheel selection is unbiased.
+
 Your GA's population becomes nearly identical after 5 generations and stops improving, far from the optimum. Which change is *most* directly aimed at this failure?
-- ( ) Decrease the mutation rate to zero.
-- ( ) Increase tournament size from 3 to 10.
-- (x) Increase the mutation rate or inject random individuals to restore diversity.
-- ( ) Remove elitism so the best individual can be lost.
+
+[( )] Decrease the mutation rate to zero.
+[( )] Increase tournament size from 3 to 10.
+[(X)] Increase the mutation rate or inject random individuals to restore diversity.
+[( )] Remove elitism so the best individual can be lost.
 
 **Discuss:** Optimization is never neutral: a GA maximizes exactly the fitness function you write. Suppose you evolve staff schedules with fitness equal to "labor cost minimized." What stakeholder concerns does that objective silently ignore, and how would you encode them?
 

@@ -229,19 +229,19 @@ Have students write down their prediction for the `prior = 0.2` run before they 
 | Expectation | Regression loss, RL return |
 | Likelihood | Maximum likelihood, logistic regression, GMMs |
 
-[[MC]]
 A test is 90% sensitive with a 5% false-positive rate, and the condition affects 1% of the population. Why is $P(\text{disease} \mid +)$ only about 15%?
-- ( ) The test's sensitivity is too low for inference.
-- (x) The healthy population is so large that its 5% false positives outnumber the true positives.
-- ( ) The events are not independent.
-- ( ) The calculation violates the axioms.
 
-[[MC]]
+[( )] The test's sensitivity is too low for inference.
+[(X)] The healthy population is so large that its 5% false positives outnumber the true positives.
+[( )] The events are not independent.
+[( )] The calculation violates the axioms.
+
 $P(A \mid B) = P(A)$ tells us that...
-- ( ) $A$ and $B$ are mutually exclusive.
-- ( ) $B$ causes $A$.
-- (x) $A$ and $B$ are independent: observing $B$ does not change belief in $A$.
-- ( ) $P(B) = 1$.
+
+[( )] $A$ and $B$ are mutually exclusive.
+[( )] $B$ causes $A$.
+[(X)] $A$ and $B$ are independent: observing $B$ does not change belief in $A$.
+[( )] $P(B) = 1$.
 
 **Discuss:** Spam filters, fraud detectors and airport screening all hunt for rare events. Using base-rate reasoning, explain why "99% accurate" systems can still produce mostly false alarms, and who bears the cost.
 

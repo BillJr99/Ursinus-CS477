@@ -1,13 +1,13 @@
 ---
 layout: assignment
-permalink: /Participation/Discussions/beliefupdating
+permalink: /Participation/Discussions/BeliefUpdating
 title: "CS477: Discussion Board: Belief Updating and Spam Filters"
 
 info:
   coursenum: CS477
   points: 10
   purpose: "To come to the Belief Updating and Spam Filters session with one claim about the reading, and one question or test the class can work on."
-  submission: "Post a first response of 150 to 250 words before class on Monday of week 5, and one reply to a classmate by 11:59 PM the same day."
+  submission: "Post a first response of 150 to 250 words before class on the day we meet about belief updating and spam filters, and one reply to a classmate by 11:59 PM the same day."
   goals:
     - To read the source closely and rest a claim on a specific place in it
     - To connect the source to a concept from this course
@@ -64,7 +64,7 @@ Write one post that does both parts below.
 
 ## Posting and Replying
 
-Your first post is 150 to 250 words and is due before class on Monday of week 5. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
+Your first post is 150 to 250 words and is due before class on the day we meet about belief updating and spam filters. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
 
 Plan 20 to 40 minutes of work after the reading. Share only what you are comfortable sharing with classmates.
 

@@ -218,26 +218,26 @@ Collect predictions on the board before anyone runs the cell, then compare them 
 
 ## Check Yourself
 
-[[MC]]
 A colleague reports 99.8% accuracy, measured on the same data used to fit the model. What can you conclude?
-- ( ) The model will generalize roughly that well.
-- (x) Very little. Training-set performance cannot distinguish learning from memorization.
-- ( ) The model has underfit.
-- ( ) The features must have been well chosen.
 
-[[MC]]
+[( )] The model will generalize roughly that well.
+[(X)] Very little. Training-set performance cannot distinguish learning from memorization.
+[( )] The model has underfit.
+[( )] The features must have been well chosen.
+
 Predicting tomorrow's electricity demand (a number) from weather features, using historical labeled records, is:
-- ( ) unsupervised classification.
-- ( ) reinforcement learning.
-- (x) supervised regression.
-- ( ) supervised classification.
 
-[[MC]]
+[( )] unsupervised classification.
+[( )] reinforcement learning.
+[(X)] supervised regression.
+[( )] supervised classification.
+
 Which scenario describes data leakage?
-- ( ) Standardizing features to zero mean.
-- (x) Including "number of fraud investigations opened on this transaction" as a feature for predicting fraud.
-- ( ) Using 5-fold cross-validation.
-- ( ) One-hot encoding a color feature.
+
+[( )] Standardizing features to zero mean.
+[(X)] Including "number of fraud investigations opened on this transaction" as a feature for predicting fraud.
+[( )] Using 5-fold cross-validation.
+[( )] One-hot encoding a color feature.
 
 **Discuss:** Compare your answers with your team and settle any disagreement.
 

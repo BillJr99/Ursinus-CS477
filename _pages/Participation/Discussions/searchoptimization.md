@@ -1,13 +1,13 @@
 ---
 layout: assignment
-permalink: /Participation/Discussions/searchoptimization
+permalink: /Participation/Discussions/SearchOptimization
 title: "CS477: Discussion Board: Search and Optimization in the World"
 
 info:
   coursenum: CS477
   points: 10
   purpose: "To come to the Search and Optimization in the World session with one claim about the reading, and one question or test the class can work on."
-  submission: "Post a first response of 150 to 250 words before class on Friday of week 3, and one reply to a classmate by 11:59 PM the same day."
+  submission: "Post a first response of 150 to 250 words before class on the day we meet about search and optimization, and one reply to a classmate by 11:59 PM the same day."
   goals:
     - To read the source closely and rest a claim on a specific place in it
     - To connect the source to a concept from this course
@@ -64,7 +64,7 @@ Write one post that does both parts below.
 
 ## Posting and Replying
 
-Your first post is 150 to 250 words and is due before class on Friday of week 3. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
+Your first post is 150 to 250 words and is due before class on the day we meet about search and optimization. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
 
 Plan 20 to 40 minutes of work after the reading. Share only what you are comfortable sharing with classmates.
 

@@ -234,11 +234,11 @@ An explanation can look convincing and still be wrong. Check it:
 - **Ablation:** remove the top-$k$ features. Performance should fall more than when you remove random ones.
 - **Stability:** small input changes should not swing the attributions, unless the decision boundary is highly nonlinear.
 
-[[MC]]
 Which baseline choice can distort Shapley values under **strong feature dependence**?
-- (x) Independent marginal baseline $\mathbb{E}_{X_{\bar{S}}}[f(x_S, X_{\bar{S}})]$
-- ( ) Conditional $\mathbb{E}[f(X)\mid X_S=x_S]$
-- ( ) Neither baseline has any effect
+
+[(X)] Independent marginal baseline $\mathbb{E}_{X_{\bar{S}}}[f(x_S, X_{\bar{S}})]$
+[( )] Conditional $\mathbb{E}[f(X)\mid X_S=x_S]$
+[( )] Neither baseline has any effect
 
 **Discuss:** An explanation method gives the same output when the model's weights are random. What does that tell you?
 

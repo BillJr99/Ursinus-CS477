@@ -203,11 +203,11 @@ Ask students to compare the loops in the two methods before you say anything. Fo
 
 The Q-learning vs. value iteration notebook runs both on the same gridworld and plots convergence. Watch how Q-learning slowly approximates the $Q^*$ that value iteration computes exactly.
 
-[[MC]]
 Which statement is **true** about Q-learning?
-- (x) It does not require knowledge of transition probabilities.
-- ( ) It requires a known reward model.
-- ( ) It computes exact expectations instead of samples.
+
+[(X)] It does not require knowledge of transition probabilities.
+[( )] It requires a known reward model.
+[( )] It computes exact expectations instead of samples.
 
 **Discuss:** When would you choose value iteration anyway?
 
@@ -298,11 +298,11 @@ Ask teams to match each piece of the GA to a piece of Q-learning for the Discuss
 
 ## Putting Them Together
 
-[[MC]]
 What is the **primary difference** between Q-learning and Genetic Algorithms?
-- (x) Q-learning updates values using temporal differences; GAs evolve populations of policies.
-- ( ) Both rely on explicit model gradients.
-- ( ) GAs require exact transition probabilities.
+
+[(X)] Q-learning updates values using temporal differences; GAs evolve populations of policies.
+[( )] Both rely on explicit model gradients.
+[( )] GAs require exact transition probabilities.
 
 | Method | Type | Exploration | Model-free | Key advantage |
 |--------|------|-------------|------------|---------------|

@@ -232,26 +232,26 @@ There is no dedicated tree notebook in the course collection yet, so the code on
 
 ## Check Yourself
 
-[[MC]]
 A node holds 4 positive and 4 negative examples. Its entropy is:
-- ( ) 0 bits.
-- ( ) 0.5 bits.
-- (x) 1 bit.
-- ( ) 2 bits.
 
-[[MC]]
+[( )] 0 bits.
+[( )] 0.5 bits.
+[(X)] 1 bit.
+[( )] 2 bits.
+
 In the worked split, Humidity earned $IG = 0.151$ bits while Outlook earns $\approx 0.247$ bits on the same data. The learner should:
-- (x) split on Outlook first, because greedy selection takes the largest information gain.
-- ( ) split on Humidity first because its children are balanced in size.
-- ( ) split on both simultaneously.
-- ( ) always prefer binary features.
 
-[[MC]]
+[(X)] split on Outlook first, because greedy selection takes the largest information gain.
+[( )] split on Humidity first because its children are balanced in size.
+[( )] split on both simultaneously.
+[( )] always prefer binary features.
+
 Why do random forests randomly restrict the features available at each split?
-- ( ) To make each tree train faster, nothing more.
-- (x) To decorrelate the trees so their errors cancel when averaged.
-- ( ) To guarantee each tree is unbiased.
-- ( ) To prevent any feature from ever dominating predictions.
+
+[( )] To make each tree train faster, nothing more.
+[(X)] To decorrelate the trees so their errors cancel when averaged.
+[( )] To guarantee each tree is unbiased.
+[( )] To prevent any feature from ever dominating predictions.
 
 **Discuss:** Explain your answer to the third question to a teammate in one sentence.
 

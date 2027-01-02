@@ -238,19 +238,19 @@ We return to these questions formally in the Explainable and Responsible AI modu
 
 ## Check Yourself
 
-[[MC]]
 Under the rational-agent definition, an agent is intelligent when it...
-- ( ) perfectly imitates human behavior.
-- (x) selects actions expected to maximize its performance measure, given its percepts.
-- ( ) always finds the true optimal action, using complete knowledge of the world.
-- ( ) uses a neural network.
 
-[[MC]]
+[( )] perfectly imitates human behavior.
+[(X)] selects actions expected to maximize its performance measure, given its percepts.
+[( )] always finds the true optimal action, using complete knowledge of the world.
+[( )] uses a neural network.
+
 Which pairing correctly matches a system to its dominant AI tradition?
-- ( ) Spam filter → state-space search; GPS routing → learning from examples.
-- (x) GPS routing → state-space search; spam filter → learning from examples.
-- ( ) Thermostat → deep learning; GPS routing → expert systems.
-- ( ) Spam filter → logic-based deduction; thermostat → reinforcement learning.
+
+[( )] Spam filter → state-space search; GPS routing → learning from examples.
+[(X)] GPS routing → state-space search; spam filter → learning from examples.
+[( )] Thermostat → deep learning; GPS routing → expert systems.
+[( )] Spam filter → logic-based deduction; thermostat → reinforcement learning.
 
 **Further exploration:**
 
