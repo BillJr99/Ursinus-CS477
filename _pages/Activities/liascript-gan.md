@@ -20,6 +20,15 @@ A GAN learns to make new data by pitting two networks against each other: a forg
 - Name the common failure modes (mode collapse, vanishing gradients, oscillation) and one remedy for each
 - Choose a metric (IS, FID) to judge generated samples
 
+**Roles:** Manager, Recorder, Presenter, Reflector. The Recorder keeps one running list of what the generator and discriminator each know.
+
+**Today's plan:**
+
+1. What generative modeling learns, and the two players in a GAN.
+2. The min-max objective and its optimal discriminator.
+3. Generator and discriminator architectures and the alternating updates.
+4. Failure modes, remedies, and how to judge samples.
+
 <details><summary>Speaker notes</summary>
 
 So far we have predicted y from x. Today we model the data itself. The idea to hold on to is a game with two players, and the training is the game.
@@ -298,12 +307,45 @@ Which of the following best describes the goal of the generator in a GAN?
 [( )] Estimate the posterior $p(y \mid x)$.
 [( )] Directly compute the likelihood $p(x)$.
 
+## Check: The Game and the Loop
+
+A working toy GAN with printed mode coverage: [the GAN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/Gan).
+
+When $D(x)=0.5$ everywhere, the value $V(G,D)$ is:
+
+[( )] 0
+[(X)] $\log(0.5)+\log(0.5)$
+[( )] $\log 4$
+[( )] $-\log(0.5)$
+
+At the optimum with $p_G=p_{data}$, the discriminator outputs:
+
+[( )] 0 for fakes and 1 for reals
+[(X)] 0.5 everywhere
+[( )] random noise
+[( )] 1 everywhere
+
+In the training loop, the generator update labels its fake samples as:
+
+[( )] fake (0)
+[(X)] real (1)
+[( )] half-real (0.5)
+[( )] the predicted class
+
+<details><summary>Speaker notes</summary>
+
+The first answer connects to the constant $-\log 4$; the second is the equilibrium; the third is the non-saturating trick in code.
+
+</details>
+
 **Exercises:**
 
 1. Modify the latent dimension `z_dim` and observe its effect on diversity.
 2. Replace fully connected layers with convolutional ones (DCGAN).
 3. Compare training with BCE loss and the least-squares GAN loss.
 4. Plot generator and discriminator losses per epoch to detect instability.
+
+**You've succeeded when:** you can point to a plot or a number from your run that shows the change you predicted.
 
 **Do:** Choose one exercise and run it in the notebook before next class.
 
@@ -312,3 +354,9 @@ Which of the following best describes the goal of the generator in a GAN?
 If you remember one thing: the generator never sees the data directly. It learns only from how the discriminator reacts.
 
 </details>
+
+## Reflection
+
+- **Personal:** Have you ever been fooled by something that looked real? What did you check?
+- **Technical:** What evidence would convince you that a generator has really learned the data distribution?
+- **Societal:** What harm follows when generated media cannot be told apart from recorded media?

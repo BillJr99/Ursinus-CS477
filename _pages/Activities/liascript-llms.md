@@ -20,6 +20,16 @@ Today connects what you have built (dot products, gradients, backpropagation, so
 - Describe the three stages of RLHF
 - Describe the four steps of RAG, and say where a wrong answer might come from
 
+**Roles:** Manager, Recorder, Presenter, Reflector. The Recorder keeps one running list of which earlier idea each new component reuses.
+
+**Today's plan:**
+
+1. Words as vectors: embeddings and analogy arithmetic.
+2. Sequence models: RNNs, seq2seq and the bottleneck.
+3. Attention and the transformer, GPT versus BERT.
+4. Alignment with RLHF, then grounding with RAG.
+5. Where each piece was taught earlier in the course.
+
 **The staircase:**
 
 1. Words to vectors (embeddings)
@@ -208,6 +218,8 @@ Ask students to think about what each model has available at the moment it works
 
 ## Optional: Build a GPT Yourself
 
+Worked embeddings, attention and a tiny retrieval example with real output: [the LLMs and RAG tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/LlmsRag).
+
 The optional GPT and tokenizer build, with its videos, walkthrough and questions, is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-llms-practice.md).
 
 ## Step 6a: RLHF, Teaching the Model to Be Helpful
@@ -325,6 +337,12 @@ A RAG system answers your question incorrectly, citing a retrieved chunk that is
 Thank you for a great semester. If one of these questions tripped you up, go back to the step it names and rerun the code cell there. And the final project is a good place to try the RAG path.
 
 </details>
+
+## Reflection
+
+- **Personal:** When is a fluent answer not a trustworthy one for you?
+- **Technical:** Which part of the LLM stack would you check first when an answer is wrong?
+- **Societal:** Who benefits and who is exposed when a model's sources cannot be inspected?
 
 ## Further Reading
 

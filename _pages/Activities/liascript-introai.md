@@ -25,6 +25,23 @@ Welcome to CS477. Today is about vocabulary and setup. Nothing here is hard, but
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| What makes something intelligent | Name one thing and where it shows |
+| Two traditions | Sort three examples into the schools |
+| Four waves | Place five systems on the timeline |
+| The toolkit | Run a NumPy cell and say what it does |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of "what intelligence might mean".
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## What Makes Something "Intelligent"?
 
 Three everyday systems:
@@ -143,6 +160,12 @@ The first half asks how to make good decisions when we know the rules. The secon
 
 </details>
 
+---
+
+**Day 1 ends here.** You have the vocabulary: what the field means by intelligence, the schools behind it, and the waves of its history. Day 2 opens your toolkit and ends with the ethics you carry into every model.
+
+---
+
 ## Your Toolkit: Python, Jupyter and Colab
 
 We use **Python 3**, **NumPy** and **Matplotlib** in **Jupyter notebooks** that run in your browser through **Google Colab**. You install nothing.
@@ -230,6 +253,8 @@ AI systems shape decisions about credit, hiring, healthcare, policing and inform
 
 **Do:** Write one sentence naming the person most affected if that system is wrong.
 
+**You've succeeded when** your sentence names a real person or group and says what goes wrong for them.
+
 <details><summary>Speaker notes</summary>
 
 We return to these questions formally in the Explainable and Responsible AI module, but I want you to raise them in every module. If you are not sure where to start, ask who chose the performance measure.
@@ -260,5 +285,21 @@ Which pairing correctly matches a system to its dominant AI tradition?
 <details><summary>Speaker notes</summary>
 
 After the quiz, ask students who missed a question to explain which option they picked and why. Send them back to the vacuum agent slide and the table comparing the three everyday systems. Ask for specific evidence from those slides, not general impressions.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a system you use every day?
+- **Technical.** What is one question you still have about the field and where it is going?
+- **Societal.** Who benefits and who is affected by the AI you saw today?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

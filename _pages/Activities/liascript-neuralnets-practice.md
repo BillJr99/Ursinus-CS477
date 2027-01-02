@@ -246,6 +246,8 @@ $$
 
 ## Full Derivation: Linear Model Forward & Backprop (with Regularization)
 
+*This section uses the single-example half-squared error $L_i=\tfrac12(y_i-\hat y_i)^2$ for the hand derivation; the class convention is the plain mean squared error, so its gradients carry a factor of 2.*
+
 We consider a simple linear hypothesis:  
 
 $$
@@ -662,6 +664,6 @@ $\displaystyle \frac{\partial \mathcal{L}_{\text{total}}}{\partial W^{(\ell)}} =
 **Early stopping:** acts like implicit regularization by halting before overfit.
 
 **Implementation:**
-`lin.dW += 2*lam*lin.W` or its averaged variant, and discuss scaling conventions (with/without $\tfrac{1}{2}$).
+`lin.dW += lam*lin.W`, matching the $\tfrac{\lambda}{2}\|W\|^2$ penalty above (or use `2*lam*lin.W` only if you defined the penalty without the half), and discuss scaling conventions (with/without $\tfrac{1}{2}$).
 
 ---

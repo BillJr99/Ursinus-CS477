@@ -24,6 +24,16 @@ Real data has many features, and many of them repeat each other or add noise. **
 - Choose the number of components $k$
 - Say when PCA helps a classifier, and avoid data leakage when you use it
 
+**Roles:** one driver runs the notebook, one recorder keeps the projection table, one checker recomputes one variance, and one reporter shares one disagreement. Rotate every section.
+
+**Today's Plan**
+
+1. Why PCA: redundant and noisy features.
+2. Centering and the covariance matrix.
+3. The top eigenvector and the Rayleigh quotient.
+4. PCA by hand, then the SVD.
+5. Choosing $k$, Fisher separability, and leakage.
+
 After class, the notebook, the Iris classification pipeline, the metrics and the exercises are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-pca-practice.md).
 
 <details><summary>Speaker notes</summary>
@@ -260,6 +270,8 @@ Watch for students who use the singular values directly instead of their squares
 ## PCA from Scratch in Code
 
 ```python
+import numpy as np
+
 def pca_from_scratch(X, n_components=None):
     # Returns (mean, components, eigenvalues, explained_variance_ratio, Z, C)
     X = np.asarray(X)
@@ -278,6 +290,18 @@ def pca_from_scratch(X, n_components=None):
     Z = (Xc @ eigvecs)                # projections
     return mu, eigvecs, eigvals, evr, Z, C
 ```
+
+Run it on the three-sample example from the slide above:
+
+```python
+X = np.array([[2., 0.], [0., 2.], [1., 1.]])
+mu, eigvecs, eigvals, evr, Z, C = pca_from_scratch(X)
+print("eigenvalues:", eigvals)
+print("explained variance ratio:", evr)
+```
+
+The printout is `[2. 0.]` and `[1. 0.]`, which matches the eigenvalues and the
+explained variance ratio from the by-hand example.
 
 - `eigh` uses the symmetry of $C$ and returns real eigenpairs.
 - Sorting orders the components by importance.
@@ -351,6 +375,49 @@ Most real problems with PCA come from skipping scaling or leaking test data. If 
 
 </details>
 
+## Check Yourself
+
+The covariance matrix of the centered data is:
+
+[( )] $\frac{1}{n}\tilde{X}^\top\tilde{X}$
+[(X)] $\frac{1}{n-1}\tilde{X}^\top\tilde{X}$
+[( )] $\frac{1}{n}\tilde{X}\tilde{X}^\top$
+[( )] $\tilde{X}^\top\tilde{X}$ with no divisor
+
+The direction of most variance is:
+
+[( )] the eigenvector with the smallest eigenvalue.
+[(X)] the eigenvector with the largest eigenvalue.
+[( )] the mean of the data.
+[( )] the first column of $X$.
+
+For the SVD $\tilde{X}=U\Sigma V^\top$, the principal directions are:
+
+[( )] the columns of $U$.
+[(X)] the columns of $V$.
+[( )] the diagonal of $\Sigma$.
+[( )] the rows of $\tilde{X}$.
+
+Whitening scales each principal component by:
+
+[( )] $\lambda_k$.
+[( )] $\lambda_k^2$.
+[(X)] $\lambda_k^{-1/2}$.
+[( )] $\sigma_k$.
+
+To avoid leakage, fit PCA on:
+
+[( )] all the data, then split.
+[(X)] the training split only, then transform the test split.
+[( )] the test split only.
+[( )] a random subset of the features.
+
+<details><summary>Speaker notes</summary>
+
+For the covariance divisor, ask why $n-1$ matters when the mean comes from the data. For whitening, ask what happens to a tiny eigenvalue.
+
+</details>
+
 ## Summary
 
 - PCA goes from centering to covariance to eigenvectors and eigenvalues.
@@ -366,9 +433,27 @@ The practice deck takes everything here and runs it on real data: the Iris pipel
 
 </details>
 
+## Exercises
+
+1. Compute the covariance matrix and its eigenvalues for the three-sample example by hand, then check them with `np.linalg.eigh`.
+   *You've succeeded when:* both eigenvalues are 2 and 0 and the eigenvectors match up to sign.
+2. Project the three-sample example onto PC1 and confirm that PC2 carries no variance.
+   *You've succeeded when:* the second score column is all zeros and the first column holds all the spread.
+3. Run PCA on Iris with 1, 2 and 3 components and record the explained variance ratio.
+   *You've succeeded when:* the total rises with each component and stays just below 1 with three of the four, and the first component carries the largest share.
+4. Fit PCA on the training split only, transform the test split, and compare a classifier with and without PCA.
+   *You've succeeded when:* the train and test scores both come from a scaler and PCA fitted on train, and you can say what changed.
+
+## Reflection
+
+**Personal:** A time a picture or a table looked simpler after you rotated it. What did the rotation hide?
+
+**Technical:** When does dropping the smallest principal components remove signal instead of noise, and how would you notice?
+
+**Societal:** PCA used to summarize people, such as a face or a credit profile. Who is harmed when the discarded directions carried the difference that mattered?
+
 ## Further Reading
 
 These are optional. Use them after class if you want more depth.
 
-- [Karpathy, Zero to Hero, Lecture 4 Notebook: Activations, Gradients, and BatchNorm](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmakemore%2Fmakemore_part3_bn.ipynb)
-- [Karpathy, Zero to Hero, Lecture 5 Notebook: Manual Backpropagation](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmakemore%2Fmakemore_part4_backprop.ipynb)
+- [scikit-learn, Decomposing signals in components: Principal component analysis (PCA)](https://scikit-learn.org/stable/modules/decomposition.html#pca)

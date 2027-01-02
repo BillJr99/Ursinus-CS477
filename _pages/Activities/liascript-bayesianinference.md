@@ -30,6 +30,24 @@ The whole class is one idea, prior times likelihood, normalized, applied five ti
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| Diagnostic test | Update a prior on a positive test |
+| Beta update | Track a coin over three flips |
+| Gaussian mean | Combine a prior and a sample |
+| The Bayes filter | Play the chase game and say what moved the belief |
+| Naive Bayes and Kalman | Say where each one is used |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of the assumptions each model makes.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## Notebooks for This Module
 
 Each notebook has a visualizer. Open the one that matches the slide we are on.
@@ -232,7 +250,7 @@ def motion_update(belief):
     return new_belief
 ```
 
-This is total probability as code: $P(x_t) = \sum_{x'} P(x_t \mid x')\, P(x')$. On a $1 \times 3$ corridor with belief $[1, 0, 0]$, the belief becomes $[0.5, 0.5, 0]$, then $[0.375, 0.4375, 0.1875]$. Prediction alone only spreads belief out.
+This is total probability as code: $P(x_t) = \sum_{x'} P(x_t \mid x')\, P(x')$. On a $1 \times 3$ corridor with belief $[1, 0, 0]$, the belief becomes $[0.5, 0.5, 0]$, then $[5/12, 5/12, 1/6] = [0.4167, 0.4167, 0.1667]$. Prediction alone only spreads belief out.
 
 **Discuss:** Without any observation, where does the belief end up after many ticks?
 
@@ -307,13 +325,7 @@ Have teams write all three predictions first. Push for explanations that mention
 
 ## Loss, Risk and Bayes Estimators
 
-The **Bayes action** minimizes posterior risk, and the right estimator depends on the loss. The derivation is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
-
-| Loss | Bayes estimator |
-|---|---|
-| Squared error $(\theta-a)^2$ | Posterior mean |
-| Absolute error | Posterior median |
-| 0-1 loss | MAP |
+The **Bayes action** minimizes posterior risk, and the right estimator depends on the loss. The table, a by-hand example and the code are in the [tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/BayesEstimators).
 
 **Discuss:** The enemy in the game uses the MAP. When would the posterior mean be a bad place to walk to?
 
@@ -516,44 +528,15 @@ Ask for a sketch before and after a noisier motion model.
 
 ## Kalman Filtering
 
-When dynamics and observations are linear and the noise is Gaussian, the Bayes filter has a closed form. The predict and update equations are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
+The Kalman filter is the Bayes filter for linear-Gaussian models. A by-hand update, the code and a small change are in the [tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/BayesEstimators).
 
-<!-- run: id=cs477-liascript-bayesianinference-6 viz=env -->
-```python
-import numpy as np
+**Discuss:** How would you adapt the filter to a range-bearing sensor?
 
-A, H = 1.0, 1.0
-Q, R = 0.01, 0.25
-xhat, P = 0.0, 1.0  # prior mean and variance
-u = 0.0             # no control
-
-zs = [1.2, 0.9, 1.1, 1.0, 0.95]
-for z in zs:
-    # Predict
-    xhat = A*xhat + 0*u
-    P = A*P*A + Q
-    # Update
-    S = H*P*H + R
-    K = P*H / S
-    xhat = xhat + K*(z - H*xhat)
-    P = (1 - K*H)*P
-    print(f"z={z:.2f}  xhat={xhat:.3f}  P={P:.3f}")
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-bayesianinference-6) <!-- code-viz link -->
-
-Increasing the **measurement noise** $R$ will generally make the Kalman gain $K_t$:
-
-[( )] Larger, trusting the measurement more.
-[(X)] Smaller, trusting the prediction more.
-[( )] Unchanged.
-
-**Discuss:** Compare the $K$ formula to the precision-weighted average on the Gaussian slide.
-
-**Do:** Change `R` to `4.0` and `0.01` in the code and compare how fast `xhat` follows the measurements.
+**Do:** In the maze notebook, find one heatmap where uncertainty grows and one where it shrinks.
 
 <details><summary>Speaker notes</summary>
 
-Have teams put the two formulas side by side, in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md). For the Do, ask which follows faster.
+Give the Discuss a short open try. For the Do, ask what made the uncertainty grow or shrink.
 
 </details>
 
@@ -573,32 +556,13 @@ Give the Discuss a short open try. For the Do, ask what made the uncertainty gro
 
 ## Likelihood Ratios and Log-Odds
 
-The likelihood ratio updates odds by multiplication, and logs turn the product into a sum. The derivation is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md).
-
-<!-- run: id=cs477-liascript-bayesianinference-7 viz=env setup=cs477-liascript-bayesianinference-4 -->
-```python
-def update_log_odds(lg_prior, log_lr):
-    return lg_prior + log_lr
-
-# Example: three independent pieces of evidence with LRs 3, 0.5, 2
-pi = 0.1
-lg_prior = math.log(pi/(1-pi))
-log_lrs = [math.log(3), math.log(0.5), math.log(2)]
-lg_post = lg_prior
-for r in log_lrs:
-    lg_post = update_log_odds(lg_post, r)
-post = math.exp(lg_post) / (1 + math.exp(lg_post))
-print("Posterior probability:", round(post,4))
-```
-[Visualize this example](https://billjr99.github.io/Ursinus-CS477/viz/#cs477-liascript-bayesianinference-7) <!-- code-viz link -->
+The likelihood ratio updates odds by multiplication, and logs turn the product into a sum. The derivation, a by-hand update and the code are in the [tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/BayesEstimators).
 
 **Discuss:** Three pieces of evidence have ratios 3, 0.5 and 2. Will the belief go up or down overall?
 
-**Do:** Change `pi` to `0.5` and rerun. What changes and what does not?
-
 <details><summary>Speaker notes</summary>
 
-Ask for a guess and a way to check it. After the Do, ask which quantities changed.
+Have teams multiply the three ratios before they answer. The product is 3, so the belief goes up.
 
 </details>
 
@@ -650,6 +614,8 @@ If the robot's motion model becomes noisier (higher variance), what happens to t
 
 **Do:** Work through the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md): four complete programs (two coin examples, disease testing and the full chase game) with walkthroughs, and six exercises.
 
+**You've succeeded when** you can say which part of the model each program updates.
+
 Further reading:
 
 - Gelman et al., *Bayesian Data Analysis* (BDA3)
@@ -660,5 +626,21 @@ Further reading:
 <details><summary>Speaker notes</summary>
 
 If you only remember one thing: every slide was prior times likelihood, normalized.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a model whose uncertainty you now question?
+- **Technical.** What is one question you still have about the filter or the loss?
+- **Societal.** Who benefits and who is affected by a decision a probability changes?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

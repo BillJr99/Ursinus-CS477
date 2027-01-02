@@ -26,6 +26,23 @@ Logic gives us certainty, and that is both its strength and the reason it fails 
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| The locked-room detective | Write the facts and the rule for one case |
+| Propositional logic | Check one entailment by hand |
+| Forward chaining | Fire the rules and list the new facts |
+| First-order logic and experts | Say where the rules break down |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of the rule that failed.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## The Locked-Room Detective
 
 A detective reasons: "The window was locked from the inside. If the window was locked from the inside, the intruder used the door. So the intruder used the door."
@@ -222,8 +239,26 @@ In the forward-chaining example, why can the algorithm safely stop when a full p
 
 **Do:** Write your rules and edge case on the board, and trade with another team.
 
+**You've succeeded when** the other team can find your edge case by chaining the rules.
+
 <details><summary>Speaker notes</summary>
 
 This is the exit question. Edge cases are where the frozen point of view shows. We will return to it when we talk about explainability.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a rule-based system you use every day?
+- **Technical.** What is one question you still have about entailment and forward chaining?
+- **Societal.** Who benefits and who is affected by an expert system that still makes decisions?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

@@ -29,6 +29,8 @@ The two ideas look different but share a trick: reuse the same weights at every 
 
 ## How Today Runs
 
+Hand-checked convolution and recurrent steps with real output: [the CNN-RNN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/CnnRnn).
+
 | Part | What your team does |
 |---|---|
 | Convolution | Compute one filter on a tiny image by hand, then in code |
@@ -278,3 +280,9 @@ Answer two of these in a few sentences before you leave:
 Collect the answers informally. The point is to have students state the shared trick (reuse across positions) and the split (space versus time) in their own words.
 
 </details>
+
+## Reflection
+
+- **Personal:** Which feels more natural to reason about, an image or a sequence? Why?
+- **Technical:** What does weight sharing buy, and what does it cost?
+- **Societal:** Where do spatial or temporal models change what people can be watched or measured?

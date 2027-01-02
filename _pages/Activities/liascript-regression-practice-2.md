@@ -305,87 +305,58 @@ It illustrates the **full supervised-learning workflow**: preprocessing, feature
 
 ### 1. Dataset and Features
 
-The dataset consists of numeric and categorical predictors such as:
-- **Lot area**, **square footage**, **number of rooms**, **bathrooms**
-- **Year built**, **garage capacity**, **neighborhood**
-- The **target** is the house sale price (a continuous value).
-
-Before modeling, the notebook:
-1. Loads and inspects the data (using `pandas.describe()` and histograms).  
-2. Handles missing values via imputation.  
-3. Encodes categorical variables (e.g., one-hot encoding for "Neighborhood").  
-4. Scales numeric features for numerical stability.
+The notebook uses the [UCI Real Estate Valuation](https://archive.ics.uci.edu/dataset/477)
+dataset, fetched with `fetch_ucirepo(id=477)`. Its columns are the transaction date,
+house age, distance to the nearest MRT station, number of convenience stores,
+latitude and longitude; the target is the house price per unit area. The notebook
+takes three numeric columns, `X = X[:, 1:4]`: house age, distance to the MRT
+station, and number of convenience stores. Its first cell installs `ucimlrepo`.
 
 ---
 
-### 2. Model Training Pipeline
+### 2. Model Training
 
-Two model families are demonstrated:
-
-- **Ordinary Least Squares (OLS)** via `LinearRegression`
-- **Regularized Regression** (`Ridge` and `Lasso`) to combat multicollinearity and overfitting.
-
-A typical pipeline looks like this:
+The notebook builds the design matrix with a column of ones and solves the normal
+equations directly:
 
 ```python
-from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.linear_model import Ridge
-from sklearn.pipeline import Pipeline
-
-preproc = ColumnTransformer([
-    ("num", StandardScaler(), numeric_cols),
-    ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_cols)
-])
-
-model = Pipeline([
-    ("preprocess", preproc),
-    ("regressor", Ridge(alpha=1.0))
-])
-
-model.fit(X_train, y_train)
+X_design = np.c_[np.ones((n, 1)), X]  # [1, x]
+theta_star = np.linalg.inv(X_design.T @ X_design) @ (X_design.T @ y)
 ```
+
+It prints the closed-form coefficients and the fitted equation.
 
 ---
 
 ### 3. Model Evaluation
 
-The notebook reports:
-
-- **RMSE** and **\\(R^2\\)** on both training and test sets.  
-- **Cross-validation** using `cross_val_score` to assess generalization.  
-- **Feature importance** (absolute coefficients) to interpret which features drive price.
+It plots each of the three features against the target with the fitted line, and
+reports the mean squared error of the closed-form fit:
 
 ```python
-from sklearn.metrics import mean_squared_error, r2_score
-y_pred = model.predict(X_test)
-print("Test RMSE:", mean_squared_error(y_test, y_pred, squared=False))
-print("Test R²:", r2_score(y_test, y_pred))
+from sklearn.metrics import mean_squared_error
+y_line_fit = X_design @ theta_star
+print("MSE (closed form):", mean_squared_error(y, y_line_fit))
 ```
 
 ---
 
 ### 4. Interpretation and Diagnostics
 
-Residual plots and error distributions help assess whether assumptions of linear regression hold:
-
-- Linearity (residuals vs. predictions shows no pattern)  
-- Homoscedasticity (variance roughly constant)  
-- Normality of residuals (bell-shaped histogram)
-
-If heteroscedasticity or outliers appear, the notebook discusses:
-- Transforming the target (e.g., `np.log(price)`)  
-- Robust regression alternatives (e.g., `HuberRegressor`)
+The three panels show how each feature relates to price: the fitted line is drawn
+with the other two features held at their means, so each panel isolates one
+coefficient. Because the notebook uses the closed form on three numeric features,
+it needs no `Pipeline`, no scaler and no categorical encoder; the coefficients are
+read directly from `theta_star`.
 
 ---
 
 ### 5. Discussion
 
 The **House Price Regression** example concretely connects theory to practice:
-- Demonstrates **end-to-end regression** on messy, realistic data.  
-- Shows **why scaling, encoding, and regularization** are essential.  
-- Illustrates the **bias-variance trade-off** beyond synthetic examples.  
-- Bridges academic linear models with applied data science pipelines.
+- Demonstrates the closed-form solution on a real multivariate dataset.
+- Shows how to read one coefficient per feature when the other features are held at their means.
+- Connects the normal equations to a concrete house price model.
 
 In a regularized regression model (like Ridge) on this dataset, increasing the parameter `alpha` will generally:
 

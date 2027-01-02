@@ -24,6 +24,8 @@ tags:
 
 > **Optional practice.** This page is optional: it is not graded and not handed in. Work it to check your own understanding.
 
+> **Workload:** about 3 to 5 hours (estimate).
+
 ## What to Do
 
 In this tutorial a tiny neural network learns the **exclusive OR (XOR)** function, and you read its weights to see how. XOR is true (1) when exactly one input is true:
@@ -39,7 +41,7 @@ No single straight line separates the 1s from the 0s, so XOR is **not linearly s
 
 ### Stage 1: TensorFlow Playground
 
-1. Open the [XOR preset in TensorFlow Playground](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.40997&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false).
+1. Open the [XOR preset in TensorFlow Playground](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=2&seed=0.40997&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false).
 2. Click **Play** and let it train until the loss levels off (or accuracy is above 0.95). Then **pause**.
 3. Click each hidden neuron and record its incoming weights and its bias:
    <span>\\(h_j = \tanh(w_{j1} A_1 + w_{j2} A_2 + b_j)\\)</span>.
@@ -48,12 +50,16 @@ No single straight line separates the 1s from the 0s, so XOR is **not linearly s
 5. Sketch the decision regions. Which hidden neurons carve out which quadrants, and how does the output combine them?
 6. **Checkpoint:** write the numeric formula with your own values for <span>\\(w_{j1}, w_{j2}, b_j, v_j, c\\)</span>. Then explain in your own words how two perpendicular hidden hyperplanes make XOR possible.
 
+**You should see:** both hidden neurons settled with clear orientations and the output combining them into a curved boundary.
+
 ### Stage 2: From weights to a formula
 
 1. Use your recorded values to compute <span>\\(h_j\\)</span> for the four inputs <span>\\((0,0), (0,1), (1,0), (1,1)\\)</span>.
 2. Compute <span>\\(\hat{Z}\\)</span> for each input and threshold at 0.5. Confirm the network gives XOR.
 3. Optional: replace tanh with its sign to see geometrically that the hidden neurons make two half-planes whose combination is XOR.
 4. **Deliverable:** your formula with the numbers filled in, and a table of the four evaluations.
+
+**You should see:** all four outputs on the correct side of the 0.5 threshold.
 
 ### Stage 3: A linear estimator on XOR
 
@@ -107,6 +113,8 @@ print(f"Linear formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {b:.3f}")
 
 {:start="3"}
 3. **Checkpoint:** does the linear model reach zero error on the four points? Why or why not? How could you change the code to do better?
+
+   **You should see:** a loss near 0.25 and weights near 0, not zero error.
 4. Revise the model to use two layers and a ReLU activation. What happens?
 5. Compute two accuracies. The **generalization accuracy** uses new random test points. The **self-consistency accuracy** feeds the truth-table inputs through your own Playground network, so fill in the function with your weights from Stage 1.
 
@@ -170,6 +178,8 @@ pred = (X_aug @ w + b >= 0.5).astype(float)
 print("Augmented-linear accuracy on XOR truth table:", (pred == Z_tt).mean())
 print(f"Augmented formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {w[2]:.3f}*(A1*A2) + {b:.3f}")
 ```
+
+**You should see:** accuracy 1.0 on the four truth-table points.
 
 {:start="2"}
 2. The model has the form `b + w1 * x1 + w2 * x2 + w3 * x3`, where `x3 = x1 * x2`. What might `b` and each `wi` be? You may round to the nearest integer: values of 0.5 or above become 1, and smaller values become 0.

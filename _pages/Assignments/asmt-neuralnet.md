@@ -199,6 +199,8 @@ tags:
 
 ## What to Do
 
+**Workload:** about 14 to 16 hours (estimate; seven stages, two library installs, and a dataset of your own). Worked examples with real output are in [the neural networks tutorial]({{ site.baseurl }}/Tutorials/NeuralNetworks).
+
 You build a neural network from scratch, one piece at a time. The first stage is complete, so you only run it. Each later stage hands you less. Use any Python editor, or [Google Colab](https://colab.research.google.com/). Look for the **TODO** comments: they mark what you write.
 
 | Stage | What you do |
@@ -274,6 +276,8 @@ for step in range(800):
 print({"w": w, "b": b, "true_a": true_a, "true_b": true_b})
 plot_series(range(len(losses)), losses, title="MSE over steps")
 ```
+
+**You should see:** `w` close to 2.5 and `b` close to -0.7, with the MSE falling steadily.
 
 **Checkpoints (answer briefly in your report):**
 
@@ -367,6 +371,8 @@ for epoch in range(200):
 
 plot_series(range(len(losses)), losses, title="Two-layer linear: MSE")
 ```
+
+**You should see:** the loss falling over the 200 epochs, and the finite-difference checks agreeing with `lin1.backward` and `lin2.backward`.
 
 **Checkpoints:**
 
@@ -475,6 +481,8 @@ for epoch in range(1500):
 plot_series(range(len(losses)), losses, title="Nonlinear MLP: MSE")
 ```
 
+**You should see:** the ReLU MLP fitting the sine curve; `nonlin="tanh"` usually fits more smoothly on this target.
+
 **Questions:**
 
 1. Swap in `nonlin="tanh"`. Which fits better here, and why? Refer to bias and variance.
@@ -536,6 +544,8 @@ print("weights (on normalized features):\n", lin.W)
 print("bias:", lin.b)
 ```
 
+**You should see:** printed standardized weights, and the `assert_close` L2 gradient check reporting `True`.
+
 1. Compute the MSE: square `yhat - yc`, and take `np.mean`.
 2. Compute the L2 penalty: `lam` times the sum of squares of `lin.W` (use `np.sum`). With `lam = 0` you get plain MSE. A larger `lam` punishes large weights.
 3. Add the two terms and call the total `loss`, so it is appended to `losses`.
@@ -582,20 +592,25 @@ You build a two-layer classifier with minibatch SGD. First load the data. This c
 
 ```python
 from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+
 digits = load_digits()
 X, y = digits.data, digits.target
-
-# train/val split (small subset to speed up)
-N = 20000
-X, y = X[:N], y[:N]
 num_classes = 10
+
+# Hold out 20 percent so the reported accuracy is not a training score.
+X_train, X_val, y_train, y_val = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
 
 # one-hot helper
 def one_hot(y, C):
     oh = np.zeros((y.shape[0], C), dtype=np.float32)
     oh[np.arange(y.shape[0]), y] = 1.0
     return oh
-Y = one_hot(y, num_classes)
+
+Y_train = one_hot(y_train, num_classes)
+Y_val = one_hot(y_val, num_classes)
 ```
 
 **5.2 Softmax and cross-entropy.** The network outputs raw scores (logits) $$z$$. Softmax turns them into probabilities that sum to 1:
@@ -649,9 +664,9 @@ print("CE 50/50:", cross_entropy(probs, Y0))           # ~ 0.693 (ln 2)
 **5.3 Train the classifier.** This is complete. It builds `X -> fc1 -> ReLU -> fc2 -> softmax`, trains with minibatch SGD (each batch is a noisy gradient estimate), and plots the loss and accuracy. It reuses your earlier pieces, which is how libraries like PyTorch and TensorFlow are built.
 
 ```python
-D = X.shape[1]     # e.g. 784 for MNIST
+D = X_train.shape[1]     # 64 for the scikit-learn digits (8x8 images)
 H = 64             # you can try other sizes: 32,128 etc.
-C = num_classes    # 10 usually for the number of digits being classified
+C = num_classes    # 10 digits
 EPOCHS = 500
 
 model = MLP(in_dim=D, hidden_dim=H, out_dim=C, nonlin="relu")
@@ -662,9 +677,9 @@ losses_mlp = []
 accs_mlp = []
 
 for epoch in range(EPOCHS):
-    perm = np.random.permutation(X.shape[0]) # shuffle the data
-    X_shuf, Y_shuf = X[perm], Y[perm]
-    for i in range(0, X.shape[0], batch):
+    perm = np.random.permutation(X_train.shape[0]) # shuffle the training data
+    X_shuf, Y_shuf = X_train[perm], Y_train[perm]
+    for i in range(0, X_train.shape[0], batch):
         Xb = X_shuf[i:i+batch]
         Yb = Y_shuf[i:i+batch]
 
@@ -685,17 +700,19 @@ for epoch in range(EPOCHS):
             layer.W -= lr * layer.dW
             layer.b -= lr * layer.db
 
-    # Optional: evaluate accuracy on a validation / subset
-    probs_all, _ = model.forward(X[:2000])
+    # Held-out accuracy on the 20 percent split
+    probs_all, _ = model.forward(X_val)
     pred = probs_all.argmax(axis=1)
-    acc = (pred == y[:2000]).mean()
+    acc = (pred == y_val).mean()
     accs_mlp.append(acc)
-    print(f"(MLP) epoch {epoch} acc ~ {acc:.3f}")
+    print(f"(MLP) epoch {epoch} val acc ~ {acc:.3f}")
 
 # Plotting
-plot_series(range(len(losses_mlp)), losses_mlp, title="MNIST MLP: loss over steps")
-plot_series(range(len(accs_mlp)), accs_mlp, title="MNIST MLP: running accuracy (subset)")
+plot_series(range(len(losses_mlp)), losses_mlp, title="Digits MLP: loss over steps")
+plot_series(range(len(accs_mlp)), accs_mlp, title="Digits MLP: held-out accuracy")
 ```
+
+**You should see:** the loss falling and the held-out accuracy reaching about 0.95 or higher within a few hundred epochs.
 
 **Checkpoints:**
 
@@ -870,9 +887,13 @@ if __name__ == "__main__":
     main()
 ```
 
+**You should see:** the closed-form predictions matching `model.predict` to a few decimal places, and the age feature pulling the score in the direction your standardized weights imply.
+
 ### Stage 7: Your own network
 
 Pick or make a dataset, and train a neural network from scratch, with scikit-learn, or with TensorFlow. Write a report that says how you chose hyperparameters, how many layers and neurons you used, how you split the data, how you evaluated the model, and your training and testing results.
+
+**You should see:** a training and a testing metric on data the model never trained on, and a comparison with at least one baseline.
 
 ### Hints
 
