@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/DecisionTrees
-title: 'CS477: Artificial Intelligence and Machine Learning - Decision Trees, Entropy and Information Gain'
+title: 'CS477: Decision Trees, Entropy and Information Gain'
 info:
   coursenum: CS477
   purpose: "To compute an information gain by hand on the tennis data, build the same tree in scikit-learn, and use a validation curve to choose a pruning depth."
@@ -16,9 +16,8 @@ tags:
 
 A decision tree asks the most informative question first. This tutorial computes
 one split by hand on the classic play-tennis data, then builds the same kind of
-tree in scikit-learn and prunes it with a validation curve. The by-hand work is
-the part most people skip; it is also the part that makes the library output
-readable.
+tree in scikit-learn and prunes it with a validation curve. The by-hand work
+shows what the numbers in the library output mean.
 
 ## Key Concepts
 
@@ -52,13 +51,12 @@ The play-tennis data has 14 days: 9 play, 5 do not. Split on **Outlook**.
 4. **Information gain.**
    $$IG(\text{Outlook}) = 0.940 - 0.693 = 0.247$$ bits.
 
-The Overcast child is pure, which is why Outlook wins: one branch is already done.
+The Overcast child is pure, so 4 of the 14 days need no further question. That is where most of this gain comes from.
 
 <details markdown="1">
 <summary>Check the Sunny entropy</summary>
 
-$-\frac{2}{5}\log_2\frac{2}{5} - \frac{3}{5}\log_2\frac{3}{5}
-= -0.4(-1.322) - 0.6(-0.737) = 0.529 + 0.442 = 0.971$ bits.
+$$-\frac{2}{5}\log_2\frac{2}{5} - \frac{3}{5}\log_2\frac{3}{5} = -0.4(-1.322) - 0.6(-0.737) = 0.529 + 0.442 = 0.971$$ bits.
 </details>
 
 ## Part II: The Same Tree in Code
@@ -127,8 +125,8 @@ $$0.940 - 0.838 = 0.102$$.
 
 ## Part III: Pruning with a Validation Curve
 
-A fully grown tree memorizes the training data. The fix is to choose a depth on
-held-out data, not on training accuracy.
+A fully grown tree can memorize the training data. Choose the depth on held-out
+data, not on training accuracy.
 
 ```python
 import numpy as np
@@ -155,8 +153,8 @@ depth=   8  cv accuracy=0.800
 depth=None  cv accuracy=0.810
 ```
 
-The curve rises to depth 5 and then flattens; depth 5 or 6 is the choice, since
-deeper trees fit noise without gaining held-out accuracy.
+The curve rises to depth 5 and then flattens. The unlimited tree scores only 0.003
+higher, so depth 5 is a good choice: it is simpler to read and about as accurate.
 
 ## Try It Yourself
 
@@ -169,14 +167,12 @@ deeper trees fit noise without gaining held-out accuracy.
 <details markdown="1">
 <summary>Answers</summary>
 
-1. On this data the root split stays Outlook; the two criteria usually agree on
-   small, clean features.
-2. Parent Gini $$= 1 - (9/14)^2 - (5/14)^2 = 0.469$$. Sunny Gini $= 1 - (2/5)^2 -
-   (3/5)^2 = 0.48$$; Overcast $$= 0$$; Rainy $$= 0.48$$. Weighted Gini $$=
-   \frac{5}{14}(0.48) + \frac{4}{14}(0) + \frac{5}{14}(0.48) = 0.343$. Gini gain
-   $$= 0.469 - 0.343 = 0.126$$, the same ranking as the entropy gain of 0.247.
-3. With `min_samples_leaf=4` the tree stops earlier and prints fewer leaves; the
-   exact count depends on the criterion.
+1. No. Both criteria put Humidity at the root and give a tree with 7 leaves.
+2. The parent Gini is $$1 - (9/14)^2 - (5/14)^2 = 0.459$$. Sunny is $$1 - (2/5)^2 - (3/5)^2 = 0.48$$, Overcast is $$0$$
+   and Rainy is $$0.48$$. The weighted Gini is $$\frac{5}{14}(0.48) + \frac{4}{14}(0) + \frac{5}{14}(0.48) = 0.343$$, so
+   the gain is $$0.459 - 0.343 = 0.116$$. The number differs from the entropy gain of 0.247 because the two measures use
+   different scales. Compare gains only within one measure.
+3. Two leaves. The tree asks only about Humidity, because every further split would leave a leaf with fewer than 4 days.
 </details>
 
 ## Further Reading

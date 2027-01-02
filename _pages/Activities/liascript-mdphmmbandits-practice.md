@@ -345,7 +345,7 @@ $$
 
 ---
 
-# Log Space and the Forward Recursion (moved from the class deck)
+# Log Space and the Forward Recursion
 
 ```python
 def logsumexp(arr):

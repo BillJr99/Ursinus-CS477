@@ -26,7 +26,7 @@ The **Bayes action** minimizes posterior risk, and the right estimator depends o
 | Absolute error | Posterior median |
 | 0-1 loss | MAP |
 
-**By hand.** A belief puts $$0.25$$ on $$\theta = 0$$, $$0.5$$ on $$\theta = 1$$ and $$0.25$$ on $$\theta = 2$$. The posterior mean is $$0.25(0) + 0.5(1) + 0.25(2) = 1$$. The median is also $$1$$, and the MAP is $$1$$. Now move the mass so the belief is $$0.4$$ on $$0$$ and $$0.6$$ on $$2$$: the mean is $$1.2$$, the median is $$2$$, and the MAP is $$2$$. The mean is pulled toward the tail; the median and MAP sit on a mode.
+**By hand.** A belief puts $$0.25$$ on $$\theta = 0$$, $$0.5$$ on $$\theta = 1$$ and $$0.25$$ on $$\theta = 2$$. The posterior mean is $$0.25(0) + 0.5(1) + 0.25(2) = 1$$. The median is also $$1$$, and the MAP is $$1$$. Now move the mass so the belief is $$0.4$$ on $$0$$ and $$0.6$$ on $$2$$: the mean is $$1.2$$, the median is $$2$$, and the MAP is $$2$$. The mean falls at a value the belief gives no probability to; the median and MAP sit on the more likely one.
 
 **In code.**
 
@@ -39,7 +39,14 @@ print("mean:", belief @ values)
 print("MAP:", values[belief.argmax()])
 ```
 
-**Try a small change.** Give the belief two well-separated peaks and compute the mean, median and MAP. The mean lands between the peaks, where the belief is small. That is why the MAP can be a poor place to act when the loss is squared error.
+Output:
+
+```text
+mean: 1.0
+MAP: 1.0
+```
+
+**Try a small change.** Give the belief two well-separated peaks and compute the mean, median and MAP. The mean lands between the peaks, where the belief is small. It still has the smallest expected squared error, because it is never far from either peak. If only an exact hit counts, the 0-1 loss applies and the MAP is the better choice.
 
 ## Likelihood Ratios and Log-Odds
 
@@ -65,7 +72,13 @@ post = math.exp(lg_post) / (1 + math.exp(lg_post))
 print("Posterior probability:", round(post, 4))
 ```
 
-**Try a small change.** Change `pi` to `0.5` and rerun. The log-odds shift by the same amount, but the probability moves less, because the logistic curve flattens near $$0.5$$.
+Output:
+
+```text
+Posterior probability: 0.25
+```
+
+**Try a small change.** Change `pi` to `0.5` and rerun. The log-odds shift by the same amount, $$\log 3$$, but the probability moves more: from $$0.5$$ to $$0.75$$, against $$0.1$$ to $$0.25$$. The logistic curve is steepest at $$0.5$$ and flattens near 0 and 1.
 
 ## Kalman Filtering
 
@@ -92,6 +105,16 @@ for z in zs:
     xhat = xhat + K * (z - H * xhat)
     P = (1 - K * H) * P
     print(f"z={z:.2f}  xhat={xhat:.3f}  P={P:.3f}")
+```
+
+Output:
+
+```text
+z=1.20  xhat=0.962  P=0.200
+z=0.90  xhat=0.934  P=0.114
+z=1.10  xhat=0.989  P=0.083
+z=1.00  xhat=0.992  P=0.068
+z=0.95  xhat=0.982  P=0.059
 ```
 
 **Try a small change.** Change `R` to `4.0` and `0.01` and compare how fast `xhat` follows the measurements. Larger $$R$$ means less trust in the measurement, so the gain is smaller and the estimate moves slowly.

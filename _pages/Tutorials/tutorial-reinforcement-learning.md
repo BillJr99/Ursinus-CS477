@@ -119,7 +119,7 @@ visits.
 
 Gymnasium gives you the environment so you do not write the transition table. `reset` starts an episode, `step`
 returns `(state, reward, terminated, truncated, info)`, and the action space tells you how many actions there are.
-Seed the reset so the first episode repeats.
+Seed only the first reset. The run then repeats exactly, and each episode still gets its own random slips.
 
 ```python
 import numpy as np
@@ -135,7 +135,7 @@ rng = np.random.default_rng(0)
 rewards = []
 
 for ep in range(episodes):
-    s, _ = env.reset(seed=0)
+    s, _ = env.reset(seed=0 if ep == 0 else None)
     done, G = False, 0.0
     while not done:
         a = int(rng.integers(nA)) if rng.random() < eps else int(np.argmax(Q[s]))
@@ -152,7 +152,7 @@ print("Average return, last 100 episodes:", round(float(np.mean(rewards[-100:]))
 Output (with `gymnasium` installed):
 
 ```
-Average return, last 100 episodes: 0.18
+Average return, last 100 episodes: 0.2
 ```
 
 The [RL from-scratch notebook](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/RL_FromScratch_ToyGridworld.ipynb)
@@ -168,7 +168,7 @@ run the same comparison on a larger grid.
 ## Try this
 
 - Change $$\gamma$$ to $$0.5$$ in the corridor and recompute $$V^*$$ by hand. Does the policy change?
-- In the Gymnasium loop, turn off slipping and compare the average return.
+- In the Gymnasium loop, turn off slipping and compare the average return. It should rise to about 0.9.
 
 ## Links
 

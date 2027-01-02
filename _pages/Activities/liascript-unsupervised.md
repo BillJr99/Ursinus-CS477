@@ -409,7 +409,7 @@ WCSS always decreases as K goes up, so we look for where the improvement slows, 
 4. Try feature scaling and other distance metrics, such as Manhattan.
    *You've succeeded when:* scaling changes the cluster memberships and you can say which feature drove the change.
 5. Implement weighted k-NN, weighting by inverse distance.
-   *You've succeeded when:* a close neighbour counts for more than a far one and the accuracy changes on your data.
+   *You've succeeded when:* a close neighbor counts for more than a far one and the accuracy changes on your data.
 
 <details><summary>Speaker notes</summary>
 

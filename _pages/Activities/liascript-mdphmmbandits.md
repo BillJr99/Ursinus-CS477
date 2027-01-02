@@ -624,7 +624,7 @@ These are optional. Use them after class if you want more depth.
 
 Take five minutes and write one sentence for each of these.
 
-- **Personal.** What idea from today changed how you think about a hidden-state model you use every day?
+- **Personal.** What idea from today changed how you think about a ranking or recommendation you see every day?
 - **Technical.** What is one question you still have about inference and exploration?
 - **Societal.** Who benefits and who is affected by an automated ranking or allocation?
 

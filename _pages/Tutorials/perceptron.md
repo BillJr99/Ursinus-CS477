@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/Perceptron
-title: 'CS477: Artificial Intelligence and Machine Learning - The Perceptron'
+title: 'CS477: The Perceptron'
 info:
   coursenum: CS477
   purpose: "To build the perceptron by hand, watch it converge on separable data, watch it fail on XOR, and see how the SVM margin grows out of the same update rule."
@@ -112,16 +112,16 @@ Real output:
 accuracy: 0.5
 ```
 
-The loop cannot do better than chance. The reason is geometric: no straight line
+The loop ends at 0.5 here. No line can get all four points right; the best one gets three of four. The reason is geometric: no straight line
 puts $$(0,0)$$ and $$(1,1)$$ on one side and $$(0,1)$$ and $$(1,0)$$ on the other. The
 perceptron converges only on linearly separable data, and XOR is not.
 
 ## Part IV: From the Perceptron to the SVM
 
-The perceptron stops at the first separating line it finds, and a far-away point
-can still drag that line. The support vector machine keeps the same linear score
+The perceptron stops at the first separating line it finds, even if that line
+passes very close to a training point. The support vector machine keeps the same linear score
 but chooses the line with the widest margin, using only the points nearest the
-boundary. That is why an SVM is often more stable on noisy data than a perceptron.
+boundary. A wider margin leaves more room for new points that fall a little away from the training points.
 
 ## Try It Yourself
 
@@ -135,11 +135,12 @@ boundary. That is why an SVM is often more stable on noisy data than a perceptro
 <details markdown="1">
 <summary>Answers</summary>
 
-1. The accuracy stays 1.0; a larger rate reaches it in fewer passes, and a rate
-   of 2.0 can overshoot and take longer.
+1. Neither changes: each rate makes one update and reaches accuracy 1.0. The weights start at zero, so the learning rate
+   multiplies `w` and `b` by the same factor, and the line $$z = 0$$ stays where it is.
 2. OR is separable, so the perceptron reaches accuracy 1.0.
-3. With a duplicated contradictory point the data is no longer separable, and the
-   accuracy drops below 1.0. This is the same failure as XOR, in a milder form.
+3. With a duplicated contradictory point the data is no longer separable, so
+   the weights never settle. One line can still get 100 of the 101 points right, but the loop may stop on a much worse one.
+   Adding the first point again with label 0 ends at an accuracy of 0.485 after 100 passes.
 </details>
 
 ## Further Reading

@@ -64,7 +64,7 @@ cost, so the heuristic is **admissible**:
 2. Frontier $$\{A: 2, G: 3\}$$. Expand A. G through A has $$f = 2 + 0 = 2$$.
 3. Frontier $$\{G: 2\}$$. Expand G. The path is S-A-G, cost **2**.
 
-With $$h = 0$$, A* is UCS. A larger admissible heuristic expands fewer nodes, which is the whole point.
+With $$h = 0$$, A* is UCS. A consistent heuristic with larger values never makes A* expand more nodes, apart from ties, and often saves many.
 
 ## The same four in Python
 

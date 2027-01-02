@@ -107,6 +107,21 @@ Alpha-beta: 2
 With perfect move ordering, alpha-beta examines about the square root of the nodes minimax does. With bad
 ordering it degrades to plain minimax, so move ordering matters.
 
+## A Connect-4 evaluation
+
+A real game is too deep to search to the end, so stop at a fixed depth and score the position with a fast linear
+evaluation. For Connect-4, count open twos and threes, center control and the opponent's threats:
+
+$$
+\text{eval}(s)=w_1\,\Phi_\text{two}(s)+w_2\,\Phi_\text{three}(s)+w_3\,\Phi_\text{center}(s)-w_4\,\Phi_\text{oppThreat}(s).
+$$
+
+Check for four in a row first and return $$\pm\infty$$ at a win or loss. To help pruning, try immediate threats, forced
+wins and center columns first.
+
+**Do:** In the Connect-4 notebook, count the positions the search scores with center-first ordering and with random
+ordering at the same depth. The root value should be the same in both runs; only the count should change.
+
 ## You've succeeded when
 
 - You can compute the minimax value of the tree and name the two leaves alpha-beta skips.
@@ -115,7 +130,7 @@ ordering it degrades to plain minimax, so move ordering matters.
 
 ## Try this
 
-- Swap the last two leaves of the right MIN so the order is 3, 7, 1. Does alpha-beta still skip anything? What
+- Reorder the right MIN's leaves as 3, 7, 1. Does alpha-beta still skip anything? What
   is the root value?
 - Change the right MIN's first leaf from 1 to 4. Does pruning still happen? Why?
 

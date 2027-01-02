@@ -32,7 +32,7 @@ The connectives are $$\lnot$$ (not), $$\land$$ (and), $$\lor$$ (or), $$\Rightarr
 **entails** a sentence $$\alpha$$, written $$KB \models \alpha$$, when every model that makes $$KB$$ true also makes
 $$\alpha$$ true.
 
-Example: $$KB$$ is (1) $$P \Rightarrow Q$$ and (2) $$P$$. Query: $$Q$$. There are two worlds.
+Example: $$KB$$ is (1) $$P \Rightarrow Q$$ and (2) $$P$$. Query: $$Q$$. Two symbols give four possible worlds.
 
 | $$P$$ | $$Q$$ | $$P \Rightarrow Q$$ | $$KB$$ true? | $$Q$$ true? |
 |---|---|---|---|---|
@@ -97,17 +97,17 @@ $$x = \mathrm{Socrates}$$, and modus ponens gives $$\mathrm{Mortal}(\mathrm{Socr
 
 ## You've succeeded when
 
-- You can build the two-row truth table and say why $$KB \models Q$$.
+- You can build the four-row truth table and say why $$KB \models Q$$.
 - You can run the three forward-chaining steps and state the fixpoint.
 - You can write "every student passed" and "someone passed" with a quantifier.
 
 ## Try this
 
-- Add the rule $$(\{T\}, "P")$$ to the $$KB$$ and rerun the loop. Does it add anything?
+- Add the rule $$T \Rightarrow P$$, written `({"T"}, "P")`, to the code and rerun the loop. Does it add anything?
 - Add the fact $$\lnot Q$$ to the truth-table $$KB$$. What happens to the rows where the $$KB$$ is true?
 
 ## Links
 
 - [Knowledge Representation and Logical Reasoning class deck]({{ site.lia_viewer_url }}{{ site.raw_pages_url }}Activities/liascript-knowledgelogic.md).
-- [Assignment: AI By Hand 1]({{ site.baseurl }}/Assignments/AIByHand1): one of the four problems is a logic
-  problem, and the tutorial's truth-table method is the tool it asks for.
+- [Assignment: AI By Hand 1]({{ site.baseurl }}/Assignments/AIByHand1): the same habit of working each step on paper
+  before you check it in code.

@@ -91,11 +91,11 @@ $$
 b \leftarrow b + \eta\,(y - \hat{y}).
 $$
 
-It converges on linearly separable data, but it has no margin and no probability:
-far-away points keep pulling the boundary, and it cannot represent a boundary that
+It converges on linearly separable data, but it gives no probability, its line can
+pass very close to a training point, and it cannot represent a boundary that
 is not a single line. The XOR pattern is the classic counterexample, where the two
 classes are not linearly separable. The SVM below keeps the same linear score but
-chooses the widest margin, so a far-away point cannot move it.
+chooses the widest margin, which depends only on the points nearest the boundary.
 
 ```python
 import numpy as np

@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/GradientCheckElasticNet
-title: 'CS477: Artificial Intelligence and Machine Learning - Gradient Checking and Elastic Net'
+title: 'CS477: Gradient Checking and Elastic Net'
 info:
   coursenum: CS477
   purpose: "To check a gradient numerically before you trust it, then use elastic net to combine the ridge and lasso penalties on a dataset with more features than signals."
@@ -31,8 +31,8 @@ habit that catches a transposed matrix or a missing average before a long run.
 
 ## Part I: A Gradient by Hand
 
-Take the squared-error function $$f(w) = (w-3)^2$$. Its derivative is $f'(w) =
-2(w-3)$$, so at $$w = 5$$ the gradient is $$2(5-3) = 4$.
+Take the squared-error function $$f(w) = (w-3)^2$$. Its derivative is
+$$f'(w) = 2(w-3)$$, so at $$w = 5$$ the gradient is $$2(5-3) = 4$$.
 
 The centered finite difference with $$h = 10^{-5}$$ is
 
@@ -101,8 +101,10 @@ The two agree to the printed precision, so the analytic gradient is right.
 ## Part III: Elastic Net
 
 Elastic net adds both penalties at once:
-$J = \text{MSE} + \lambda\big(\alpha\lVert\theta\rVert_1 +
-(1-\alpha)\lVert\theta\rVert_2^2\big)$$, where `l1_ratio` is $$\alpha$.
+
+$$J = \text{MSE} + \lambda\big(\rho\lVert\theta\rVert_1 + (1-\rho)\lVert\theta\rVert_2^2\big).$$
+
+In scikit-learn, `l1_ratio` is the mix $$\rho$$ and `alpha` is the overall strength $$\lambda$$, up to constant factors.
 
 ```python
 from sklearn.datasets import make_regression
@@ -153,13 +155,13 @@ features; the penalty mainly shapes the coefficient vector.
 
 1. Yes; the analytic and centered numerical gradients agree away from zero, and
    the gap shrinks with a smaller `eps` until floating-point error takes over.
-2. A larger `alpha` zeros more coefficients and can underfit; a smaller `alpha`
-   keeps more and can overfit. The best value is found on a validation split.
-3. `l1_ratio=1.0` matches `Lasso` and `l1_ratio=0.0` matches `Ridge` at the same
-   `alpha`, up to the factor-of-two convention in the sklearn objectives.
+2. With `l1_ratio=1.0`, `alpha=1.0` keeps 8 coefficients and the test $$R^2$$ stays at 0.996. With `alpha=0.01` all 20
+   survive. At `l1_ratio=0.5`, `alpha=1.0` drops the test $$R^2$$ to 0.860, because the ridge part also shrinks the five
+   real signals. Choose `alpha` on a validation split.
+3. `l1_ratio=1.0` matches `Lasso` at the same `alpha`. `Ridge` does not divide its squared error by the number of rows,
+   so `l1_ratio=0.0` with `alpha=0.1` matches `Ridge(alpha=15)`: 0.1 times the 150 training rows.
 </details>
 
 ## Further Reading
 
 - [scikit-learn, Elastic-Net](https://scikit-learn.org/stable/modules/linear_model.html#elastic-net)
-- [scikit-learn, Numerical differentiation](https://scikit-learn.org/stable/modules/linear_model.html#gradient-checking)

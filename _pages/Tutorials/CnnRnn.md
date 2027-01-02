@@ -51,7 +51,7 @@ $$S_{22}=\frac{1+0+0+0+1+2+0+1+2}{9}=\frac{7}{9}=0.7778.$$
 
 - The output is smaller than the input because the filter has to fit inside it.
 - With padding 1 the output would stay $$5\times 5$$.
-- Averaging blurs edges, which is why pooling later keeps only the strongest responses.
+- Averaging blurs edges: the jump from 2 to 0 in the image becomes a gradual fall in the output.
 
 </details>
 
@@ -71,7 +71,7 @@ for i in range(3):
     for j in range(3):
         out[i, j] = np.sum(I[i:i+3, j:j+3] * K)
 
-print(out)
+print(np.round(out, 4))
 print("out[0,0] =", round(out[0, 0], 4), " out[2,2] =", round(out[2, 2], 4))
 ```
 
@@ -125,7 +125,7 @@ Change the recurrent weight from `0.8` to `0.99` and run again. What happens to 
 <details markdown="1">
 <summary>What to look for</summary>
 
-The states change more slowly and remember older inputs longer. When many such factors multiply along a sequence, their product can shrink toward zero or grow without bound, which is the vanishing and exploding gradient problem behind LSTM gates.
+Each state carries over more of the one before it: $$h_2$$ is $$-0.0425$$ instead of $$-0.1296$$, because more of the positive $$h_1$$ remains. When many such factors multiply along a sequence, their product can shrink toward zero or grow without bound, which is the vanishing and exploding gradient problem behind LSTM gates.
 
 </details>
 

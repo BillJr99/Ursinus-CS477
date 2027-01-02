@@ -297,7 +297,7 @@ Take five minutes and write one sentence for each of these.
 
 - **Personal.** What idea from today changed how you think about an optimization you use every day?
 - **Technical.** What is one question you still have about crossover and selection?
-- **Societal.** Who benefits and who is affected by a population of people counted as candidates?
+- **Societal.** Who benefits and who is affected when an optimizer chooses a schedule or a route for people?
 
 **Do:** Post your three sentences in the team chat before you leave.
 

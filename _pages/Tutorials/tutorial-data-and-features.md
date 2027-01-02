@@ -30,12 +30,12 @@ this page works the workflow.
 A dataset is a table $$X \in \mathbb{R}^{n \times d}$$: $$n$$ examples (rows) and $$d$$ features (columns). A
 supervised dataset adds a label vector $$y$$.
 
-| # | income (\$k) | late payments | credit score $$y$$ |
+| # | income (\$k) | late payments | score $$y$$ |
 |---|---|---|---|
 | 1 | 60 | 2 | 65 |
 | 2 | 20 | 1 | 15 |
 | 3 | 80 | 0 | 165 |
-| 4 | 35 | 3 | 20 |
+| 4 | 35 | 3 | -15 |
 
 A **feature** is a property you choose to show the learner. Choosing features is modeling: it carries your
 knowledge of the problem and your judgment about fairness.
@@ -60,8 +60,8 @@ the honest estimate of how the model will do on new data. Never tune on the test
 out a validation set or cross-validate.
 
 **Leakage** is a feature that holds information you would not have at prediction time. A feature called "loan was
-repaid" in a model that predicts loan repayment gives a spectacular training score and fails in deployment, because
-the feature is the label's shadow.
+repaid" in a model that predicts loan repayment gives a very high training score and fails in use, because
+nobody knows its value when the loan is requested.
 
 ## The workflow in code
 

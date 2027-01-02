@@ -11,7 +11,7 @@ info:
     - "Wrote the Bellman optimality equation for a two-state MDP and solved it by hand"
     - "Ran value iteration on the same MDP and read off the greedy policy"
     - "Computed one UCB1 step by hand and explained the bonus term"
-    - "Compared epsilon-greedy and UCB1 on a three-armed bandit"
+    - "Ran UCB1 on a three-armed bandit and read its regret"
 
 tags:
   - mdps

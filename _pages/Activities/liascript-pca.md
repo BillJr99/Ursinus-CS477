@@ -440,7 +440,7 @@ The practice deck takes everything here and runs it on real data: the Iris pipel
 2. Project the three-sample example onto PC1 and confirm that PC2 carries no variance.
    *You've succeeded when:* the second score column is all zeros and the first column holds all the spread.
 3. Run PCA on Iris with 1, 2 and 3 components and record the explained variance ratio.
-   *You've succeeded when:* the ratios sum to 1 and the first component carries the largest share.
+   *You've succeeded when:* the total rises with each component and stays just below 1 with three of the four, and the first component carries the largest share.
 4. Fit PCA on the training split only, transform the test split, and compare a classifier with and without PCA.
    *You've succeeded when:* the train and test scores both come from a scaler and PCA fitted on train, and you can say what changed.
 

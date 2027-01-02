@@ -22,7 +22,7 @@ tags:
 
 This tutorial supports the [neural networks class deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets.md) and the [neural network assignment](https://www.billmongan.com/Ursinus-CS477/Assignments/NeuralNet). Work through it after class. By the end you can differentiate a small network by hand, verify it numerically, and train a network on data that is not the assignment's data.
 
-The course convention throughout is the **plain mean squared error**, without a factor of `1/2`.
+The hand calculation uses the squared error with a factor of $$\tfrac12$$, so the 2 from the derivative cancels. The code below and the assignment use the plain mean squared error, without that factor.
 
 ## One Neuron, By Hand
 
@@ -48,7 +48,7 @@ $$\frac{L(w+\epsilon)-L(w-\epsilon)}{2\epsilon} = 2.0339.$$
 <details markdown="1">
 <summary>Checks</summary>
 
-- If $$v$$ changes sign, every gradient below the output also changes sign.
+- With $$v = 1$$ instead of $$-1$$, the prediction becomes $$1.0044$$ and $$\partial L/\partial w = (-1.9956)(1)(0.6347) = -1.2667$$. Both the sign and the size change, because $$v$$ also changes the error.
 - At $$z=0$$, $$\tanh'(0)=1$$, so the activation passes the full upstream signal through.
 
 </details>

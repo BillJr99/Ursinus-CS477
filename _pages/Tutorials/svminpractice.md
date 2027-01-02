@@ -1,7 +1,7 @@
 ---
 layout: textbook
 permalink: /Tutorials/SvmInPractice
-title: 'CS477: Artificial Intelligence and Machine Learning - SVMs in Practice'
+title: 'CS477: SVMs in Practice'
 info:
   coursenum: CS477
   purpose: "To compute a margin by hand, then train an SVM in scikit-learn, read the support vectors, and tune C and gamma on a validation split."
@@ -39,8 +39,8 @@ Write it as $$f(\mathbf{x}) = w x + b$$ with $$w = 1$$ and $$b = -1$$:
 - $$f(0) = -1$$, so $$y_1 f(0) = (-1)(-1) = 1$$.
 - $$f(2) = 1$$, so $$y_2 f(2) = (1)(1) = 1$$.
 
-Both points sit exactly on the margin, so both are support vectors. The margin
-width is $$1/\lVert w \rVert = 1$$. No other line through the gap can be farther
+Both points sit exactly on the margin, so both are support vectors. The margin on
+each side is $$1/\lVert w \rVert = 1$$, so the full gap between the classes is 2. No other line through the gap can be farther
 from both points.
 
 <details markdown="1">
@@ -72,7 +72,8 @@ pipe = Pipeline([
 pipe.fit(Xtr, ytr)
 print("test accuracy:", pipe.score(Xte, yte))
 
-sv = pipe.named_steps["svm"].support_vectors_
+# The SVM saw scaled points, so turn its support vectors back into the original units for the plot
+sv = pipe.named_steps["scaler"].inverse_transform(pipe.named_steps["svm"].support_vectors_)
 print("support vectors:", len(sv))
 
 xx, yy = np.meshgrid(np.linspace(X[:,0].min()-0.5, X[:,0].max()+0.5, 300),
@@ -92,9 +93,9 @@ test accuracy: 0.9866666666666667
 support vectors: 58
 ```
 
-The circled points are the support vectors. They sit on the margin and are the
-only training points the boundary depends on; deleting any other point would not
-move it.
+The circled points are the support vectors. With a soft margin they lie on the
+margin, inside it, or on the wrong side of the boundary. They are the only training points the
+boundary depends on; deleting any other point would not move it.
 
 ## Part III: Tuning $$C$$ and $$\gamma$$
 
@@ -144,12 +145,13 @@ could be tried; $$C = 1$$ is in the middle.
 <details markdown="1">
 <summary>Answers</summary>
 
-1. A large $$C$$ and $$\gamma$$ make a wiggly boundary with few support vectors and
-   lower held-out accuracy: the model chases individual points.
-2. Yes. The RBF kernel uses squared distances, so a feature with a large range
-   dominates; scaling usually raises the accuracy.
-3. The linear kernel scores much lower on the moons, because no straight line
-   separates the two crescents.
+1. The boundary bends around individual points. Training accuracy is 1.0 but test accuracy falls to 0.96, and the count
+   rises from 58 to 87: with a large $$\gamma$$ each point influences only its close neighbors, so more points are needed.
+2. Here it changes by one test point: unscaled, the test accuracy is 1.0. The two moons features already have similar
+   ranges. Multiply one feature by 1,000 and try again: the RBF kernel uses squared distances, so that feature then
+   dominates unless you scale.
+3. The linear kernel scores 0.813 on the test split, against 0.987 for the RBF kernel, because no straight line separates
+   the two crescents.
 </details>
 
 ## Further Reading

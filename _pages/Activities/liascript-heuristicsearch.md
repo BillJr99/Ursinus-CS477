@@ -287,7 +287,7 @@ Have teams discuss before you take answers. Listen for students who connect a bi
 
 Keep two bounds while searching: $\alpha$, the best value MAX can already get on this path, and $\beta$, the best MIN can already get. If a node cannot change the choice above it, skip its remaining children.
 
-The pseudocode, a hand trace and the code are in the tutorial [Minimax and Alpha-Beta Pruning](https://www.billmongan.com/Ursinus-CS477/Tutorials/Minimax).
+A hand trace and the code are in the tutorial [Minimax and Alpha-Beta Pruning](https://www.billmongan.com/Ursinus-CS477/Tutorials/MinimaxAlphaBeta).
 
 Pruning never changes the root's value, because a pruned branch cannot affect it. With perfect move ordering the time drops from $O(b^d)$ to $O(b^{d/2})$. Space stays $O(d)$. With bad ordering, you get plain minimax.
 
@@ -433,7 +433,7 @@ def alphabeta_connect4(state, depth, alpha, beta, maximizing):
         return value, best_move
 ```
 
-The linear evaluation, its features and the ordering experiment are in the tutorial [Minimax and Alpha-Beta Pruning](https://www.billmongan.com/Ursinus-CS477/Tutorials/Minimax).
+The linear evaluation, its features and the ordering experiment are in the tutorial [Minimax and Alpha-Beta Pruning](https://www.billmongan.com/Ursinus-CS477/Tutorials/MinimaxAlphaBeta).
 **Discuss:** Why is center control worth so much, both for search speed and for evaluation accuracy?
 
 **Do:** In the Colab, count nodes and prunes with center-first ordering and with random ordering at the same depth. Report the speedup.

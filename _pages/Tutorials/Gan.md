@@ -108,7 +108,7 @@ epoch 1000: d_loss 1.383 g_loss 0.721; near -3: 0.52, near +1: 0.46
 epoch 1500: d_loss 1.387 g_loss 0.717; near -3: 0.52, near +1: 0.45
 ```
 
-The generator starts near one region, then covers both modes. The two losses stay close to each other instead of one collapsing to zero, which is the equilibrium you want.
+The generator starts near one region, then covers both modes. The discriminator loss stays near $$2\log 2 = 1.386$$ and the generator loss near $$\log 2 = 0.693$$. Those are the values for a discriminator that answers 0.5 every time, because it can no longer tell real from fake.
 
 ## Try a Small Change
 
@@ -117,7 +117,7 @@ Change the generator learning rate from `5e-4` to `2e-3` and run again. Write do
 <details markdown="1">
 <summary>What to look for</summary>
 
-A larger generator step often makes the losses oscillate, and the generator may spend long stretches near one mode before jumping. If you see one fraction near 0 for many epochs, that is mode collapse. Reducing the generator learning rate, or adding a second discriminator update per generator update, usually restores movement.
+A larger generator step often makes the losses oscillate, and the generator may spend long stretches near one mode before jumping. If you see one fraction near 0 for many epochs, that is mode collapse. Reducing the generator learning rate, or adding a second discriminator update per generator update, are two changes to try.
 
 </details>
 

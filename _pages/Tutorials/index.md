@@ -10,8 +10,8 @@ info:
 ---
 
 These tutorials are the worked companions to the class decks and the assignments. Each one carries a by-hand
-example, the same idea in code with its real output, and a small change to try. They are invitations rather than
-requirements; the assignments point to the ones they build on.
+example, the same idea in code with its real output, and a small change to try. They are optional; the assignments point to the
+ones they build on.
 
 ## The Worked Paths
 
@@ -27,6 +27,17 @@ requirements; the assignments point to the ones they build on.
 - [MDPs and Bandits](MDPsAndBandits): a two-state MDP, value iteration, and one UCB1 step.
 - [Logic and Forward Chaining](LogicAndForwardChaining): a truth table, a Horn-clause fixpoint, one FOL sentence.
 - [Data and Features](DataAndFeatures): a weighted-sum score, a train/test split, and a least-squares fit.
+- [Bayes Estimators, Likelihood Ratios and the Kalman Filter](BayesEstimators): one small update of each by hand.
+- [Gradient Checking and Elastic Net](GradientCheckElasticNet): a gradient by hand, the numerical check, then ridge and
+  lasso together.
+- [Decision Trees](DecisionTrees): one information gain by hand, the scikit-learn tree, and a depth chosen by validation.
+- [The Perceptron](Perceptron): one update by hand, two clusters, and the XOR failure.
+- [SVMs in Practice](SvmInPractice): one margin by hand, support vectors, and a grid search.
+- [Neural Networks](NeuralNetworks): one gradient by hand, a finite-difference check, and the OR function.
+- [Convolution and Recurrence](CnnRnn): one filter and three recurrent steps by hand.
+- [Generative Adversarial Networks](Gan): both losses by hand and a two-mode toy problem.
+- [Transformers, LLMs and RAG](LlmsRag): attention by hand, a small tokenizer, and nearest-chunk retrieval.
+- [Explainable and Responsible AI](ExplainableFairness): Shapley values, demographic parity, and a stability check.
 
 ## Where They Sit
 

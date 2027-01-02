@@ -562,7 +562,7 @@ The likelihood ratio updates odds by multiplication, and logs turn the product i
 
 <details><summary>Speaker notes</summary>
 
-Have teams put the two formulas side by side before they answer.
+Have teams multiply the three ratios before they answer. The product is 3, so the belief goes up.
 
 </details>
 
