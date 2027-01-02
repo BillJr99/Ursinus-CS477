@@ -6,72 +6,68 @@ title: "CS477: Discussion Board: Search and Optimization in the World"
 info:
   coursenum: CS477
   points: 10
-  purpose: "To read one source closely, take a position on it, and bring a question the class can work on."
-  submission: "Post your response once on this class discussion board. Share only what you are comfortable sharing."
+  purpose: "To come to the Search and Optimization in the World session with one claim about the reading, and one question or test the class can work on."
+  submission: "Post a first response of 150 to 250 words before class on Friday of week 3, and one reply to a classmate by 11:59 PM the same day."
   goals:
-    - To read a source closely and rest a claim on a specific place in it
+    - To read the source closely and rest a claim on a specific place in it
     - To connect the source to a concept from this course
     - To ask a question or test that the class can discuss
     - To reply to a classmate with evidence, a counter-example or a better question
   rubric:
+    - weight: 30
+      description: "Claim and evidence"
+      preemerging: "No claim, or the post only summarizes the source."
+      beginning: "A claim is present but vague, or the place in the source it rests on is missing."
+      progressing: "A clear claim with the section it rests on, but the link between them is thin."
+      proficient: "One precise claim in the student's own words, resting on a named part of the source, with a sentence that says why that part supports it."
     - weight: 25
-      description: "Claim and evidence: a claim in your own words with the place in the source it rests on"
-      preemerging: "No claim, or the claim is only a summary of the source."
-      beginning: "A claim is there, but the place in the source is missing or vague."
-      progressing: "A clear claim with a specific place in the source named."
-      proficient: "A precise claim, stated early, with the exact place in the source and why it matters."
-    - weight: 25
-      description: "Connection to the course: tie the source to a concept we have studied"
-      preemerging: "No connection to the course."
-      beginning: "A connection is named, but it is general or not tied to this course."
-      progressing: "A specific course concept is named and linked to the source."
-      proficient: "The connection changes how the source reads, and it names the concept and the source together."
-    - weight: 25
-      description: "Question or test: a real question or test the class can work on"
-      preemerging: "No question, or a question the source answers directly."
-      beginning: "A question is there, but it is broad or generic."
-      progressing: "A real question tied to the source and the course."
-      proficient: "A sharp question that invites disagreement and names what would answer it."
+      description: "Connection to the course"
+      preemerging: "No connection to the course beyond naming a topic."
+      beginning: "Names a course topic, but not a specific mechanism, artifact or decision."
+      progressing: "Names the mechanism and connects it to the claim, but not to the student's own work."
+      proficient: "Names the exact mechanism, states what it changes in the student's own work, and gives the cost or risk."
     - weight: 20
-      description: "Reply to a classmate: add evidence, a counter-example or a better question"
+      description: "Question or test"
+      preemerging: "The board question is not answered, or the answer is a one-line generality."
+      beginning: "An answer is present but lacks a concrete example, prompt, corpus, trace or number."
+      progressing: "A concrete answer with a specific example, and some tie to the reading or the course."
+      proficient: "A specific, well-evidenced answer that sharpens the claim from Part 1 and could be acted on."
+    - weight: 20
+      description: "Reply to a classmate"
       preemerging: "No reply, or only agreement."
-      beginning: "A reply that reacts but adds no evidence or better question."
-      progressing: "A reply that adds evidence or a counter-example."
-      proficient: "A reply that adds evidence or a better question and moves the discussion forward."
+      beginning: "A reply that responds, but adds no evidence, counter-example or better question."
+      progressing: "A reply that adds evidence, a counter-example or a better question, but does not engage the classmate's claim directly."
+      proficient: "A reply that takes up the classmate's claim by name, adds a specific piece of evidence, a counter-example or a better question, and stays civil."
     - weight: 5
-      description: "On time"
-      preemerging: "Not posted before it closes, 10 days after the due date."
-      beginning: "Posted two or more days late, before it closes."
-      progressing: "Posted up to one day late."
-      proficient: "Posted before class on the due day."
+      description: "Submitted on time"
+      preemerging: "Not submitted before it closes, 10 days after the due date."
+      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
+      progressing: "Submitted up to one day late. The 10% late penalty also applies."
+      proficient: "First post before class on the board day and reply by 11:59 PM that day."
 tags:
   - discussion
 ---
 
 ## The Source
 
-Wikipedia, "A* search algorithm" (the heuristic search article). Read the sections on the algorithm and on admissibility. https://en.wikipedia.org/wiki/A*_search_algorithm
+Wikipedia, "A* search algorithm". Read the sections on the algorithm and on admissibility. https://en.wikipedia.org/wiki/A*_search_algorithm
 
 Read it closely, not a summary of it. You will rest your claim on a specific place in it.
 
-## Your Post
+## The Prompt
 
-Write a first post of 150 to 250 words with two parts:
+Write one post that does both parts below.
 
-1. **A claim in your own words**, with the place in the source it rests on. Quote or point to the exact sentence or section.
-2. **A question or test** tied to something from this course.
+**Part 1: A claim in your own words.** State one thing a heuristic search trades away to be fast. Point to the place in the source it rests on: a section, a table or one specific sentence. Say why that part supports your claim.
 
-Then **reply to one classmate** with evidence, a counter-example, or a better question. A reply that only says "I agree" earns nothing.
+**Part 2: A question or test.** Where have you seen a real system trade an exact answer for a fast one? What did it give up?
 
-**Due dates.** Your first post is due before class on Friday of week 3. Your reply is due by the start of the next class meeting, Monday of week 4. Write both dates in your notes now.
+## Posting and Replying
 
-## Privacy
+Your first post is 150 to 250 words and is due before class on Friday of week 3. Then reply to one classmate by 11:59 PM the same day, after class. A good reply adds evidence, a counter-example or a better question. "I agree" is not a reply.
 
-Share only what you are comfortable sharing with the class. Do not post personal data, another person's information, or anything you would not want attributed to you.
+Plan 20 to 40 minutes of work after the reading. Share only what you are comfortable sharing with classmates.
 
-## Self-Check
+## How It Is Graded
 
-- [ ] My claim is in my own words and names the place in the source it rests on.
-- [ ] My question or test connects the source to a concept from this course.
-- [ ] My reply adds evidence, a counter-example or a better question, not just agreement.
-- [ ] My first post is up before class on the due day, and my reply is up by the next class meeting.
+Worth 10 points, scored on a 100-point scale: claim and evidence 30, connection to the course 25, question or test 20, reply to a classmate 20, submitted on time 5. The full rubric is on the course page for this board.
