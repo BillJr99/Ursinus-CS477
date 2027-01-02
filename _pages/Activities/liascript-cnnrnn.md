@@ -278,3 +278,9 @@ Answer two of these in a few sentences before you leave:
 Collect the answers informally. The point is to have students state the shared trick (reuse across positions) and the split (space versus time) in their own words.
 
 </details>
+
+## Reflection
+
+- **Personal:** Which feels more natural to reason about, an image or a sequence? Why?
+- **Technical:** What does weight sharing buy, and what does it cost?
+- **Societal:** Where do spatial or temporal models change what people can be watched or measured?

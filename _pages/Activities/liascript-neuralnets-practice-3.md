@@ -238,6 +238,8 @@ where $\mathbf{1}_B$ is a length-$B$ all-ones vector. (Divide by $B$ if your los
 
 ### Two Common Output-Layer Choices
 
+*This derivation uses the per-example half-squared error; under the class convention (plain MSE) the regression $\delta^{(3)}$ is $2(\hat y-y)$.*
+
 - **Regression (MSE, identity)**: $\ \hat y=z^{(3)},\ \ \delta^{(3)}=\hat y-y.$
 - **Multiclass (softmax + cross-entropy)**: $\ \hat y=\mathrm{softmax}(z^{(3)}),\ \ \delta^{(3)}=\hat y-y.$
 

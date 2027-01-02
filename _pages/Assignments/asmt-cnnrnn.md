@@ -167,6 +167,8 @@ tags:
 
 ## What to Do
 
+**Workload:** about 12 to 16 hours (estimate; four implementations plus MNIST training and the hybrid).
+
 CNNs find patterns in space, and RNNs carry memory through time. We build each from scratch, train library versions, and then combine them. Use one notebook, keep the Stage 0 seed, and note your model sizes and library versions.
 
 ### Stage 0: Set up
@@ -186,6 +188,8 @@ torch.manual_seed(42)
 1. Build the toy images: a noisy square or a noisy diagonal line.
 2. Run the 2D convolution forward pass on a small image and a known filter, and check it against a result you compute on paper.
 3. **Checkpoint:** show activation maps for several random filters beside the input image.
+
+**You should see:** `make_toy_images` returns `(N, 1, size, size)` float images and `(N,)` labels, and your manual convolution matches a known filter on a small patch.
 
 ```python
 def make_toy_images(n=100, size=8):
@@ -266,11 +270,24 @@ for epoch in range(3):
         loss = criterion(out, yb)
         loss.backward(); optimizer.step()
     print(f"Epoch {epoch+1}, loss={loss.item():.4f}")
+
+# Evaluate on the held-out test set
+model.eval()
+correct = total = 0
+with torch.no_grad():
+    for Xb, yb in test_loader:
+        pred = model(Xb).argmax(dim=1)
+        correct += (pred == yb).sum().item()
+        total += yb.size(0)
+print(f"Test accuracy: {correct/total:.4f}")
 ```
 
+**You should see:** three decreasing losses and a test accuracy near 0.98 or better.
 ### Stage 3: An RNN cell from scratch
 
 The cell keeps a hidden state <span>\\(h_t = \tanh(x_t W_x + h_{t-1} W_h + b)\\)</span>. Run it on the sine wave, add a next-value prediction on top of the hidden state, and check one step by hand. **Checkpoint:** swap in another periodic pattern and plot the hidden units again. How do the dynamics change?
+
+**You should see:** one hidden unit trace per step, with the state settling into a repeating pattern when the input is periodic.
 
 ```python
 def rnn_step(x_t, h_prev, Wx, Wh, b):
@@ -292,6 +309,8 @@ plt.plot([h[0,0] for h in hs]); plt.title("Hidden Unit Activation Over Time"); p
 ### Stage 4: A character-level RNN with a library
 
 Train the model below, or swap in `nn.LSTM`. **Checkpoint:** generate text by feeding each predicted character back in, and show samples with your loss curve.
+
+**You should see:** the loss falling over epochs and generated strings that start to resemble the training text.
 
 ```python
 text = "hello world from cnn and rnn assignment"
@@ -355,13 +374,15 @@ def make_motion_dataset(n=200, T=5, size=16):
     return torch.tensor(np.array(X), dtype=torch.float32), torch.tensor(y)
 
 X, y = make_motion_dataset()
+size = X.shape[-1]   # 16 for this dataset
+model = CNN_RNN(size)
 ```
 
-Set `size = 16` to match the data before you build the model.
+Pass the frame size into the model so the LSTM input width is computed from the data.
 
 ```python
 class CNN_RNN(nn.Module):
-    def __init__(self):
+    def __init__(self, size):
         super().__init__()
         self.cnn = nn.Sequential(
             nn.Conv2d(1, 8, 3, padding=1), nn.ReLU(),
@@ -377,6 +398,8 @@ class CNN_RNN(nn.Module):
         out, _ = self.rnn(feat)
         return self.fc(out[:,-1,:])
 ```
+
+**You should see:** `make_motion_dataset` returns `(N, T, 1, size, size)` sequences, and `CNN_RNN(size)` outputs `(N, 2)` logits.
 
 1. Train the hybrid for 10 to 20 epochs and plot the training loss and accuracy.
 2. Visualize the learned filters or the hidden trajectories.
