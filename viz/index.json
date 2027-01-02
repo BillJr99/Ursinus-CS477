@@ -1,7 +1,7 @@
 {
  "course": "cs477",
  "site": "https://billjr99.github.io/Ursinus-CS477",
- "built": "2027-01-02 10:53",
+ "built": "2027-01-02 15:15",
  "examples": [
   {
    "id": "cs477-liascript-bayesianinference-11",
@@ -186,6 +186,19 @@
    ]
   },
   {
+   "id": "cs477-liascript-cnnrnn-1",
+   "viz": "plain",
+   "lang": "python",
+   "page": "_pages/Activities/liascript-cnnrnn.md",
+   "line": 76,
+   "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-cnnrnn.md",
+   "error": null,
+   "steps": 0,
+   "modes": [
+    "run"
+   ]
+  },
+  {
    "id": "cs477-liascript-datafeatures-1",
    "viz": "env",
    "lang": "python",
@@ -302,7 +315,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-introai.md",
-   "line": 154,
+   "line": 155,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-introai.md",
    "error": null,
    "steps": 24,
@@ -316,7 +329,7 @@
    "viz": "env",
    "lang": "python",
    "page": "_pages/Activities/liascript-introai.md",
-   "line": 189,
+   "line": 190,
    "page_url": "https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-introai.md",
    "error": null,
    "steps": 6,
