@@ -27,7 +27,9 @@ A reading response is a short note you write *before* a discussion day or a clas
 2. **One question.** A real question the reading raised for you: something you doubt, something unresolved, or something you would test.
 3. **One connection.** Tie the reading to something from this course: a search algorithm, a probability update, a model you trained, or an explanation method. Name the specific idea.
 
-Post the response to the class discussion board before the marked session, or bring it to the room. A response that says "I did not follow the argument on page 40, and here is where I lost it" is worth more than a competent summary.
+Post the response to the class discussion board before the marked session. On a graded board day, reply to one classmate by 11:59 PM the same day, after class has discussed it. A response that says "I did not follow the argument on page 40, and here is where I lost it" is worth more than a competent summary.
+
+**Where they are graded.** Six sessions carry a graded discussion board worth 10 points each, marked on the schedule. Your first post on that board is the response described here; the reply is part of the same board and the same due date.
 
 ## Prompt Bank
 
