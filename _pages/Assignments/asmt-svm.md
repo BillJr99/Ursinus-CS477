@@ -1,10 +1,9 @@
 ---
-layout: assignment
+layout: textbook
 permalink: Assignments/SupportVectorMachines
 title: "Assignment: Support Vector Machines (SVM) - From Scratch and with Libraries"
 
 info:
-  points: 100
   goals:
     - Understand the geometric and optimization foundations of linear SVMs.
     - Implement a linear SVM from scratch using gradient descent and hinge loss.
@@ -12,9 +11,6 @@ info:
     - Analyze margins, support vectors, and kernel behavior visually.
     - Solve a scaffolded applied problem creatively with SVM concepts.
   purpose: "To build SVMs from geometric intuition to working code: derive the objective, train a linear SVM by gradient descent, use kernels from scikit-learn, and apply SVMs to two new datasets."
-  tilt:
-    task: "Derive the SVM objective, code a linear SVM from scratch, compare kernels, classify handwritten digits, and detect faulty sensors."
-    criteria: "I look for a derivation you can explain, a scratch SVM that behaves like the library, plots you refer to in words, and an honest look at margins and generalization."
   concepts:
     - Margin maximization and separating hyperplanes
     - Hinge loss and regularization
@@ -24,146 +20,14 @@ info:
     - Derive and implement linear SVM from scratch using hinge loss and gradient descent.
     - Apply scikit-learn SVMs with kernels to visualize decision boundaries.
     - Solve a new classification problem using SVMs (with scaffolding provided).
-  first_draft:
-    description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
-    rubric:
-      - description: "Linear SVM from scratch"
-        one: "No SVM code runs yet."
-        two: "The hinge loss or gradient is written, but the training does not converge."
-        three: "The from-scratch linear SVM trains on a toy set and a boundary plot is shown."
-      - description: "Library kernels started"
-        one: "No scikit-learn SVM runs yet."
-        two: "One kernel runs, with no plot or accuracy."
-        three: "Linear, polynomial and RBF kernels run with accuracy reported."
-      - description: "Questions for feedback"
-        one: "No questions or notes."
-        two: "A question or blocker is described, but not what you tried."
-        three: "Specific questions about what is hard, with what you already tried."
-      - description: "Submitted on time"
-        one: "Submitted two or more days late, or not at all."
-        two: "Submitted up to one day late."
-        three: "Submitted on or before the due date and time."
-      - description: "Documentation"
-        one: "No comments or notes on what runs."
-        two: "Some comments or notes, but a reader cannot tell how to run the draft."
-        three: "Comments on the main steps and a short note saying what works, what does not, and how to run it."
-      - description: "Files and organization"
-        one: "Draft files are missing, scattered, or mixed with junk (checkpoints, caches, old copies)."
-        two: "The draft files are there but loose, out of order, or with a few stray files."
-        three: "One tidy submission with only the draft files, in the same order as the assignment's stages."
-      - description: "Naming"
-        one: "Draft files have default names (Untitled.ipynb, IMG_0042.jpg), and the file or function names the assignment specifies are not used."
-        two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
-        three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
-  rubric:
-    - weight: 8
-      description: "Stage 1: hard-margin, slack and hinge-loss derivation"
-      preemerging: "A sentence or two, or the formulas copied with no explanation."
-      beginning: "The three objectives are given, but the steps between them are missing or wrong."
-      progressing: "Each step from hard-margin to slack to hinge loss is explained, with one small gap."
-      proficient: "Each step from hard-margin to slack to hinge loss is explained, and you say in words what the margin and C control."
-    - weight: 8
-      description: "Stage 2: linear SVM from scratch by gradient descent on the hinge loss"
-      preemerging: "Incomplete or does not run."
-      beginning: "Runs, but fails the toy-data check (a sensible boundary, with training accuracy reported), or is hardcoded."
-      progressing: "Runs and passes the toy-data check (a sensible boundary, with training accuracy reported), with one small defect."
-      proficient: "Runs, passes the toy-data check (a sensible boundary, with training accuracy reported), and your notebook shows how you checked."
-    - weight: 5
-      description: "Stage 2 checkpoint: effect of C on margin width and misclassifications"
-      preemerging: "A sentence or two with no evidence from your results."
-      beginning: "Describes your results but names no plot, table or number from your run."
-      progressing: "Cites specific numbers or plots from your run and explains the cause."
-      proficient: "Cites specific numbers or plots, explains the cause, and says what you would change or test next."
-    - weight: 9
-      description: "Stage 3: scikit-learn SVC with linear, polynomial and RBF kernels, with a decision boundary plot for each"
-      preemerging: "Missing, or no axis labels or legend."
-      beginning: "Labeled, but does not show which kernel overfits or underfits."
-      progressing: "Labeled and shows which kernel overfits or underfits, with one unclear part."
-      proficient: "Labeled, shows which kernel overfits or underfits, and your write-up refers to it."
-    - weight: 8
-      description: "Stage 4: digits preprocessing, and a linear versus RBF comparison"
-      preemerging: "Incomplete or does not run."
-      beginning: "Runs, but fails a comparison of linear and RBF on the same split, or is hardcoded."
-      progressing: "Runs and passes a comparison of linear and RBF on the same split, with one small defect."
-      proficient: "Runs, passes a comparison of linear and RBF on the same split, and your notebook shows how you checked."
-    - weight: 8
-      description: "Stage 4: confusion matrix, per-class precision and recall, grid search, and support vector count"
-      preemerging: "Missing, or no axis labels or legend."
-      beginning: "Labeled, but does not show the per-class precision and recall, the best grid-search parameters and the support vector count."
-      progressing: "Labeled and shows the per-class precision and recall, the best grid-search parameters and the support vector count, with one unclear part."
-      proficient: "Labeled, shows the per-class precision and recall, the best grid-search parameters and the support vector count, and your write-up refers to it."
-    - weight: 8
-      description: "Stage 5: sensor dataset, with the scratch linear SVM and an RBF SVM compared"
-      preemerging: "Incomplete or does not run."
-      beginning: "Runs, but fails a comparison of the scratch SVM and the RBF SVM on the same data, or is hardcoded."
-      progressing: "Runs and passes a comparison of the scratch SVM and the RBF SVM on the same data, with one small defect."
-      proficient: "Runs, passes a comparison of the scratch SVM and the RBF SVM on the same data, and your notebook shows how you checked."
-    - weight: 6
-      description: "Stage 5: decision boundaries, support vectors, margin width and generalization"
-      preemerging: "Missing, or no axis labels or legend."
-      beginning: "Labeled, but does not show the support vectors, the margin and how well each model generalizes."
-      progressing: "Labeled and shows the support vectors, the margin and how well each model generalizes, with one unclear part."
-      proficient: "Labeled, shows the support vectors, the margin and how well each model generalizes, and your write-up refers to it."
-    - weight: 6
-      description: "Stage 5: proposed additional feature (and the robustness test, if you attempt it)"
-      preemerging: "No feature is proposed."
-      beginning: "A feature is named with no reason."
-      progressing: "A feature is named with a reason it could improve separability."
-      proficient: "A feature is named with a reason it could improve separability, and, if you attempted the optional robustness test, you report what happened."
-    - weight: 5
-      description: "Submitted on time"
-      preemerging: "Not submitted before it closes, 10 days after the due date."
-      beginning: "Submitted two or more days late, before it closes. The 10% per day late penalty also applies."
-      progressing: "Submitted up to one day late. The 10% late penalty also applies."
-      proficient: "Submitted on or before the due date and time."
-    - weight: 3
-      description: "Submission logistics"
-      preemerging: "Wrong place or format, or split across several submissions."
-      beginning: "Right place, but a wrong file type, several submissions, or links that do not open."
-      progressing: "One submission with the right file types, with one broken link."
-      proficient: "One submission on Canvas, right file types, every link opens."
-    - weight: 4
-      description: "Documented"
-      preemerging: "Almost no comments or notes."
-      beginning: "Some comments, but a reader cannot tell how to run it."
-      progressing: "Code has comments on each function, notes explain each stage, and seeds are fixed, with one gap."
-      proficient: "Code has comments on each function, notes explain each stage, seeds are fixed, and a reader can run it from the instructions alone."
-    - weight: 3
-      description: "All required files included"
-      preemerging: "More than half of the items are missing."
-      beginning: "One or two items are missing, empty, or will not open."
-      progressing: "Every item is present, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook or scripts (scratch SVM and library SVM), the plots and confusion matrices, and the 2 to 3 page report."
-    - weight: 3
-      description: "Nothing extraneous"
-      preemerging: "Build output, a virtual environment, large data files, a secret, or several old copies."
-      beginning: "Several stray items (.DS_Store, __pycache__, .ipynb_checkpoints, old versions)."
-      progressing: "One or two stray files that do not affect the work."
-      proficient: "Only the required items, with no checkpoints, caches, environments, data dumps, old copies or secrets."
-    - weight: 3
-      description: "Well organized"
-      preemerging: "The notebook or files are in no clear order, or cells fail when run top to bottom."
-      beginning: "Some structure, but the order is hard to follow or the layout changes from section to section."
-      progressing: "A clear structure with one inconsistency."
-      proficient: "The notebook follows the stage order with a heading per stage, runs top to bottom without edits, and formatting is consistent."
-    - weight: 3
-      description: "Properly named"
-      preemerging: "Default or unclear names (Untitled.ipynb, final2.py, x1), and the specified names are not used."
-      beginning: "Some names are clear, but others are generic or the style changes from file to file."
-      progressing: "Files say whose work they are and which assignment, in the same convention as your other course files, and names in code are clear and consistent. One exception."
-      proficient: "Files say whose work they are and which assignment, in the same convention as your other course files, and names in code are clear and consistent."
-    - weight: 10
-      description: "Use of first-draft feedback"
-      preemerging: "No sign the feedback was read."
-      beginning: "The feedback is mentioned, but little changes."
-      progressing: "The revision changes things in response to the feedback, and a short note says what changed and why."
-      proficient: "The revision responds to the feedback throughout, and a short reflection says what changed, what did not, and why."
 tags:
   - ai
   - machine-learning
   - classification
   - optimization
 ---
+
+> **Optional practice.** This page is optional: it is not graded and not handed in. Work it to check your own understanding.
 
 ## What to Do
 
@@ -356,24 +220,9 @@ plt.show()
 5. Propose one **additional feature** (derived or nonlinear) that could make the classes easier to separate, and say why.
 6. **Stretch (optional):** add Gaussian noise or shift the sensor distributions, and test how robust each model is.
 
-### Report and first draft
+### Report
 
-Write a short report (2 to 3 pages) with your derivation, the effects of the parameters, and what you learned about generalization. Submit a first draft by its due date and use its feedback in your final draft.
-
-## What to Turn In
-
-Submit one ZIP on Canvas per student. Name files so they say whose work they are and which assignment, in the same convention as your other course files. It holds:
-
-1. Your notebook or scripts with the **scratch linear SVM** and the **library kernel SVMs**.
-2. Plots of the decision boundaries and the confusion matrices.
-3. Your 2 to 3 page report: the derivation, parameter effects, generalization, and the reasoning behind your feature or robustness test.
-4. Fixed random seeds and code comments.
-
-Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). In a Git repository, add a `.gitignore` for them.
-
-## How It Is Graded
-
-The rubric has a row for each stage, then rows for timing, files, and use of the first-draft feedback.
+Write a short report (2 to 3 pages) with your derivation, the effects of the parameters, and what you learned about generalization.
 
 ## Self-Check
 
