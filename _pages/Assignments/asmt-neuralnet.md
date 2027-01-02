@@ -29,12 +29,13 @@ info:
     - Run the fully-worked linear estimator and interpret its behavior.
     - Implement the Linear layer's forward and backward methods.
     - Build and train a two-layer linear network; verify loss decreases.
-    - Implement ReLU (and optionally tanh) and their backward passes.
+    - Implement ReLU and tanh and their backward passes.
     - Construct a one-hidden-layer MLP using your modules; train and explain.
-    - Perform gradient-sanity checks (e.g., tiny batch finite-difference check).
+    - Perform gradient-sanity checks with finite differences on tiny cases.
     - Interpret weights on the credit-score toy dataset (regularization, effects).
-    - Train a tiny MNIST model with softmax and cross-entropy using minibatches.
-    - Document design choices, checks, and results with brief plots/tables.    
+    - Train a tiny digits classifier with softmax and cross-entropy using minibatches.
+    - Optional: design, train and evaluate a network on a dataset of your own.
+    - Document design choices, checks, and results with brief plots/tables.
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
@@ -85,7 +86,7 @@ info:
       beginning: "It runs, but it fails a finite-difference gradient check, or the answer is hardcoded."
       progressing: "It runs and passes a finite-difference gradient check, with one small defect or missing check."
       proficient: "It runs, passes a finite-difference gradient check on a tiny batch, and your submission shows the check."
-    - weight: 5
+    - weight: 6
       description: "Stage 2.2: two linear layers composed with a training loop"
       preemerging: "The two-layer training loop or its checkpoint answers are incomplete or do not run."
       beginning: "The loop runs, but the training loss does not fall, or the answer is hardcoded."
@@ -103,13 +104,13 @@ info:
       beginning: "They run, but they fail a finite-difference gradient check on a tiny network, or the answer is hardcoded."
       progressing: "They run and pass a finite-difference gradient check on a tiny network, with one small defect or missing check."
       proficient: "They run, pass a finite-difference gradient check on a tiny network, and your submission shows the check."
-    - weight: 4
+    - weight: 5
       description: "Stage 3.3: training on a nonlinear target with predictions versus ground truth"
       preemerging: "The predictions versus ground truth plot is missing, or has no axis labels or legend."
       beginning: "The plot is labeled, but the fit does not follow the nonlinear target."
       progressing: "The plot is labeled and the fit follows the nonlinear target, with one unclear part."
       proficient: "The plot is labeled, the fit follows the nonlinear target, and your discussion refers to it."
-    - weight: 6
+    - weight: 7
       description: "Stage 4: credit score estimator with L2-regularized loss and weight interpretation"
       preemerging: "The MSE plus L2 loss or the added regularization gradient is incomplete or does not run."
       beginning: "They run, but there is no loss curve, or the feature weights are not ranked or interpreted, or the answer is hardcoded."
@@ -121,7 +122,7 @@ info:
       beginning: "They run, but the mini-check values are wrong, or the answer is hardcoded."
       progressing: "They run and match the hand-computed values of the mini-check, with one small defect or missing check."
       proficient: "They run, match the hand-computed values of the mini-check (about 0 and 0.693), and your submission shows the check."
-    - weight: 6
+    - weight: 8
       description: "Stage 5.3: two-layer MNIST classifier with minibatch SGD, accuracy over epochs and H and learning-rate trials"
       preemerging: "The accuracy over epochs and training loss plots are missing, or have no axis labels or legend."
       beginning: "The plots are labeled, but they do not show the effect of different hidden sizes H and learning rates."
@@ -133,13 +134,7 @@ info:
       beginning: "It runs, but its training curve or printed weights are missing, or the answer is hardcoded."
       progressing: "It runs and shows its training curve and printed weights, with one small gap."
       proficient: "It runs, shows its training curve and printed weights, and you compare the weights with your Stage 4 results."
-    - weight: 7
-      description: "Stage 7: your own dataset and network, with a hyperparameter report"
-      preemerging: "A sentence or two on your network, with no evidence from your results."
-      beginning: "The report names your choices (hyperparameters, layers and neurons, data split, evaluation) but ties no plot, table or number to them."
-      progressing: "The report covers every choice and gives training and testing results with numbers or plots, and explains the cause of what you see."
-      proficient: "The report covers every choice with a reason, gives training and testing results with numbers or plots, explains the cause, and says what you would change or test next."
-    - weight: 8
+    - weight: 10
       description: "Short report: checkpoints and what each added component buys"
       preemerging: "A sentence or two on what depth, nonlinearity, regularization, minibatching and softmax with cross-entropy add, with no evidence from your results."
       beginning: "The report describes each component but ties no plot, table or number from your run to it."
@@ -168,7 +163,7 @@ info:
       preemerging: "More than half of the items in What to Turn In are missing."
       beginning: "One or two required items are missing, empty, or will not open."
       progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: the code for all stages, the short report (Markdown or PDF) that addresses the checkpoints, the training plots (loss per stage and MNIST accuracy over epochs), the Stage 6 output, and the Stage 7 report."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: the filled-in starter notebook, the short report (Markdown or PDF) that addresses the checkpoints, and the training plots (loss per stage and digits accuracy over epochs)."
     - weight: 3
       description: "Nothing extraneous"
       preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
@@ -199,23 +194,24 @@ tags:
 
 ## What to Do
 
-**Workload:** about 14 to 16 hours (estimate; seven stages, two library installs, and a dataset of your own). Worked examples with real output are in [the neural networks tutorial]({{ site.baseurl }}/Tutorials/NeuralNetworks).
+**Workload:** about 9 hours (estimate; six graded stages, one starter notebook, and an optional practice page). Worked examples with real output are in [the neural networks tutorial]({{ site.baseurl }}/Tutorials/NeuralNetworks).
 
-You build a neural network from scratch, one piece at a time. The first stage is complete, so you only run it. Each later stage hands you less. Use any Python editor, or [Google Colab](https://colab.research.google.com/). Look for the **TODO** comments: they mark what you write.
+Start from the complete starter notebook: [NeuralNet_Starter.ipynb]({{ site.baseurl }}/files/notebooks/NeuralNet_Starter.ipynb) ([open in Colab](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/NeuralNet_Starter.ipynb)). Every non-graded cell is written for you. The graded parts are **TODO** cells that raise `NotImplementedError`; fill those, run the notebook from top to bottom, and submit the filled notebook.
 
 | Stage | What you do |
 |---|---|
+| 0 | Run the shared utilities. |
 | 1 | Run a complete linear estimator. |
 | 2 | Fill in a `Linear` layer, and chain two of them. |
 | 3 | Write ReLU and tanh and their gradients, then train an MLP on a nonlinear target. |
 | 4 | Add L2 regularization, and interpret weights on a credit score dataset. |
 | 5 | Write softmax and cross-entropy, and train a classifier on digits with minibatches. |
 | 6 | Run the TensorFlow version. |
-| 7 | Train a network on your own data. |
+| 7 | Optional practice: train a network on a dataset of your own. |
 
 ### Stage 0: Shared utilities
 
-These helpers handle seeds, plotting and checking that two arrays match.
+These helpers handle seeds, plotting and checking that two arrays match. They are complete. Run this cell once at the start.
 
 ```python
 import math, random
@@ -225,6 +221,7 @@ import matplotlib.pyplot as plt
 np.random.seed(42)
 random.seed(42)
 
+
 def plot_series(xs, ys, title=""):
     plt.figure()
     plt.plot(xs, ys)
@@ -233,14 +230,34 @@ def plot_series(xs, ys, title=""):
     if title:
         plt.title(title)
     plt.show()
-    
-# Check that two matrices are approximately equal in value, with some tolerance for rounding error    
+
+
 def assert_close(name, got, want, atol=1e-7, rtol=1e-5):
     ok = np.allclose(got, want, atol=atol, rtol=rtol)
-    print(f"[{name}] match:", ok, f"(max abs err ~ {np.max(np.abs(got - want)) if got.shape == want.shape else 'shape mismatch'})")
+    print(f"[{name}] match:", ok, "(max abs err ~ " +
+          (f"{np.max(np.abs(got - want)):.3e}" if getattr(got, 'shape', None) == getattr(want, 'shape', None) else 'shape mismatch') + ")")
     if not ok:
-        print("   shapes:", got.shape, "vs", want.shape)
+        print("   shapes:", getattr(got, 'shape', None), "vs", getattr(want, 'shape', None))
+
+
+def check_gradients(loss_fn, x, analytic_grad, eps=1e-6):
+    """Central finite-difference gradient of loss_fn around x, compared with analytic_grad."""
+    num = np.zeros_like(x)
+    it = np.nditer(x, flags=['multi_index'])
+    while not it.finished:
+        i = it.multi_index
+        old = x[i]
+        x[i] = old + eps
+        hi = loss_fn()
+        x[i] = old - eps
+        lo = loss_fn()
+        x[i] = old
+        num[i] = (hi - lo) / (2 * eps)
+        it.iternext()
+    assert_close("numeric vs analytic", num, analytic_grad)
 ```
+
+**You should see:** the cell runs without output or errors, and the helpers are ready for the stages below.
 
 ### Stage 1: A linear estimator (run it)
 
@@ -265,10 +282,8 @@ for step in range(800):
     yhat = w * x + b                    # forward
     err = yhat - y                      # residuals
     loss = np.mean(err**2)              # MSE
-    # gradients dMSE/dw, dMSE/db
-    dw = 2 * np.mean(err * x)
-    db = 2 * np.mean(err)
-    # update
+    dw = 2 * np.mean(err * x)           # dMSE/dw
+    db = 2 * np.mean(err)               # dMSE/db
     w -= lr * dw
     b -= lr * db
     losses.append(loss)
@@ -277,7 +292,7 @@ print({"w": w, "b": b, "true_a": true_a, "true_b": true_b})
 plot_series(range(len(losses)), losses, title="MSE over steps")
 ```
 
-**You should see:** `w` close to 2.5 and `b` close to -0.7, with the MSE falling steadily.
+**You should see:** `w` about `2.51`, `b` about `-0.71`, and the MSE falling steadily.
 
 **Checkpoints (answer briefly in your report):**
 
@@ -288,7 +303,7 @@ plot_series(range(len(losses)), losses, title="MSE over steps")
 
 Stacked linear layers with no activation are still one linear function overall, but they are good practice for shapes and chaining.
 
-**2.1 Write a `Linear` layer.** Fill in the two TODOs.
+**2.1 Write a `Linear` layer.** Fill in the two TODOs. `forward` turns a batch of inputs into a batch of outputs. `backward` receives how the loss changes with the layer's output, fills `dW` and `db`, and returns the gradient with respect to the input so the previous layer can use it.
 
 ```python
 class Linear:
@@ -297,38 +312,44 @@ class Linear:
         limit = math.sqrt(6/(in_dim+out_dim))
         self.W = np.random.uniform(-limit, limit, size=(out_dim, in_dim))
         self.b = np.zeros((out_dim,))
-        # grads
         self.dW = np.zeros_like(self.W)
         self.db = np.zeros_like(self.b)
-        # cache
         self.x = None
 
     def forward(self, x):
         """x: (batch, in_dim) -> out: (batch, out_dim)"""
         self.x = x
-        
-        # TODO: return x @ self.W.T + self.b 
-        out = None  # TODO
-        
-        return out
+        raise NotImplementedError("TODO: Linear.forward")
 
     def backward(self, dout):
         """dout: (batch, out_dim) -> returns dx: (batch, in_dim)
         Fills self.dW, self.db."""
-        
-        # In case a simple list [...] is passed here, make it a matrix [[...]], 
-        # since in general it could be a matrix of arbitrary dimension
         dout = np.atleast_2d(np.asarray(dout))   # ensure the shape of dout is (B, out_dim)
-        x = np.atleast_2d(np.asarray(self.x)) # ensure the shape of x is (B, in_dim)
-        
-        # TODO: compute grads wrt W, b, and return dx
-        dx = None  # TODO
-        
-        return dx
+        x = np.atleast_2d(np.asarray(self.x))   # ensure the shape of x is (B, in_dim)
+        raise NotImplementedError("TODO: Linear.backward")
 ```
 
 - **Forward:** return `x @ self.W.T + self.b`. Each input row is multiplied by `W`, and `b` is added to every row. If `@` is not available, use `np.matmul(x, self.W.T)`.
 - **Backward:** `dout` is how the loss changes with the layer's output. Compute `self.dW` as `dout.T @ x`, `self.db` as `dout.sum(axis=0)` (the bias is added to every row, so its gradient sums over the batch), and `dx` as `dout @ self.W`, which you return so the previous layer can use it.
+
+Check `Linear.backward` by finite differences on a tiny case:
+
+```python
+np.random.seed(0)
+lin_check = Linear(in_dim=2, out_dim=3)
+xt = np.random.randn(4, 2)
+dout_t = np.random.randn(4, 3)
+
+def loss_fn():
+    return float(np.sum(lin_check.forward(xt) * dout_t))
+
+lin_check.forward(xt)
+_ = lin_check.backward(dout_t)
+check_gradients(loss_fn, lin_check.W, lin_check.dW)
+check_gradients(loss_fn, lin_check.b, lin_check.db)
+```
+
+**You should see:** both `check_gradients` calls print `match: True`.
 
 **2.2 Compose two layers.** Run this. It chains `x -> lin1 -> lin2 -> yhat`, computes the MSE, sends the gradient back through `lin2` and then `lin1` (the chain rule in code), and updates each layer with SGD.
 
@@ -340,7 +361,6 @@ lr = 0.05
 losses = []
 
 # Reuse data from Stage 1
-# Generate data from y = a*x + b + noise
 n = 200
 true_a, true_b = 2.5, -0.7
 x = np.linspace(-2, 2, n)
@@ -352,10 +372,8 @@ X = x.reshape(-1, 1)  # (n,1)
 Y = y.reshape(-1, 1)  # (n,1)
 
 for epoch in range(200):
-    # forward
     h = lin1.forward(X)
     yhat = lin2.forward(h)
-    # loss
     err = yhat - Y
     loss = np.mean(err**2)
     losses.append(loss)
@@ -369,10 +387,11 @@ for epoch in range(200):
         layer.W -= lr * layer.dW
         layer.b -= lr * layer.db
 
+print(f"two-layer linear MSE: first epoch {losses[0]:.4f}, final epoch {losses[-1]:.4f}")
 plot_series(range(len(losses)), losses, title="Two-layer linear: MSE")
 ```
 
-**You should see:** the loss falling over the 200 epochs, and the finite-difference checks agreeing with `lin1.backward` and `lin2.backward`.
+**You should see:** the loss falling from about `17` to about `0.06`, and the finite-difference checks agreeing with `lin1.backward` and `lin2.backward`.
 
 **Checkpoints:**
 
@@ -382,30 +401,26 @@ plot_series(range(len(losses)), losses, title="Two-layer linear: MSE")
 
 ### Stage 3: A nonlinear MLP (fill in the activations)
 
-A nonlinearity $$\sigma$$ gives the network more power. You write ReLU, ReLU's gradient and tanh's gradient.
+A nonlinearity $$\sigma$$ gives the network more power. You write ReLU, ReLU's gradient and tanh's gradient. `tanh` itself is given.
 
 **3.1 Activations.**
 
 ```python
 def relu(x):
-    # TODO: return elementwise max(0, x) using np.maximum()
-    return None
+    raise NotImplementedError("TODO: relu")
 
-def relu_backward(x, dout):   
-    dx = np.empty_like(x) # make dx an array shaped like the input x so we can loop over it
-    
-    # TODO: 
-    # if an element of x (a 2D matrix) is > 0, set the corresponding element of dx to the corresponding element of dout
-    # otherwise, set the corresponding element of dx to 0
-    
-    return dx
+
+def relu_backward(x, dout):
+    dx = np.empty_like(x)  # make dx an array shaped like the input x
+    raise NotImplementedError("TODO: relu_backward")
+
 
 def tanh(x):
     return np.tanh(x)
 
+
 def tanh_backward(x, dout):
-    # TODO: compute dout * d/dx tanh = dout * (1 - tanh(x)^2)
-    return None
+    raise NotImplementedError("TODO: tanh_backward")
 ```
 
 1. `relu`: use `np.maximum(0, x)`.
@@ -416,10 +431,13 @@ Check yourself:
 
 ```python
 z = np.array([-2., 0., 3.])
-print("relu(z):", relu(z))              # expect [0., 0., 3.]
+print("relu(z):", relu(z))                        # expect [0., 0., 3.]
 dout = np.array([10., 10., 10.])
 print("relu_backward:", relu_backward(z, dout))  # expect [0., 0., 10.]
+print("tanh_backward:", tanh_backward(z, dout))
 ```
+
+**You should see:** `[0. 0. 3.]`, `[ 0.  0. 10.]`, and a tanh gradient smaller than `dout` wherever `tanh(z)` is not zero.
 
 **3.2 The MLP.** This is complete, so run it. `forward` caches the pre-activation `h_pre`, because the activation's gradient depends on the input to the nonlinearity. `backward` goes through `l2`, then the activation, then `l1`.
 
@@ -428,6 +446,8 @@ class MLP:
     def __init__(self, in_dim, hidden_dim, out_dim, nonlin="relu"):
         self.l1 = Linear(in_dim, hidden_dim)
         self.l2 = Linear(hidden_dim, out_dim)
+        # Start the hidden units slightly active so gradients flow at step 0.
+        self.l1.b = np.full(hidden_dim, 0.1)
         self.nonlin = nonlin
         self.h_pre = None  # pre-activation cache
 
@@ -435,58 +455,102 @@ class MLP:
         z1 = self.l1.forward(x)
         self.h_pre = z1
         if self.nonlin == "relu":
-            h = relu(z1)            
+            h = relu(z1)
         else:
-            h = tanh(z1)           
+            h = tanh(z1)
         yhat = self.l2.forward(h)
         return yhat, h
 
     def backward(self, dyhat, h):
         dh = self.l2.backward(dyhat)
         if self.nonlin == "relu":
-            dz1 = relu_backward(self.h_pre, dh) 
+            dz1 = relu_backward(self.h_pre, dh)
         else:
-            dz1 = tanh_backward(self.h_pre, dh) 
+            dz1 = tanh_backward(self.h_pre, dh)
         dx = self.l1.backward(dz1)
         return dx
 ```
 
-**3.3 Train on a nonlinear target.** Run this too.
+Check the whole `MLP.backward` by finite differences on a tiny network:
+
+```python
+np.random.seed(0)
+mlp_check = MLP(in_dim=2, hidden_dim=3, out_dim=2)
+xt = np.random.randn(4, 2)
+dout_t = np.random.randn(4, 2)
+
+def loss_fn():
+    yhat, _ = mlp_check.forward(xt)
+    return float(np.sum(yhat * dout_t))
+
+yhat, h = mlp_check.forward(xt)
+_ = mlp_check.backward(dout_t, h)
+for name, param, grad in (("l1.W", mlp_check.l1.W, mlp_check.l1.dW),
+                          ("l1.b", mlp_check.l1.b, mlp_check.l1.db),
+                          ("l2.W", mlp_check.l2.W, mlp_check.l2.dW),
+                          ("l2.b", mlp_check.l2.b, mlp_check.l2.db)):
+    check_gradients(loss_fn, param, grad)
+```
+
+**You should see:** four `match: True` lines.
+
+**3.3 Train on a nonlinear target.** Run this too. The input is scaled to unit spread, and training uses minibatches.
 
 ```python
 # Nonlinear data: y = sin(2*pi*x) + noise
 n = 400
 x2 = np.linspace(-1, 1, n)
 y2 = np.sin(2*math.pi*x2) + 0.1*np.random.randn(n)
-X2 = x2.reshape(-1,1)
-Y2 = y2.reshape(-1,1)
+X2 = x2.reshape(-1, 1)
+Y2 = y2.reshape(-1, 1)
 
-model = MLP(in_dim=1, hidden_dim=32, out_dim=1, nonlin="relu")
-lr = 0.005 # a smaller learning rate here
-losses = []
+# Scale the input so its spread is about one; gradients then step evenly.
+mu_x, sigma_x = X2.mean(), X2.std()
+X2s = (X2 - mu_x) / sigma_x
 
-for epoch in range(1500):
-    yhat, h = model.forward(X2)
-    err = yhat - Y2
-    loss = np.mean(err**2)
-    losses.append(loss)
-    # backward
-    dyhat = (2.0/X2.shape[0]) * err
-    _ = model.backward(dyhat, h)
-    # update
-    for layer in (model.l1, model.l2):
-        layer.W -= lr * layer.dW
-        layer.b -= lr * layer.db
+model = MLP(in_dim=1, hidden_dim=64, out_dim=1, nonlin="relu")
+lr = 0.01
+batch = 64
+epochs = 20000
+epoch_losses = []
 
-plot_series(range(len(losses)), losses, title="Nonlinear MLP: MSE")
+for epoch in range(epochs):
+    perm = np.random.permutation(X2s.shape[0])
+    X_shuf, Y_shuf = X2s[perm], Y2[perm]
+    total = 0.0
+    for i in range(0, X2s.shape[0], batch):
+        Xb = X_shuf[i:i+batch]
+        Yb = Y_shuf[i:i+batch]
+        yhat, h = model.forward(Xb)
+        err = yhat - Yb
+        total += np.mean(err**2) * Xb.shape[0]
+        dyhat = (2.0/Xb.shape[0]) * err
+        _ = model.backward(dyhat, h)
+        for layer in (model.l1, model.l2):
+            layer.W -= lr * layer.dW
+            layer.b -= lr * layer.db
+    epoch_losses.append(total / X2s.shape[0])
+
+print(f"MSE before training: {epoch_losses[0]:.4f}")
+print(f"MSE after {epochs} epochs: {epoch_losses[-1]:.4f}")
+plot_series(range(epochs), epoch_losses, title="Nonlinear MLP: MSE over epochs")
+
+# Predictions against ground truth
+plt.figure()
+plt.scatter(x2, y2, s=6, label="data")
+plt.plot(x2, model.forward(X2s)[0], color="red", label="fit")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.show()
 ```
 
-**You should see:** the ReLU MLP fitting the sine curve; `nonlin="tanh"` usually fits more smoothly on this target.
+**You should see:** the MSE falling from about `0.57` to about `0.009`, with the fit tracking both sine periods. With `nonlin="tanh"` it reaches about `0.009`.
 
 **Questions:**
 
 1. Swap in `nonlin="tanh"`. Which fits better here, and why? Refer to bias and variance.
-2. Raise the epochs from `1500` to `15000`. What happens, and why?
+2. Raise the epochs from `20000` to `40000`. What happens, and why?
 3. Plot the predictions against the ground truth to see the fit.
 
 ### Stage 4: Credit scores and L2 regularization (fill in)
@@ -494,7 +558,7 @@ plot_series(range(len(losses)), losses, title="Nonlinear MLP: MSE")
 Fit a linear model to estimate credit scores from three features (utilization, age, late payments), then read the weights. The features are normalized so they share a scale: subtract each feature's mean and divide by its standard deviation.
 
 ```python
-# Example synthetic credit-like features 
+# Example synthetic credit-like features
 # Features: [utilization, age, late_payments]
 Xc = np.array([
     [0.10, 45, 0],
@@ -514,9 +578,13 @@ Xn = (Xc - mu)/sigma
 lin = Linear(in_dim=Xn.shape[1], out_dim=1)
 ```
 
-Fill in the two TODOs in the training loop:
+Write `total_loss(yhat, y, W, lam)` once: the training loop and the finite-difference check both call it. Fill in its TODO (the total loss) and the TODO in the loop that adds the gradient of the L2 penalty to `lin.dW` before the update.
 
 ```python
+def total_loss(yhat, y, W, lam):
+    raise NotImplementedError("TODO: total loss")
+
+
 lam = 1e-2  # try 0, 1e-2, 1e-1
 lr = 0.01
 losses = []
@@ -524,60 +592,51 @@ for epoch in range(1000):
     yhat = lin.forward(Xn)
     err = yhat - yc
 
-    # TODO: Compute the total loss, and append to the losses array
-    losses.append(loss)
+    losses.append(total_loss(yhat, yc, lin.W, lam))
 
-    # backward
     bs = Xn.shape[0]
     dy = (2.0/bs) * err
     _ = lin.backward(dy)
-    
-    # TODO: Keep a running total of lin.dW (add to it) with the gradient from L2: d/dW lam||W||^2 = 2*lam*W
-    
-    # update
+
+    # TODO: add the gradient of the L2 penalty to lin.dW before the update
+    raise NotImplementedError("TODO: L2 gradient")
+
     lin.W -= lr * lin.dW
     lin.b -= lr * lin.db
 
 plot_series(range(len(losses)), losses, title="Credit score with L2")
 
-print("weights (on normalized features):\n", lin.W)
+print("weights (on normalized features):", lin.W)
 print("bias:", lin.b)
 ```
 
-**You should see:** printed standardized weights, and the `assert_close` L2 gradient check reporting `True`.
+**You should see:** standardized weights near `[-16.2, 28.7, -17.4]` with bias near `662`, and the finite-difference L2 gradient check reporting `match: True`.
 
 1. Compute the MSE: square `yhat - yc`, and take `np.mean`.
 2. Compute the L2 penalty: `lam` times the sum of squares of `lin.W` (use `np.sum`). With `lam = 0` you get plain MSE. A larger `lam` punishes large weights.
-3. Add the two terms and call the total `loss`, so it is appended to `losses`.
+3. Add the two terms and return the total from `total_loss`; the training loop appends it to `losses`.
 4. Add the gradient of the penalty to `lin.dW` before the update: $$\partial/\partial W \, \lambda\|W\|^2 = 2\lambda W$$. Regularize the weights only, not the bias.
 
 Smaller weights lower variance and help generalization. A larger `lam` adds bias and cuts variance.
 
-Check your gradient:
+Check your L2 gradient by finite differences. The check calls the same `total_loss` you wrote; it compares your regularized `lin.dW` with a central difference.
 
 ```python
 np.random.seed(3)
 lin = Linear(in_dim=3, out_dim=1)
 Xn = np.random.randn(5,3)
 yc = np.random.randn(5,1)
-
-# forward
-yhat = lin.forward(Xn)
-err = yhat - yc
-bs = Xn.shape[0]
-dy = (2.0/bs) * err
-
-# grads without reg
-_ = lin.backward(dy)
-dW_no_reg = lin.dW.copy()
-
-# grads with reg
 lam = 0.01
-_ = lin.backward(dy)            # recompute base grads
-lin.dW += 2*lam*lin.W
-dW_with_reg = lin.dW
 
-assert_close("L2 grad delta", dW_with_reg - dW_no_reg, 2*lam*lin.W)
+def numeric_loss():
+    yhat = lin.forward(Xn)
+    return total_loss(yhat, yc, lin.W, lam)
+
+lin.forward(Xn)
+err = lin.forward(Xn) - yc
+_ = lin.backward((2.0/Xn.shape[0]) * err)
+raise NotImplementedError("TODO: L2 gradient")
+check_gradients(numeric_loss, lin.W, lin.dW)
 ```
 
 **Questions:**
@@ -603,7 +662,6 @@ X_train, X_val, y_train, y_val = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# one-hot helper
 def one_hot(y, C):
     oh = np.zeros((y.shape[0], C), dtype=np.float32)
     oh[np.arange(y.shape[0]), y] = 1.0
@@ -619,7 +677,7 @@ $$
 \hat{y}_i = \frac{e^{z_i}}{\sum_{j=1}^C e^{z_j}}
 $$
 
-For a one-hot label $$y$$, the cross-entropy loss is $$L = -\sum_{i=1}^C y_i \log(\hat{y}_i)$$. If the correct class is $$k$$, this is $$-\log(\hat{y}_k)$$: a heavy penalty when the model gives the right class a low probability. The gradient with respect to the logits is $$\nabla_z L = \hat{y} - y$$, so you never differentiate softmax directly.
+For a one-hot label $$y$$, the cross-entropy loss is $$L = -\sum_{i=1}^C y_i \log(\hat{y}_i)$$. If the correct class is $$k$$, this is $$-\log(\hat{y}_k)$$: a heavy penalty when the model gives the right class a low probability. The gradient with respect to the logits is $$\nabla_z L = \hat{y} - y$$, so you never differentiate softmax directly. Fill in `cross_entropy`, the mean negative log-likelihood, with an epsilon guard so you never take `log(0)`. `softmax_cross_entropy_backward` is given.
 
 ```python
 def softmax(logits):
@@ -629,17 +687,14 @@ def softmax(logits):
     return expz / expz.sum(axis=1, keepdims=True)
 
 def cross_entropy(probs, Y_true):
-    # TODO: mean negative log-likelihood; use eps for stability
     eps = 1e-9
-    return None
+    raise NotImplementedError("TODO: cross_entropy")
 
 def softmax_cross_entropy_backward(probs, Y_true):
     # d/dlogits of CE with softmax fusion: (probs - Y)/batch
     bs = probs.shape[0]
     return (probs - Y_true) / bs
 ```
-
-Fill in `cross_entropy`, the mean negative log-likelihood:
 
 1. Take `np.log(probs + eps)`. The `eps` keeps you from computing `log(0)`.
 2. Multiply by `Y_true` so only the true class remains, sum across classes with `.sum(axis=1)`, and negate.
@@ -659,16 +714,18 @@ Y0 = np.array([[1,0,0]], dtype=np.float32)             # true class is 0
 print("CE 50/50:", cross_entropy(probs, Y0))           # ~ 0.693 (ln 2)
 ```
 
-`softmax_cross_entropy_backward` is given.
+**You should see:** about `0.0` and about `0.69`.
 
-**5.3 Train the classifier.** This is complete. It builds `X -> fc1 -> ReLU -> fc2 -> softmax`, trains with minibatch SGD (each batch is a noisy gradient estimate), and plots the loss and accuracy. It reuses your earlier pieces, which is how libraries like PyTorch and TensorFlow are built.
+**5.3 Train the classifier.** This is complete. It builds `X -> fc1 -> ReLU -> fc2 -> softmax`, trains with minibatch SGD, and plots the loss and held-out accuracy. It reseeds right before it builds the model, so this stage does not depend on what earlier stages consumed from the random stream.
 
 ```python
 D = X_train.shape[1]     # 64 for the scikit-learn digits (8x8 images)
-H = 64             # you can try other sizes: 32,128 etc.
-C = num_classes    # 10 digits
+H = 64                   # you can try other sizes: 32, 128 etc.
+C = num_classes          # 10 digits
 EPOCHS = 500
 
+# Give this stage its own starting point: fresh weights, fresh shuffle stream.
+np.random.seed(42)
 model = MLP(in_dim=D, hidden_dim=H, out_dim=C, nonlin="relu")
 
 lr = 0.01
@@ -677,42 +734,36 @@ losses_mlp = []
 accs_mlp = []
 
 for epoch in range(EPOCHS):
-    perm = np.random.permutation(X_train.shape[0]) # shuffle the training data
+    perm = np.random.permutation(X_train.shape[0])  # shuffle the training data
     X_shuf, Y_shuf = X_train[perm], Y_train[perm]
     for i in range(0, X_train.shape[0], batch):
         Xb = X_shuf[i:i+batch]
         Yb = Y_shuf[i:i+batch]
 
-        # Forward through model
         logits, h = model.forward(Xb)   # logits shape: (batch, C)
         probs = softmax(logits)
 
-        # Loss
         loss = cross_entropy(probs, Yb)
         losses_mlp.append(loss)
 
-        # Backward
         dyhat = softmax_cross_entropy_backward(probs, Yb)
         _ = model.backward(dyhat, h)
 
-        # Update parameters
         for layer in (model.l1, model.l2):
             layer.W -= lr * layer.dW
             layer.b -= lr * layer.db
 
-    # Held-out accuracy on the 20 percent split
     probs_all, _ = model.forward(X_val)
     pred = probs_all.argmax(axis=1)
     acc = (pred == y_val).mean()
     accs_mlp.append(acc)
-    print(f"(MLP) epoch {epoch} val acc ~ {acc:.3f}")
 
-# Plotting
+print(f"held-out accuracy: first epoch {accs_mlp[0]:.4f}, final epoch {accs_mlp[-1]:.4f}")
 plot_series(range(len(losses_mlp)), losses_mlp, title="Digits MLP: loss over steps")
 plot_series(range(len(accs_mlp)), accs_mlp, title="Digits MLP: held-out accuracy")
 ```
 
-**You should see:** the loss falling and the held-out accuracy reaching about 0.95 or higher within a few hundred epochs.
+**You should see:** the loss falling and the held-out accuracy rising from about `0.51` to about `0.97`.
 
 **Checkpoints:**
 
@@ -721,179 +772,117 @@ plot_series(range(len(accs_mlp)), accs_mlp, title="Digits MLP: held-out accuracy
 
 ### Stage 6: The same idea in TensorFlow
 
-Run this version of the credit score model. It uses `Dense` with an L2 regularizer, and prints the weights in standardized and original units. Compare them with your Stage 4 weights.
+Run this version of the credit score model. It uses `Dense` with an L2 regularizer, and prints the weights in standardized and original units. Compare them with your Stage 4 weights. In Colab, use the TensorFlow already installed there, with no version pins. For a local install, TensorFlow needs `numpy==1.26.4` together with `tensorflow-cpu==2.16.1`; a newer NumPy with that TensorFlow fails to import.
 
 ```python
-import math
-import random
-import numpy as np
-import matplotlib.pyplot as plt
 import tensorflow as tf
 
-# Reproducibility
 np.random.seed(42)
 random.seed(42)
 tf.random.set_seed(42)
 
-def plot_series(xs, ys, title=""):
-    plt.figure()
-    plt.plot(xs, ys)
-    plt.xlabel("epoch")
-    plt.ylabel("loss")
-    if title:
-        plt.title(title)
-    plt.show()
 
 def standardize_features(X):
-    """
-    Standardize columns to zero mean / unit variance.
-    Returns X_std, mu, sigma
-    """
+    """Standardize columns to zero mean / unit variance. Returns X_std, mu, sigma."""
     mu = X.mean(axis=0, keepdims=True)
     sigma = X.std(axis=0, keepdims=True) + 1e-8
     Xn = (X - mu) / sigma
     return Xn, mu, sigma
 
+
 def unstandardize_linear_weights(W_std, b_std, mu, sigma):
-    """
-    Convert weights learned on standardized features back to original feature units.
-
-    Model on standardized inputs:
-        y = b_std + sum_j W_std[j] * (x_j - mu_j) / sigma_j
-
-    Rearranged into original feature units:
-        y = b_orig + sum_j W_orig[j] * x_j
-    where:
-        W_orig[j] = W_std[j] / sigma_j
-        b_orig    = b_std - sum_j W_std[j] * mu_j / sigma_j
-    """
+    """Convert weights learned on standardized features back to original units."""
     W_orig = W_std / sigma.ravel()
     b_orig = b_std - np.sum(W_std * (mu.ravel() / sigma.ravel()))
     return W_orig, b_orig
 
-def main():
-    # -----------------------------
-    # 1) Toy "credit-like" dataset
-    # Features: [utilization (0-1), age (years), late_payments (count)]
-    # Target: FICO-like credit score (higher is better)
-    # -----------------------------
-    feature_names = ["utilization", "age", "late_payments"]
-    X = np.array([
-        [0.10, 45, 0],
-        [0.90, 22, 3],
-        [0.40, 31, 1],
-        [0.20, 52, 0],
-        [0.70, 28, 2],
-    ], dtype=float)
 
-    y = np.array([720, 580, 660, 740, 610], dtype=float).reshape(-1, 1)
+feature_names = ["utilization", "age", "late_payments"]
+X = np.array([
+    [0.10, 45, 0],
+    [0.90, 22, 3],
+    [0.40, 31, 1],
+    [0.20, 52, 0],
+    [0.70, 28, 2],
+], dtype=float)
+y = np.array([720, 580, 660, 740, 610], dtype=float).reshape(-1, 1)
+Xn, mu, sigma = standardize_features(X)
 
-    # Standardize inputs (the lab does this before linear regression)
-    Xn, mu, sigma = standardize_features(X)
-
-    # -----------------------------
-    # 2) TensorFlow/Keras linear model with L2 regularization
-    # -----------------------------
-    lam = 1e-2  # try 0, 1e-2, 1e-1 to see the effect of regularization strength
-    model = tf.keras.Sequential([
-        tf.keras.layers.Input(shape=(Xn.shape[1],)),
-        tf.keras.layers.Dense(
-            units=1,
-            activation=None,               # linear regression
-            use_bias=True,
-            kernel_regularizer=tf.keras.regularizers.L2(lam)  # adds λ * sum(W^2) to the loss
-        )
-    ])
-
-    model.compile(
-        optimizer=tf.keras.optimizers.SGD(learning_rate=0.1),
-        loss="mse"  # base data loss; regularization term is added automatically to total loss
+lam = 1e-2  # try 0, 1e-2, 1e-1
+model_tf = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(Xn.shape[1],)),
+    tf.keras.layers.Dense(
+        units=1,
+        activation=None,
+        use_bias=True,
+        kernel_regularizer=tf.keras.regularizers.L2(lam)
     )
+])
+model_tf.compile(
+    optimizer=tf.keras.optimizers.SGD(learning_rate=0.1),
+    loss="mse"
+)
 
-    # Custom callback to capture total loss each epoch
-    class LossHistory(tf.keras.callbacks.Callback):
-        def __init__(self):
-            super().__init__()
-            self.losses = []
-        def on_epoch_end(self, epoch, logs=None):
-            # logs["loss"] includes data loss + regularization penalties
-            self.losses.append(float(logs["loss"]))
 
-    history_cb = LossHistory()
+class LossHistory(tf.keras.callbacks.Callback):
+    def __init__(self):
+        super().__init__()
+        self.losses = []
 
-    # Train
-    EPOCHS = 1000
-    model.fit(Xn, y, epochs=EPOCHS, verbose=0, callbacks=[history_cb])
+    def on_epoch_end(self, epoch, logs=None):
+        self.losses.append(float(logs["loss"]))
 
-    # Plot training curve (total loss: data + L2)
-    plot_series(range(1, EPOCHS + 1), history_cb.losses, title=f"Credit score with L2 (λ={lam})")
 
-    # -----------------------------
-    # 3) Inspect learned parameters
-    # -----------------------------
-    W_std_tf, b_std_tf = model.layers[0].get_weights()  # W shape (in_dim, 1), b shape (1,)
-    W_std = W_std_tf[:, 0].copy()           # (3,)
-    b_std = float(b_std_tf[0])
+history_cb = LossHistory()
+EPOCHS = 1000
+model_tf.fit(Xn, y, epochs=EPOCHS, verbose=0, callbacks=[history_cb])
+plot_series(range(1, EPOCHS + 1), history_cb.losses, title=f"Credit score with L2 (lambda {lam})")
 
-    print("\n=== Weights on STANDARDIZED features (interpret magnitudes; sign shows direction) ===")
-    for name, w in zip(feature_names, W_std):
-        print(f"  {name:>14s}: {w:+.6f}")
-    print(f"  {'bias':>14s}: {b_std:+.6f}")
+W_std_tf, b_std_tf = model_tf.layers[0].get_weights()
+W_std = W_std_tf[:, 0].copy()
+b_std = float(b_std_tf[0])
 
-    # Convert to original units for practitioner-friendly interpretation
-    W_orig, b_orig = unstandardize_linear_weights(W_std, b_std, mu, sigma)
+print("\nWeights on standardized features:")
+for name, w in zip(feature_names, W_std):
+    print(f"  {name:>14s}: {w:+.6f}")
+print(f"  {'bias':>14s}: {b_std:+.6f}")
 
-    print("\n=== Weights in ORIGINAL feature units (per unit change in raw feature) ===")
-    for name, w in zip(feature_names, W_orig):
-        print(f"  {name:>14s}: {w:+.6f} points per unit of {name}")
-    print(f"  {'bias':>14s}: {b_orig:+.6f} (score when all features are zero)")
+W_orig, b_orig = unstandardize_linear_weights(W_std, b_std, mu, sigma)
+print("\nWeights in original feature units:")
+for name, w in zip(feature_names, W_orig):
+    print(f"  {name:>14s}: {w:+.6f} points per unit of {name}")
+print(f"  {'bias':>14s}: {b_orig:+.6f}")
 
-    # Rank features by absolute weight on standardized scale (safest for comparison)
-    order = np.argsort(-np.abs(W_std))
-    print("\nFeature influence ranking (by |weight| on standardized features):")
-    for k in order:
-        direction = "↑ (positive)" if W_std[k] >= 0 else "↓ (negative)"
-        print(f"  {feature_names[k]:>14s}: |w|={abs(W_std[k]):.6f}  direction={direction}")
+order = np.argsort(-np.abs(W_std))
+print("\nFeature influence ranking (by |weight| on standardized features):")
+for k in order:
+    direction = "positive" if W_std[k] >= 0 else "negative"
+    print(f"  {feature_names[k]:>14s}: |w|={abs(W_std[k]):.6f}  direction={direction}")
 
-    # -----------------------------
-    # 4) Example predictions
-    # -----------------------------
-    def predict_raw(features_row):
-        x_row = np.array(features_row, dtype=float).reshape(1, -1)
-        x_row_std = (x_row - mu) / sigma
-        y_hat = model.predict(x_row_std, verbose=0)[0, 0]
-        return y_hat
+def predict_raw(features_row):
+    x_row = np.array(features_row, dtype=float).reshape(1, -1)
+    x_row_std = (x_row - mu) / sigma
+    return model_tf.predict(x_row_std, verbose=0)[0, 0]
 
-    p1 = [0.30, 21, 0]  # utilization 30%, age 21, no late payments
-    p2 = [0.30, 65, 0]  # same utilization, older age, no late payments
+p1 = [0.30, 21, 0]
+p2 = [0.30, 65, 0]
+y1 = predict_raw(p1)
+y2 = predict_raw(p2)
+print("\nExample predictions (higher is better):")
+print(f"  Person A {p1}: predicted score = {y1:.2f}")
+print(f"  Person B {p2}: predicted score = {y2:.2f}")
 
-    y1 = predict_raw(p1)
-    y2 = predict_raw(p2)
-
-    print("\n=== Example predictions (higher ≈ better) ===")
-    print(f"  Person A {p1}: predicted score ≈ {y1:.2f}")
-    print(f"  Person B {p2}: predicted score ≈ {y2:.2f}")
-
-    # If desired, also compute using original-unit weights analytically:
-    def predict_with_unstandardized(W_orig, b_orig, x_row):
-        return float(np.dot(W_orig, np.array(x_row)) + b_orig)
-
-    y1_alt = predict_with_unstandardized(W_orig, b_orig, p1)
-    y2_alt = predict_with_unstandardized(W_orig, b_orig, p2)
-    print("\nCheck (closed-form using original-unit weights):")
-    print(f"  Person A: {y1_alt:.2f} | Person B: {y2_alt:.2f}")
-
-if __name__ == "__main__":
-    main()
+y1_alt = float(np.dot(W_orig, np.array(p1)) + b_orig)
+y2_alt = float(np.dot(W_orig, np.array(p2)) + b_orig)
+print("Check (closed form with original-unit weights):")
+print(f"  Person A: {y1_alt:.2f} | Person B: {y2_alt:.2f}")
 ```
 
-**You should see:** the closed-form predictions matching `model.predict` to a few decimal places, and the age feature pulling the score in the direction your standardized weights imply.
+**You should see:** standardized weights near `-16.8`, `+29.8`, `-15.8` with bias near `+662`, and the closed-form predictions about `648` and `766` matching `model.predict`.
 
-### Stage 7: Your own network
+### Stage 7 (optional practice): Your own network
 
-Pick or make a dataset, and train a neural network from scratch, with scikit-learn, or with TensorFlow. Write a report that says how you chose hyperparameters, how many layers and neurons you used, how you split the data, how you evaluated the model, and your training and testing results.
-
-**You should see:** a training and a testing metric on data the model never trained on, and a comparison with at least one baseline.
+This stage is optional practice, worth 0 points with no due date: [Your own network]({{ site.baseurl }}/Assignments/NeuralNetPractice). Follow the same standard as the other practice pages: the code runs, and you record what you see.
 
 ### Hints
 
@@ -911,11 +900,10 @@ Submit a first draft by its due date, and use the feedback in your final draft. 
 
 Submit one ZIP per student on Canvas with:
 
-1. Code for all stages (you may extend the provided notebooks).
+1. Code for all stages: the filled-in starter notebook.
 2. A short report (Markdown or PDF) that answers the checkpoints and says what each added component buys you: depth, nonlinearity, regularization, minibatching, and softmax with cross-entropy.
 3. Plots: training loss for each stage, and accuracy over epochs for the digits classifier.
 4. The Stage 6 TensorFlow output (training curve and printed weights).
-5. The Stage 7 report on your own network: dataset, hyperparameters, layers and neurons, data split, evaluation, and training and test results.
 
 Name files so they say whose work they are and which assignment, using the same convention as your other course files. Keep the names `Linear`, `ReLU`, `Tanh`, `MLP`, `forward`, `backward`, `dW` and `db` where the code uses them. Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
