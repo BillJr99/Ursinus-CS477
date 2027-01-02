@@ -26,7 +26,7 @@ This tutorial supports the [explainable AI class deck](https://www.billmongan.co
 
 A prediction depends on three features. Its coalition values are:
 
-| S | empty set | {1} | {2} | {3} | {1,2} | {1,3} | {2,3} | {1,2,3} |
+| S | empty set | feature 1 | feature 2 | feature 3 | features 1 and 2 | features 1 and 3 | features 2 and 3 | all three |
 |---|---|---|---|---|---|---|---|---|
 | v(S) | 0 | 1 | 2 | 0 | 4 | 2 | 3 | 6 |
 
