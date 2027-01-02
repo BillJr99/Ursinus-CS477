@@ -662,7 +662,7 @@ A learning rate that works here can diverge on a bigger network, so sweep it.
 ## Next Steps
 
 - Do the **Linear** and **MLP** parts of the lab: the `backward` methods are the formulas on these slides.
-- After class, work through the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice.md): the full back-substitution, the regularization gradients, by-hand training examples, the Colab notebooks, and the CNN and RNN notes.
+- After class, work through the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice.md): the full back-substitution, the regularization gradients, by-hand training examples, the Colab notebooks, and the CNN and RNN notes. It is split into [Part 2: chain rule review and training by hand](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice-2.md) and [Part 3: two-hidden-layer networks, notebooks, and CNNs](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice-3.md).
 - Watch Karpathy's micrograd lecture (linked in the practice deck) alongside the one-neuron slide.
 
 **Discuss:** What is the one idea from today you could explain to a classmate who missed it?
