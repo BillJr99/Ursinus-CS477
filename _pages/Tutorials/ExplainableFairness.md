@@ -30,7 +30,7 @@ A prediction depends on three features. Its coalition values are:
 |---|---|---|---|---|---|---|---|---|
 | v(S) | 0 | 1 | 2 | 0 | 4 | 2 | 3 | 6 |
 
-The Shapley weight for a subset of size $$|S|$$ is $$\frac{|S|!\,(d-|S|-1)!}{d!}$$, so with $$d=3$$ the weights are $$1/3$$ for $$|S|=0$$, $$1/6$$ for $$|S|=1$$, and $$1/3$$ for $$|S|=2$$.
+The Shapley weight for a subset of size $$\lvert S\rvert$$ is $$\frac{\lvert S\rvert!\,(d-\lvert S\rvert-1)!}{d!}$$, so with $$d=3$$ the weights are $$1/3$$ for $$\lvert S\rvert=0$$, $$1/6$$ for $$\lvert S\rvert=1$$, and $$1/3$$ for $$\lvert S\rvert=2$$.
 
 For feature 1:
 
@@ -110,7 +110,7 @@ monte carlo: [0.5 0.6 0. ] sum: 1.1
 Group 0 has 70 approvals out of 100 people; group 1 has 45 out of 100. The demographic-parity difference is:
 
 $$
-\mathrm{DP}=\left|\frac{70}{100}-\frac{45}{100}\right|=0.25.
+\mathrm{DP}=\bigl|\tfrac{70}{100}-\tfrac{45}{100}\bigr|=0.25.
 $$
 
 A 25 percentage-point gap. That number alone does not say why the gap exists or which decision is fair; it says where to look next.
