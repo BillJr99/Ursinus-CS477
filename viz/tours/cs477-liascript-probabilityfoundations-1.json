@@ -1,5 +1,5 @@
 {
- "code": "prior = 0.01          # P(D)\nsens  = 0.90          # P(+|D)\nfpr   = 0.05          # P(+|~D)\n\nevidence  = sens * prior + fpr * (1 - prior)      # P(+), total probability\nposterior = sens * prior / evidence               # Bayes' rule\nprint(f\"P(+)      = {evidence:.4f}\")\nprint(f\"P(D | +)  = {posterior:.4f}\")             # ~0.1538\n\n# Evidence compounds: a SECOND independent positive test?\nprior2 = posterior\nevidence2  = sens * prior2 + fpr * (1 - prior2)\nprint(f\"P(D | ++) = {sens * prior2 / evidence2:.4f}\")   # ~0.7657",
+ "code": "prior = 0.01          # P(D)\nsens  = 0.90          # P(+|D)\nfpr   = 0.05          # P(+|~D)\n\nevidence  = sens * prior + fpr * (1 - prior)      # P(+), total probability\nposterior = sens * prior / evidence               # Bayes' rule\nprint(f\"P(+)      = {evidence:.4f}\")\nprint(f\"P(D | +)  = {posterior:.4f}\")             # ~0.1538\n\n# Evidence compounds: a SECOND independent positive test?\nprior2 = posterior\nevidence2  = sens * prior2 + fpr * (1 - prior2)\nprint(f\"P(D | ++) = {sens * prior2 / evidence2:.4f}\")   # ~0.7660",
  "description": "Compute P(+) and P(D | +) from prior = 0.01, sens = 0.90, and fpr = 0.05 using Bayes' rule, then use that posterior as prior2 for a second positive test.",
  "example": "cs477-liascript-probabilityfoundations-1",
  "lang": "python",
