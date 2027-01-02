@@ -37,6 +37,8 @@ A neural network is a function with adjustable parts. Today we see why it needs 
 4. Backpropagation for one hidden layer, one chain-rule step at a time.
 5. The same gradients in code, checked with finite differences.
 
+Worked examples with real output: [the neural networks tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/NeuralNetworks).
+
 <details><summary>Speaker notes</summary>
 
 The practice deck has the extra derivations and CNN and RNN notes.

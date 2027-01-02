@@ -167,7 +167,7 @@ tags:
 
 ## What to Do
 
-**Workload:** about 12 to 16 hours (estimate; four implementations plus MNIST training and the hybrid).
+**Workload:** about 12 to 16 hours (estimate; four implementations plus MNIST training and the hybrid). Hand-checked convolution and recurrent steps with real output are in [the CNN-RNN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/CnnRnn).
 
 CNNs find patterns in space, and RNNs carry memory through time. We build each from scratch, train library versions, and then combine them. Use one notebook, keep the Stage 0 seed, and note your model sizes and library versions.
 

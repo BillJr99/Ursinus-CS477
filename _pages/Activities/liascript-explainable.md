@@ -307,6 +307,8 @@ Let teams draft their lists before you offer any items. For the Discuss question
 
 ## Check: Axioms and Baselines
 
+Exact Shapley values by hand and in code, plus a fairness calculation: [the explainable AI tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/ExplainableFairness).
+
 Efficiency says the Shapley values:
 
 [( )] are all equal

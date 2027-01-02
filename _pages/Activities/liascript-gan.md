@@ -309,6 +309,8 @@ Which of the following best describes the goal of the generator in a GAN?
 
 ## Check: The Game and the Loop
 
+A working toy GAN with printed mode coverage: [the GAN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/Gan).
+
 When $D(x)=0.5$ everywhere, the value $V(G,D)$ is:
 
 [( )] 0

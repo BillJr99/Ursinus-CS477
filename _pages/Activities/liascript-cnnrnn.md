@@ -29,6 +29,8 @@ The two ideas look different but share a trick: reuse the same weights at every 
 
 ## How Today Runs
 
+Hand-checked convolution and recurrent steps with real output: [the CNN-RNN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/CnnRnn).
+
 | Part | What your team does |
 |---|---|
 | Convolution | Compute one filter on a tiny image by hand, then in code |

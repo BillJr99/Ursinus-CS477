@@ -12,6 +12,8 @@ link:     https://cdn.jsdelivr.net/gh/BillJr99/Ursinus-Boilerplate-Assets@main/c
 
 This is the self-paced companion to the [From Sequence Models to Transformers, LLMs, and Retrieval-Augmented Generation deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-llms.md). Work through it after class, at your own pace: the optional GPT and tokenizer build, with its videos, walkthrough and questions.
 
+The worked version of these ideas, with numbers you can check by hand, is in [the LLMs and RAG tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/LlmsRag): embedding arithmetic, one attention step, and a tiny retrieval loop.
+
 ---
 
 ## Optional: Build a GPT Yourself
@@ -34,7 +36,7 @@ The finished tokenizer is available as [karpathy/minbpe](https://github.com/karp
 
 **Discuss:** If a model sees tokens, not letters, why might it struggle to count the letters in a word?
 
-**Do:** Choose one lecture to watch after class.
+**Do:** Run the tutorial's retrieval cell with a query of your own, then watch the tokenizer video and write two ways a merge table could surprise you.
 
 <details><summary>Speaker notes</summary>
 

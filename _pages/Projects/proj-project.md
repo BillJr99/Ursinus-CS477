@@ -224,7 +224,7 @@ You choose a dataset and a problem, build a model, justify each choice, and expl
 
 **Workload:** about 15 to 25 hours over the term (estimate; this is the final project, not a single-week assignment).
 
-**You should see:** a reproducible repository, a report that cites its own figures, and a presentation a non-technical listener can follow.
+**You should see:** a reproducible repository, a report that cites its own figures, and a presentation a non-technical listener can follow. Worked Shapley values and a fairness calculation are in [the explainable AI tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/ExplainableFairness).
 
 ## What to Turn In
 

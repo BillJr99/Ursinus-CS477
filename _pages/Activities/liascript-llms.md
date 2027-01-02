@@ -218,6 +218,8 @@ Ask students to think about what each model has available at the moment it works
 
 ## Optional: Build a GPT Yourself
 
+Worked embeddings, attention and a tiny retrieval example with real output: [the LLMs and RAG tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/LlmsRag).
+
 The optional GPT and tokenizer build, with its videos, walkthrough and questions, is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-llms-practice.md).
 
 ## Step 6a: RLHF, Teaching the Model to Be Helpful

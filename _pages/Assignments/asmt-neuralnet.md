@@ -199,7 +199,7 @@ tags:
 
 ## What to Do
 
-**Workload:** about 14 to 16 hours (estimate; seven stages, two library installs, and a dataset of your own).
+**Workload:** about 14 to 16 hours (estimate; seven stages, two library installs, and a dataset of your own). Worked examples with real output are in [the neural networks tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/NeuralNetworks).
 
 You build a neural network from scratch, one piece at a time. The first stage is complete, so you only run it. Each later stage hands you less. Use any Python editor, or [Google Colab](https://colab.research.google.com/). Look for the **TODO** comments: they mark what you write.
 
