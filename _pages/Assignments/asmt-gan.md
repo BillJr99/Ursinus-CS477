@@ -9,8 +9,7 @@ info:
     - Understand the adversarial training framework of GANs and their min-max objective.
     - Implement a simple GAN from scratch using PyTorch or TensorFlow for a 1D or 2D toy dataset.
     - Use a library-based GAN (DCGAN) on image data and evaluate generated samples.
-    - Design and execute a creative GAN experiment for a novel dataset.
-  purpose: "You build GANs from scratch and with a library, study how training succeeds or fails, and apply the idea to a creative data task."
+  purpose: "You build GANs from scratch and with a library, and study how training succeeds or fails."
   concepts:
     - Min-max optimization and adversarial dynamics
     - Generator and discriminator architectures
@@ -19,7 +18,6 @@ info:
   tasks:
     - Implement a GAN from scratch for a toy dataset.
     - Train a DCGAN on MNIST or similar data using a deep learning library.
-    - Design a creative generative task using the GAN framework.
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
@@ -27,10 +25,10 @@ info:
         one: "The toy data or the GAN models do not run yet."
         two: "The models are defined, but the training loop does not complete."
         three: "The toy GAN trains and a plot compares generated and real samples."
-      - description: "Plan for the DCGAN (and the optional creative challenge)"
+      - description: "Plan for the DCGAN"
         one: "No plan for the remaining stages."
-        two: "The plan names the DCGAN, but not the creative option you may try."
-        three: "The plan names the DCGAN steps and the creative option with its data."
+        two: "The plan names the DCGAN, but not its steps or settings."
+        three: "The plan names the DCGAN steps, settings to try and what you will save."
       - description: "Questions for feedback"
         one: "No questions or notes."
         two: "A question or blocker is described, but not what you tried."
@@ -153,7 +151,7 @@ $$
 \min_G \max_D V(D,G) = \mathbb{E}_{x\sim p_{\text{data}}}[\log D(x)] + \mathbb{E}_{z\sim p_z}[\log(1 - D(G(z)))].
 $$
 
-You build one on a toy dataset, use a library DCGAN on images, then design your own experiment. Use PyTorch (preferred) or TensorFlow, and keep the seeds fixed.
+You build one on a toy dataset, then use a library DCGAN on images. The creative challenge is optional practice, linked at Stage 3. Use PyTorch (preferred) or TensorFlow, and keep the seeds fixed.
 
 ### Stage 0: Set up
 
@@ -165,6 +163,7 @@ import matplotlib.pyplot as plt
 from torch.utils.data import DataLoader, TensorDataset
 import numpy as np
 torch.manual_seed(0)
+np.random.seed(0)
 ```
 
 ### Stage 1: A GAN from scratch on a toy dataset
@@ -245,15 +244,15 @@ for epoch in range(3000):
         plot_samples(G(z).detach(), title=f"Epoch {epoch}")
 ```
 
-**You should see:** real samples clustered around -2 and 2, and generated samples that start near the prior and move toward both modes. In the starter run the fractions within 1 of -2 and +2 reach 0.493 and 0.505 by epoch 2999 (seed 0).
+**You should see:** real samples clustered around -2 and 2, and generated samples that start near the prior and move toward both modes. In the starter run the fractions within 1 of -2 and +2 are about 0.49 and 0.51 by epoch 2999 (seed 0).
 
-**Checkpoint:** Run it twice with different seeds or learning rates. Does the generator reach both modes, or does it settle on one? If it settles on one, name that failure (mode collapse) and describe what you would change to recover the second mode.
+**Checkpoint:** Extend `plot_samples` so the real and generated samples share one figure with axis labels and a legend, and refer to that figure in your discussion. Run it twice with different seeds or learning rates. Does the generator reach both modes, or does it settle on one? If it settles on one, name that failure (mode collapse) and describe what you would change to recover the second mode.
 
 ### Stage 2: A library GAN (DCGAN on MNIST)
 
 Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve. The starter notebook carries the training loop, the grid saving and the loss plot. The [GAN tutorial]({{ site.baseurl }}/Tutorials/Gan) works the same loop by hand on a toy dataset.
 
-**You should see:** the generator output shape `(batch, 1, 28, 28)`, and grids that progress from noise to digit-like shapes. In the starter run the generated mean pixel moves from -0.537 at epoch 1 to -0.733 at epoch 10, against the real MNIST mean of -0.736.
+**You should see:** the generator output shape `(batch, 1, 28, 28)`, and grids that progress from noise to digit-like shapes. In the starter run the generated mean pixel moves from about -0.54 at epoch 1 to about -0.73 at epoch 10, against the real MNIST mean of about -0.74.
 
 ```python
 from torchvision import datasets, transforms
@@ -320,7 +319,7 @@ In your notebook, plot the generator and discriminator loss curves and describe 
 
 ### First draft
 
-Submit a first draft by its due date, and use the feedback in your final draft. The draft needs the Stage 1 toy GAN running with a plot of generated against real samples, a plan for the DCGAN (and the optional creative challenge), and your questions.
+Submit a first draft by its due date, and use the feedback in your final draft. The draft needs the Stage 1 toy GAN running with a plot of generated against real samples, a plan for the DCGAN, and your questions.
 
 ## What to Turn In
 
