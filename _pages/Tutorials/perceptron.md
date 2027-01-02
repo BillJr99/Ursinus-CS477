@@ -146,4 +146,4 @@ boundary. A wider margin leaves more room for new points that fall a little away
 ## Further Reading
 
 - [scikit-learn, Support Vector Machines](https://scikit-learn.org/stable/modules/svm.html)
-- [Rosenblatt, The Perceptron (PDF)](https://blogs.umass.edu/brain-wars/files/2016/03/rosenblatt-1958.pdf)
+- [Rosenblatt, The Perceptron](https://doi.org/10.1037/h0042519)

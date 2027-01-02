@@ -178,4 +178,4 @@ higher, so depth 5 is a good choice: it is simpler to read and about as accurate
 ## Further Reading
 
 - [scikit-learn, Decision Trees](https://scikit-learn.org/stable/modules/tree.html)
-- [Mitchell, Machine Learning, Chapter 3 (PDF)](https://www.cs.cmu.edu/~tom/files/mlbook.pdf)
+- [Mitchell, Machine Learning](https://www.cs.cmu.edu/~tom/mlbook.html)
