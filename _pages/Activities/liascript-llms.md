@@ -31,7 +31,7 @@ Today connects what you have built (dot products, gradients, backpropagation, so
 
 <details><summary>Speaker notes</summary>
 
-This is our last module, so the main job is to show you that nothing here is magic. Every step reuses an idea from earlier in the term. As we climb, point to where you have seen each piece. At the end there is a table that maps each part of an LLM to the week where you learned its idea.
+This is the last of the big learning ideas, so the main job is to show you that nothing here is magic. Every step reuses an idea from earlier in the term. As we climb, point to where you have seen each piece. At the end there is a table that maps each part of an LLM to the week where you learned its idea.
 
 </details>
 
@@ -168,7 +168,7 @@ print("context vector:", np.round(weights @ V, 2))
 
 <details><summary>Speaker notes</summary>
 
-Collect written guesses before anyone runs the cell, then compare them with the printed weights. Ask students who guessed low or high what they assumed about softmax. Remind them that nothing has been learned here, since this is pure geometry, and that training shapes the queries and keys. For the Do, ask what changed in `q` and why. Point out the three operations: a dot product from week one, a softmax from logistic regression, and a weighted average, which is an expectation from the probability module.
+Collect written guesses before anyone runs the cell, then compare them with the printed weights. Ask students who guessed low or high what they assumed about softmax. Remind them that nothing has been learned here, since this is pure geometry, and that training shapes the queries and keys. For the Do, ask what changed in `q` and why. Point out the three operations: a dot product from the intro, a softmax from logistic regression, and a weighted average, which is an expectation from the probability module.
 
 </details>
 

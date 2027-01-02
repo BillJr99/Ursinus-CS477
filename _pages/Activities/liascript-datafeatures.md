@@ -113,7 +113,7 @@ Let teams sort the three examples before you confirm any placement, and ask each
 ## Two Ways to Use Features
 
 1. **Weighted sums (linear models).** Score $= w_1 x_1 + w_2 x_2 + \dots + b$. Learning means choosing the weights. This starts in weeks 7 to 9, and stacked weighted sums become neural networks.
-2. **Question trees (decision trees).** "Is sq. ft. > 1500? If so, is age < 10?" Learning means choosing which questions to ask and in what order. This is our next module.
+2. **Question trees (decision trees).** "Is sq. ft. > 1500? If so, is age < 10?" Learning means choosing which questions to ask and in what order. We come back to this at week 10.
 
 A toy credit score with a weighted sum:
 

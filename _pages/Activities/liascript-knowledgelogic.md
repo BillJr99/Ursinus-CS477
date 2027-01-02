@@ -22,7 +22,7 @@ Search finds answers by *trying things*. A **knowledge-based agent** finds them 
 
 <details><summary>Speaker notes</summary>
 
-Logic gives us certainty, and that is both its strength and the reason it fails on real data. We will build the engine today and break it on the last slide, which sets up the probability and learning that come next.
+Logic gives us certainty, and that is both its strength and the reason it fails on real data. We will build the engine today and break it on the last slide, and then contrast it with the probability and learning we have already built.
 
 </details>
 
@@ -179,7 +179,7 @@ In the 1970s and 80s, **expert systems** such as MYCIN (infections), DENDRAL (ch
 
 They faded for reasons that shape the rest of this course:
 
-| Weakness | The fix, later in this course |
+| Weakness | The fix, earlier in this course |
 |---|---|
 | Rules need certainty, and real evidence is noisy | Probability and Bayesian inference |
 | Experts must write the rules by hand | Learning rules and models from data |

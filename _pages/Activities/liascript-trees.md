@@ -22,7 +22,7 @@ A **decision tree** learns by asking the most informative question first, like a
 
 <details><summary>Speaker notes</summary>
 
-This is our first full machine learning model. Last time we learned the vocabulary: examples, features, labels, and the split between training and test data. Today we use all of it. The idea is simple, and the arithmetic is the part to practice, so we will do one split completely by hand.
+We have built several machine learning models already. Earlier we learned the vocabulary: examples, features, labels, and the split between training and test data. Today we use all of it in a tree. The idea is simple, and the arithmetic is the part to practice, so we will do one split completely by hand.
 
 </details>
 
@@ -207,7 +207,7 @@ Collect written predictions for the three depths before anyone runs the cell, th
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/linear_logistic_regression_demo.ipynb)
 
-This demo builds linear and logistic regression step by step on 2D data. Run it before week 7, with your tree goggles on:
+This demo builds linear and logistic regression step by step on 2D data. Run it after the regression module, with your tree goggles on:
 
 - **Line-fitting cells:** a linear model draws one straight boundary. Where would a depth-1 tree (a *stump*) put its single axis-aligned split on the same data?
 - **Logistic cells:** the probability changes smoothly across space. A tree gives a constant probability in each leaf, a staircase instead of a ramp.

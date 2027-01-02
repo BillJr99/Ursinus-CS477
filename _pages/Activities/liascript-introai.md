@@ -125,12 +125,13 @@ Give teams a few minutes to work through the moving-cost case with the vacuum ru
 
 ## Where We Are Going
 
-- **Weeks 1-2:** agents and state-space search
-- **Weeks 3-4:** optimization and genetic algorithms, then knowledge and logic
-- **Weeks 5-6:** probability and data features, ending with decision trees
-- **Weeks 7-10:** machine learning core: regression, clustering, model evaluation, SVMs, neural networks, PCA
-- **Weeks 10-13:** search and probability revisited: minimax, A*, Bayesian inference, HMMs, reinforcement learning
-- **Weeks 12-15:** GANs, explainable and responsible AI, and a tour from sequence models to transformers and LLMs
+- **Weeks 0-1:** what AI is, the tools, agents and state-space search
+- **Weeks 2-3:** optimization and genetic algorithms, then informed and heuristic search
+- **Weeks 4-6:** probability, Bayesian inference, MDPs and HMMs, then reinforcement learning and data features
+- **Weeks 7-9:** the learning core: regression, perceptrons and SVMs, neural networks, CNNs and RNNs
+- **Weeks 10-11:** GANs, decision trees, clustering and PCA
+- **Weeks 12-13:** transformers and language models, then logic and reasoning
+- **Weeks 14-15:** explainable and responsible AI, review and the wrap-up
 
 **Discuss:** Which topic do you most want to understand by the end of the term?
 

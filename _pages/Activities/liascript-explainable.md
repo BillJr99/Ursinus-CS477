@@ -24,7 +24,7 @@ A model that is accurate but cannot say why it decided something is hard to trus
 
 <details><summary>Speaker notes</summary>
 
-This is the last unit, and it asks the question that comes after "does it work": can we say why, and is it fair? We go from theory to algorithm to diagnostics to policy. Keep the credit-scoring notebook open, because the code on the slides is the same idea in small form.
+This is our last content unit, and it asks the question that comes after "does it work": can we say why, and is it fair? We go from theory to algorithm to diagnostics to policy. Keep the credit-scoring notebook open, because the code on the slides is the same idea in small form.
 
 </details>
 

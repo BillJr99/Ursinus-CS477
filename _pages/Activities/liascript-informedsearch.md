@@ -25,7 +25,7 @@ Uninformed search treats every direction alike. A* uses a heuristic, an estimate
 
 <details><summary>Speaker notes</summary>
 
-Last time we searched without any sense of direction. Today we add one number per state, the estimated distance to the goal. The interesting part is not the algorithm, which is a small change to uniform-cost search. It is what we have to promise about that number so that we still get the best path.
+Earlier we searched without any sense of direction. Today we add one number per state, the estimated distance to the goal. The interesting part is not the algorithm, which is a small change to uniform-cost search. It is what we have to promise about that number so that we still get the best path.
 
 </details>
 
@@ -142,7 +142,7 @@ The goal test happens when a node is **popped**, as in uniform-cost search. On t
 
 <details><summary>Speaker notes</summary>
 
-Have teams compare this loop with their uniform-cost code from last time, line by line, before anyone answers. Listen for students who point at the right place but cannot say why it matters. For the Do, ask teams to show their first three pops on the board and check each f value with the class.
+Have teams compare this loop with their uniform-cost code from the search unit, line by line, before anyone answers. Listen for students who point at the right place but cannot say why it matters. For the Do, ask teams to show their first three pops on the board and check each f value with the class.
 
 </details>
 
