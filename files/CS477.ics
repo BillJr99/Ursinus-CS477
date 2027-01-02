@@ -139,7 +139,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d40c
 DTSTAMP:20251103T000000Z
 DTSTART;VALUE=DATE:20251103
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand 1 Handed Out
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand 1 Handed Out
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -184,7 +184,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d411
 DTSTAMP:20251107T000000Z
 DTSTART;VALUE=DATE:20251107
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand 1 First Draft Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand 1 First Draft Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
@@ -193,7 +193,7 @@ BEGIN:VEVENT
 UID:00000000-0000-0000-0000-04569a27d412
 DTSTAMP:20251110T000000Z
 DTSTART;VALUE=DATE:20251110
-SUMMARY:CS477 Artificial Intelligence and Machine Learning: Programming Assignment: AI by Hand 1 Due
+SUMMARY:CS477 Artificial Intelligence and Machine Learning: Written Assignment: AI by Hand 1 Due
 LOCATION:
 DESCRIPTION:
 PRIORITY:3
