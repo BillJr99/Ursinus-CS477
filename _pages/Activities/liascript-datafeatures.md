@@ -26,6 +26,24 @@ Every model we meet this semester, from regression to trees to neural networks, 
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| Feature weights | Read how a credit score weights its features |
+| The data matrix | Label the rows and columns of a small table |
+| Learning paradigms | Name the paradigm for three problems |
+| Generalization | Say what a test score does and does not tell you |
+| Data hygiene | Find one leak in a workflow |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of the three biggest leaks.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## Warm-Up: Feature Weights in a Credit Score
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/CreditScoreFeatureWeightEstimator.ipynb)
@@ -253,8 +271,26 @@ If a team splits on a question, have each side state its reasoning aloud and ask
 
 **Do:** Write your five features and your keep-or-drop decisions on the board.
 
+**You've succeeded when** another team can say what each feature measures and why you kept or dropped it.
+
 <details><summary>Speaker notes</summary>
 
 There is no single right list. I want to hear the reasoning, especially where a feature that seems neutral stands in for something you would not use directly.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a feature you would question now?
+- **Technical.** What is one question you still have about splitting and leakage?
+- **Societal.** Who benefits and who is affected by a decision made from features?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

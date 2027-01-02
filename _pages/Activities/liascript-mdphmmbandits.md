@@ -31,6 +31,23 @@ A Markov chain asks where the system goes next, an HMM asks what is really going
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| Markov chains and PageRank | Step a chain and say what the stationary state means |
+| HMMs and Viterbi | Decode one hidden path by hand |
+| MDPs and value iteration | Read a Bellman backup and say what it improves |
+| Bandits | Compare three strategies on a toy reward table |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of what each model assumes about the past.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## Setup
 
 <!-- run: id=cs477-liascript-mdphmmbandits-1 viz=env -->
@@ -441,6 +458,14 @@ Have students mark the four steps on the code. Remind them index 0 is Sunny and 
 
 Viterbi finds one best path. Forward filtering gives $p(X_{1:t}, Z_t{=}k)$, backward gives $p(X_{t+1:T} \mid Z_t{=}i)$, and smoothing combines them as $p(Z_t=k \mid X_{1:T}) \propto \alpha_t(k)\,\beta_t(k)$. The recursions are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
+```python
+def logsumexp(arr):
+    m = np.max(arr)
+    return m + np.log(np.sum(np.exp(arr - m)))
+```
+
+The full `forward_log` recursion and a worked run are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
+
 **Discuss:** Forward replaces Viterbi's max with a sum. What question does each answer?
 
 <details><summary>Speaker notes</summary>
@@ -452,28 +477,6 @@ Ask students to compare Forward and Viterbi line by line and name the one operat
 ## Log Space and Learning
 
 Long products of small probabilities underflow; work in **log space** with `logsumexp`. Baum-Welch learns the parameters with EM, and the update formulas are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
-
-```python
-def logsumexp(arr):
-    m = np.max(arr)
-    return m + np.log(np.sum(np.exp(arr - m)))
-
-def forward_log(pi, A, logB):
-    T = logB.shape[1]; K = A.shape[0]
-    alpha = np.full((K, T), -np.inf)
-    alpha[:,0] = np.log(pi) + logB[:,0]
-    for t in range(1, T):
-        for j in range(K):
-            alpha[j,t] = logsumexp(alpha[:,t-1] + np.log(A[:,j])) + logB[j,t]
-    return alpha
-
-pi = np.array([0.6, 0.4]); A = np.array([[0.7,0.3],[0.2,0.8]])
-# Emissions for a binary observation sequence, e.g., Bernoulli params per state
-B = np.array([[0.9,0.1,0.9],[0.2,0.8,0.2]]); x = np.array([1,0,1])
-logB = np.log(B*(x) + (1-B)*(1-x))
-alpha = forward_log(pi, A, logB)
-print("log p(x):", logsumexp(alpha[:,-1]))
-```
 
 
 
@@ -601,6 +604,8 @@ Collect predictions before running. For the second run, ask what changed in term
 
 **Do:** Open the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md). Run at least one HMM notebook and the bandit notebook, then try the exercises.
 
+**You've succeeded when** you can say whether the model you ran is hidden, sequential, or a bandit.
+
 <details><summary>Speaker notes</summary>
 
 Ask which parts of the MDP definition a bandit is missing. Review how the three models nest, simplest to most general.
@@ -614,3 +619,19 @@ These are optional. Use them after class if you want more depth.
 - [Karpathy, Zero to Hero, Lecture 2: Building makemore, a Bigram Character-Level Model (Video)](https://www.youtube.com/watch?v=PaCmpygFfXo)
 - [Karpathy, Zero to Hero, Lecture 2 Notebook: Bigram Counts, Maximum Likelihood, and Sampling](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmakemore%2Fmakemore_part1_bigrams.ipynb)
 - [Karpathy, Zero to Hero, Lecture 6 Notebook: Dilated Causal Convolutions](https://ipynb.js.org/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fkarpathy%2Fnn-zero-to-hero%2Frefs%2Fheads%2Fmaster%2Flectures%2Fmakemore%2Fmakemore_part5_cnn1.ipynb)
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a hidden-state model you use every day?
+- **Technical.** What is one question you still have about inference and exploration?
+- **Societal.** Who benefits and who is affected by an automated ranking or allocation?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
+
+</details>

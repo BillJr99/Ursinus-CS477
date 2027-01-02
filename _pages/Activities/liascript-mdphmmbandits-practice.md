@@ -342,3 +342,29 @@ $$
 
 - An **HMM** is an MDP with hidden state and no actions. A **POMDP** adds actions and an observation model $O(o\mid s,a)$, and plans in **belief space** with $b'(s') = \eta \, O(o\mid s',a) \sum_s P(s'\mid s,a) b(s)$.
 - Bandits minimize **regret**. MDPs maximize **discounted return**. In continuing tasks you may use **average reward** instead.
+
+---
+
+# Log Space and the Forward Recursion (moved from the class deck)
+
+```python
+def logsumexp(arr):
+    m = np.max(arr)
+    return m + np.log(np.sum(np.exp(arr - m)))
+
+def forward_log(pi, A, logB):
+    T = logB.shape[1]; K = A.shape[0]
+    alpha = np.full((K, T), -np.inf)
+    alpha[:,0] = np.log(pi) + logB[:,0]
+    for t in range(1, T):
+        for j in range(K):
+            alpha[j,t] = logsumexp(alpha[:,t-1] + np.log(A[:,j])) + logB[j,t]
+    return alpha
+
+pi = np.array([0.6, 0.4]); A = np.array([[0.7,0.3],[0.2,0.8]])
+# Emissions for a binary observation sequence, e.g., Bernoulli params per state
+B = np.array([[0.9,0.1,0.9],[0.2,0.8,0.2]]); x = np.array([1,0,1])
+logB = np.log(B*(x) + (1-B)*(1-x))
+alpha = forward_log(pi, A, logB)
+print("log p(x):", logsumexp(alpha[:,-1]))
+```

@@ -25,6 +25,23 @@ Today we learn one loop and three ways to fill it in. The loop is the same each 
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| The search problem | Write the states and actions of a maze |
+| The generic loop | Trace one expansion on the board |
+| BFS by hand | Order the expansions on a small graph |
+| DFS and UCS | Say when each finds a cheapest path |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's comparison table of the three searches.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## The Maze in Your Head
 
 Imagine standing at the entrance of a corn maze.
@@ -106,6 +123,12 @@ loop:
 Give teams a minute with the Discuss before you take answers. Ask a team to point at the line in the loop that makes the answer true. For the Do, have each team circle a line and compare circles with a neighbor. Listen for students who treat the rest of the loop as unimportant, and ask what would break if it were missing.
 
 </details>
+
+---
+
+**Day 1 ends here.** You have a search problem, the generic loop, and the vocabulary for a frontier. Day 2 runs the searches themselves, by hand and then in code.
+
+---
 
 ## BFS by Hand
 
@@ -264,6 +287,8 @@ $d$ is the shallowest goal depth, $m$ the maximum depth, $C^*$ the optimal cost 
 
 **Do:** Pick a real problem and choose an algorithm from the table. Write your reason in one line.
 
+**You've succeeded when** your reason names a property of the frontier, not just the running time.
+
 <details><summary>Speaker notes</summary>
 
 Ask teams to state their memory-constrained choice and a reason before you discuss. For the Do, collect a few problems and choices and ask the class to challenge them. Listen for reasons that mention the cost structure of the problem and not just a favorite algorithm. Use the closing line to point to the next two modules.
@@ -293,5 +318,21 @@ In the UCS worked example, why is the goal test applied when a node is *expanded
 <details><summary>Speaker notes</summary>
 
 If you missed the first question, revisit the table. If you missed the second, revisit the UCS trace and the generated-versus-expanded rule. Bring your crawler or puzzle answer to our next class.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a search you use every day?
+- **Technical.** What is one question you still have about frontier order and completeness?
+- **Societal.** Who benefits and who is affected by a system that routes or schedules people?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

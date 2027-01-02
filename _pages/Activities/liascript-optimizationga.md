@@ -26,6 +26,24 @@ Last week the route mattered. Today only the final configuration matters, so we 
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| Hill climbing | Run the climber and name where it stops |
+| The GA loop | Label the five steps in order |
+| One generation by hand | Build four children from the parents |
+| Crossover and mutation | Say what each operator adds |
+| A tiny GA | Run the code and read the fitness curve |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of the design choices that matter.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## Notebooks
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/HillClimbing_Pacman_From_Scratch.ipynb) Hill climbing (Pacman, from scratch)
@@ -82,6 +100,12 @@ Hill climbing in four steps:
 Let students count on paper first. Listen for people who count pairs or subsets instead of single flips, and ask them what rule they used. Stress that the neighbor rule is a design choice that decides how the landscape looks. Simulated annealing and other variants come back in the Heuristic Search module.
 
 </details>
+
+---
+
+**Day 1 ends here.** You have local search and the landscape picture. Day 2 opens the population approach, the genetic algorithm.
+
+---
 
 ## Genetic Algorithms: Evolution as Search
 
@@ -235,6 +259,8 @@ GAs return later as an alternative to reinforcement learning for policy search.
 
 **Do:** Name one problem from your own work that suits a GA and one that does not.
 
+**You've succeeded when** your two examples differ on whether the answer is a configuration you can encode.
+
 <details><summary>Speaker notes</summary>
 
 A GA is a flexible tool, not a first resort. If you can compute a gradient or run an exact algorithm, do that.
@@ -262,5 +288,21 @@ Your GA's population becomes nearly identical after 5 generations and stops impr
 <details><summary>Speaker notes</summary>
 
 Take the quiz first, then the discussion. Give the staff schedule question the most time. Ask students to name stakeholders (staff, managers, customers) and what each would want. Then ask where each concern would go in the algorithm. Link back to the fitness shaping slide.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about an optimization you use every day?
+- **Technical.** What is one question you still have about crossover and selection?
+- **Societal.** Who benefits and who is affected by a population of people counted as candidates?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>

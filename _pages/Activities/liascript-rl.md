@@ -26,6 +26,24 @@ We have already asked a program to improve by itself, in genetic algorithms and 
 
 </details>
 
+## How Today Runs
+
+| Part | What your team does |
+|---|---|
+| The RL setup | Name the parts of a small MDP |
+| Value iteration | Read one backup and say what it improves |
+| Q-learning | Write the update and say when it is used |
+| Tables to networks | Say why a table stops working on images |
+| Putting it together | Compare the three methods on one task |
+
+**Do:** Move to your team and rotate roles (Manager, Recorder, Presenter, Reflector). The Recorder keeps the team's list of the three methods' trade-offs.
+
+<details><summary>Speaker notes</summary>
+
+The plan is the shape of the meeting, not a minute-by-minute script. Let a team that is productive stay on a part a little longer.
+
+</details>
+
 ## Notebooks
 
 **RL from scratch (toy gridworld)**
@@ -321,8 +339,26 @@ What is the **primary difference** between Q-learning and Genetic Algorithms?
 3. Evolve a policy with a GA on the same gridworld, and compare convergence speed.
 4. Vary the mutation rate. What is the trade-off between exploration and convergence?
 
+**You've succeeded when** you can say what each change did to the learning curve, not just that it changed.
+
 <details><summary>Speaker notes</summary>
 
 I do not want a favorite. Each method trades a piece of knowledge for a piece of effort, and the table is the summary. The exercises are for the week, and the notebooks have everything you need.
+
+</details>
+
+## Reflection
+
+Take five minutes and write one sentence for each of these.
+
+- **Personal.** What idea from today changed how you think about a reward you rely on every day?
+- **Technical.** What is one question you still have about value iteration or Q-learning?
+- **Societal.** Who benefits and who is affected by a system that learns from rewards?
+
+**Do:** Post your three sentences in the team chat before you leave.
+
+<details><summary>Speaker notes</summary>
+
+Collect the personal line informally. The point is that the technical work connects to a system they already use and to a decision that lands on someone else.
 
 </details>
