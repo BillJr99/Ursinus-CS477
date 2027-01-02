@@ -978,7 +978,7 @@ The two models answer one question from opposite directions.
 - **Naive Bayes is generative.** It models how a class produces features, $p(\mathbf{x} \mid y)\,p(y)$, and inverts with Bayes' rule.
 - **Logistic regression is discriminative.** It models $p(y \mid \mathbf{x}) = \sigma(\mathbf{w}^\top \mathbf{x} + b)$ directly.
 
-In the notebook, look for these:
+In the [linear logistic regression notebook](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/linear_logistic_regression_demo.ipynb), look for these:
 
 - Gaussian Naive Bayes with shared variances gives exactly a sigmoid posterior, so both can draw the same boundary.
 - With few training points the generative model's assumptions act like a prior and help. With plenty, the discriminative model wins. Shrink the training set and look for the crossover.
@@ -1028,7 +1028,7 @@ The update comes from multiplying a Gaussian prior by a Gaussian likelihood. Inc
 - An HMM with Gaussian emissions and linear-Gaussian transitions is a **linear dynamical system**, and filtering it is the Kalman recursion.
 - The **Extended Kalman Filter** linearizes nonlinear $f$ and $g$ about the current estimate. The **Unscented Kalman Filter** pushes a set of sigma points through the nonlinearity.
 
-The maze notebook designs $A, H, Q, R$ for a grid, draws $\hat{x}_{t\mid t}$ and $P_{t\mid t}$ as heatmaps next to a discrete Bayes filter, and compares sensor noise ($R$) with process noise ($Q$). To tune, start $R$ from the sensor specification and $Q$ from motion variance. The innovation $z_t - H\hat{x}_{t\mid t-1}$ should be zero-mean with covariance $S_t$.
+The [maze notebook](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/Kalman_Filter_Robot_Localization_Maze_Heatmaps.ipynb) designs $A, H, Q, R$ for a grid, draws $\hat{x}_{t\mid t}$ and $P_{t\mid t}$ as heatmaps next to a discrete Bayes filter, and compares sensor noise ($R$) with process noise ($Q$). To tune, start $R$ from the sensor specification and $Q$ from motion variance. The innovation $z_t - H\hat{x}_{t\mid t-1}$ should be zero-mean with covariance $S_t$.
 
 ---
 

@@ -219,7 +219,7 @@ Let them play first. Every step below is a formula they already used.
 
 ## Steps 1 and 2: Prior and Prediction
 
-At the start every cell gets $1/100 = 0.01$, a **uniform prior**. To blur it for motion, each cell splits its mass equally among itself and its in-bounds neighbors:
+At the start every cell gets $1/100 = 0.01$, a **uniform prior**: nonnegative and summing to 1. To blur it for motion, each cell splits its mass equally among itself and its in-bounds neighbors:
 
 ```pseudocode
 def motion_update(belief):
@@ -283,7 +283,7 @@ The evidence is $0.2292$, so the posterior is $0,\ 0.818,\ 0.091,\ 0.091$. One n
 
 <details><summary>Speaker notes</summary>
 
-Same arithmetic as the diagnostic test: multiply prior by likelihood, then divide by the total. With vision, the belief collapses to your cell.
+Same arithmetic as the diagnostic test: multiply prior by likelihood, then divide by the total. With vision, the belief collapses.
 
 </details>
 
@@ -335,7 +335,7 @@ For a class $Y$ and features $X_1,\dots,X_d$, Naive Bayes assumes the features a
 
 <details><summary>Speaker notes</summary>
 
-The formulas are in the practice deck. Ask what happens to the product, what we could do about it, and connect it to the prior. For the Do, ask what the cell computes.
+The formulas are in the practice deck. Ask what happens to the product and connect it to the prior. For the Do, ask what the cell computes.
 
 </details>
 
@@ -553,7 +553,7 @@ Increasing the **measurement noise** $R$ will generally make the Kalman gain $K_
 
 <details><summary>Speaker notes</summary>
 
-Have teams put the two formulas side by side. For the Do, ask which follows faster.
+Have teams put the two formulas side by side, in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-bayesianinference-practice.md). For the Do, ask which follows faster.
 
 </details>
 

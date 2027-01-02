@@ -69,7 +69,7 @@ $$
 W_k (\cdots (W_2(W_1 x + b_1)+b_2)\cdots ) + b_k = \tilde{W}x+\tilde{b}
 $$
 
-So without a nonlinearity, a "deep" network is a linear model, however many layers it has.
+So without a nonlinearity, a "deep" network is a linear model, however many layers it has.  Affine maps are well understood.
 
 **Discuss:** Name a function a linear model cannot fit. (Try $y=x^2$, $\sin x$, or XOR.)
 
@@ -77,7 +77,7 @@ So without a nonlinearity, a "deep" network is a linear model, however many laye
 
 <details><summary>Speaker notes</summary>
 
-Have teams write the composition by hand; write XOR on the board.
+Have teams write the composition by hand.
 
 </details>
 
@@ -104,7 +104,7 @@ An **activation function** bends the space between layers, so a network can draw
 
 <details><summary>Speaker notes</summary>
 
-The theorem promises a good network exists, not that training will find it.
+The theorem promises a good network exists, not that training finds it.
 
 </details>
 
@@ -280,7 +280,7 @@ The two classes are separable in $(h_1, h_2)$ space even though they were not in
 
 <details><summary>Speaker notes</summary>
 
-Have teams explain the second run in terms of step size.
+Have teams explain the second run by step size.
 
 </details>
 
@@ -296,7 +296,7 @@ The boundary starts nearly flat and bends to separate the classes as epochs pass
 
 <details><summary>Speaker notes</summary>
 
-Have students say what the gradient is doing when the boundary stops.
+Have students say what the gradient does when the boundary stops.
 
 </details>
 
@@ -318,7 +318,7 @@ The per-sample views show each input's prediction early in training and late in 
 
 <details><summary>Speaker notes</summary>
 
-Have teams say what each hidden unit responds to.
+Have teams say what each unit responds to.
 
 </details>
 
@@ -465,7 +465,7 @@ $$
 \qquad \sigma'(Z_2) = A_2(1-A_2)
 $$
 
-where $\odot$ means element-by-element multiplication.
+where $\odot$ means element-by-element multiplication.  The gradient flows through the slope to the pre-activation.
 
 **Discuss:** The sigmoid slope $A_2(1-A_2)$ is largest at $A_2=0.5$. What happens to learning when the output saturates near 0 or 1?
 
@@ -473,7 +473,7 @@ where $\odot$ means element-by-element multiplication.
 
 <details><summary>Speaker notes</summary>
 
-Check they substitute into all three factors and read the sign.
+Check they substitute into all three factors.
 
 </details>
 
@@ -532,7 +532,7 @@ The shapes check again: $(N\times o)(o\times h)=N\times h$.
 
 <details><summary>Speaker notes</summary>
 
-Have teams say when a transpose and a slope are used.
+Have teams say when a transpose and slope are used.
 
 </details>
 
@@ -546,7 +546,7 @@ $$
 \frac{\partial L}{\partial b_1} = \text{sum of the rows of } \frac{\partial L}{\partial Z_1}
 $$
 
-$W_1$ is $d\times h$ and $b_1$ is $1\times h$, which matches.
+$W_1$ is $d\times h$ and $b_1$ is $1\times h$, which matches.  That is all of backpropagation: seven lines.
 
 **Discuss:** If we added a third layer, which of these slides would repeat?
 
@@ -605,7 +605,7 @@ $$
 \boxed{\; \frac{\partial \mathcal{L}}{\partial z} = p - Y \;}
 $$
 
-The softmax Jacobian and the cross-entropy derivative cancel, so you code the fused form:
+Same shape as regression's $\hat{Y}-Y$.  The softmax Jacobian and the cross-entropy derivative cancel, so you code the fused form:
 
 ```python
 # probs: (B, C), Y_onehot: (B, C)
@@ -655,7 +655,7 @@ Finite differences catch what the other checks miss.
 
 <details><summary>Speaker notes</summary>
 
-A learning rate that works here can diverge, so sweep it.
+A working learning rate can diverge, so sweep it.
 
 </details>
 
@@ -671,7 +671,7 @@ A learning rate that works here can diverge, so sweep it.
 
 <details><summary>Speaker notes</summary>
 
-Backpropagation is the chain rule, applied backward, with a transpose and a slope.
+Backpropagation is the chain rule, applied backward.
 
 </details>
 

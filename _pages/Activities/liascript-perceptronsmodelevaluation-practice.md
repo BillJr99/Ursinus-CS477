@@ -73,7 +73,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Have teams answer the hinge-loss question from the formula on the slide before you comment. For the Do, ask each team to commit to a direction and give a reason in terms of how much the model is penalized. Listen for students who guess without connecting C to the penalty. Come back to this when they tune C later.
+Have teams answer the hinge-loss question from the formula on the slide before you comment. For the Do, ask each team to commit to a direction and give a reason in terms of how much the model is penalized. Listen for students who guess without connecting C to the penalty. Come back to this at the main deck's [Tuning C and gamma](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-perceptronsmodelevaluation.md) slide.
 
 </details>
 
@@ -90,7 +90,7 @@ Support vectors are the training points with nonzero dual weights, and they defi
 
 **Discuss:** Why can a linear SVM not separate two concentric circles, and what must a kernel do?
 
-**Do:** Predict which of linear and RBF will score a higher AUC on the circles data in the next cell.
+**Do:** Predict which of linear and RBF will score a higher AUC on the circles data, in the main deck's [Linear vs. RBF in scikit-learn](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-perceptronsmodelevaluation.md) cell.
 
 <details><summary>Speaker notes</summary>
 

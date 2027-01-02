@@ -542,7 +542,7 @@ $K$ arms have unknown reward distributions; there is no state, only the **explor
 
 <details><summary>Speaker notes</summary>
 
-Take a few real answers and name the two failure modes. Tie regret to the formula on the slide.
+Take a few real answers and name the two failure modes. Tie regret to the formula in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-mdphmmbandits-practice.md).
 
 </details>
 
