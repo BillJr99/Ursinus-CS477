@@ -282,14 +282,14 @@ def viterbi_decode(A, B, pi, O):
 ### Stage 4: `hmmlearn` on real data
 
 Fit a model from `hmmlearn` to a sequence. The starter below generates a small synthetic temperature
-series, so it runs anywhere and has no licence restriction; swap in a licensed real dataset (for example
+series, so it runs anywhere and has no license restriction; swap in a licensed real dataset (for example
 a UCI weather series) if you prefer, and name whatever source you use.
 
 ```python
 import numpy as np
 
 # Synthetic daily temperature series generated for this assignment.
-# Source: numpy default_rng(477); no external data, no licence restriction.
+# Source: numpy default_rng(477); no external data, no license restriction.
 rng = np.random.default_rng(477)
 n_days = 240
 regime = np.zeros(n_days, dtype=int)

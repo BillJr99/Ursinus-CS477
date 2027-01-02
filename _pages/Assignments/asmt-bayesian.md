@@ -186,7 +186,7 @@ tags:
 
 ## What to Do
 
-We will do two Bayesian updates, test a model against its own predictions, build Naïve Bayes twice (from scratch and with scikit-learn), and then design a small Bayesian problem of your own. Use one notebook, fix every random seed, and note your library versions. Answer each checkpoint in your report.
+We will do two Bayesian updates, test a model against its own predictions, build Naïve Bayes twice (from scratch and with scikit-learn), and then design a small Bayesian problem of your own. Use one notebook, fix every random seed, and note your library versions. Answer each checkpoint in your report. The [Bayesian updates tutorial]({{ site.baseurl }}/Tutorials/BayesianUpdates) works the Beta and Gaussian updates by hand before you code them.
 
 ### Stage 0: Set up
 
