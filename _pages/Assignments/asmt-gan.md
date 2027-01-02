@@ -9,8 +9,7 @@ info:
     - Understand the adversarial training framework of GANs and their min-max objective.
     - Implement a simple GAN from scratch using PyTorch or TensorFlow for a 1D or 2D toy dataset.
     - Use a library-based GAN (DCGAN) on image data and evaluate generated samples.
-    - Design and execute a creative GAN experiment for a novel dataset.
-  purpose: "You build GANs from scratch and with a library, study how training succeeds or fails, and apply the idea to a creative data task."
+  purpose: "You build GANs from scratch and with a library, and study how training succeeds or fails."
   concepts:
     - Min-max optimization and adversarial dynamics
     - Generator and discriminator architectures
@@ -19,7 +18,6 @@ info:
   tasks:
     - Implement a GAN from scratch for a toy dataset.
     - Train a DCGAN on MNIST or similar data using a deep learning library.
-    - Design a creative generative task using the GAN framework.
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
@@ -27,10 +25,10 @@ info:
         one: "The toy data or the GAN models do not run yet."
         two: "The models are defined, but the training loop does not complete."
         three: "The toy GAN trains and a plot compares generated and real samples."
-      - description: "Plan for DCGAN and the creative challenge"
+      - description: "Plan for the DCGAN"
         one: "No plan for the remaining stages."
-        two: "The plan names the DCGAN, but not which creative option you will build."
-        three: "The plan names the DCGAN steps and the creative option with its data."
+        two: "The plan names the DCGAN, but not its steps or settings."
+        three: "The plan names the DCGAN steps, settings to try and what you will save."
       - description: "Questions for feedback"
         one: "No questions or notes."
         two: "A question or blocker is described, but not what you tried."
@@ -52,55 +50,37 @@ info:
         two: "Draft names are mostly clear, but the names the assignment specifies are not followed everywhere, or the naming style changes from file to file."
         three: "The names the assignment specifies are followed, and any other names are clear and use one convention throughout."
   rubric:
-    - weight: 5
+    - weight: 7
       description: "Stage 1.1: 1D Gaussian mixture dataset"
       preemerging: "The data is only partly given, with no modes or no plot of the real distribution."
       beginning: "The data is given, but its modes or the plot of the real distribution are unclear or wrong."
       progressing: "The data is given with its modes and a plot of the real distribution, with one small gap."
       proficient: "The data is given with its modes and a plot of the real distribution, and you say why you chose it."
-    - weight: 8
+    - weight: 11
       description: "Stage 1.2: generator and discriminator definitions"
       preemerging: "The fully connected generator or discriminator is incomplete or does not run."
       beginning: "Both run, but a forward pass gives the wrong input or output shapes, or the answer is hardcoded."
       progressing: "Both run and a forward pass gives the right shapes, with one small defect or missing check."
       proficient: "Both run, a forward pass gives the right input and output shapes, and your submission shows the check."
-    - weight: 8
+    - weight: 12
       description: "Stage 1.3: adversarial training loop and the generator's distribution over training"
       preemerging: "The figure of the generator's output against the real data at several points in training is missing, or has no axis labels or legend."
       beginning: "The figure is labeled, but it does not show movement from noise toward the bimodal target."
       progressing: "The figure is labeled and shows movement from noise toward the bimodal target, with one unclear part."
       proficient: "The figure is labeled, shows movement from noise toward the bimodal target, and your discussion refers to it."
-    - weight: 10
+    - weight: 16
       description: "Stage 2: DCGAN on MNIST for 10 to 20 epochs with samples saved every few epochs"
       preemerging: "The saved digit grids over epochs are missing, or have no labels."
       beginning: "The grids are labeled, but they show no visible improvement from noise to digits."
       progressing: "The grids are labeled and show visible improvement from noise to digits, with one unclear part."
       proficient: "The grids are labeled, show visible improvement from noise to digits, and your discussion refers to them."
-    - weight: 8
-      description: "Stage 3: creative challenge data representation"
-      preemerging: "The dataset for your option (2D shapes, 1D waveforms, or your own) is only partly given, with no account of how it is generated and represented."
-      beginning: "The dataset is given, but how it is generated or represented is unclear or wrong."
-      progressing: "The dataset is given with how it is generated and represented, with one small gap."
-      proficient: "The dataset is given with how it is generated and represented, and you say why you chose it."
     - weight: 10
-      description: "Stage 3: generator and discriminator architecture and training for the chosen option"
-      preemerging: "The architecture, objective or hyperparameters for your option are incomplete or do not run."
-      beginning: "They run, but no trained model is shown with real and generated samples side by side, or the answer is hardcoded."
-      progressing: "They run, and a trained model is shown with real and generated samples, with one small defect or missing check."
-      proficient: "They run, a trained model is shown with real and generated samples, and your submission shows how you verified it."
-    - weight: 6
-      description: "Stage 3: diversity or multimodal evaluation of the generator"
-      preemerging: "A sentence or two on diversity (mode count, variety, whether several modes are captured), with no evidence from your results."
-      beginning: "The discussion describes your results but ties no plot, table or number to them."
-      progressing: "The discussion cites numbers or plots from your run and explains the cause."
-      proficient: "The discussion cites numbers or plots, explains the cause, and says what you would change or test next."
-    - weight: 6
       description: "Discussion: adversarial loss curves, convergence behavior and artifacts"
       preemerging: "The generator and discriminator loss curves are missing, or have no axis labels or legend."
       beginning: "The curves are labeled, but you do not discuss convergence or the artifacts you saw in the samples."
       progressing: "The curves are labeled, and you discuss convergence and the artifacts you saw, with one unclear part."
       proficient: "The curves are labeled, you discuss convergence and the artifacts you saw, and your discussion refers to the curves."
-    - weight: 5
+    - weight: 10
       description: "Reflection: stability and mode collapse, and how you mitigated them"
       preemerging: "A sentence or two on instability or mode collapse, with no evidence from your results."
       beginning: "The reflection describes your results but ties no plot, table or number to them."
@@ -129,7 +109,7 @@ info:
       preemerging: "More than half of the items in What to Turn In are missing."
       beginning: "One or two required items are missing, empty, or will not open."
       progressing: "Every required item is present and opens, but one is incomplete."
-      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook (from-scratch GAN, DCGAN, and the creative challenge), the generated sample plots across epochs, the loss curve discussion, and the stability reflection."
+      proficient: "Every item in What to Turn In is present, opens, and is complete: the notebook (from-scratch GAN and DCGAN), the generated sample plots across epochs, the loss curve discussion, and the stability reflection."
     - weight: 3
       description: "Nothing extraneous"
       preemerging: "The submission includes build output, a virtual environment, large data files, a secret, or several old copies."
@@ -163,7 +143,7 @@ tags:
 
 ## What to Do
 
-**Workload:** about 12 to 16 hours (estimate; toy GAN, DCGAN training on MNIST, and a creative dataset with its own model).
+**Workload:** about 9 hours (estimate; the toy GAN and the DCGAN on MNIST). The starter notebook [`GAN_Assignment_Starter.ipynb`](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/GAN_Assignment_Starter.ipynb) carries Stages 0-2 with the graded cells left as TODOs. The creative challenge is [optional practice]({{ site.baseurl }}/Assignments/GANCreativePractice), 0 points and no due date.
 
 A GAN trains two networks against each other: a **generator** $$G$$ makes fake samples, and a **discriminator** $$D$$ tries to tell fake from real. They play a minimax game:
 
@@ -171,7 +151,7 @@ $$
 \min_G \max_D V(D,G) = \mathbb{E}_{x\sim p_{\text{data}}}[\log D(x)] + \mathbb{E}_{z\sim p_z}[\log(1 - D(G(z)))].
 $$
 
-You build one on a toy dataset, use a library DCGAN on images, then design your own experiment. Use PyTorch (preferred) or TensorFlow, and keep the seeds fixed.
+You build one on a toy dataset, then use a library DCGAN on images. The creative challenge is optional practice, linked at Stage 3. Use PyTorch (preferred) or TensorFlow, and keep the seeds fixed.
 
 ### Stage 0: Set up
 
@@ -183,6 +163,7 @@ import matplotlib.pyplot as plt
 from torch.utils.data import DataLoader, TensorDataset
 import numpy as np
 torch.manual_seed(0)
+np.random.seed(0)
 ```
 
 ### Stage 1: A GAN from scratch on a toy dataset
@@ -208,17 +189,19 @@ def plot_samples(samples, title="Samples"):
 
 ```python
 class Generator(nn.Module):
-    def __init__(self, z_dim=1, hidden=16):
+    def __init__(self, z_dim=1, hidden=32):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(z_dim, hidden),
-            nn.ReLU(),
+            nn.Tanh(),
+            nn.Linear(hidden, hidden),
+            nn.Tanh(),
             nn.Linear(hidden, 1)
         )
     def forward(self, z): return self.net(z)
 
 class Discriminator(nn.Module):
-    def __init__(self, hidden=16):
+    def __init__(self, hidden=32):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(1, hidden),
@@ -235,11 +218,11 @@ class Discriminator(nn.Module):
 ```python
 z_dim = 1
 G, D = Generator(z_dim), Discriminator()
-opt_G = optim.Adam(G.parameters(), lr=1e-3)
-opt_D = optim.Adam(D.parameters(), lr=1e-3)
+opt_G = optim.Adam(G.parameters(), lr=5e-4)
+opt_D = optim.Adam(D.parameters(), lr=5e-4)
 criterion = nn.BCELoss()
 
-for epoch in range(2000):
+for epoch in range(3000):
     for (x_batch,) in loader:
         bs = x_batch.size(0)
         # Real and fake labels
@@ -261,15 +244,15 @@ for epoch in range(2000):
         plot_samples(G(z).detach(), title=f"Epoch {epoch}")
 ```
 
-**You should see:** real samples clustered around -2 and 2, and generated samples that start near the prior and move as training proceeds.
+**You should see:** real samples clustered around -2 and 2, and generated samples that start near the prior and move toward both modes. In the starter run the fractions within 1 of -2 and +2 are about 0.49 and 0.51 by epoch 2999 (seed 0).
 
-**Checkpoint:** Run it twice with different seeds or learning rates. Does the generator reach both modes, or does it settle on one? If it settles on one, name that failure (mode collapse) and describe what you would change to recover the second mode.
+**Checkpoint:** Extend `plot_samples` so the real and generated samples share one figure with axis labels and a legend, and refer to that figure in your discussion. Run it twice with different seeds or learning rates. Does the generator reach both modes, or does it settle on one? If it settles on one, name that failure (mode collapse) and describe what you would change to recover the second mode.
 
 ### Stage 2: A library GAN (DCGAN on MNIST)
 
-Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve. A working training loop, with real output at each stage, is in the [GAN tutorial]({{ site.baseurl }}/Tutorials/Gan); it teaches the training loop on other data.
+Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve. The starter notebook carries the training loop, the grid saving and the loss plot. The [GAN tutorial]({{ site.baseurl }}/Tutorials/Gan) works the same loop by hand on a toy dataset.
 
-**You should see:** the generator output shape `(batch, 1, 28, 28)`, and grids that progress from noise to digit-like shapes.
+**You should see:** the generator output shape `(batch, 1, 28, 28)`, and grids that progress from noise to digit-like shapes. In the starter run the generated mean pixel moves from about -0.54 at epoch 1 to about -0.73 at epoch 10, against the real MNIST mean of about -0.74.
 
 ```python
 from torchvision import datasets, transforms
@@ -279,21 +262,22 @@ transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5
 train_data = datasets.MNIST(root="./data", train=True, download=True, transform=transform)
 loader = DataLoader(train_data, batch_size=128, shuffle=True)
 
-# Define DCGAN generator and discriminator
+# Define DCGAN generator and discriminator for 28x28 output.
+# The transposed convolutions map 1x1 -> 4x4 -> 7x7 -> 14x14 -> 28x28.
 class DCGenerator(nn.Module):
     def __init__(self, z_dim=100):
         super().__init__()
         self.net = nn.Sequential(
-            nn.ConvTranspose2d(z_dim, 256, 4, 1, 0, bias=False),
-            nn.BatchNorm2d(256),
-            nn.ReLU(True),
-            nn.ConvTranspose2d(256, 128, 3, 2, 1, bias=False),
-            nn.BatchNorm2d(128),
-            nn.ReLU(True),
-            nn.ConvTranspose2d(128, 64, 4, 2, 1, bias=False),
+            nn.ConvTranspose2d(z_dim, 64, 4, 1, 0, bias=False),
             nn.BatchNorm2d(64),
             nn.ReLU(True),
-            nn.ConvTranspose2d(64, 1, 4, 2, 1, bias=False),
+            nn.ConvTranspose2d(64, 32, 3, 2, 1, bias=False),
+            nn.BatchNorm2d(32),
+            nn.ReLU(True),
+            nn.ConvTranspose2d(32, 16, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(16),
+            nn.ReLU(True),
+            nn.ConvTranspose2d(16, 1, 4, 2, 1, bias=True),
             nn.Tanh()
         )
     def forward(self, z):
@@ -303,73 +287,31 @@ class DCDiscriminator(nn.Module):
     def __init__(self):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Conv2d(1, 64, 4, 2, 1, bias=False),
+            nn.Conv2d(1, 16, 4, 2, 1, bias=False),
             nn.LeakyReLU(0.2, inplace=True),
-            nn.Conv2d(64, 128, 4, 2, 1, bias=False),
-            nn.BatchNorm2d(128),
+            nn.Conv2d(16, 32, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(32),
+            nn.LeakyReLU(0.2, inplace=True),
+            nn.Conv2d(32, 64, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(64),
             nn.LeakyReLU(0.2, inplace=True),
             nn.Flatten(),
-            nn.Linear(128*7*7, 1),
-            nn.Sigmoid()
+            nn.Linear(64*3*3, 1)
         )
     def forward(self, x): return self.net(x)
+
+G, D = DCGenerator(), DCDiscriminator()
+check = G(torch.randn(8, 100))
+assert tuple(check.shape) == (8, 1, 28, 28), check.shape
+print("generator output:", tuple(check.shape), "discriminator output:", tuple(D(check).shape))
 ```
 
 **Checkpoint:** Do your saved grids show the digits improving from noise?
 
-### Stage 3: Creative challenge
+### Stage 3: Creative challenge (optional practice)
 
-Design and train a GAN for a new purpose. Pick one option, or propose your own. Whichever you pick:
-
-1. Build or generate the dataset and explain how it is represented.
-2. Write a generator and discriminator that fit your data, with your objective and hyperparameters.
-3. Show real and generated samples side by side.
-4. Measure diversity (for example, mode count or variety) and say what it shows.
-
-   **You should see:** for Option A, three shape types in the dataset and generated samples; for Option B, all three waveform modes represented if training succeeds.
-
-**Option A: 2D shapes.** Generate circles, triangles and squares as $$28\times28$$ binary images, and train a small GAN on them.
-
-```python
-def make_shape_dataset(n=1000, size=28):
-    imgs = np.zeros((n, size, size))
-    for i in range(n):
-        kind = np.random.choice(["circle", "square", "triangle"])
-        if kind == "circle":
-            rr, cc = np.ogrid[:size, :size]
-            mask = (rr - size/2)**2 + (cc - size/2)**2 < (size/3)**2
-        elif kind == "square":
-            mask = np.zeros((size, size))
-            mask[size//4:3*size//4, size//4:3*size//4] = 1
-        else:  # triangle
-            mask = np.tril(np.ones((size, size)))
-        imgs[i][mask > 0.5] = 1
-    return torch.tensor(imgs).unsqueeze(1).float()
-
-shape_data = make_shape_dataset()
-```
-
-**Option B: time series.** Simulate sine waves, square waves and noise bursts, and train a 1D convolutional GAN (`Conv1d` and `ConvTranspose1d`). Does your generator capture all the modes?
-
-```python
-def make_wave_dataset(n=1000, T=100):
-    X = []
-    for _ in range(n):
-        t = np.linspace(0, 1, T)
-        mode = np.random.choice(["sine", "square", "noise"])
-        if mode == "sine":
-            x = np.sin(2*np.pi*(3+np.random.rand())*t)
-        elif mode == "square":
-            x = np.sign(np.sin(2*np.pi*(2+np.random.rand())*t))
-        else:
-            x = np.random.normal(0, 1, size=T)
-        X.append(x)
-    return torch.tensor(np.array(X)).float().unsqueeze(1)
-
-waves = make_wave_dataset()
-```
-
-**Option C: your own.** Propose a small dataset (melodies, text embeddings, robot trajectories). Describe the data representation, the architecture, and your objectives and hyperparameters.
+The creative challenge is optional practice: 0 points and no due date. The full stage, with its dataset options,
+starter code and its "you should see" line, is on the [GAN creative challenge practice page]({{ site.baseurl }}/Assignments/GANCreativePractice).
 
 ### Discuss and reflect
 
@@ -377,17 +319,16 @@ In your notebook, plot the generator and discriminator loss curves and describe 
 
 ### First draft
 
-Submit a first draft by its due date, and use the feedback in your final draft. The draft needs the Stage 1 toy GAN running with a plot of generated against real samples, a plan for the DCGAN and your creative option, and your questions.
+Submit a first draft by its due date, and use the feedback in your final draft. The draft needs the Stage 1 toy GAN running with a plot of generated against real samples, a plan for the DCGAN, and your questions.
 
 ## What to Turn In
 
 Submit one ZIP per student on Canvas with:
 
-1. A notebook with the from-scratch GAN, the DCGAN and the creative challenge.
+1. A notebook with the from-scratch GAN and the DCGAN (the starter notebook with your graded cells filled in).
 2. Generated sample plots (and optionally saved images) across epochs.
-3. Your discussion of loss curves, convergence and artifacts.
-4. Your reflection on stability and mode collapse, and how you mitigated them.
-5. Seeds, hyperparameters and code comments, so a reader can rerun your work.
+3. Your discussion of loss curves, convergence, artifacts, stability and mode collapse, citing a plot or number from your run.
+4. Seeds, hyperparameters and code comments, so a reader can rerun your work.
 
 Name files so they say whose work they are and which assignment, using the same convention as your other course files. Keep the class names `Generator` and `Discriminator`. Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`). If you submit a Git repository, add a `.gitignore` for them.
 
@@ -399,6 +340,6 @@ The rubric has a row for each stage, then rows for the loss curve discussion, th
 
 - [ ] The toy generator moves toward both modes, and your plots show it.
 - [ ] The DCGAN grids improve across epochs.
-- [ ] Your creative option shows real and generated samples, and a diversity measure.
 - [ ] Every plot has labeled axes and a legend, and the notebook refers to it.
-- [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
+- [ ] The graded TODO cells are filled, and the notebook runs top to bottom.
+- [ ] The ZIP holds only the required items.
