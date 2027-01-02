@@ -292,7 +292,7 @@ print({"w": w, "b": b, "true_a": true_a, "true_b": true_b})
 plot_series(range(len(losses)), losses, title="MSE over steps")
 ```
 
-**You should see:** `w` about `2.5143`, `b` about `-0.7102`, and the MSE falling steadily.
+**You should see:** `w` about `2.51`, `b` about `-0.71`, and the MSE falling steadily.
 
 **Checkpoints (answer briefly in your report):**
 
@@ -328,6 +328,9 @@ class Linear:
         x = np.atleast_2d(np.asarray(self.x))   # ensure the shape of x is (B, in_dim)
         raise NotImplementedError("TODO: Linear.backward")
 ```
+
+- **Forward:** return `x @ self.W.T + self.b`. Each input row is multiplied by `W`, and `b` is added to every row. If `@` is not available, use `np.matmul(x, self.W.T)`.
+- **Backward:** `dout` is how the loss changes with the layer's output. Compute `self.dW` as `dout.T @ x`, `self.db` as `dout.sum(axis=0)` (the bias is added to every row, so its gradient sums over the batch), and `dx` as `dout @ self.W`, which you return so the previous layer can use it.
 
 Check `Linear.backward` by finite differences on a tiny case:
 
@@ -388,7 +391,7 @@ print(f"two-layer linear MSE: first epoch {losses[0]:.4f}, final epoch {losses[-
 plot_series(range(len(losses)), losses, title="Two-layer linear: MSE")
 ```
 
-**You should see:** the loss falling from about `17.36` to about `0.0576`, and the finite-difference checks agreeing with `lin1.backward` and `lin2.backward`.
+**You should see:** the loss falling from about `17` to about `0.06`, and the finite-difference checks agreeing with `lin1.backward` and `lin2.backward`.
 
 **Checkpoints:**
 
@@ -419,6 +422,10 @@ def tanh(x):
 def tanh_backward(x, dout):
     raise NotImplementedError("TODO: tanh_backward")
 ```
+
+1. `relu`: use `np.maximum(0, x)`.
+2. `relu_backward`: pass `dout` through where `x > 0`, and give 0 elsewhere. That is the chain rule with a mask: the upstream gradient times $$\sigma'(z)$$. You can use a loop, or `(x > 0)` as a mask in one line.
+3. `tanh_backward`: fill in the formula in the TODO.
 
 Check yourself:
 
@@ -538,7 +545,7 @@ plt.legend()
 plt.show()
 ```
 
-**You should see:** the MSE falling from about `0.5664` to about `0.0092`, with the fit tracking both sine periods. With `nonlin="tanh"` it reaches about `0.0094`.
+**You should see:** the MSE falling from about `0.57` to about `0.009`, with the fit tracking both sine periods. With `nonlin="tanh"` it reaches about `0.009`.
 
 **Questions:**
 
@@ -571,9 +578,13 @@ Xn = (Xc - mu)/sigma
 lin = Linear(in_dim=Xn.shape[1], out_dim=1)
 ```
 
-Fill in the two TODOs in the training loop: the total loss (data loss plus the L2 penalty) and the gradient of the L2 penalty, which you add to `lin.dW` before the update.
+Write `total_loss(yhat, y, W, lam)` once: the training loop and the finite-difference check both call it. Fill in its TODO (the total loss) and the TODO in the loop that adds the gradient of the L2 penalty to `lin.dW` before the update.
 
 ```python
+def total_loss(yhat, y, W, lam):
+    raise NotImplementedError("TODO: total loss")
+
+
 lam = 1e-2  # try 0, 1e-2, 1e-1
 lr = 0.01
 losses = []
@@ -581,8 +592,7 @@ for epoch in range(1000):
     yhat = lin.forward(Xn)
     err = yhat - yc
 
-    # TODO: compute the total loss (MSE plus the L2 penalty) and append it to losses
-    raise NotImplementedError("TODO: total loss with L2")
+    losses.append(total_loss(yhat, yc, lin.W, lam))
 
     bs = Xn.shape[0]
     dy = (2.0/bs) * err
@@ -600,9 +610,16 @@ print("weights (on normalized features):", lin.W)
 print("bias:", lin.b)
 ```
 
-**You should see:** standardized weights near `[-16.22, 28.66, -17.43]` with bias near `662.0`, and the `assert_close` L2 gradient check reporting `True`.
+**You should see:** standardized weights near `[-16.2, 28.7, -17.4]` with bias near `662`, and the finite-difference L2 gradient check reporting `match: True`.
 
-Check your L2 gradient by finite differences. The total loss below is the objective your training loop optimizes; the check compares your regularized `lin.dW` with a central difference.
+1. Compute the MSE: square `yhat - yc`, and take `np.mean`.
+2. Compute the L2 penalty: `lam` times the sum of squares of `lin.W` (use `np.sum`). With `lam = 0` you get plain MSE. A larger `lam` punishes large weights.
+3. Add the two terms and return the total from `total_loss`; the training loop appends it to `losses`.
+4. Add the gradient of the penalty to `lin.dW` before the update: $$\partial/\partial W \, \lambda\|W\|^2 = 2\lambda W$$. Regularize the weights only, not the bias.
+
+Smaller weights lower variance and help generalization. A larger `lam` adds bias and cuts variance.
+
+Check your L2 gradient by finite differences. The check calls the same `total_loss` you wrote; it compares your regularized `lin.dW` with a central difference.
 
 ```python
 np.random.seed(3)
@@ -611,16 +628,15 @@ Xn = np.random.randn(5,3)
 yc = np.random.randn(5,1)
 lam = 0.01
 
-def total_loss():
+def numeric_loss():
     yhat = lin.forward(Xn)
-    err = yhat - yc
-    return float(np.mean(err**2) + lam * np.sum(lin.W**2))
+    return total_loss(yhat, yc, lin.W, lam)
 
 lin.forward(Xn)
 err = lin.forward(Xn) - yc
 _ = lin.backward((2.0/Xn.shape[0]) * err)
 raise NotImplementedError("TODO: L2 gradient")
-check_gradients(total_loss, lin.W, lin.dW)
+check_gradients(numeric_loss, lin.W, lin.dW)
 ```
 
 **Questions:**
@@ -680,6 +696,12 @@ def softmax_cross_entropy_backward(probs, Y_true):
     return (probs - Y_true) / bs
 ```
 
+1. Take `np.log(probs + eps)`. The `eps` keeps you from computing `log(0)`.
+2. Multiply by `Y_true` so only the true class remains, sum across classes with `.sum(axis=1)`, and negate.
+3. Return the mean over the batch.
+
+For example, with `Y_true[i] = [0, 1, 0]` and `logp[i] = [-2.0, -0.1, -3.0]`, only the middle term, $$-0.1$$, survives. A model that gives the right class probability 0.99 loses about 0.01. At probability 0.01, it loses about 4.6.
+
 Check yourself:
 
 ```python
@@ -692,7 +714,7 @@ Y0 = np.array([[1,0,0]], dtype=np.float32)             # true class is 0
 print("CE 50/50:", cross_entropy(probs, Y0))           # ~ 0.693 (ln 2)
 ```
 
-**You should see:** about `0.0` and about `0.6931`.
+**You should see:** about `0.0` and about `0.69`.
 
 **5.3 Train the classifier.** This is complete. It builds `X -> fc1 -> ReLU -> fc2 -> softmax`, trains with minibatch SGD, and plots the loss and held-out accuracy. It reseeds right before it builds the model, so this stage does not depend on what earlier stages consumed from the random stream.
 
@@ -741,7 +763,7 @@ plot_series(range(len(losses_mlp)), losses_mlp, title="Digits MLP: loss over ste
 plot_series(range(len(accs_mlp)), accs_mlp, title="Digits MLP: held-out accuracy")
 ```
 
-**You should see:** the loss falling and the held-out accuracy rising from about `0.5111` to about `0.9667`.
+**You should see:** the loss falling and the held-out accuracy rising from about `0.51` to about `0.97`.
 
 **Checkpoints:**
 
@@ -750,7 +772,7 @@ plot_series(range(len(accs_mlp)), accs_mlp, title="Digits MLP: held-out accuracy
 
 ### Stage 6: The same idea in TensorFlow
 
-Run this version of the credit score model. It uses `Dense` with an L2 regularizer, and prints the weights in standardized and original units. Compare them with your Stage 4 weights. TensorFlow needs `numpy==1.26.4` together with `tensorflow-cpu==2.16.1`; a newer NumPy with that TensorFlow fails to import.
+Run this version of the credit score model. It uses `Dense` with an L2 regularizer, and prints the weights in standardized and original units. Compare them with your Stage 4 weights. In Colab, use the TensorFlow already installed there, with no version pins. For a local install, TensorFlow needs `numpy==1.26.4` together with `tensorflow-cpu==2.16.1`; a newer NumPy with that TensorFlow fails to import.
 
 ```python
 import tensorflow as tf
@@ -856,7 +878,7 @@ print("Check (closed form with original-unit weights):")
 print(f"  Person A: {y1_alt:.2f} | Person B: {y2_alt:.2f}")
 ```
 
-**You should see:** standardized weights near `-16.82`, `+29.78`, `-15.76` with bias `+662.0`, and the closed-form predictions `648.16` and `765.71` matching `model.predict`.
+**You should see:** standardized weights near `-16.8`, `+29.8`, `-15.8` with bias near `+662`, and the closed-form predictions about `648` and `766` matching `model.predict`.
 
 ### Stage 7 (optional practice): Your own network
 

@@ -15,7 +15,7 @@ tags:
 
 ## Optional practice: your own network
 
-This page is the optional final stage of [the neural networks assignment]({{ site.baseurl }}/Assignments/NeuralNet). It is worth 0 points and has no due date. Follow the same standard as the other practice pages: the code runs, and you record what you see.
+This page is the optional final stage of [the neural networks assignment]({{ site.baseurl }}/Assignments/NeuralNet). It is worth 0 points and has no due date. Read [the neural networks tutorial]({{ site.baseurl }}/Tutorials/NeuralNetworks) and the assignment's starter notebook first.
 
 Pick or make a dataset, and train a neural network from scratch, with scikit-learn, or with TensorFlow. Write a report that says how you chose hyperparameters, how many layers and neurons you used, how you split the data, how you evaluated the model, and your training and testing results.
 
