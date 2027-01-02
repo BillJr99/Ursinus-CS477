@@ -9,10 +9,10 @@ info:
     - Understand the mathematical and computational foundations of CNNs and RNNs.
     - Implement basic convolutional and recurrent networks from scratch using PyTorch or NumPy.
     - Train CNNs and RNNs using library APIs on real-world datasets.
-    - Solve a creative problem requiring temporal or spatial modeling with deep networks.
-  purpose: "To see how CNNs pick out spatial patterns and RNNs carry state through a sequence, by coding the core pieces yourself, training library models, and combining the two on a problem of your own."
+    - Explain how a CNN and an RNN differ, and when each fits a problem.
+  purpose: "To see how CNNs pick out spatial patterns and RNNs carry state through a sequence, by coding the core pieces yourself and training library models."
   tilt:
-    task: "Code a convolution layer and an RNN cell from scratch, train a CNN and a character RNN with PyTorch, and optionally combine them in the CNN-RNN hybrid practice."
+    task: "Code a convolution layer and an RNN cell from scratch, then train a CNN and a character RNN with PyTorch."
     criteria: "I look for code that runs and matches what you checked by hand, figures you explain in words, and a discussion that ties your design choices to the loss curves you saw."
   concepts:
     - Convolution operations, padding, and receptive fields
@@ -22,7 +22,7 @@ info:
   tasks:
     - Implement a CNN and RNN from scratch on toy datasets.
     - Use PyTorch or TensorFlow to train deep CNNs and RNNs on real data.
-    - Complete a scaffolded creative problem integrating spatial and/or temporal learning.
+    - Train a CNN and a character RNN on real data, and explain the design choices.
   first_draft:
     description: "A short first draft, scored 1 to 3 in each category. Submit it by its due date and use the feedback in your final draft."
     rubric:
@@ -91,18 +91,6 @@ info:
       beginning: "Your nn.RNN or nn.LSTM text model and its recursive generation runs but its results do not agree with generated text samples and a training loss curve, or the answer is hardcoded."
       progressing: "Your nn.RNN or nn.LSTM text model and its recursive generation runs and its results agree with generated text samples and a training loss curve, with one small defect or missing check."
       proficient: "Your nn.RNN or nn.LSTM text model and its recursive generation runs, its results agree with generated text samples and a training loss curve, and your submission shows how you verified it."
-    - weight: 0
-      description: "Optional practice: CNN-RNN hybrid on the motion dataset (0 points, on the practice page)"
-      preemerging: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs is incomplete or does not run."
-      beginning: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs runs but its results do not agree with training loss and accuracy plots, or the answer is hardcoded."
-      progressing: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs runs and its results agree with training loss and accuracy plots, with one small defect or missing check."
-      proficient: "Your motion dataset code and the hybrid model trained for 10 to 20 epochs runs, its results agree with training loss and accuracy plots, and your submission shows how you verified it."
-    - weight: 0
-      description: "Optional practice: learned filters or hidden trajectories, and the effect of sequence length T (0 points, on the practice page)"
-      preemerging: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) is a sentence or two with no evidence from your own results."
-      beginning: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) describes your results but does not tie them to a plot, table or number from your run."
-      progressing: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) cites specific numbers or plots from your run and explains the cause."
-      proficient: "Your discussion of the learned filters or hidden trajectories and the sequence length experiment (the trade-offs of T) cites specific results, explains the cause, and says what you would change or test next."
     - weight: 8
       description: "Discussion of architectural choices, convergence and challenges"
       preemerging: "Your discussion of your architecture choices, convergence behavior and challenges is a sentence or two with no evidence from your own results."
@@ -288,7 +276,7 @@ print(f"Test accuracy: {correct/total:.4f}")
 
 The cell keeps a hidden state <span>\\(h_t = \tanh(x_t W_x + h_{t-1} W_h + b)\\)</span>. Run it on the sine wave, add a next-value prediction on top of the hidden state, and check one step by hand. **Checkpoint:** swap in another periodic pattern and plot the hidden units again. How do the dynamics change?
 
-**You should see:** the hand-check cell prints `matches: True`, and one hidden unit trace per step settles into a repeating pattern when the input is periodic.
+**You should see:** the hand-check cell prints `matches: True`, the readout MSE is below 0.02, and one hidden unit trace per step settles into a repeating pattern when the input is periodic.
 
 ```python
 def rnn_step(x_t, h_prev, Wx, Wh, b):
@@ -358,16 +346,14 @@ for epoch in range(50):
 
 The CNN-RNN hybrid on the moving-dot dataset is optional practice: 0 points and no due date. The full stage, with
 its starter code and its "you should see" line, is on the [CNN-RNN hybrid practice page]({{ site.baseurl }}/Assignments/CNNRNNHybridPractice).
-The topic stays in the course, and your report may mention it.
 
 ## What to Turn In
 
 Submit one ZIP file per student on Canvas. Name files so they say whose work they are and which assignment they belong to, using your usual convention. This page requires no particular names.
 
 1. Code and results for the CNN (from scratch and with a library) and the RNN (from scratch and with a library).
-2. Optional practice, not part of this submission: the CNN-RNN hybrid, if you did it.
-3. Your discussion of architecture choices, convergence and challenges.
-4. Your random seeds, model sizes and a note on run time.
+2. Your discussion of architecture choices, convergence and challenges.
+3. Your random seeds, model sizes and a note on run time.
 
 Leave out downloaded datasets, model checkpoints, virtual environments, `__pycache__`, `.ipynb_checkpoints`, and OS and IDE files (`.DS_Store`, `.idea`, `.vscode`).
 
@@ -381,4 +367,3 @@ The rubric has a row for each stage, one for the discussion, and rows for timing
 - [ ] I reported a test accuracy and a loss curve for the CNN.
 - [ ] I generated text from the character RNN.
 - [ ] The notebook runs top to bottom, and the ZIP holds only the required items.
-- [ ] (Optional) the hybrid practice trains for 10 to 20 epochs, with plots.

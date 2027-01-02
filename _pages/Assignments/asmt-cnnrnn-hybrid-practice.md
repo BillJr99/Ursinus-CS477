@@ -18,8 +18,9 @@ tags:
   - optional-practice
 ---
 
-> **Optional practice.** This page is optional: it is not graded and not handed in. It carries the CNN-RNN
-> hybrid from the CNN and RNN assignment. Work it to check your own understanding.
+> **Optional practice.** This page is optional: it is not graded and not handed in. It trains a CNN-RNN hybrid
+> that reads a short clip of a moving dot and classifies the motion. Work it to check your own understanding.
+> Read the CNN-RNN deck and Stages 2 and 4 of the assignment first.
 
 ## What to Do
 
