@@ -631,10 +631,10 @@ Let teams argue the cost question, and press for who bears each kind of error. F
 
 **Discuss:** What stayed the same between the two halves of today? What changed?
 
-**Do:** For self-paced work, open the practice deck: [Linear and Logistic Regression: Practice (after class)](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression-practice.md). It holds the derivations, longer explanations, the House Price walkthrough with a quiz, F1 and ROC detail, regularization with `C`, multiclass, and exercises.
+**Do:** For self-paced work, open the practice deck: [Linear and Logistic Regression: Practice (after class)](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression-practice.md). It holds the derivations, longer explanations, the House Price walkthrough with a quiz, F1 and ROC detail, regularization with `C`, multiclass, and exercises. It is split into [Part 2: regularization and binary logistic regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression-practice-2.md) and [Part 3: real data, multiclass softmax, and sums of squares](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression-practice-3.md).
 
 <details><summary>Speaker notes</summary>
 
-Make two columns on the board, same and changed, and fill them from student answers before you point at anything. Connect forward to neural networks only after students have named the pieces. If you only do one thing after class, work the exercises at the end of the practice deck: vary the learning rate, the polynomial degree and the classification threshold.
+Make two columns on the board, same and changed, and fill them from student answers before you point at anything. Connect forward to neural networks only after students have named the pieces. If you only do one thing after class, work the exercises in Parts 2 and 3 of the practice deck: vary the learning rate, the polynomial degree and the classification threshold.
 
 </details>
