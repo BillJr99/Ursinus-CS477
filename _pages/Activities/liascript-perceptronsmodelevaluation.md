@@ -170,6 +170,8 @@ $$
 
 $R^2 \le 1$. A value of 1 is perfect, 0 means no better than predicting the mean $\bar y$, and a negative value is worse than predicting the mean. For simple linear regression with an intercept, $R^2 = \mathrm{corr}(y,\hat y)^2$.
 
+For example, if the true values are 10, 12 and 14 and the predictions are 11, 12 and 13, the squared errors are 1, 0 and 1, so RMSE is the square root of $(1 + 0 + 1) / 3$, about 0.82.
+
 **Discuss:** A model has $R^2 = 0.9$ but an RMSE of 500 dollars on house prices. Is it good?
 
 **Do:** Using the output from the split slide, say in one sentence what the RMSE means for this data.

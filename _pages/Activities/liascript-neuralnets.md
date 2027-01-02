@@ -45,6 +45,8 @@ where $\sigma$ is an activation function applied to each element. The parameters
 
 [![Gradient descent, how neural networks learn, by 3blue1brown](https://img.youtube.com/vi/IHZwWFHWa-w/0.jpg)](https://www.youtube.com/watch?v=IHZwWFHWa-w)
 
+*Video summary (text equivalent):* 3Blue1Brown draws the loss as a surface and shows gradient descent taking repeated small steps downhill, which is the picture behind the parameter updates used throughout this module.
+
 **Discuss:** In $W_2\,\sigma(W_1 x + b_1) + b_2$, which symbols are data and which are parameters?
 
 **Do:** Count the parameters when $d=2$, the hidden layer has 2 units, and $k=1$.

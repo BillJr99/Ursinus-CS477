@@ -657,3 +657,7 @@ university:
 ## Overview 
 
 Welcome to CS477! 
+
+## Ways to Learn and to Show What You Know
+
+Each topic comes in more than one form. The in-class decks carry the ideas and link [Colab notebooks](https://colab.research.google.com/github/BillJr99/Ursinus-CS477/blob/gh-pages/files/notebooks/A_star_step_by_step.ipynb) you can run yourself; several topics add a self-paced practice deck, such as [the neural networks practice](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets-practice.md); and the [AI by Hand](https://www.scribd.com/document/726922630/AI-by-Hand-Vol-1) assignments ask you to work the mathematics on paper before you code it. The [lecture video playlist](https://youtube.com/playlist?list=PLxGzv4uunL66am0572y8wLxVwQY67wZL_) revisits the same material. For help, there is [office hours](https://cal.com/billmongan/10min) and the course [Teams room](https://teams.microsoft.com/l/team/19%3AfpUR265Vrfzyz5o-Gs0ExDUi0RhM4ipEsnvMOzQiz2E1%40thread.tacv2/conversations?groupId=68f7b57a-1b95-402b-88b9-f2a63d9563c5&tenantId=921f1c03-8689-4e60-a722-f5ea581e00fe).
