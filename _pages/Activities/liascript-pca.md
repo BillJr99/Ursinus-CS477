@@ -105,7 +105,7 @@ $$
 
 <details><summary>Speaker notes</summary>
 
-Give students a few minutes to compute C on paper and compare with a neighbor. Watch for forgetting the divide by n-1, and for mixing up which entries are variances and which are covariances. Ask them to read the diagonal and off-diagonal entries aloud and say what each means. Then set up the goal: find the direction $w$ of largest variance.
+Have students compute $C$ on paper and compare. Watch for forgetting the divide by $n-1$ and for mixing up variances with covariances. Then set up the goal: find the direction $w$ of largest variance.
 
 </details>
 
@@ -125,7 +125,7 @@ The function $w \mapsto w^\top C w$ over unit vectors is the **Rayleigh quotient
 
 <details><summary>Speaker notes</summary>
 
-Ask students to try a few vectors on the formula before answering, such as $(0.7, 0.7)$ and $(7, 7)$. Listen for the idea of comparing directions fairly. The next two slides show why the answer is an eigenvector.
+Have students try $(0.7, 0.7)$ and $(7, 7)$ on the formula. Listen for comparing directions fairly. The next slides show why the answer is an eigenvector.
 
 </details>
 
@@ -150,70 +150,31 @@ The **explained variance ratio** is $\text{EVR}_k=\lambda_k/\sum_j \lambda_j$. H
 
 <details><summary>Speaker notes</summary>
 
-Ask students to picture the points on the line and sketch the projection onto $(1,-1)$. Let them say it in their own words before you confirm. Then connect eigenvalue size to structure: in noisy, redundant data, the top eigenvectors capture the shared, stable structure and the low-variance directions are mostly noise.
+Have students sketch the projection onto $(1,-1)$ and say it in their own words. Then connect eigenvalue size to structure: the top eigenvectors capture the shared structure and the low-variance directions are mostly noise.
 
 </details>
 
 ## A Second Example: Two Directions of Variance
 
-Now use six centered points:
-
-$$
-\tilde{X} =
-\begin{bmatrix}
-2 & 0 \\
-0 & 2 \\
-1 & 1 \\
--1 & -1 \\
--2 & 0 \\
-0 & -2
-\end{bmatrix}
-$$
-
-With $n-1 = 5$,
-
-$$
-C = \frac{1}{5}\tilde{X}^\top\tilde{X} =
-\begin{bmatrix}
-2 & 0.4 \\
-0.4 & 2
-\end{bmatrix}
-\Rightarrow
-\lambda_1 = 2.4,\ \lambda_2 = 1.6,\
-v_1 = \tfrac{(1, 1)}{\sqrt{2}},\ v_2 = \tfrac{(1, -1)}{\sqrt{2}}.
-$$
-
-PC1 is the diagonal, with more variance. PC2 is the anti-diagonal, with less. PCA *rotates* the axes to match.
+A six-point example with $C=\begin{bmatrix}2 & 0.4\\0.4 & 2\end{bmatrix}$ gives $\lambda_1=2.4$ along the diagonal and $\lambda_2=1.6$ along the anti-diagonal. The full computation is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-pca-practice.md).
 
 **Do:** Check $C_{11}$: add up the squares of the first column and divide by 5.
 
 <details><summary>Speaker notes</summary>
 
-Have students do the sum on paper and compare. Watch for squaring only some of the entries, and for dividing by 6 instead of 5. Then compare the two eigenvalues and ask whether dropping PC2 here would cost as much as it did in the last example.
+The computation is in the practice deck. Compare the two eigenvalues and ask whether dropping PC2 here would cost as much as it did in the last example.
 
 </details>
 
 ## Deriving PCA with a Lagrange Multiplier
 
-We maximize $w^\top C w$ subject to $\|w\|=1$. Set up
-
-$$
-\mathcal{L}(w,\alpha)=w^\top C w-\alpha(w^\top w-1).
-$$
-
-Setting the gradient to zero gives
-
-$$
-\nabla_w\mathcal{L}=2Cw-2\alpha w=0 \Rightarrow Cw=\alpha w.
-$$
-
-So $w$ must be an **eigenvector** of $C$, and the multiplier $\alpha$ is the eigenvalue, the variance along $w$. The largest eigenvalue gives PC1. Each next PC is the next eigenvector, orthogonal to the earlier ones.
+We maximize $w^\top C w$ subject to $\|w\|=1$. The full derivation, which turns the constraint into $Cw=\alpha w$, is in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-pca-practice.md).
 
 **Discuss:** What does the constraint $w^\top w = 1$ do to the problem? What happens without it?
 
 <details><summary>Speaker notes</summary>
 
-This repeats the question from the Variance slide with the derivation in hand, so ask for a sharper answer. Have students point to the line of the derivation where the constraint appears. The Lagrange multiplier is a technique for optimizing under a constraint. Students do not need to rederive it, but they should be able to say why the answer is an eigenvector.
+The derivation is in the practice deck. Ask for a sharp answer and have students say why the answer is an eigenvector.
 
 </details>
 
