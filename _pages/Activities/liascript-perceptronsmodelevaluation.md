@@ -380,7 +380,9 @@ If you remember one line from today, make it the last one. The test set is a sin
 
 ## Support Vector Machines
 
-The max-margin idea, hard and soft margins, hinge loss and kernels, with the derivations and questions, are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-perceptronsmodelevaluation-practice.md). We tune $C$ and $\gamma$ with cross-validation below.
+A **support vector machine** picks the boundary with the widest margin between the classes. $C$ sets how much a margin violation costs: a large $C$ fits the training points more tightly. With an RBF kernel, $\gamma$ sets how far each training point's influence reaches: a large $\gamma$ gives a more wiggly boundary.
+
+The full max-margin idea, hard and soft margins, hinge loss and kernels, with the derivations and questions, are in the [practice deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-perceptronsmodelevaluation-practice.md). We tune $C$ and $\gamma$ with cross-validation below.
 
 ## Linear vs. RBF in scikit-learn
 
