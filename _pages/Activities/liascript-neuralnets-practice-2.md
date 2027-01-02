@@ -234,6 +234,8 @@ Sum across samples to form the batch gradients, then update $\theta \leftarrow \
 
 ## Fully Worked Example
 
+*The worksheet uses the summed half-squared error $L=\tfrac12\sum_s(y_s-\hat y_s)^2$; the class convention is the plain mean squared error.*
+
 > Numbers are rounded to two decimals at the time they are shown, and those rounded values are propagated to subsequent steps.
 
 
@@ -453,8 +455,8 @@ $W_2^+=[1.84,−0.73],\; b_2^+=0.31,\; W_1^+=\begin{bmatrix}1.90\\−0.74\end{bm
 **Update ($\alpha=0.05$)** (applied to start-of-iteration-4 parameters $W_2=[1.84,−0.73],\, b_2=0.31,\, W_1=\begin{bmatrix}1.90\\-0.74\end{bmatrix},\, b_1=\begin{bmatrix}0.12\\-0.08\end{bmatrix}$):  
 $W_2^+ = [1.84,−0.73] − 0.05[0.26,−0.44] = [1.83,−0.71]$  
 $b_2^+ = 0.31 − 0.05(1.20) = 0.25$  
-$W_1^+ = \begin{bmatrix}1.90\\-0.74\end{bmatrix} − 0.05\begin{bmatrix}0.14\\-0.43\end{bmatrix} = \begin{bmatrix}1.90\\-0.72\end{bmatrix}$  
-$b_1^+ = \begin{bmatrix}0.12\\-0.08\end{bmatrix} − 0.05\begin{bmatrix}2.00\\-0.09\end{bmatrix} = \begin{bmatrix}0.02\\-0.07\end{bmatrix}$
+$W_1^+ = \begin{bmatrix}1.90\\-0.74\end{bmatrix} − 0.05\begin{bmatrix}0.14\\-0.43\end{bmatrix} = \begin{bmatrix}1.89\\-0.72\end{bmatrix}$  
+$b_1^+ = \begin{bmatrix}0.12\\-0.08\end{bmatrix} − 0.05\begin{bmatrix}2.00\\-0.09\end{bmatrix} = \begin{bmatrix}0.02\\-0.08\end{bmatrix}$
 
 ---	
 
@@ -671,3 +673,11 @@ The full training process:
 - What patterns from this example are mirrored in large frameworks like **PyTorch** or **TensorFlow**?  
 
 ---
+
+---
+
+## Reflection
+
+- **Personal:** Which step of the hand computation took you the longest, and what does that tell you about your own checking habits?
+- **Technical:** What is the smallest finite-difference check you could run on a network this size?
+- **Societal:** When a network's decision can be traced line by line, who should be able to do the tracing?

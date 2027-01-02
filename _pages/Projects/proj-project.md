@@ -222,6 +222,10 @@ You choose a dataset and a problem, build a model, justify each choice, and expl
 4. **Evaluate and reflect.** Pick metrics that fit the task (for example accuracy, F1, RMSE, or AUC). Compare at least two models or configurations on the same split. Reflect on the trade-offs between accuracy, interpretability, and ethics.
 5. **Share your work.** Write a 3 to 5 page report with four sections: data, modeling choices, evaluation, and explainability. Prepare a 10-minute presentation for a mixed technical and non-technical audience. Submit a first draft by its due date and use its feedback in your final version.
 
+**Workload:** about 15 to 25 hours over the term (estimate; this is the final project, not a single-week assignment).
+
+**You should see:** a reproducible repository, a report that cites its own figures, and a presentation a non-technical listener can follow. Worked Shapley values and a fairness calculation are in [the explainable AI tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/ExplainableFairness).
+
 ## What to Turn In
 
 Submit one ZIP on Canvas, or a link to your Git repository there if the project is a repository. It holds:

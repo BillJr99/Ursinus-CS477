@@ -238,6 +238,8 @@ where $\mathbf{1}_B$ is a length-$B$ all-ones vector. (Divide by $B$ if your los
 
 ### Two Common Output-Layer Choices
 
+*This derivation uses the per-example half-squared error; under the class convention (plain MSE) the regression $\delta^{(3)}$ is $2(\hat y-y)$.*
+
 - **Regression (MSE, identity)**: $\ \hat y=z^{(3)},\ \ \delta^{(3)}=\hat y-y.$
 - **Multiclass (softmax + cross-entropy)**: $\ \hat y=\mathrm{softmax}(z^{(3)}),\ \ \delta^{(3)}=\hat y-y.$
 
@@ -852,3 +854,11 @@ The hidden state acts as the “memory” that summarizes all previous inputs.
 - Cybenko (1989), Hornik (1991): Universal approximation.  
 - Zhang et al. (2017): Understanding Deep Learning Requires Re-thinking generalization.  
 - Dosovitskiy et al. (2021): An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale
+
+---
+
+## Reflection
+
+- **Personal:** Did drawing the shapes help more than the algebra? When does a picture earn its place?
+- **Technical:** Where in a two-hidden-layer network would a shape mismatch show up first?
+- **Societal:** What changes when a vision model's errors can be predicted from its architecture?

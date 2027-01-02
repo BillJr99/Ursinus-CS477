@@ -163,6 +163,8 @@ tags:
 
 ## What to Do
 
+**Workload:** about 12 to 16 hours (estimate; toy GAN, DCGAN training on MNIST, and a creative dataset with its own model).
+
 A GAN trains two networks against each other: a **generator** $$G$$ makes fake samples, and a **discriminator** $$D$$ tries to tell fake from real. They play a minimax game:
 
 $$
@@ -259,11 +261,15 @@ for epoch in range(2000):
         plot_samples(G(z).detach(), title=f"Epoch {epoch}")
 ```
 
-**Checkpoint:** Describe how the generator's distribution moves from noise toward the two modes.
+**You should see:** real samples clustered around -2 and 2, and generated samples that start near the prior and move as training proceeds.
+
+**Checkpoint:** Run it twice with different seeds or learning rates. Does the generator reach both modes, or does it settle on one? If it settles on one, name that failure (mode collapse) and describe what you would change to recover the second mode.
 
 ### Stage 2: A library GAN (DCGAN on MNIST)
 
-Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve.
+Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve. A working training loop, with real output at each stage, is in the [GAN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/Gan); use it as your reference implementation.
+
+**You should see:** the generator output shape `(batch, 1, 28, 28)`, and grids that progress from noise to digit-like shapes.
 
 ```python
 from torchvision import datasets, transforms
@@ -278,16 +284,20 @@ class DCGenerator(nn.Module):
     def __init__(self, z_dim=100):
         super().__init__()
         self.net = nn.Sequential(
-            nn.ConvTranspose2d(z_dim, 64*4, 3, 1, 0, bias=False),
-            nn.BatchNorm2d(64*4),
+            nn.ConvTranspose2d(z_dim, 256, 4, 1, 0, bias=False),
+            nn.BatchNorm2d(256),
             nn.ReLU(True),
-            nn.ConvTranspose2d(64*4, 64*2, 4, 2, 1, bias=False),
-            nn.BatchNorm2d(64*2),
+            nn.ConvTranspose2d(256, 128, 3, 2, 1, bias=False),
+            nn.BatchNorm2d(128),
             nn.ReLU(True),
-            nn.ConvTranspose2d(64*2, 1, 4, 2, 1, bias=False),
+            nn.ConvTranspose2d(128, 64, 4, 2, 1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.ReLU(True),
+            nn.ConvTranspose2d(64, 1, 4, 2, 1, bias=False),
             nn.Tanh()
         )
-    def forward(self, z): return self.net(z)
+    def forward(self, z):
+        return self.net(z.reshape(-1, z.shape[1], 1, 1))
 
 class DCDiscriminator(nn.Module):
     def __init__(self):
@@ -315,6 +325,8 @@ Design and train a GAN for a new purpose. Pick one option, or propose your own. 
 2. Write a generator and discriminator that fit your data, with your objective and hyperparameters.
 3. Show real and generated samples side by side.
 4. Measure diversity (for example, mode count or variety) and say what it shows.
+
+**You should see:** for Option A, three shape types in the dataset and generated samples; for Option B, all three waveform modes represented if training succeeds.
 
 **Option A: 2D shapes.** Generate circles, triangles and squares as $$28\times28$$ binary images, and train a small GAN on them.
 

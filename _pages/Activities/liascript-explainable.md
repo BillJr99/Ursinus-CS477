@@ -22,6 +22,16 @@ A model that is accurate but cannot say why it decided something is hard to trus
 - Measure group fairness and name the stages where you can intervene
 - Say what a model card and human review add to governance
 
+**Roles:** Manager, Recorder, Presenter, Reflector. The Recorder keeps one running list of which features each explanation blames.
+
+**Today's plan:**
+
+1. Why explanations matter, and the local versus global split.
+2. Shapley values: players, coalitions, the four axioms.
+3. Baselines, exact versus approximate computation, and the code.
+4. Faithfulness and stability checks, then fairness metrics.
+5. Governance: model cards, privacy and human review.
+
 <details><summary>Speaker notes</summary>
 
 This is our last content unit, and it asks the question that comes after "does it work": can we say why, and is it fair? We go from theory to algorithm to diagnostics to policy. Keep the credit-scoring notebook open, because the code on the slides is the same idea in small form.
@@ -295,6 +305,30 @@ Let teams draft their lists before you offer any items. For the Discuss question
 
 </details>
 
+## Check: Axioms and Baselines
+
+Exact Shapley values by hand and in code, plus a fairness calculation: [the explainable AI tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/ExplainableFairness).
+
+Efficiency says the Shapley values:
+
+[( )] are all equal
+[(X)] sum to $v(N)-v(\emptyset)$
+[( )] sum to $v(N)$
+[( )] are always positive
+
+A marginal baseline can create impossible inputs when features are:
+
+[( )] independent
+[(X)] strongly dependent
+[( )] binary
+[( )] normalized
+
+<details><summary>Speaker notes</summary>
+
+The first answer is the accounting identity students will check in code; the second is the reason background choice matters in practice.
+
+</details>
+
 ## Case Study: Credit Scoring
 
 1. **Define** the use case and fairness constraints (for example, equal opportunity).
@@ -304,6 +338,8 @@ Let teams draft their lists before you offer any items. For the Discuss question
 5. **Govern** with documentation, human-review triggers, and ongoing monitoring.
 
 **Discuss:** Why re-explain after mitigation instead of only re-measuring the metric?
+
+**You've succeeded when:** you can compute one Shapley value by hand and reproduce it with your Monte Carlo code within sampling noise.
 
 **Do:** Choose one exercise below and start it before next class.
 
@@ -321,3 +357,9 @@ Notebook: [Shapley Values - Credit Scoring NN (From Scratch)](https://colab.rese
 Ask students what could change between the before and after versions besides the metric. Have them say what they would look at in the explanation, not just in the metric. When teams pick an exercise, check that they name what they will measure before they start.
 
 </details>
+
+## Reflection
+
+- **Personal:** When would you want an explanation before accepting a decision about you?
+- **Technical:** Which check (ablation, stability or sanity) would you run first on a new explainer?
+- **Societal:** Who should be able to audit a model that decides loans, jobs or grades?
