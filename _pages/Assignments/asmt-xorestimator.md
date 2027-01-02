@@ -114,7 +114,7 @@ print(f"Linear formula: Z_hat = {w[0]:.3f}*A1 + {w[1]:.3f}*A2 + {b:.3f}")
 {:start="3"}
 3. **Checkpoint:** does the linear model reach zero error on the four points? Why or why not? How could you change the code to do better?
 
-**You should see:** a loss near 0.25 and weights near 0, not zero error.
+   **You should see:** a loss near 0.25 and weights near 0, not zero error.
 4. Revise the model to use two layers and a ReLU activation. What happens?
 5. Compute two accuracies. The **generalization accuracy** uses new random test points. The **self-consistency accuracy** feeds the truth-table inputs through your own Playground network, so fill in the function with your weights from Stage 1.
 

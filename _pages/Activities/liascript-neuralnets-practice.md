@@ -664,6 +664,6 @@ $\displaystyle \frac{\partial \mathcal{L}_{\text{total}}}{\partial W^{(\ell)}} =
 **Early stopping:** acts like implicit regularization by halting before overfit.
 
 **Implementation:**
-`lin.dW += lam*lin.W`, matching the \(\tfrac{\lambda}{2}\|W\|^2\) penalty above (or use `2*lam*lin.W` only if you defined the penalty without the half), and discuss scaling conventions (with/without $\tfrac{1}{2}$).
+`lin.dW += lam*lin.W`, matching the $\tfrac{\lambda}{2}\|W\|^2$ penalty above (or use `2*lam*lin.W` only if you defined the penalty without the half), and discuss scaling conventions (with/without $\tfrac{1}{2}$).
 
 ---

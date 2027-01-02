@@ -21,7 +21,7 @@ tags:
 
 ## Learning Goals
 
-This tutorial supports the [CNN and RNN class deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-cnnrnn.md) and the [CNN-RNN assignment](https://www.billmongan.com/Ursinus-CS477/Assignments/CNN_RNN). Work through it after class. By the end you can do one convolution and one recurrent update by hand, then reproduce them in code.
+This tutorial supports the [CNN and RNN class deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-cnnrnn.md) and the [CNN-RNN assignment]({{ site.baseurl }}/Assignments/CNN_RNN). Work through it after class. By the end you can do one convolution and one recurrent update by hand, then reproduce them in code.
 
 ## A Convolution, By Hand
 
@@ -131,4 +131,4 @@ The states change more slowly and remember older inputs longer. When many such f
 
 ## Where This Goes
 
-The [CNN-RNN assignment](https://www.billmongan.com/Ursinus-CS477/Assignments/CNN_RNN) asks you to write a convolution layer and an RNN cell from scratch, then combine them on moving-dot sequences. Keep this page's hand computations next to your checks.
+The [CNN-RNN assignment]({{ site.baseurl }}/Assignments/CNN_RNN) asks you to write a convolution layer and an RNN cell from scratch, then combine them on moving-dot sequences. Keep this page's hand computations next to your checks.

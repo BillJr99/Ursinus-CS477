@@ -267,7 +267,7 @@ for epoch in range(2000):
 
 ### Stage 2: A library GAN (DCGAN on MNIST)
 
-Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve. A working training loop, with real output at each stage, is in the [GAN tutorial](https://www.billmongan.com/Ursinus-CS477/Tutorials/Gan); use it as your reference implementation.
+Train a DCGAN on MNIST for 10 to 20 epochs. Save a grid of generated digits every few epochs so you can see it improve. A working training loop, with real output at each stage, is in the [GAN tutorial]({{ site.baseurl }}/Tutorials/Gan); it teaches the training loop on other data.
 
 **You should see:** the generator output shape `(batch, 1, 28, 28)`, and grids that progress from noise to digit-like shapes.
 
@@ -326,7 +326,7 @@ Design and train a GAN for a new purpose. Pick one option, or propose your own. 
 3. Show real and generated samples side by side.
 4. Measure diversity (for example, mode count or variety) and say what it shows.
 
-**You should see:** for Option A, three shape types in the dataset and generated samples; for Option B, all three waveform modes represented if training succeeds.
+   **You should see:** for Option A, three shape types in the dataset and generated samples; for Option B, all three waveform modes represented if training succeeds.
 
 **Option A: 2D shapes.** Generate circles, triangles and squares as $$28\times28$$ binary images, and train a small GAN on them.
 

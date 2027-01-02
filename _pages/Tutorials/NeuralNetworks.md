@@ -20,7 +20,7 @@ tags:
 
 ## Learning Goals
 
-This tutorial supports the [neural networks class deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets.md) and the [neural network assignment](https://www.billmongan.com/Ursinus-CS477/Assignments/NeuralNet). Work through it after class. By the end you can differentiate a small network by hand, verify it numerically, and train a network on data that is not the assignment's data.
+This tutorial supports the [neural networks class deck](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-neuralnets.md) and the [neural network assignment]({{ site.baseurl }}/Assignments/NeuralNet). Work through it after class. By the end you can differentiate a small network by hand, verify it numerically, and train a network on data that is not the assignment's data.
 
 The course convention throughout is the **plain mean squared error**, without a factor of `1/2`.
 
@@ -122,4 +122,4 @@ With one hidden unit the network still fits OR because OR is linearly separable,
 
 ## Where This Goes
 
-The [neural network assignment](https://www.billmongan.com/Ursinus-CS477/Assignments/NeuralNet) asks you to fill in a `Linear` layer and an `MLP`, then checks the gradients with finite differences. Keep this page's scalar derivation next to you while you write `backward`.
+The [neural network assignment]({{ site.baseurl }}/Assignments/NeuralNet) asks you to fill in a `Linear` layer and an `MLP`, then checks the gradients with finite differences. Keep this page's scalar derivation next to you while you write `backward`.
