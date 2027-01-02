@@ -635,6 +635,6 @@ Let teams argue the cost question, and press for who bears each kind of error. F
 
 <details><summary>Speaker notes</summary>
 
-Make two columns on the board, same and changed, and fill them from student answers before you point at anything. Connect forward to neural networks only after students have named the pieces. If you only do one thing after class, work the exercises at the end of the practice deck: vary the learning rate, the polynomial degree and the classification threshold.
+Make two columns on the board, same and changed, and fill them from student answers before you point at anything. Connect forward to neural networks only after students have named the pieces. If you only do one thing after class, work the exercises in Parts 2 and 3 of the practice deck: vary the learning rate, the polynomial degree and the classification threshold.
 
 </details>
