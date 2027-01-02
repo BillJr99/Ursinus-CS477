@@ -80,21 +80,50 @@ y = np.array([0,0,1,1,1,0,1,0,1,1,1,1,1,0])  # 1 = play
 names = ["Outlook", "Temperature", "Humidity", "Wind"]
 
 tree = DecisionTreeClassifier(criterion="entropy", random_state=0).fit(X, y)
-print(export_text(tree, feature_names=names, max_depth=1))
+print(export_text(tree, feature_names=names))
 ```
 
-Real output (first level):
+Real output:
 
 ```
-|--- Outlook <= 0.50
-|   |--- class: 0
-|--- Outlook >  0.50
-|   |--- class: 1
+|--- Humidity <= 0.50
+|   |--- Outlook <= 0.50
+|   |   |--- class: 0
+|   |--- Outlook >  0.50
+|   |   |--- Outlook <= 1.50
+|   |   |   |--- class: 1
+|   |   |--- Outlook >  1.50
+|   |   |   |--- Wind <= 0.50
+|   |   |   |   |--- class: 1
+|   |   |   |--- Wind >  0.50
+|   |   |   |   |--- class: 0
+|--- Humidity >  0.50
+|   |--- Wind <= 0.50
+|   |   |--- class: 1
+|   |--- Wind >  0.50
+|   |   |--- Outlook <= 1.50
+|   |   |   |--- class: 1
+|   |   |--- Outlook >  1.50
+|   |   |   |--- class: 0
 ```
 
-The root split is Outlook, exactly as the by-hand gain predicted. The Sunny
-branch (Outlook 0) is pure "do not play", which matches the 2/5 split being the
-least pure of the three but still the best first question overall.
+The library puts **Humidity** at the root, not Outlook. The reason is the split
+shape. The 0.247 gain above is for a **three-way** split on Outlook (Sunny,
+Overcast, Rainy), which is what ID3 would do. CART, the algorithm scikit-learn
+uses, asks only **binary** questions of the form "is this feature at most some
+value?". For Outlook the best binary cut ("Sunny vs not Sunny") gains about
+0.102, while the binary cut on Humidity ("High vs Normal") gains 0.151, so Humidity
+wins the root. The by-hand work and the library agree once the split shape is
+accounted for.
+
+<details markdown="1">
+<summary>Where the 0.102 comes from</summary>
+
+Outlook $$\le 0$$ is Sunny (2 play, 3 not), the rest is 7 play, 2 not.
+$$H(\text{Sunny}) = 0.971$$ and $$H(\text{rest}) = 0.764$$, so the weighted child
+entropy is $$\frac{5}{14}(0.971) + \frac{9}{14}(0.764) = 0.838$$ and the gain is
+$$0.940 - 0.838 = 0.102$$.
+</details>
 
 ## Part III: Pruning with a Validation Curve
 
@@ -118,16 +147,16 @@ for depth in [1, 2, 3, 5, 8, None]:
 Real output on this seed:
 
 ```
-depth=   1  cv accuracy=0.755
-depth=   2  cv accuracy=0.865
-depth=   3  cv accuracy=0.880
-depth=   5  cv accuracy=0.878
-depth=   8  cv accuracy=0.872
-depth=None  cv accuracy=0.870
+depth=   1  cv accuracy=0.603
+depth=   2  cv accuracy=0.672
+depth=   3  cv accuracy=0.790
+depth=   5  cv accuracy=0.807
+depth=   8  cv accuracy=0.800
+depth=None  cv accuracy=0.810
 ```
 
-The curve rises to depth 3 and then flattens and falls. Depth 3 is the choice:
-deeper trees fit noise and lose accuracy on held-out folds.
+The curve rises to depth 5 and then flattens; depth 5 or 6 is the choice, since
+deeper trees fit noise without gaining held-out accuracy.
 
 ## Try It Yourself
 

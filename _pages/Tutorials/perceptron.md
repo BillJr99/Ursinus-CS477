@@ -88,7 +88,7 @@ print("accuracy:", ((X @ w + b >= 0).astype(int) == y).mean())
 Real output on this seed:
 
 ```
-w: [0.4 0.4] b: -0.0
+w: [0.17486586 0.15051435] b: -0.1
 accuracy: 1.0
 ```
 

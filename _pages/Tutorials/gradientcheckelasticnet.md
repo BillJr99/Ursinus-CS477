@@ -129,13 +129,15 @@ for l1 in [0.0, 0.5, 1.0]:
 Real output on this seed:
 
 ```
-l1_ratio=0.0: test R2=0.728 nonzero=20
-l1_ratio=0.5: test R2=0.730 nonzero=14
-l1_ratio=1.0: test R2=0.725 nonzero=9
+l1_ratio=0.0: test R2=0.986 nonzero=20
+l1_ratio=0.5: test R2=0.994 nonzero=19
+l1_ratio=1.0: test R2=0.996 nonzero=18
 ```
 
 `l1_ratio=0.0` is ridge: all 20 coefficients survive. `l1_ratio=1.0` is lasso:
-nine survive. The mixed value sits between them and, on this seed, scores best.
+two coefficients reach exactly zero. The mixed value keeps 19. The test $$R^2$$ is
+high throughout because the data has five strong signals and fifteen noise
+features; the penalty mainly shapes the coefficient vector.
 
 ## Try It Yourself
 

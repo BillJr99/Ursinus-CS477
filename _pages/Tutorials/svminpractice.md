@@ -88,8 +88,8 @@ plt.show()
 Real output on this seed:
 
 ```
-test accuracy: 0.9466666666666667
-support vectors: 63
+test accuracy: 0.9866666666666667
+support vectors: 58
 ```
 
 The circled points are the support vectors. They sit on the margin and are the
@@ -127,12 +127,12 @@ print("test:", round(grid.score(Xte, yte), 3))
 Real output on this seed:
 
 ```
-best: {'svm__C': 1, 'svm__gamma': 1} cv: 0.953
-test: 0.947
+best: {'svm__C': 1, 'svm__gamma': 10} cv: 0.969
+test: 0.987
 ```
 
-The best corner is the middle of the grid, so the search does not need to extend
-further on this data.
+The best corner is at $$\gamma = 10$$, the upper edge of the grid, so a wider grid
+could be tried; $$C = 1$$ is in the middle.
 
 ## Try It Yourself
 
