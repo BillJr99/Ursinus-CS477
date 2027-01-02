@@ -295,6 +295,8 @@ schedule:
   - week: "8"
     date: "0"
     title: "Logistic Regression, Cross-Validation"
+    link: "Activities/liascript-regression.md"
+    liapage: true
     readings:
     - rtitle: "Vanschoren, ML for Engineers ch. 2"
       rlink: "https://ml-course.github.io/master/notebooks/linear-models/"
@@ -353,7 +355,7 @@ schedule:
       dlink: "Assignments/NeuralNet"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-neuralnet.md"  
-    - dtitle: "Programming Assignment: AI by Hand 1 Handed Out"
+    - dtitle: "Written Assignment: AI by Hand 1 Handed Out"
       dlink: "Assignments/AIByHand1"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-aibyhand1.md"         
@@ -388,7 +390,7 @@ schedule:
       points: 21
       rubricpath: "_pages/Assignments/asmt-neuralnet.md"
       rubricsection: first_draft
-    - dtitle: "Programming Assignment: AI by Hand 1 First Draft Due"
+    - dtitle: "Written Assignment: AI by Hand 1 First Draft Due"
       dlink: "Assignments/AIByHand1"
       points: 21
       rubricpath: "_pages/Assignments/asmt-aibyhand1.md"
@@ -399,7 +401,7 @@ schedule:
     link: "Activities/liascript-informedsearch.md"
     liapage: true
     deliverables:
-    - dtitle: "Programming Assignment: AI by Hand 1 Due"
+    - dtitle: "Written Assignment: AI by Hand 1 Due"
       dlink: "Assignments/AIByHand1"
       points: "100"
       rubricpath: "_pages/Assignments/asmt-aibyhand1.md"

@@ -214,10 +214,10 @@ Ask for concrete positions drawn on the board, with Pacman, ghost and food marke
 
 </details>
 
-## Check: Plateaus
+## Check: Hill-Climbing Choices
 
 [[MC]]
-Which variant is most likely to cross a broad plateau without evaluating every neighbor?
+Which variant takes an uphill step without evaluating every neighbor?
 - (x) First-Choice
 - ( ) Steepest-Ascent
 - ( ) Pure Random Walk

@@ -88,6 +88,8 @@ $R^2 = 1 - \tfrac{\sum (y_i-\hat y_i)^2}{\sum (y_i-\bar y)^2} = \tfrac{\mathrm{V
 ---
 ### What this code does, line by line
 
+The code is the cell in the in-class deck's *The Model: A Line Through Noisy Points* section: [Linear and Logistic Regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression.md).
+
 - `n = 100` - choose sample size.
 - `X = 2 * np.random.rand(n, 1)` - draw `n` scalar features uniformly in `[0,2)`; shape `(n,1)` keeps the feature as a 2D array.
 - `y_true = 3.0 * X[:, 0] + 5.0` - construct the noiseless linear signal with slope `3` and intercept `5`, using the x coordinates (in column `0`) of all rows of `X`
@@ -108,6 +110,8 @@ We assume a data-generating model `y = θ₀ + θ₁ x + ε` with `ε ~ N(0, σ�
 
 
 ### What this code does, line by line
+
+The code is the cell in the in-class deck's *The Loss: Mean Squared Error* section: [Linear and Logistic Regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression.md).
 
 - Define `mse(theta0, theta1, X, y)`:
   - `y_hat = theta0 + theta1 * X[:, 0]` - compute predictions for each scalar input `x`.
@@ -403,6 +407,8 @@ i.e., the **fraction of variance explained** (estimated variance / actual varian
 
 ### What this code does, line by line
 
+The code is the cell in the in-class deck's *Fit 1: The Closed Form* section: [Linear and Logistic Regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression.md).
+
 - `X_design = np.c_[np.ones((n, 1)), X]` - build the design matrix `X̃` by concatenating a column of ones (intercept) with `X`.
 - `theta_star` = $ ( \tilde{X}^\top \tilde{X} )^{-1} \tilde{X}^\top \mathbf{y} $ - closed-form OLS using the normal equation.
 - Unpack and print `θ₀`, `θ₁` with three-decimal formatting.
@@ -430,6 +436,8 @@ The normal equation solves $ \arg\min_θ \|X̃θ - y\|_2^2 $. When `X̃ᵀX̃` i
 
 
 ### What this code does, line by line
+
+The code is the cell in the in-class deck's *Fit 2: Gradient Descent* section: [Linear and Logistic Regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression.md).
 
 - Define `gradient_descent(X, y, lr, steps)`:
   - Initialize `θ₀, θ₁ = 0`.
@@ -503,6 +511,8 @@ $$
 
 
 ### What this code does, line by line
+
+The code is the cell in the in-class deck's *Scaling and More Features* section: [Linear and Logistic Regression](https://www.billmongan.com/LiaScript/?https://raw.githubusercontent.com/BillJr99/Ursinus-CS477/gh-pages/_pages/Activities/liascript-regression.md).
 
 - `PolynomialFeatures(degree=3, include_bias=False)` - create `[x, x², x³]` features (no extra bias term; the regressor adds intercept).
 - `X_poly = poly.fit_transform(X)` - expand the single feature into polynomial features.
