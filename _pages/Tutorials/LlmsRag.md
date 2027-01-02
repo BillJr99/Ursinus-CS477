@@ -17,7 +17,6 @@ tags:
   - retrieval
 ---
 
-# Tutorial: Embeddings, Attention and a Tiny RAG
 
 ## Learning Goals
 
@@ -29,7 +28,7 @@ Take four words in a toy two-dimensional space:
 
 $$\text{cat}=(0.8,0.9),\quad \text{kitten}=(0.7,0.8),\quad \text{dog}=(0.2,0.9),\quad \text{puppy}=(0.1,0.8).$$
 
-Ask the question "cat is to kitten as dog is to what?" Compute $\text{cat}+\text{puppy}-\text{dog}$:
+Ask the question "cat is to kitten as dog is to what?" Compute $$\text{cat}+\text{puppy}-\text{dog}$$:
 
 $$(0.8+0.1-0.2,\;0.9+0.8-0.9)=(0.7,0.8),$$
 
@@ -53,7 +52,7 @@ K=V=\begin{bmatrix}1&0&1&0\\0&1&1&0\\1&1&0&0\end{bmatrix},\qquad
 q=(1,0,1,0).
 $$
 
-Scores are $s_i = k_i\cdot q/\sqrt{4}$:
+Scores are $$s_i = k_i\cdot q/\sqrt{4}$$:
 
 $$s_1=1.0,\quad s_2=0.5,\quad s_3=0.5.$$
 
@@ -67,7 +66,7 @@ $$c=(0.7259,0.5481,0.7259,0).$$
 
 ## Retrieval, By Hand and in Code
 
-A tiny document store holds three chunks with two-dimensional embeddings. For the question "what does the cat do?", compare its embedding $(0.85,0.75)$ with each chunk using cosine similarity and take the best one.
+A tiny document store holds three chunks with two-dimensional embeddings. For the question "what does the cat do?", compare its embedding $$(0.85,0.75)$$ with each chunk using cosine similarity and take the best one.
 
 ```python
 import numpy as np

@@ -17,7 +17,6 @@ tags:
   - generative-models
 ---
 
-# Tutorial: A GAN From First Principles
 
 ## Learning Goals
 
@@ -27,11 +26,11 @@ The toy data here uses modes at **-3** and **+1**, deliberately different from t
 
 ## The Two Losses, By Hand
 
-A discriminator sees real samples $x$ and generated samples $G(z)$. It is trained to output a high probability for real data and a low probability for fakes, using binary cross-entropy:
+A discriminator sees real samples $$x$$ and generated samples $$G(z)$$. It is trained to output a high probability for real data and a low probability for fakes, using binary cross-entropy:
 
 $$L_D = -\left[\log D(x) + \log(1 - D(G(z)))\right].$$
 
-Take one real value with $D(x)=0.9$ and one fake with $D(G(z))=0.3$:
+Take one real value with $$D(x)=0.9$$ and one fake with $$D(G(z))=0.3$$:
 
 $$L_D = -\left[\log 0.9 + \log 0.7\right] = -\left[-0.1054 - 0.3567\right] = 0.4621.$$
 
@@ -39,14 +38,14 @@ The generator wants the discriminator to call its fakes real. The non-saturating
 
 $$L_G = -\log D(G(z)) = -\log 0.3 = 1.2040.$$
 
-When $D(G(z))$ is near 0, this loss is large but its gradient is also large, so the generator keeps learning. The saturating alternative $\log(1-D(G(z)))$ would give a tiny gradient there.
+When $$D(G(z))$$ is near 0, this loss is large but its gradient is also large, so the generator keeps learning. The saturating alternative $$\log(1-D(G(z)))$$ would give a tiny gradient there.
 
 <details markdown="1">
 <summary>Answers and checks</summary>
 
-- $L_D = 0.4621$.
-- $L_G = 1.2040$.
-- If $D(G(z))=0.05$, then $L_G = -\log 0.05 = 2.9957$, larger again.
+- $$L_D = 0.4621$$.
+- $$L_G = 1.2040$$.
+- If $$D(G(z))=0.05$$, then $$L_G = -\log 0.05 = 2.9957$$, larger again.
 
 </details>
 

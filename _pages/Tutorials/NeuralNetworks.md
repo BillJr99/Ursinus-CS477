@@ -17,7 +17,6 @@ tags:
   - neural-networks
 ---
 
-# Tutorial: Backpropagation By Hand and in Code
 
 ## Learning Goals
 
@@ -27,11 +26,11 @@ The course convention throughout is the **plain mean squared error**, without a 
 
 ## One Neuron, By Hand
 
-Take one input $x$, one hidden unit with weight $w$ and bias $b$, and an output with weight $v$ and bias $c$:
+Take one input $$x$$, one hidden unit with weight $$w$$ and bias $$b$$, and an output with weight $$v$$ and bias $$c$$:
 
 $$z = wx + b,\qquad h = \tanh(z),\qquad \hat y = vh + c,\qquad L = \tfrac12(y-\hat y)^2.$$
 
-Use $x=1$, $y=3$, $w=0.5$, $b=0.2$, $v=-1$, $c=0.4$. The forward pass gives:
+Use $$x=1$$, $$y=3$$, $$w=0.5$$, $$b=0.2$$, $$v=-1$$, $$c=0.4$$. The forward pass gives:
 
 $$z = 0.7,\quad h = 0.6044,\quad \hat y = -0.2044,\quad L = \tfrac12(-3.2044)^2 = 5.1340.$$
 
@@ -42,15 +41,15 @@ $$\frac{\partial L}{\partial \hat y} = \hat y - y = -3.2044,\qquad
 
 $$\frac{\partial L}{\partial w} = \frac{\partial L}{\partial z}\,x = 2.0339.$$
 
-A finite difference with $\epsilon = 10^{-6}$ measures the same slope directly:
+A finite difference with $$\epsilon = 10^{-6}$$ measures the same slope directly:
 
 $$\frac{L(w+\epsilon)-L(w-\epsilon)}{2\epsilon} = 2.0339.$$
 
 <details markdown="1">
 <summary>Checks</summary>
 
-- If $v$ changes sign, every gradient below the output also changes sign.
-- At $z=0$, $\tanh'(0)=1$, so the activation passes the full upstream signal through.
+- If $$v$$ changes sign, every gradient below the output also changes sign.
+- At $$z=0$$, $$\tanh'(0)=1$$, so the activation passes the full upstream signal through.
 
 </details>
 

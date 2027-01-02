@@ -17,7 +17,6 @@ tags:
   - fairness
 ---
 
-# Tutorial: Shapley Values and One Fairness Metric
 
 ## Learning Goals
 
@@ -27,11 +26,11 @@ This tutorial supports the [explainable AI class deck](https://www.billmongan.co
 
 A prediction depends on three features. Its coalition values are:
 
-| $S$ | $\emptyset$ | $\{1\}$ | $\{2\}$ | $\{3\}$ | $\{1,2\}$ | $\{1,3\}$ | $\{2,3\}$ | $\{1,2,3\}$ |
+| S | empty set | {1} | {2} | {3} | {1,2} | {1,3} | {2,3} | {1,2,3} |
 |---|---|---|---|---|---|---|---|---|
-| $v(S)$ | 0 | 1 | 2 | 0 | 4 | 2 | 3 | 6 |
+| v(S) | 0 | 1 | 2 | 0 | 4 | 2 | 3 | 6 |
 
-The Shapley weight for a subset of size $|S|$ is $\frac{|S|!\,(d-|S|-1)!}{d!}$, so with $d=3$ the weights are $1/3$ for $|S|=0$, $1/6$ for $|S|=1$, and $1/3$ for $|S|=2$.
+The Shapley weight for a subset of size $$|S|$$ is $$\frac{|S|!\,(d-|S|-1)!}{d!}$$, so with $$d=3$$ the weights are $$1/3$$ for $$|S|=0$$, $$1/6$$ for $$|S|=1$$, and $$1/3$$ for $$|S|=2$$.
 
 For feature 1:
 
@@ -52,7 +51,7 @@ $$
 \phi_3 = \tfrac13(0-0)+\tfrac16(2-1)+\tfrac16(3-2)+\tfrac13(6-4) = 1.
 $$
 
-The values add to $6-0$, which is efficiency.
+The values add to $$6-0$$, which is efficiency.
 
 <details markdown="1">
 <summary>Check</summary>
@@ -64,7 +63,7 @@ The values add to $6-0$, which is efficiency.
 
 ## The Same Idea in Code
 
-The toy model is $f(x)=\operatorname{ReLU}(0.5x_1+0.3x_2-0.2x_3)$, evaluated at $x=(1,2,0)$ against a zero baseline.
+The toy model is $$f(x)=\operatorname{ReLU}(0.5x_1+0.3x_2-0.2x_3)$$, evaluated at $$x=(1,2,0)$$ against a zero baseline.
 
 ```python
 import numpy as np, itertools, math
@@ -123,7 +122,7 @@ Add a fourth feature with value function entries of your own, recompute one Shap
 <details markdown="1">
 <summary>What to look for</summary>
 
-The exact sum still equals $v(N)-v(\emptyset)$. With more features the number of subsets doubles each time, which is why the sampling version matters in practice.
+The exact sum still equals $$v(N)-v(\emptyset)$$. With more features the number of subsets doubles each time, which is why the sampling version matters in practice.
 
 </details>
 
